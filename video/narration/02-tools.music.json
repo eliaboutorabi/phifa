@@ -1,0 +1,180 @@
+{
+  "about": "Score for clip 2, sections fitted to src/clips/tools/timeline.ts: chapter card, filtration, barcode, landscapes, the factor, Ball Mapper, null models, verdict, next.",
+  "chunks": [
+    {
+      "text": "[Opening]",
+      "duration_ms": 5600,
+      "positive_styles": [
+        "cinematic documentary underscore",
+        "warm felt piano",
+        "soft sustained string pad",
+        "intimate and minimal",
+        "72 BPM",
+        "D major",
+        "begins immediately on a soft held chord",
+        "polished modern production",
+        "instrumental"
+      ],
+      "negative_styles": [
+        "silence",
+        "fade in from nothing",
+        "drums",
+        "percussion",
+        "vocals",
+        "choir",
+        "loud",
+        "busy melody"
+      ]
+    },
+    {
+      "text": "[Filtration]",
+      "duration_ms": 19900,
+      "positive_styles": [
+        "slow felt piano arpeggios that gradually grow",
+        "curious and patient",
+        "soft strings underneath",
+        "a sense of something taking shape",
+        "plenty of space for a narrator"
+      ],
+      "negative_styles": [
+        "drums",
+        "percussion",
+        "vocals",
+        "choir",
+        "loud",
+        "busy melody"
+      ]
+    },
+    {
+      "text": "[Barcode]",
+      "duration_ms": 15300,
+      "positive_styles": [
+        "clear and calm",
+        "piano motif in open fifths",
+        "gentle forward motion",
+        "soft cello line"
+      ],
+      "negative_styles": [
+        "drums",
+        "percussion",
+        "vocals",
+        "choir",
+        "loud",
+        "busy melody"
+      ]
+    },
+    {
+      "text": "[Landscape]",
+      "duration_ms": 23800,
+      "positive_styles": [
+        "thoughtful and precise",
+        "light repeating piano figure",
+        "mathematical elegance",
+        "quiet pulse"
+      ],
+      "negative_styles": [
+        "drums",
+        "percussion",
+        "vocals",
+        "choir",
+        "loud",
+        "busy melody"
+      ]
+    },
+    {
+      "text": "[Factor]",
+      "duration_ms": 11400,
+      "positive_styles": [
+        "quiet and reflective",
+        "suspended chord held by strings",
+        "piano pauses",
+        "still"
+      ],
+      "negative_styles": [
+        "drums",
+        "percussion",
+        "vocals",
+        "choir",
+        "loud",
+        "busy melody",
+        "resolution"
+      ]
+    },
+    {
+      "text": "[Mapping]",
+      "duration_ms": 18200,
+      "positive_styles": [
+        "warmer colour",
+        "strings join softly",
+        "exploratory and gentle",
+        "piano melody in the middle register"
+      ],
+      "negative_styles": [
+        "drums",
+        "percussion",
+        "vocals",
+        "choir",
+        "loud",
+        "busy melody"
+      ]
+    },
+    {
+      "text": "[Fair comparison]",
+      "duration_ms": 35800,
+      "positive_styles": [
+        "steady and serious",
+        "patient low cello pulse",
+        "sparse piano chords",
+        "restrained, methodical",
+        "quiet"
+      ],
+      "negative_styles": [
+        "drums",
+        "percussion",
+        "vocals",
+        "choir",
+        "loud",
+        "busy melody",
+        "crescendo"
+      ]
+    },
+    {
+      "text": "[Verdict]",
+      "duration_ms": 5600,
+      "positive_styles": [
+        "a gentle lift",
+        "strings swell softly and settle",
+        "hopeful D major"
+      ],
+      "negative_styles": [
+        "drums",
+        "percussion",
+        "vocals",
+        "choir",
+        "loud",
+        "busy melody",
+        "epic",
+        "brass"
+      ]
+    },
+    {
+      "text": "[Next]",
+      "duration_ms": 10900,
+      "positive_styles": [
+        "warm and forward-looking",
+        "calm resolution",
+        "final D major chord on piano and strings held and ringing out to the very end"
+      ],
+      "negative_styles": [
+        "drums",
+        "percussion",
+        "vocals",
+        "choir",
+        "loud",
+        "busy melody",
+        "abrupt ending",
+        "new theme"
+      ]
+    }
+  ]
+}

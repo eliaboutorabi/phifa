@@ -9,6 +9,7 @@ import '@fontsource-variable/source-serif-4';
 import '@fontsource-variable/source-serif-4/wght-italic.css';
 import '@fontsource-variable/inter';
 import '@fontsource-variable/jetbrains-mono';
+import 'katex/dist/katex.min.css';
 import { continueRender, delayRender } from 'remotion';
 
 const faces = [
@@ -18,7 +19,12 @@ const faces = [
 	'400 40px "Source Serif 4 Variable"',
 	'italic 400 40px "Source Serif 4 Variable"',
 	'500 40px "Inter Variable"',
-	'400 40px "JetBrains Mono Variable"'
+	'400 40px "JetBrains Mono Variable"',
+	// KaTeX's faces, for the mathematics (src/components/TeX.tsx)
+	'400 40px KaTeX_Main',
+	'italic 400 40px KaTeX_Math',
+	'400 40px KaTeX_Size1',
+	'400 40px KaTeX_Size2'
 ];
 
 if (typeof document !== 'undefined') {

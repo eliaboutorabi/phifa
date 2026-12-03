@@ -8,3 +8,7 @@ public/images/*.png
 keys.env
 *.env
 !public/images/phifa-mark.svg
+public/audio/*.flac
+# re-recorded candidates (scripts/retake.py, splice.py); the chosen take is committed
+public/audio/*-s[0-9]*.json
+public/audio/*-q[0-9]*.json

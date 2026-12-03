@@ -41,7 +41,8 @@ def second(m: dict, target: str) -> str:
 
 
 def take(name: str) -> None:
-    src = AUDIO / f"{name}.mp3"
+    # a spliced take (splice.py) is a .flac; a fresh one from narrate.py an .mp3
+    src = next(f for f in (AUDIO / f"{name}.flac", AUDIO / f"{name}.mp3") if f.exists())
     out = AUDIO / f"{name}.wav"
     # a soft 3:1 above -28 dBFS evens the phrases; the high-pass takes out rumble below the voice
     pre = "highpass=f=70,acompressor=threshold=-28dB:ratio=3:attack=8:release=180:makeup=1"

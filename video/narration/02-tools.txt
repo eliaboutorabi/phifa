@@ -1,0 +1,10 @@
+Every study in this paper uses the same few tools. Here they are.
+Take a cloud of points, and grow a ball around each one. Where two balls meet, join their centres with an edge. Where three points are all joined, fill in a triangle. As the balls grow, separate pieces merge, and loops open, then fill in.
+Persistent homology records the scale at which each feature is born, and the scale at which it dies. Each feature becomes a bar. Long bars are the shape that stands out; short bars are mostly noise.
+In finance, the bars are usually summed up in one number: the norm of a persistence landscape. We show that this norm is simply a power sum of the bar lengths. Double the spread of a cloud, and its L1 norm grows four times. So whatever widens a cloud, such as volatility, raises the norm.
+For Gaussian returns, and for heavy-tailed elliptical ones, the expected norm is the total variance times a factor set only by the correlations and the tails.
+The second tool draws maps. Ball Mapper covers the data with balls of one radius, and joins two balls that share a point. Colour each ball by its rate of fraud or failure, and the map shows where risk gathers.
+Pictures and numbers like these need a fair comparison: a null model that keeps what simpler statistics already know, and nothing else.
+For a window of returns, that is an elliptical twin: the same covariance and tails, in random directions. For a map of firms, labels are shuffled only among firms with nearly the same linear score. For a payment graph, a rewiring keeps every account's number of payments, but breaks the cycles.
+If topology beats its null, it adds something. If not, it adds nothing new.
+With these tools, we start where topology first met finance: the markets.

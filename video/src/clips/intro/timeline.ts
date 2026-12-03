@@ -4,11 +4,11 @@
  *
  * To switch voices, record a new take with scripts/narrate.py and point TAKE at it.
  */
-import take from '../../../public/audio/01-intro-eli.json';
+import take from '../../../public/audio/01-intro-eli2.json';
 import { place } from '../../lib/narration';
 
-/** the take levelled by scripts/master.py (same timing as the .mp3) */
-export const TAKE = 'audio/01-intro-eli.wav';
+/** ELI's take with the question re-recorded (scripts/retake.py, splice.py: version A), levelled by master.py */
+export const TAKE = 'audio/01-intro-eli2.wav';
 /** the score from narration/01-intro.music.json (seed 5), levelled to -20 LUFS by scripts/master.py */
 export const MUSIC = 'audio/01-intro-music.wav';
 export const FPS = 60;
@@ -16,7 +16,7 @@ export const FPS = 60;
 /** narration starts here (s) */
 const OFFSET = 0.8;
 /** extra pause after each sentence (s) */
-const PAUSES = [0.15, 0.2, 0.45, 0, 0, 1.4];
+const PAUSES = [0.15, 0.2, 0.1, 0.45, 0, 0, 1.4];
 /** picture held after the last word (s) */
 const TAIL = 2.4;
 

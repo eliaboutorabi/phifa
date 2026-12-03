@@ -5,6 +5,7 @@
 export const REF = {
 	elz2002: 'Edelsbrunner, Letscher & Zomorodian (2002)',
 	carlsson2009: 'Carlsson (2009)',
+	zomorodian2005: 'Zomorodian & Carlsson (2005)',
 	bubenik2015: 'Bubenik (2015)',
 	gidea2018: 'Gidea & Katz (2018)',
 	bao2020: 'Bao et al. (2020)',
