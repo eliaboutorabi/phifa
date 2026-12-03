@@ -52,3 +52,7 @@ paper/methods-note/*.out
 paper/methods-note/*.fls
 paper/methods-note/*.fdb_latexmk
 paper/methods-note/main.pdf
+
+# Study 5 downloads (re-created by analysis/aml_download.py)
+data/amlworld/
+data/transxion/
