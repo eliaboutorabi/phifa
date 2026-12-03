@@ -19,6 +19,8 @@ import urllib.request
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
+import arxiv_fallback
+
 HERE = Path(__file__).parent
 UA = {"User-Agent": "phifa-citation-check/1.0 (research; python urllib)"}
 
@@ -69,7 +71,11 @@ def arxiv(ids: list[str]) -> dict[str, dict]:
     for i in range(0, len(ids), 20):
         chunk = ids[i:i + 20]
         url = "https://export.arxiv.org/api/query?max_results=50&id_list=" + ",".join(chunk)
-        root = ET.fromstring(get(url))
+        try:
+            root = ET.fromstring(get(url))
+        except Exception as e:  # noqa: BLE001  (HTTP 429 when the API is busy)
+            print("arXiv API failed, reading the abstract pages instead:", e)
+            root = ET.fromstring(arxiv_fallback.feed(chunk))
         for e in root.findall("a:entry", ns):
             aid = e.find("a:id", ns).text.rsplit("/", 1)[-1]
             aid = re.sub(r"v\d+$", "", aid)

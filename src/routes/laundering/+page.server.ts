@@ -5,6 +5,7 @@
  */
 import A from '../../../results/aml.json';
 import V from '../../../results/aml_verify.json';
+import LF from '../../../results/aml_lenfree.json';
 import type { PageServerLoad } from './$types';
 
 type Iv = [number, number];
@@ -55,6 +56,17 @@ interface Dataset {
 	};
 }
 
+/** The part of a data set's entry in results/aml_lenfree.json that the page reads. */
+interface Lenfree {
+	stress_pairs: Record<string, Diff>;
+	strata: { cyclic: { pairs: Record<string, Diff> } };
+	laundering_feature_medians: Record<
+		string,
+		{ clean: number; stressed: number; clean_cyclic: number | null; stressed_cyclic: number | null }
+	>;
+	pair_overlap?: { same_direction_normal: number };
+}
+
 const SETS = ['+FLOW', '+PAIR', '+CYC', '+TOPO', '+CYC+TOPO'] as const;
 const VS = ['+CYC', '+TOPO', '+CYC+TOPO'] as const;
 
@@ -81,6 +93,24 @@ function dataset(key: 'transxion' | 'amlworld') {
 	);
 	const pairCyc = E.pair_strata.cyclic.pairs;
 	const single = D.ladder;
+	// the length-free parts of T: H, the Hodge shares; S, the same-component flag
+	const L = (LF as unknown as Record<string, Lenfree | undefined>)[key];
+	const circ = L?.laundering_feature_medians.hodge_edge_share;
+	const lenfree =
+		L && circ
+			? {
+					stressHodge: diff(L.stress_pairs['+FLOW -> +HODGE']),
+					stressHodgeScc: diff(L.stress_pairs['+FLOW -> +HODGE+SCC1']),
+					cycHodge: diff(L.strata.cyclic.pairs['+FLOW -> +HODGE']),
+					circ: {
+						clean: circ.clean,
+						stressed: circ.stressed,
+						cycClean: circ.clean_cyclic,
+						cycStressed: circ.stressed_cyclic
+					},
+					pairSame: L.pair_overlap?.same_direction_normal ?? null
+				}
+			: null;
 	return {
 		n: D.data.transactions,
 		accounts: D.data.accounts,
@@ -98,6 +128,7 @@ function dataset(key: 'transxion' | 'amlworld') {
 		cycToBoth: diff(E.pairs['+CYC -> +CYC+TOPO']),
 		nullGain: vsBase(E.null_pairs),
 		stressGain: vsBase(E.stress_pairs),
+		lenfree,
 		strata,
 		pair: {
 			cycFlowPair: diff(pairCyc['+FLOW -> +PAIR']),

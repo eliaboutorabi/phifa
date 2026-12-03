@@ -678,14 +678,30 @@
 		and {sgn(aml.stressGain['+CYC'].d)} on AMLworld, both intervals below zero). The length-free block
 		behaves as designed on AMLworld, where it keeps a gain of {sgn(aml.stressGain['+TOPO'].d)} ({iv(
 			aml.stressGain['+TOPO']
-		)}), but not on TransXion, where it loses {num(-tx.stressGain['+TOPO'].d)}: the trees there have
-		learnt the short return distances and small components of clean laundering, and the
-		intermediaries change both. On a degree-preserving rewiring of the graph, which keeps every
+		)}), but not on TransXion, where it loses {num(-tx.stressGain['+TOPO'].d)}. On a degree-preserving rewiring of the graph, which keeps every
 		degree and flow feature and destroys every cycle, the cycle and topology blocks add nothing ({sgn(
 			tx.nullGain['+CYC+TOPO'].d
 		)}
 		and {sgn(aml.nullGain['+CYC+TOPO'].d)}): the gain comes from real structure.
 	</p>
+	{#if tx.lenfree}
+		<p>
+			Length-free is not the same as robust to intermediaries. On TransXion the Hodge shares alone,
+			which do not depend on how long a cycle is, lose {num(-tx.lenfree.stressHodge.d)} under the attack
+			({iv(tx.lenfree.stressHodge)}), more than the full topology block. The intermediary changes the
+			flow, not just the lengths. Most of TransXion’s cyclic laundering is round trips, which the
+			Hodge decomposition sees as opposite flows that cancel; a pass-through account in each leg turns a
+			round trip into a four-account loop whose money really goes round (median circulating share of
+			cyclic laundering from {num(tx.lenfree.circ.cycClean ?? 0, 2)} to {num(
+				tx.lenfree.circ.cycStressed ?? 0,
+				2
+			)}).{#if tx.lenfree.pairSame !== null}
+				And {pct(tx.lenfree.pairSame)} of its laundering transfers share their pair of accounts with a
+				normal transfer in the same direction and window, so the two legs close a triangle with it and
+				part of their flow becomes circulation too.{/if} Models trained on clean laundering misread the new
+			picture.
+		</p>
+	{/if}
 
 	<h2>The positive control</h2>
 	<figure class="chart">

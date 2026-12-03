@@ -5459,8 +5459,8 @@
     "given": "Tianyi"
    },
    {
-    "family": "Souza",
-    "given": "Amauri Holanda de"
+    "family": "Jr.",
+    "given": "Amauri Holanda de Souza"
    },
    {
     "family": "Fifty",
@@ -6316,45 +6316,100 @@
   "note": "arXiv:2604.17420"
  },
  {
-  "id": "egressy2024",
-  "type": "article",
+  "type": "journal-article",
   "title": "Provably Powerful Graph Neural Networks for Directed Multigraphs",
   "author": [
    {
+    "given": "Béni",
     "family": "Egressy",
-    "given": "Béni"
+    "sequence": "first",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
    },
    {
-    "family": "Niederhäusern",
-    "given": "Luc von"
+    "given": "Luc",
+    "family": "Von Niederhäusern",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
    },
    {
-    "family": "Blanusa",
-    "given": "Jovan"
+    "given": "Jovan",
+    "family": "Blanuša",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
    },
    {
+    "given": "Erik",
     "family": "Altman",
-    "given": "Erik"
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
    },
    {
+    "given": "Roger",
     "family": "Wattenhofer",
-    "given": "Roger"
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
    },
    {
+    "given": "Kubilay",
     "family": "Atasu",
-    "given": "Kubilay"
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
    }
   ],
   "issued": {
    "date-parts": [
     [
-     2023
+     2024,
+     3,
+     24
     ]
    ]
   },
-  "container-title": "arXiv preprint",
-  "number": "arXiv:2306.11586",
-  "URL": "https://arxiv.org/abs/2306.11586"
+  "container-title": "Proceedings of the AAAI Conference on Artificial Intelligence",
+  "volume": "38",
+  "issue": "10",
+  "page": "11838-11846",
+  "DOI": "10.1609/aaai.v38i10.29069",
+  "publisher": "Association for the Advancement of Artificial Intelligence (AAAI)",
+  "URL": "http://dx.doi.org/10.1609/aaai.v38i10.29069",
+  "id": "egressy2024",
+  "note": "arXiv:2306.11586"
  },
  {
   "type": "proceedings-article",
@@ -6599,5 +6654,195 @@
   "publisher": "The Open Journal",
   "URL": "http://dx.doi.org/10.21105/joss.04142",
   "id": "bell2022pyamg"
+ },
+ {
+  "type": "journal-article",
+  "title": "EvolveGCN: Evolving Graph Convolutional Networks for Dynamic Graphs",
+  "author": [
+   {
+    "given": "Aldo",
+    "family": "Pareja",
+    "sequence": "first",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Giacomo",
+    "family": "Domeniconi",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Jie",
+    "family": "Chen",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Tengfei",
+    "family": "Ma",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Toyotaro",
+    "family": "Suzumura",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Hiroki",
+    "family": "Kanezashi",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Tim",
+    "family": "Kaler",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Tao",
+    "family": "Schardl",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Charles",
+    "family": "Leiserson",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2020,
+     4,
+     3
+    ]
+   ]
+  },
+  "container-title": "Proceedings of the AAAI Conference on Artificial Intelligence",
+  "volume": "34",
+  "issue": "04",
+  "page": "5363-5370",
+  "DOI": "10.1609/aaai.v34i04.5984",
+  "publisher": "Association for the Advancement of Artificial Intelligence (AAAI)",
+  "URL": "http://dx.doi.org/10.1609/aaai.v34i04.5984",
+  "id": "pareja2020",
+  "note": "arXiv:1902.10191"
+ },
+ {
+  "type": "proceedings-article",
+  "title": "Demystifying Fraudulent Transactions and Illicit Nodes in the Bitcoin Network for Financial Forensics",
+  "author": [
+   {
+    "ORCID": "https://orcid.org/0000-0001-9090-3163",
+    "authenticated-orcid": false,
+    "given": "Youssef",
+    "family": "Elmougy",
+    "sequence": "first",
+    "affiliation": [
+     {
+      "name": "Georgia Institute of Technology, Atlanta, USA"
+     }
+    ],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "ORCID": "https://orcid.org/0000-0002-4138-3082",
+    "authenticated-orcid": false,
+    "given": "Ling",
+    "family": "Liu",
+    "sequence": "additional",
+    "affiliation": [
+     {
+      "name": "Georgia Institute of Technology, Atlanta, USA"
+     }
+    ],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2023,
+     8,
+     4
+    ]
+   ]
+  },
+  "container-title": "Proceedings of the 29th ACM SIGKDD Conference on Knowledge Discovery and Data Mining",
+  "page": "3979-3990",
+  "DOI": "10.1145/3580305.3599803",
+  "publisher": "ACM",
+  "URL": "http://dx.doi.org/10.1145/3580305.3599803",
+  "id": "elmougy2023",
+  "note": "arXiv:2306.06108"
  }
 ]

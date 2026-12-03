@@ -114,7 +114,8 @@
 			compare the landscape-norm crash signal of Gidea and Katz with <em>elliptical twins</em>,
 			clouds that share each window’s covariance and radial law and nothing else. Once the twin
 			test’s own bias in high dimension is calibrated, the norm stays within the range of its twins
-			in six markets, and in the other four it falls short of them, with fewer loops, never more;
+			in six markets, and in the other four, two of them delay embeddings for which such twins are
+			not exact, it falls short of them, with fewer loops, never significantly more;
 			Gaussian twins mistake heavy tails for missing topology in 8–43% of windows. The pre-crash
 			trends of Gidea and Katz replicate under their protocol, but trends as strong are common at
 			ordinary dates, and the covariance alone produces them. Before 46 drawdowns the trend test
@@ -126,10 +127,11 @@
 			misstatement and failure concentrated far beyond what label permutations produce, but
 			shuffling labels within bins of a linear score reproduces all of it, with a test that at the
 			size of the Taiwanese data would usually find a strong pocket of risk, though rarely a
-			moderate one. On the Elliptic Bitcoin graph, the topology of a transaction’s neighbourhood
+			moderate one; on the rarer AAER misstatements its power is likely lower and unmeasured. On the
+			Elliptic Bitcoin graph, the topology of a transaction’s neighbourhood
 			predicts illicit activity on its own, mostly through the feature distances along its edges
-			rather than its homology, but it adds nothing to the transaction’s own features, and graph
-			neural networks do no better than trees.
+			rather than its homology, but it adds nothing to the transaction’s own features, and static
+			graph convolutional networks do no better than trees.
 		</p>
 		<p>
 			On two synthetic payment benchmarks with labelled laundering, TransXion and AMLworld, exact
@@ -137,7 +139,8 @@
 			few points of average precision over all laundering, a tenth to a fifth on laundering that
 			moves in a directed cycle, and nothing on a degree-preserving rewired graph. On AMLworld the
 			length-free features keep a gain when a pass-through account is inserted into every laundering
-			transfer, while exact cycle counts lose. Topology thus adds to the predictors a practitioner
+			transfer, while exact cycle counts lose; on TransXion the intermediary turns round trips into
+			circulating loops, and the Hodge features lose most. Topology thus adds to the predictors a practitioner
 			would already use only where money goes round, and even there by a margin that single model
 			fits cannot resolve; elsewhere it gives faithful pictures of second moments, tails and linear
 			scores. We release an in-browser persistence engine, an interactive companion site, a methods

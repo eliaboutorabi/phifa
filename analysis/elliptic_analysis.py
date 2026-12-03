@@ -39,7 +39,7 @@ from sklearn.metrics import average_precision_score, f1_score, roc_auc_score
 from sklearn.preprocessing import StandardScaler
 
 import style
-from elliptic_features import load
+from elliptic_features import CAP as CAP_NODES, load
 from util import dump_json
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -320,6 +320,54 @@ def main() -> None:
     figure(bystep, summary)
 
 
+def matched() -> None:
+    """A second external review: the edge-length block (8 features, two of them distances to the direct
+    neighbours) is not a like-for-like control for the 3 H0 summaries. Here the H0 summaries (sum,
+    maximum and mean of the minimum-spanning-tree edge lengths) are compared with the same three
+    summaries of all edge lengths of the same capped ego graph, and the edge-length block is split into
+    its all-edge and direct-neighbour parts. Also: how often the 400-node cap binds, and how often the
+    capped ego graph is a tree. Adds "matched_h0" to results/elliptic.json."""
+    Z, _ = blocks()
+    y, ts = Z["y"], Z["ts"]
+    tr, te = ts <= TRAIN_MAX, ts > TRAIN_MAX
+    t, e, g = Z["topo"], Z["geo"], Z["graph"]
+    tn, en, gn = list(Z["topo_names"]), list(Z["geo_names"]), list(Z["graph_names"])
+    T = lambda *n: t[:, [tn.index(k) for k in n]]
+    G = lambda *n: e[:, [en.index(k) for k in n]]
+    sets = {"topo_h0": T("t_h0_total", "t_h0_max", "t_h0_mean"),
+            "geo_matched": G("e_w_sum", "e_w_max", "e_w_mean"),
+            "geo_all_edges": G("e_w_mean", "e_w_median", "e_w_max", "e_w_min", "e_w_sum", "e_w_std"),
+            "geo_direct": G("e_dc_mean", "e_dc_max"), "geo": e}
+    yt, tt = y[te], ts[te]
+    out = {"ap": {}, "pairs": {}}
+    preds = {}
+    for name, M in sets.items():
+        for model, seeds in (("rf", 3), ("hgb", 1)):
+            ps = [cached(f"{model}_{name.replace('+', '-')}_{seed}", Z["ids"][te],
+                         lambda: fit(model, M[tr], y[tr], M[te], seed), M[tr], y[tr], M[te], model, seed,
+                         inspect.getsource(fit)) for seed in range(seeds)]
+            preds[(model, name)] = np.mean(ps, 0)
+            out["ap"][f"{model}: {name}"] = float(average_precision_score(yt, preds[(model, name)]))
+    for model in ("rf", "hgb"):
+        for a, b in (("geo_matched", "topo_h0"), ("geo_all_edges", "topo_h0"), ("geo", "geo_all_edges"),
+                     ("geo", "geo_matched")):
+            pa, pb = preds[(model, a)], preds[(model, b)]
+            ci = block_boot(yt, tt, pa, pb)
+            out["pairs"][f"{model}: {a} vs {b}"] = {
+                "ap": float(average_precision_score(yt, pa) - average_precision_score(yt, pb)),
+                "lo": ci["ap"][0], "hi": ci["ap"][1]}
+    v2 = g[:, gn.index("g_ego2_n")]
+    vc = np.minimum(v2, CAP_NODES)
+    ecap = np.where(G("e_w_mean")[:, 0] > 0, G("e_w_sum")[:, 0] / np.maximum(G("e_w_mean")[:, 0], 1e-12), 0)
+    out["cap"] = {"nodes": CAP_NODES, "share_capped": float((v2 > CAP_NODES).mean()),
+                  "share_capped_test": float((v2[te] > CAP_NODES).mean()),
+                  "share_capped_tree": float((np.abs(ecap - (vc - 1)) < 0.5).mean())}
+    print(json.dumps(out, indent=1))
+    res = json.loads((RES / "elliptic.json").read_text())
+    res["matched_h0"] = out
+    dump_json(RES / "elliptic.json", res)
+
+
 def figure(bystep: pd.DataFrame | None = None, summary: dict | None = None) -> None:
     """Redraw alone with python3 elliptic_analysis.py --figure (reads the result files)."""
     if bystep is None:
@@ -384,5 +432,7 @@ if __name__ == "__main__":
     import sys
     if "--figure" in sys.argv:
         figure()
+    elif "--matched" in sys.argv:
+        matched()
     else:
         main()
