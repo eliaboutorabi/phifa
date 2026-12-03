@@ -1,0 +1,9 @@
+Five studies, one question: what does topology add?
+In markets, the famous crash signal is an index of volatility, correlation and tails. Against twins that keep all three, it stands out no more often than a truly elliptical cloud would, and out of sample it adds nothing to the VIX.
+On firms, Ball Mapper maps are faithful pictures, but in our data they are pictures of a linear score. Shuffle the outcomes only among firms with the same score, and every pattern returns. Local persistent homology knows what accounting ratios and simple geometry already know.
+On a Bitcoin graph, being relational was not enough. Topology added nothing to a transaction's own features, and illicit payments sat near fewer cycles, not more.
+Only where money can go round did topology help: a few points on average, more on the laundering that returns, and none of it robust to one extra step.
+None of this makes topology useless. It makes the burden of proof clear. A null model that keeps what the claim takes as given. A statistic with the power to reject it. And a test of what topology adds to honest baselines, with splits in time, and intervals that respect how the data depend on each other.
+The paper turns this into seven standards, from second-moment controls to strict causality and placebo checks.
+The next test belongs on real data: general ledgers and payment registers, where money can return to where it came from, and where no one yet knows how often it does.
+Thank you for watching. The paper, its code and an interactive companion are linked below.
