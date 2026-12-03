@@ -1,0 +1,6 @@
+Hello, and welcome.
+Topological data analysis promises to see the shape of financial data: loops in returns before a crash, pockets of fraud and failure, cycles in payment networks.
+We ask one question: what does topology add?
+Five studies test it against null models that keep what simpler statistics already know.
+In four, it adds nothing new. In the fifth, where money moves in a circle, it finally helps.
+Let's see how we got there.

@@ -1,0 +1,14 @@
+import React from 'react';
+import { Composition } from 'remotion';
+import './fonts';
+import { Intro } from './clips/intro/Intro';
+import { DURATION, FPS } from './clips/intro/timeline';
+
+/** Compositions are laid out at 1920×1080 and rendered at scale 2 for 3840×2160. */
+export const Root: React.FC = () => (
+	<>
+		<Composition id="Intro" component={Intro} durationInFrames={DURATION} fps={FPS} width={1920} height={1080} />
+		{/* the same clip at 30 fps, for quick drafts (every animation is timed in seconds) */}
+		<Composition id="IntroDraft" component={Intro} durationInFrames={Math.ceil((DURATION / FPS) * 30)} fps={30} width={1920} height={1080} />
+	</>
+);

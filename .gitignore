@@ -58,3 +58,7 @@ paper/methods-note/*Notes.bib
 # Study 5 downloads (re-created by analysis/aml_download.py)
 data/amlworld/
 data/transxion/
+
+# API keys for the video scripts (never commit)
+keys.env
+**/keys.env
