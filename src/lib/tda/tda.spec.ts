@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import fixtures from './fixtures/ripser.json';
-import { rips, finite } from './rips';
+import { rips, finite, ripsDistances, distanceMatrix } from './rips';
 import { landscapeNorm, landscapeNormNumeric } from './summaries';
 import { ballMapper } from './ballmapper';
 import { eigSym, pca } from './linalg';
@@ -56,5 +56,37 @@ describe('helpers', () => {
 		]);
 		expect(values[0]).toBeCloseTo((7 + Math.sqrt(5)) / 2, 8);
 		expect(pca([[0, 0], [1, 1], [2, 2]], 1).values[0]).toBeCloseTo(2, 8);
+	});
+});
+
+describe('flag complex of a weighted graph', () => {
+	const INF = Infinity;
+	const graph = (n: number, edges: [number, number, number][]) => {
+		const D = new Float64Array(n * n).fill(INF);
+		for (let i = 0; i < n; i++) D[i * n + i] = 0;
+		for (const [i, j, w] of edges) {
+			D[i * n + j] = w;
+			D[j * n + i] = w;
+		}
+		return D;
+	};
+	it('an unfilled square is an essential loop born at its longest edge', () => {
+		const d = ripsDistances(graph(4, [[0, 1, 1], [1, 2, 2], [2, 3, 3], [3, 0, 4]]), 4);
+		expect(d.h1.length).toBe(1);
+		expect(d.h1[0].birth).toBe(4);
+		expect(d.h1[0].death).toBe(Infinity);
+	});
+	it('a diagonal fills the square at its own weight', () => {
+		const d = ripsDistances(graph(4, [[0, 1, 1], [1, 2, 2], [2, 3, 3], [3, 0, 4], [0, 2, 5]]), 4);
+		expect(d.h1.length).toBe(1);
+		expect(d.h1[0].birth).toBe(4);
+		expect(d.h1[0].death).toBe(5);
+	});
+	it('a full distance matrix gives the same diagram as the point cloud', () => {
+		const pts = [[0, 0], [1, 0.1], [1.1, 1], [0, 1.2], [0.5, 0.4], [2, 2]];
+		const a = rips(pts);
+		const b = ripsDistances(distanceMatrix(pts), pts.length);
+		expect(b.h1.map((p) => [p.birth, p.death])).toEqual(a.h1.map((p) => [p.birth, p.death]));
+		expect(b.h0.length).toBe(a.h0.length);
 	});
 });

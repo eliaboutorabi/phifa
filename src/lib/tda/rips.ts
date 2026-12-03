@@ -4,9 +4,11 @@
  * H0: Kruskal's algorithm with union–find on edges sorted by length; every
  * merge kills the younger component (all vertices are born at 0).
  * H1: reduction of the coboundary matrix (persistent cohomology, as in Ripser),
- * with clearing: edges that kill an H0 class are skipped. Without a threshold
- * the filtration stops at the enclosing radius, past which nothing changes.
- * A column that reduces to zero is an essential class (death = ∞).
+ * with clearing: minimum-spanning-forest edges, whose columns would reduce to
+ * zero, are skipped. Without a threshold the filtration stops at the enclosing
+ * radius, past which nothing changes. A column that reduces to zero is an
+ * essential class (death = ∞); with a full distance matrix and no threshold
+ * there are none. ripsDistances also takes a weighted graph (Infinity = no edge).
  *
  * The total order on simplices refines the filtration order, so the finite
  * (birth, death) values agree with any other correct implementation such as
@@ -54,11 +56,25 @@ export function distanceMatrix(points: Point[]): Float64Array {
  */
 export function rips(points: Point[], threshold = Infinity, maxDim: 0 | 1 = 1): Diagram {
 	const t0 = typeof performance !== 'undefined' ? performance.now() : Date.now();
-	const n = points.length;
-	const D = distanceMatrix(points);
+	return ripsDistances(distanceMatrix(points), points.length, threshold, maxDim, t0);
+}
 
-	// Without a threshold, stop at the enclosing radius min_i max_j d(i, j): beyond it the complex
-	// is a cone, so no class is born or dies later (except the one essential component).
+/**
+ * Rips (flag) persistence from an n × n matrix of filtration values, row-major. Entries equal to
+ * Infinity mean "no edge", so a weighted graph gives the persistence of its flag complex filtered
+ * by edge weight; loops of the graph that no triangle fills are essential H1 classes.
+ */
+export function ripsDistances(
+	D: Float64Array,
+	n: number,
+	threshold = Infinity,
+	maxDim: 0 | 1 = 1,
+	t0 = typeof performance !== 'undefined' ? performance.now() : Date.now()
+): Diagram {
+	// Without a threshold, stop at the enclosing radius min_i max_j d(i, j): at that scale the
+	// complex is a cone on the minimising point, so every cycle born up to then is filled and no
+	// class is born or dies later (except the one essential component). Essential H1 classes can
+	// therefore only appear below a user threshold or in a graph with missing edges.
 	if (!Number.isFinite(threshold) && n > 1) {
 		let enc = Infinity;
 		for (let i = 0; i < n; i++) {
@@ -66,7 +82,7 @@ export function rips(points: Point[], threshold = Infinity, maxDim: 0 | 1 = 1): 
 			for (let j = 0; j < n; j++) mx = Math.max(mx, D[i * n + j]);
 			enc = Math.min(enc, mx);
 		}
-		threshold = enc;
+		if (Number.isFinite(enc)) threshold = enc;
 	}
 
 	// ---- edges, sorted by (length, i, j) ----
@@ -76,7 +92,7 @@ export function rips(points: Point[], threshold = Infinity, maxDim: 0 | 1 = 1): 
 	for (let i = 0; i < n; i++)
 		for (let j = i + 1; j < n; j++) {
 			const w = D[i * n + j];
-			if (w <= threshold) {
+			if (Number.isFinite(w) && w <= threshold) {
 				ei.push(i);
 				ej.push(j);
 				ew.push(w);
@@ -123,10 +139,12 @@ export function rips(points: Point[], threshold = Infinity, maxDim: 0 | 1 = 1): 
 	for (let k = 0; k < roots.size; k++) h0.push({ birth: 0, death: Infinity });
 
 	// ---- H1 by persistent cohomology (as in Ripser) ----
-	// Columns are edges in decreasing filtration order, rows are triangles; a triangle is keyed by
-	// the ranks of its edges (max, mid, min), a total order that refines the filtration. Edges that
-	// kill an H0 class are cleared. A column reduces to its earliest triangle (the pivot), which
-	// is the triangle that kills the class the edge creates. Pairs are the same as for homology.
+	// Columns are the coboundaries of edges, taken in decreasing filtration order; rows are
+	// triangles, keyed by the ranks of their edges (max, mid, min), a total order that refines the
+	// filtration. Clearing: the edges of the minimum spanning forest (those that kill an H0 class)
+	// are pivots of the reduced 0-coboundary matrix, so their columns would reduce to zero and are
+	// skipped. A column's pivot is its triangle of smallest key, i.e. the triangle that enters the
+	// filtration first; it kills the class the edge creates. The pairs equal those of homology.
 	const h1: Pair[] = [];
 	let nTri = 0;
 	if (maxDim >= 1 && n >= 3) {

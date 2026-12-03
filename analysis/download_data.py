@@ -1,4 +1,4 @@
-"""Download the three public datasets used in the paper into data/raw/.
+"""Download the four public datasets used in the paper into data/raw/.
 
 1. Daily closes of the S&P 500 (^GSPC), Dow Jones Industrial Average (^DJI),
    NASDAQ Composite (^IXIC), Russell 2000 (^RUT) and the CBOE VIX (^VIX)
@@ -6,6 +6,8 @@
 2. Bao, Ke, Li, Yu & Zhang (2020, JAR) AAER fraud panel from
    https://github.com/JarFraud/FraudDetection.
 3. UCI Taiwanese Bankruptcy Prediction (doi:10.24432/C5004D, CC BY 4.0).
+4. The Elliptic Bitcoin transaction graph (Weber et al. 2019), from the mirror used by PyTorch
+   Geometric (the original release is on Kaggle, which needs an account).
 
 Usage:  python analysis/download_data.py
 """
@@ -62,6 +64,12 @@ def main() -> None:
         "https://archive.ics.uci.edu/static/public/572/taiwanese+bankruptcy+prediction.zip")))
     (RAW / "taiwan" / "data.csv").write_bytes(z.read("data.csv"))
     print("UCI Taiwan bankruptcy -> data/raw/taiwan/data.csv")
+
+    (RAW / "elliptic").mkdir(parents=True, exist_ok=True)
+    for name in ("elliptic_txs_features", "elliptic_txs_edgelist", "elliptic_txs_classes"):
+        z = zipfile.ZipFile(io.BytesIO(fetch(f"https://data.pyg.org/datasets/elliptic/{name}.csv.zip")))
+        (RAW / "elliptic" / f"{name}.csv").write_bytes(z.read(f"{name}.csv"))
+        print(f"Elliptic -> data/raw/elliptic/{name}.csv")
 
 
 if __name__ == "__main__":

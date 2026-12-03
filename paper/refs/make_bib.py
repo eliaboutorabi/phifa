@@ -39,13 +39,36 @@ PUBLISHED = {
     "horn2022togl": ("inproceedings", {"booktitle": "Tenth International Conference on Learning Representations (ICLR)", "year": "2022"}),
     # "...; JMLR 22 (https://www.jmlr.org/papers/v22/20-325.html)"; volume 22 of JMLR is 2021
     "tauzin2021": ("article", {"journal": "Journal of Machine Learning Research", "volume": "22", "year": "2021", "url": "https://www.jmlr.org/papers/v22/20-325.html"}),
+    # No journal_ref on arXiv; OpenAlex lists the ICML 2021 record at PMLR v139 (chen21o). Pages
+    # not cited because we could not open the PMLR page from our environment.
+    # The next three arXiv records carry no journal_ref, but the authors' arXiv comments state the
+    # venue ("Published as a conference paper at ICLR 2017"; "In ICML 2019"; "Published in NIPS
+    # 2017"); volume and pages of the latter two from OpenAlex (PMLR v97 wu19e; NIPS 30).
+    "kipf2017": ("inproceedings", {"booktitle": "5th International Conference on Learning Representations (ICLR)", "year": "2017"}),
+    "wu2019sgc": ("inproceedings", {"booktitle": "Proceedings of the 36th International Conference on Machine Learning (ICML)", "series": "Proceedings of Machine Learning Research", "volume": "97", "pages": "6861--6871", "year": "2019", "url": "https://proceedings.mlr.press/v97/wu19e.html"}),
+    "hamilton2017": ("inproceedings", {"booktitle": "Advances in Neural Information Processing Systems 30 (NIPS 2017)", "pages": "1024--1034", "year": "2017"}),
+    "chen2021zgcnets": ("inproceedings", {"booktitle": "Proceedings of the 38th International Conference on Machine Learning (ICML)", "series": "Proceedings of Machine Learning Research", "volume": "139", "year": "2021", "url": "https://proceedings.mlr.press/v139/chen21o.html"}),
 }
+# Author lists where the registry record is incomplete or inconsistent: Crossref has no given names
+# for edelsbrunner2002 and initials only for mantegna1999; arXiv records spell Dłotko without
+# diacritics, while his journal records use them. Names checked against the published articles.
+NAMES = {
+    "edelsbrunner2002": "Edelsbrunner, Herbert and Letscher, David and Zomorodian, Afra",
+    "mantegna1999": "Mantegna, Rosario N.",
+    "dlotko2019macro": "Dłotko, Paweł and Rudkin, Simon and Qiu, Wanling",
+    "dlotko2022bmfinance": "Dłotko, Paweł and Qiu, Wanling and Rudkin, Simon",
+    "dlotko2023datasaurus": "Dłotko, Paweł and Rudkin, Simon",
+    # Crossref records the second author as "Lemesbow"; the printed article reads Lemeshow.
+    "hosmer1980": "Hosmer, David W. and Lemeshow, Stanley",
+}
+# Titles reproduced as published but with an evident typo in the source: mark with [sic].
+SIC = {"arvanitis2024": ("explocivity", "explocivity [sic]")}
 # Page ranges where Crossref records only the first page (last page from OpenAlex biblio, checked
 # against the printed article; see MANUAL_VERIFICATION.md).
 PAGES = {"moran1950": "17--23"}
 # Unsigned notices: Crossref has no author, so give natbib a sort/label key, and record what the
 # notice corrects (Crossref "update-to" relation of the notice's DOI).
-EXTRA = {"bao2022erratum": {"key": "{Journal of Accounting Research}",
+EXTRA = {"bao2022erratum": {"author": "{Journal of Accounting Research}",
                             "note": "Erratum to Bao et al. (2020), doi:10.1111/1475-679X.12292"}}
 SMALL = {"a", "an", "and", "as", "at", "by", "for", "in", "of", "on", "or", "the", "to", "with", "via", "vs"}
 
@@ -147,6 +170,10 @@ def crossref_entry(key: str, doi: str) -> tuple[str, int]:
     elif m.get("article-number"):
         f["pages"] = m["article-number"]
     f.update(EXTRA.get(key, {}))
+    if key in NAMES:
+        f["author"] = NAMES[key]
+    if key in SIC:
+        f["title"] = f["title"].replace(*SIC[key])
     body = ",\n".join(f"  {k} = {{{v}}}" for k, v in f.items() if v and v != "None")
     return f"@{kind}{{{key},\n{body}\n}}\n", year
 
@@ -173,6 +200,8 @@ def arxiv_entries(items: dict[str, str]) -> dict[str, tuple[str, int]]:
             year = int(extra["year"])
         elif jr:
             f["note"] = "Published in " + tex(clean(jr.group(1)))
+        if key in NAMES:
+            f["author"] = NAMES[key]
         body = ",\n".join(f"  {k} = {{{v}}}" for k, v in f.items() if v)
         out[key] = (f"@{kind}{{{key},\n{body}\n}}\n", year)
     return out

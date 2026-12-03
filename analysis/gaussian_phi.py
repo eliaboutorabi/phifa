@@ -1,5 +1,6 @@
 """The Gaussian factor of Proposition 2: phi_n(rho) = E ||lambda||_1 of n Gaussian points in R^4
-with unit total variance and equicorrelation rho, and the observed windows against it.
+with unit total variance and equicorrelation rho, and the observed windows against it. Also the
+elliptical factor of Proposition 3 for Student-t clouds with the same covariance (nu = 3...30).
 
 Writes results/gaussian_phi.json and paper/figures/markets_phi.pdf.
 """
@@ -35,7 +36,27 @@ def draws(rho: float, seed: int) -> np.ndarray:
     return out
 
 
+NUS = [3.0, 4.0, 6.0, 10.0, 30.0]
+T_RHOS = [0.0, 0.5, 0.85]
+
+
+def draws_t(rho: float, nu: float, seed: int) -> np.ndarray:
+    """Student-t clouds (an elliptical family) with the same covariance as draws(rho)."""
+    C = np.full((M, M), rho) + (1 - rho) * np.eye(M)
+    C /= np.trace(C)
+    rng = np.random.default_rng(seed)
+    out = np.empty(B)
+    for b in range(B):
+        Z = rng.multivariate_normal(np.zeros(M), C, size=N)
+        g = rng.chisquare(nu, size=N) / nu
+        Z = Z / np.sqrt(g)[:, None] * np.sqrt((nu - 2) / nu)  # unit-covariance scaling
+        out[b] = tda.landscape_norm(tda.diagrams(Z)[1], 1)
+    return out
+
+
 def main() -> None:
+    jobs = [(r, nu) for r in T_RHOS for nu in NUS]
+    tres = Parallel(n_jobs=-1)(delayed(draws_t)(r, nu, 500 + i) for i, (r, nu) in enumerate(jobs))
     res = Parallel(n_jobs=-1)(delayed(draws)(r, 100 + i) for i, r in enumerate(RHOS))
     phi = {str(r): {"mean": float(v.mean()), "q05": float(np.quantile(v, 0.05)), "q95": float(np.quantile(v, 0.95)),
                     "sd": float(v.std())} for r, v in zip(RHOS, res)}
@@ -49,7 +70,11 @@ def main() -> None:
     d = pd.read_csv(ROOT / "data" / "markets_windows_w50.csv", index_col=0, parse_dates=True)
     ratio = d["raw_h1_L1"] / d["scale"] ** 2
     fit = np.polyfit(d["mean_corr"], np.log(ratio), 1)
-    out = {"n": N, "m": M, "draws": B, "phi": phi, "scale_check_ratio_tv9_over_tv1": float(b / a),
+    phi_t = {str(r): {str(nu): float(v.mean()) for (rr, nu), v in zip(jobs, tres) if rr == r} for r in T_RHOS}
+    for r in T_RHOS:
+        phi_t[str(r)]["gauss"] = phi[str(r)]["mean"]
+    out = {"n": N, "m": M, "draws": B, "phi": phi, "phi_student_t": phi_t,
+           "scale_check_ratio_tv9_over_tv1": float(b / a),
            "observed": {"median_ratio": float(ratio.median()),
                         "corr_log_ratio_mean_corr": float(np.corrcoef(np.log(ratio), d["mean_corr"])[0, 1]),
                         "loglinear_slope": float(fit[0])}}

@@ -1,21 +1,21 @@
 # phifa: topology of finance and accounting
 
 Research project and companion website: a critical review of topological data analysis (TDA)
-in finance and accounting, three null-calibrated case studies, an in-browser persistence
-engine, and a LaTeX paper. Read this file before changing anything.
+in finance and accounting, four null-calibrated case studies, a methods note on testing
+Mapper-type outcome maps, an in-browser persistence engine, and a LaTeX paper. Read this file before changing anything.
 
 ## Layout
 
 | Path | What it is |
 |---|---|
-| `src/lib/tda/` | Dependency-free TypeScript TDA engine: Vietoris–Rips H0/H1 (`rips.ts`, coboundary reduction with clearing and enclosing-radius cut-off, as in Ripser), landscapes and summaries (`summaries.ts`), linear algebra and samplers (`linalg.ts`), Ball Mapper and Moran's I (`ballmapper.ts`). Tests in `tda.spec.ts` compare with ripser.py fixtures. |
-| `src/lib/components/` | Visual components: `PointCloud` (canvas, Rips complex), `PersistenceDiagram`, `Barcode`, `LandscapePlot`, `TimeChart` (d3 scales, draggable cursor), `ForceGraph` (Ball Mapper graph), `M` (KaTeX), `DocHeader`. |
-| `src/routes/` | Pages: `/` landing, `/primer`, `/markets` (Study 1), `/fraud` (Study 2), `/bankruptcy` (Study 3), `/review` (generated, see below), `/paper`. |
+| `src/lib/tda/` | Dependency-free TypeScript TDA engine: Vietoris–Rips H0/H1 (`rips.ts`, cohomology with clearing and enclosing-radius cut-off, as in Ripser; `ripsDistances` also takes a weighted graph, `Infinity` = no edge, and reports essential H1 classes), landscapes and summaries (`summaries.ts`), linear algebra and samplers (`linalg.ts`), Ball Mapper and Moran's I (`ballmapper.ts`). Tests in `tda.spec.ts` compare with ripser.py fixtures. |
+| `src/lib/components/` | Visual components: `PointCloud` (canvas, Rips complex), `PersistenceDiagram`, `Barcode` (essential bars dashed), `EgoGraph` (transaction neighbourhood, d3-force), `LandscapePlot`, `TimeChart` (d3 scales, draggable cursor), `ForceGraph` (Ball Mapper graph), `M` (KaTeX), `DocHeader`. |
+| `src/routes/` | Pages: `/` landing, `/primer`, `/markets` (Study 1), `/fraud` (Study 2), `/bankruptcy` (Study 3), `/network` (Study 4), `/review` (generated, see below), `/paper`. |
 | `src/routes/review/+page.svx` | **Generated** from `docs/review.md` by `python3 scripts/review_to_svx.py`. Edit the markdown, not the `.svx`. |
-| `analysis/` | Python pipeline. `download_data.py` → `markets_compute.py 50 40` (and 30, 100) → `markets_analysis.py`; `fraud_features.py` → `fraud_analysis.py`; `bankruptcy.py`; `linear_null.py` (Ball Mapper maps against a linear-score null, both studies); `gaussian_phi.py`; `ballmapper_figures.py`; `make_tables.py` (LaTeX tables from `results/*.json`). |
+| `analysis/` | Python pipeline. `download_data.py` → `markets_compute.py 50 40` (and 30, 100) → `markets_analysis.py`; `markets_panel.py` (ten universes, Gaussian/exact/elliptical twins) → `markets_panel_analysis.py`; `fraud_features.py` → `fraud_analysis.py` → `fraud_cluster_ci.py`; `bankruptcy.py`; `linear_null.py` (Ball Mapper maps against a linear-score null, both studies) and `fraud_topballs_null.py`; `score_null_sim.py` (methods-note simulation; run as `python3 -c "import score_null_sim as s; s.main(200)"`, since joblib cannot pickle from `__main__`); `elliptic_features.py` → `elliptic_analysis.py` → `elliptic_web.py` (Study 4); `gaussian_phi.py`; `ballmapper_figures.py`; `make_tables.py` (LaTeX tables from `results/*.json`). |
 | `results/` | Machine-readable results (committed). Pages import these JSON files at build time; the paper's tables are generated from them. Never type a number into the paper or a page by hand. |
 | `static/data/` | Compact JSON for the browser demos (fetched at runtime with `asset()`). |
-| `paper/` | `main.tex`, `sections/*.tex`, generated `tables/`, `figures/` (PDF, from the Python scripts), `refs/` (citation verification). |
+| `paper/` | `main.tex`, `sections/*.tex`, generated `tables/`, `figures/` (PDF, from the Python scripts), `refs/` (citation verification), `methods-note/` (the short methods paper; shares tables, figures and bibliography). |
 | `paper/refs/` | `candidates.tsv` → `verify.py` → `verified.json`/`verified.bib`/`refs.csl.json`; hand-checked items in `manual.*` and `MANUAL_VERIFICATION.md`. Every reference must be verified here before it is cited. |
 | `docs/review.md` | The literature review (pandoc citation syntax `[@key]`). |
 | `data/` | Raw downloads and intermediate CSVs (git-ignored; re-created by the scripts). |
@@ -31,6 +31,7 @@ cd analysis && pip install -r requirements.txt
 python3 make_tables.py                        # refresh paper tables from results/
 cd paper && latexmk -pdf main.tex             # build the paper
 cp paper/main.pdf static/paper/phifa-paper.pdf  # the PDF served by /paper
+cd paper/methods-note && latexmk -pdf main.tex  # methods note -> static/paper/phifa-methods-note.pdf
 ```
 
 ## Conventions

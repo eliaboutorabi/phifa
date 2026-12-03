@@ -9,20 +9,33 @@
 		width?: number;
 		maxBars?: number;
 		title?: string;
+		/** draw essential classes (death = ∞) as bars running off the right edge */
+		essential?: boolean;
 	}
-	let { h0 = [], h1 = [], eps = null, max = null, width = 420, maxBars = 40, title = 'Barcode' }: Props =
-		$props();
+	let {
+		h0 = [],
+		h1 = [],
+		eps = null,
+		max = null,
+		width = 420,
+		maxBars = 40,
+		title = 'Barcode',
+		essential = false
+	}: Props = $props();
 
 	const m = { l: 30, r: 10, t: 8, b: 22 };
 	const bars = $derived.by(() => {
 		const byLen = (a: Pair, b: Pair) => b.death - b.birth - (a.death - a.birth);
-		const f0 = h0.filter((p) => Number.isFinite(p.death)).sort(byLen).slice(0, maxBars);
-		const f1 = h1.filter((p) => Number.isFinite(p.death)).sort(byLen).slice(0, maxBars);
+		const keep = (p: Pair) => Number.isFinite(p.death) || (essential && p.birth > 0);
+		const f0 = h0.filter(keep).sort(byLen).slice(0, maxBars);
+		const f1 = h1.filter(keep).sort(byLen).slice(0, maxBars);
 		return [...f1.map((p) => ({ p, dim: 1 })), ...f0.map((p) => ({ p, dim: 0 }))];
 	});
 	const top = $derived(
-		max ?? Math.max(1e-9, ...bars.map((b) => b.p.death)) * 1.05
+		max ??
+			Math.max(1e-9, ...bars.map((b) => (Number.isFinite(b.p.death) ? b.p.death : b.p.birth))) * 1.05
 	);
+	const end = (p: Pair) => (Number.isFinite(p.death) ? p.death : top);
 	const rowH = 5;
 	const H = $derived(m.t + m.b + bars.length * rowH + 8);
 	const x = (v: number) => m.l + (v / top) * (width - m.l - m.r);
@@ -33,13 +46,14 @@
 	{#each bars as b, i (i)}
 		<line
 			x1={x(b.p.birth)}
-			x2={x(b.p.death)}
+			x2={x(end(b.p))}
 			y1={m.t + i * rowH + (b.dim === 0 ? 8 : 0)}
 			y2={m.t + i * rowH + (b.dim === 0 ? 8 : 0)}
 			stroke={b.dim === 1 ? 'var(--rose)' : 'var(--teal)'}
 			stroke-width="3"
 			stroke-linecap="round"
 			opacity={eps != null && b.p.birth > eps ? 0.25 : 0.9}
+			stroke-dasharray={Number.isFinite(b.p.death) ? null : '6 2'}
 		/>
 	{/each}
 	{#if n1 > 0}

@@ -1,0 +1,21 @@
+\begin{tabular}{@{}lccc@{}}
+\toprule
+& \multicolumn{3}{c}{Smoothing (days)} \\
+\cmidrule(l){2-4}
+$R^2$ of log norm on \dots & 1 & 20 & 50 \\
+\midrule
+log realised variance & 0.20 & 0.32 & 0.40 \\
+log Gaussian-twin expectation & 0.45 & 0.64 & 0.76 \\
+ceiling: one Gaussian draw on its expectation & 0.47 & & \\
+log elliptical-twin expectation (every fifth window) & 0.49 & & \\
+ceiling: one elliptical draw on its expectation & 0.53 & & \\
+\midrule
+Null calibration (share of windows [95\% CI]) & above 95th pct. & below 5th pct. & \\
+\midrule
+\quad Gaussian twins & 3.0\% [1.8, 4.5] & 8.0\% [6.2, 10.0] & \\
+\quad exact-covariance twins & 3.0\% [1.9, 4.2] & 9.7\% [7.7, 11.8] & \\
+\quad elliptical twins & 4.5\% [3.1, 6.1] & 4.2\% [3.1, 5.4] & \\
+\quad independent permutations (40 per window) & 0.0\% & 85.9\% & \\
+\quad nominal & 4.95\% & 4.95\% & \\
+\bottomrule
+\end{tabular}

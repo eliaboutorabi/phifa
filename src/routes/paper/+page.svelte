@@ -4,7 +4,7 @@
 
 	const bib = `@misc{aboutorabi2026topology,
   title  = {What Does Topology Add? A Critical Review of Topological Data
-            Analysis in Finance and Accounting, with Three Null-Calibrated
+            Analysis in Finance and Accounting, with Four Null-Calibrated
             Case Studies},
   author = {Aboutorabi, Elham},
   year   = {2026},
@@ -16,12 +16,12 @@
 		{
 			n: '1',
 			t: 'Introduction',
-			d: 'The question every topological feature has to answer, and six contributions.'
+			d: 'The question every topological feature has to answer, and eight contributions.'
 		},
 		{
 			n: '2',
 			t: 'Topological preliminaries',
-			d: 'Rips persistence, landscapes, Ball Mapper. Two propositions: landscape norms are power sums of bar lengths, and for Gaussian data they factor into volatility times a function of the correlation structure.',
+			d: 'Rips persistence, landscapes, Ball Mapper. Three propositions: landscape norms are power sums of bar lengths, and for Gaussian and elliptical data they factor into volatility times a function of the correlation structure and the tails.',
 			href: '/primer' as const
 		},
 		{
@@ -33,7 +33,7 @@
 		{
 			n: '4',
 			t: 'Study 1: markets',
-			d: 'Gidea and Katz replicated on 1992–2026 with covariance-matched Gaussian twins, placebo-calibrated trend tests and strictly out-of-sample forecasts.',
+			d: 'Gidea and Katz replicated on 1992–2026 and extended to ten markets, with Gaussian, exact-covariance and elliptical twins, placebo-calibrated trend tests before 46 drawdowns and strictly out-of-sample forecasts.',
 			href: '/markets' as const
 		},
 		{
@@ -45,11 +45,17 @@
 		{
 			n: '6',
 			t: 'Study 3: corporate failure',
-			d: 'The Ball Mapper picture of failure turned into tests on 6,819 Taiwanese firms: real structure, all of it explained by a linear score; and the predictive value of local topology.',
+			d: 'The Ball Mapper picture of failure turned into tests on 6,819 Taiwanese firms: real structure, all of it explained by a linear score, with a statistic that has power against that null; and the predictive value of local topology.',
 			href: '/bankruptcy' as const
 		},
 		{
 			n: '7',
+			t: 'Study 4: a payment network',
+			d: 'Cycles and flag-complex persistence of Bitcoin transaction neighbourhoods in the Elliptic data, against transaction features, neighbour averages and graph neural networks, with a temporal split.',
+			href: '/network' as const
+		},
+		{
+			n: '8',
 			t: 'Discussion',
 			d: 'What topology adds, seven validation standards, a ranked research agenda, limitations.'
 		}
@@ -61,14 +67,14 @@
 	<title>Paper · phifa</title>
 	<meta
 		name="description"
-		content="What Does Topology Add? A critical review of topological data analysis in finance and accounting, with three null-calibrated case studies."
+		content="What Does Topology Add? A critical review of topological data analysis in finance and accounting, with four null-calibrated case studies."
 	/>
 </svelte:head>
 
 <DocHeader
 	eyebrow="Working paper · December 2026"
 	title="What Does Topology Add?"
-	subtitle="A critical review of topological data analysis in finance and accounting, with three null-calibrated case studies"
+	subtitle="A critical review of topological data analysis in finance and accounting, with four null-calibrated case studies"
 />
 
 <section class="plate paper-top">
@@ -76,28 +82,36 @@
 		<p class="eyebrow">Abstract</p>
 		<p>
 			Topological data analysis (TDA) promises to see the shape of financial data: loops in clouds
-			of returns before a crash, pockets of ratio space where fraud and failure gather. We review
-			the use of persistent homology and Mapper-type methods in markets, corporate finance, credit,
-			accounting, surveillance and blockchains, and we test the field's central claims against null
-			models that match them. Two elementary results frame the tests: the norm of a persistence
-			landscape is a power sum of bar lengths, and for Gaussian data it factors into the trace of
-			the covariance matrix times a function of the normalised covariance spectrum. On 35 years of
-			daily returns of four US equity indices, the landscape-norm crash signal of Gidea and Katz
-			stays within the range of covariance-matched Gaussian clouds, its pre-Lehman trend is the
-			trend of volatility, and it adds nothing to realised volatility, VIX and correlation in
-			strictly out-of-sample forecasts. On the public AAER misstatement benchmark and on 6,819
-			records of Taiwanese companies, Ball Mapper shows strong spatial concentration of misstatement
-			and failure and very different failure rates inside a linear danger zone. A null that shuffles
-			labels only among firms with the same linear score reproduces all of it, and local persistent
-			homology does not improve out-of-time or cross-validated prediction over raw accounting data
-			and simple local geometry. In these settings topological summaries are faithful pictures of
-			second moments and linear gradients rather than new information; the case for topology is
-			strongest where the data are genuinely relational. We release an in-browser persistence
-			engine, an interactive companion site and seven validation standards.
+			of returns before a crash, pockets of ratio space where fraud and failure gather, cycles in
+			payment networks. We review the use of persistent homology and Mapper-type methods in markets,
+			corporate finance, credit, accounting, surveillance and blockchains, and we test the field's
+			central claims against null models that match them. Three elementary results frame the tests:
+			the norm of a persistence landscape is a power sum of bar lengths, and for Gaussian and, more
+			generally, elliptical data its expectation factors into the trace of the covariance matrix
+			times a function of the normalised spectrum and the radial law. In ten markets, from US and
+			international index blocks to single stocks, cryptocurrencies and delay embeddings, the
+			landscape-norm crash signal of Gidea and Katz stays within the range of elliptical twins,
+			clouds with each window's covariance and radial law and nothing else, in six, and in the other
+			four it departs from them mainly by having fewer loops, not more; Gaussian twins mistake heavy
+			tails for missing topology in 8–43% of windows. The pre-Lehman trend is the trend of
+			volatility, trend tests before 46 drawdowns fire about as often as chance, and the norm adds
+			nothing to VIX out of sample and little to volatility models that do not use implied
+			volatility. On the AAER misstatement benchmark and on Taiwanese bankruptcies, Ball Mapper shows
+			spatial concentration of misstatement and failure far beyond label permutations, but a null
+			that shuffles labels within bins of a linear score reproduces all of it, including with a
+			statistic that simulations show has power. On the Elliptic Bitcoin transaction graph, the
+			persistent homology of a transaction's neighbourhood predicts illicit activity on its own but
+			adds nothing to the transaction's features, graph neural networks do no better than trees, and
+			illicit transactions sit near fewer cycles than licit ones. Nowhere does topology add
+			materially to the predictors a practitioner would already use. Topological summaries are
+			faithful pictures of second moments, tails and linear scores. We release an in-browser
+			persistence engine, an interactive companion site, a methods note on testing outcome maps and
+			seven validation standards.
 		</p>
 	</div>
 	<aside class="side">
 		<a class="btn btn-primary" href={asset('paper/phifa-paper.pdf')}>Download the PDF</a>
+		<a class="btn" href={asset('paper/phifa-methods-note.pdf')}>Methods note: Is it the shape or the score? (PDF)</a>
 		<a class="btn" href="https://github.com/eliaboutorabi/phifa/tree/main/paper">LaTeX source</a>
 		<a class="btn" href="https://github.com/eliaboutorabi/phifa">Code and data pipeline</a>
 		<div class="meta ui">

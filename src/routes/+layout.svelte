@@ -12,6 +12,7 @@
 		{ href: '/markets', label: 'Markets' },
 		{ href: '/fraud', label: 'Fraud' },
 		{ href: '/bankruptcy', label: 'Failure' },
+		{ href: '/network', label: 'Networks' },
 		{ href: '/review', label: 'Review' },
 		{ href: '/paper', label: 'Paper' }
 	] as const;
@@ -59,8 +60,8 @@
 		<p class="ui faint">
 			phifa · persistent homology in finance &amp; accounting. All topology on these pages is computed
 			in your browser by a small TypeScript engine checked against Ripser; heavier runs were precomputed
-			in Python. Data: Yahoo Finance index closes, Bao et al. (2020) AAER panel, UCI Taiwanese
-			bankruptcy (CC BY 4.0).
+			in Python. Data: Yahoo Finance prices, Bao et al. (2020) AAER panel, UCI Taiwanese
+			bankruptcy (CC BY 4.0), Elliptic Bitcoin transactions (Weber et al. 2019).
 		</p>
 		<p class="ui faint">
 			Code and paper: <a href="https://github.com/eliaboutorabi/phifa">github.com/eliaboutorabi/phifa</a>

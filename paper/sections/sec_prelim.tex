@@ -1,10 +1,10 @@
 \section{Topological preliminaries}\label{sec:prelim}
 
-This section fixes notation and proves two short results that are used throughout. Readers who know persistent homology can skip to \cref{sec:landscapes}.
+This section fixes notation and proves three short results that are used throughout. Readers who know persistent homology can skip to \cref{sec:landscapes}.
 
 \subsection{Persistent homology of point clouds}
 
-Let $X=\{x_1,\dots,x_n\}$ be a finite set of points in a metric space. For a scale $\varepsilon\ge 0$ the \emph{Vietoris--Rips complex} $\VR_\varepsilon(X)$ is the simplicial complex with a $k$-simplex for every set of $k+1$ points whose pairwise distances are all at most $\varepsilon$. Increasing $\varepsilon$ adds simplices, so the complexes form a nested family (a \emph{filtration}). Homology with field coefficients counts, in degree $0$, the connected components of each complex and, in degree $1$, its independent loops. Following each class through the filtration, a class is \emph{born} at the scale $b$ where it first appears and \emph{dies} at the scale $d$ where it merges with an older class or is filled in. The multiset $\Dgm_k(X)=\{(b_i,d_i)\}$ of these pairs in degree $k$ is the \emph{persistence diagram}; drawn as intervals it is the \emph{barcode} \citep{edelsbrunner2002,zomorodian2005,ghrist2008}. For a Rips filtration every $H_0$ class is born at $0$ and the $H_0$ death times are the edge lengths of a minimum spanning tree; $H_1$ classes are born when an edge closes a loop and die when triangles fill it in.
+Let $X=\{x_1,\dots,x_n\}$ be a finite set of points in a metric space. For a scale $\varepsilon\ge 0$ the \emph{Vietoris--Rips complex} $\VR_\varepsilon(X)$ is the simplicial complex with a $k$-simplex for every set of $k+1$ points whose pairwise distances are all at most $\varepsilon$. Increasing $\varepsilon$ adds simplices, so the complexes form a nested family (a \emph{filtration}). Homology with field coefficients counts, in degree $0$, the connected components of each complex and, in degree $1$, its independent loops. Following each class through the filtration, a class is \emph{born} at the scale $b$ where it first appears and \emph{dies} at the scale $d$ where it merges with an older class or is filled in. The multiset $\Dgm_k(X)=\{(b_i,d_i)\}$ of these pairs in degree $k$ is the \emph{persistence diagram}; drawn as intervals it is the \emph{barcode} \citep{edelsbrunner2002,zomorodian2005,ghrist2008}. For a Rips filtration every $H_0$ class is born at $0$, one class never dies (we drop it), and the finite $H_0$ death times are the edge lengths of a minimum spanning tree; $H_1$ classes are born when an edge closes a loop and die when triangles fill it in.
 
 The \emph{stability theorem} bounds the bottleneck distance between the diagrams of two clouds by twice their Gromov--Hausdorff distance \citep{cohensteiner2007,chazal2014}, and confidence sets separate features from sampling noise \citep{fasy2014}. Efficient software exists \citep{bauer2021,tralie2018,maria2014,tauzin2021,otter2017}. Time series enter in two ways: a window of a multivariate series is itself a point cloud, or a univariate series is lifted by a delay embedding \citep{takens1981,perea2015}. Networks of assets enter through a correlation distance such as $\sqrt{2(1-\rho_{ij})}$ \citep{mantegna1999}.
 
@@ -13,7 +13,7 @@ The \emph{stability theorem} bounds the bottleneck distance between the diagrams
 For a pair $(b,d)$ let $f_{(b,d)}(t)=\max\{0,\min(t-b,\,d-t)\}$, a tent of height $h=(d-b)/2$. The \emph{persistence landscape} of a finite diagram $D$ is the sequence of functions $\lambda_k(t)=\operatorname{kmax}_{(b,d)\in D} f_{(b,d)}(t)$, where $\operatorname{kmax}$ is the $k$-th largest value \citep{bubenik2015}. Landscapes live in a Banach space, have means, and satisfy a law of large numbers and a central limit theorem, which is why their norms $\|\lambda\|_p=(\sum_k\|\lambda_k\|_p^p)^{1/p}$ became the standard scalar summary in finance following \citet{gidea2018}. The following identity is elementary, but we have not found it stated in the finance literature and it explains much of what follows.
 
 \begin{proposition}[Landscape norms are power sums of persistence]\label{prop:identity}
-Let $D=\{(b_i,d_i)\}_{i=1}^N$ be a finite diagram with $h_i=(d_i-b_i)/2$, and let $1\le p<\infty$. Then
+Let $D=\{(b_i,d_i)\}_{i=1}^N$ be a finite diagram with $0\le b_i\le d_i<\infty$ and $h_i=(d_i-b_i)/2$, and let $1\le p<\infty$. Then
 \[
 \|\lambda\|_p^p=\sum_{k\ge 1}\int_{\R}\lambda_k(t)^p\,dt=\sum_{i=1}^N\frac{2\,h_i^{\,p+1}}{p+1}.
 \]
@@ -35,7 +35,7 @@ Let $Z_1,\dots,Z_n$ be independent $N(\mu,\Sigma)$ vectors in $\R^m$, with $\Sig
 \[
 \Dgm\big(\VR(Z_1,\dots,Z_n)\big)\overset{d}{=}s\cdot\Dgm\big(\VR(\Lambda^{1/2}W_1,\dots,\Lambda^{1/2}W_n)\big),
 \]
-so for the landscape of the $H_1$ diagram $\|\lambda\|_p^p\overset{d}{=}s^{\,p+1}\,N_p(\ell)$, where the law of $N_p(\ell)$ depends only on $n$, $p$ and the normalised spectrum $\ell=(\ell_1,\dots,\ell_m)$. In particular
+where $s\cdot\Dgm$ multiplies every birth and every death by $s$. Hence for the landscape of the $H_1$ diagram $\|\lambda\|_p^p\overset{d}{=}s^{\,p+1}\,N_p(\ell)$, where $N_p(\ell)$ is the $p$-th power of the $L^p$ landscape norm of the standardised cloud $\Lambda^{1/2}W_1,\dots,\Lambda^{1/2}W_n$, and its law depends only on $n$, $p$ and the normalised spectrum $\ell=(\ell_1,\dots,\ell_m)$. (The norm itself therefore scales as $s^{(p+1)/p}$: as $\tr\Sigma$ for $p=1$, as $(\tr\Sigma)^{3/4}$ for $p=2$.) In particular
 \[
 \E\|\lambda\|_1=\tr(\Sigma)\cdot\varphi_n(\ell),\qquad \varphi_n(\ell)=\E N_1(\ell).
 \]
@@ -45,7 +45,23 @@ so for the landscape of the $H_1$ diagram $\|\lambda\|_p^p\overset{d}{=}s^{\,p+1
 Write $Z_i=\mu+s\,Q\Lambda^{1/2}W_i$. Rips filtrations depend only on pairwise distances, which are unchanged by the translation $\mu$ and the orthogonal map $Q$ and multiplied by $s$ under scaling. The landscape statement then follows from \cref{prop:identity}.
 \end{proof}
 
-Under the Gaussian null, then, $\log\E\|\lambda\|_1=\log\tr\Sigma+\log\varphi_n(\ell)$: a volatility term with coefficient exactly one, plus a term that depends only on the \emph{shape} of the covariance matrix. For four equicorrelated assets with correlation $\rho$ the normalised spectrum is $\ell=\big(\tfrac{1+3\rho}{4},\tfrac{1-\rho}{4},\tfrac{1-\rho}{4},\tfrac{1-\rho}{4}\big)$; as $\rho\to1$ the cloud collapses onto a line, where Rips complexes carry no loops, and $\varphi_n\to0$. \Cref{fig:phi} shows $\varphi_{50}$ as a function of $\rho$. Rising correlation in a crisis therefore \emph{lowers} the $H_1$ norm while rising volatility raises it quadratically. The Gaussian twin of a window has both effects built in; a test against it isolates whatever is left.
+Under the Gaussian null, then, $\log\E\|\lambda\|_1=\log\tr\Sigma+\log\varphi_n(\ell)$: a volatility term with coefficient exactly one, plus a term that depends only on the \emph{shape} of the covariance matrix. For four equicorrelated assets with correlation $\rho$ (a valid covariance for $-\tfrac13\le\rho\le1$) the normalised spectrum is $\ell=\big(\tfrac{1+3\rho}{4},\tfrac{1-\rho}{4},\tfrac{1-\rho}{4},\tfrac{1-\rho}{4}\big)$; as $\rho\to1$ the cloud collapses onto a line, where Rips complexes carry no loops, and $\varphi_n\to0$. \Cref{fig:phi} shows $\varphi_{50}$ as a function of $\rho$. Rising correlation in a crisis therefore \emph{lowers} the $H_1$ norm while rising volatility raises it quadratically. The Gaussian twin of a window has both effects built in; a test against it isolates whatever is left. The proposition is a statement about the whole diagram, not only about norms: any summary of the diagram (Betti curves, persistence images, the location of births and deaths) has, under the twin, a law fixed by $\tr\Sigma$ and $\ell$, so the twins test every such summary at once. Besides the norm we therefore also test one summary that is sensitive to location rather than to lifetimes, the median birth of the $H_1$ bars.
+
+Returns are not Gaussian, but the argument does not need them to be. It covers the elliptical family, which contains the Student-$t$ and every scale mixture of normals, including a window whose volatility changes from day to day while its correlations stay fixed.
+
+\begin{proposition}[Elliptical twins factorise]\label{prop:ellip}
+Let $Z_i=\mu+s\,Q\Lambda^{1/2}R_iU_i$ for $i=1,\dots,n$, with $s$, $Q$ and $\Lambda$ as in \cref{prop:gauss}, $U_1,\dots,U_n$ independent and uniform on the unit sphere of $\R^m$, and radii $R_1,\dots,R_n\ge0$ with any joint law $F$, independent of the $U_i$, such that $\E R_i^2=m$. Then every $Z_i$ has covariance $\Sigma$,
+\[
+\Dgm\big(\VR(Z_1,\dots,Z_n)\big)\overset{d}{=}s\cdot\Dgm\big(\VR(\Lambda^{1/2}R_1U_1,\dots,\Lambda^{1/2}R_nU_n)\big),
+\]
+and $\E\|\lambda\|_1=\tr(\Sigma)\cdot\varphi_n(\ell;F)$. \Cref{prop:gauss} is the case of independent radii with $R_i^2\sim\chi^2_m$.
+\end{proposition}
+
+\begin{proof}
+$\operatorname{Cov}(R_iU_i)=\E R_i^2\cdot\E U_iU_i^\top=m\cdot I_m/m=I_m$, so $\operatorname{Cov}Z_i=s^2Q\Lambda Q^\top=\Sigma$. The distance argument of \cref{prop:gauss} applies unchanged.
+\end{proof}
+
+At fixed covariance, then, the expected norm is still volatility times a shape factor, but the factor now depends on the tails as well as on the spectrum, and the dependence is strong. For 50 points in $\R^4$, Student-$t$ clouds with 4 degrees of freedom have less than half the Gaussian factor at every correlation we tried (0.44 times it at $\rho=0.5$), and 6 degrees of freedom still remove 40--45\% of it. Heavy tails concentrate most points near the centre and send a few far out, and neither the dense core nor the isolated outliers make long-lived loops. A heavy-tailed window therefore tends to fall \emph{below} its Gaussian twin. Conditioning on the window's own radii gives the \emph{elliptical twin} used in \cref{sec:markets}: each whitened point keeps its length and receives a uniformly random direction, which preserves the covariance and the tails and removes every other kind of structure.
 
 \begin{figure}[t]
 \centering

@@ -2012,5 +2012,254 @@
    "abstract": ""
   },
   "verified": true
+ },
+ "kipf2017": {
+  "note": "GCN (Kipf and Welling), ICLR 2017 per arXiv comment",
+  "arxiv": {
+   "title": "Semi-Supervised Classification with Graph Convolutional Networks",
+   "authors": [
+    "Thomas N. Kipf",
+    "Max Welling"
+   ],
+   "year": 2016,
+   "journal_ref": null,
+   "doi": null,
+   "primary": "cs.LG",
+   "abstract": "We present a scalable approach for semi-supervised learning on graph-structured data that is based on an efficient variant of convolutional neural networks which operate directly on graphs. We motivate the choice of our convolutional architecture via a localized first-order approximation of spectral graph convolutions. Our model scales linearly in the number of graph edges and learns hidden layer representations that encode both local graph structure and features of nodes. In a number of experiments on citation networks and on a knowledge graph dataset we demonstrate that our approach outperforms related methods by a significant margin."
+  },
+  "verified": true
+ },
+ "wu2019sgc": {
+  "note": "Simplifying graph convolutional networks (SGC), ICML 2019",
+  "arxiv": {
+   "title": "Simplifying Graph Convolutional Networks",
+   "authors": [
+    "Felix Wu",
+    "Tianyi Zhang",
+    "Amauri Holanda de Souza",
+    "Christopher Fifty",
+    "Tao Yu",
+    "Kilian Q. Weinberger"
+   ],
+   "year": 2019,
+   "journal_ref": null,
+   "doi": null,
+   "primary": "cs.LG",
+   "abstract": "Graph Convolutional Networks (GCNs) and their variants have experienced significant attention and have become the de facto methods for learning graph representations. GCNs derive inspiration primarily from recent deep learning approaches, and as a result, may inherit unnecessary complexity and redundant computation. In this paper, we reduce this excess complexity through successively removing nonlinearities and collapsing weight matrices between consecutive layers. We theoretically analyze the resulting linear model and show that it corresponds to a fixed low-pass filter followed by a linear classifier. Notably, our experimental evaluation demonstrates that these simplifications do not negatively impact accuracy in many downstream applications. Moreover, the resulting model scales to larger datasets, is naturally interpretable, and yields up to two orders of magnitude speedup over FastGCN."
+  },
+  "verified": true
+ },
+ "hamilton2017": {
+  "note": "GraphSAGE, NIPS 2017",
+  "arxiv": {
+   "title": "Inductive Representation Learning on Large Graphs",
+   "authors": [
+    "William L. Hamilton",
+    "Rex Ying",
+    "Jure Leskovec"
+   ],
+   "year": 2017,
+   "journal_ref": null,
+   "doi": null,
+   "primary": "cs.SI",
+   "abstract": "Low-dimensional embeddings of nodes in large graphs have proved extremely useful in a variety of prediction tasks, from content recommendation to identifying protein functions. However, most existing approaches require that all nodes in the graph are present during training of the embeddings; these previous approaches are inherently transductive and do not naturally generalize to unseen nodes. Here we present GraphSAGE, a general, inductive framework that leverages node feature information (e.g., text attributes) to efficiently generate node embeddings for previously unseen data. Instead of training individual embeddings for each node, we learn a function that generates embeddings by sampling and aggregating features from a node's local neighborhood. Our algorithm outperforms strong baselines on three inductive node-classification benchmarks: we classify the category of unseen nodes in evolving information graphs based on citation and Reddit post data, and we show that our algorithm generalizes to completely unseen graphs using a multi-graph dataset of protein-protein interactions."
+  },
+  "verified": true
+ },
+ "breiman2001": {
+  "note": "Random forests",
+  "crossref": {
+   "title": "Random Forests",
+   "authors": [
+    "Leo Breiman"
+   ],
+   "venue": "Machine Learning",
+   "year": 2001,
+   "volume": "45",
+   "issue": "1",
+   "pages": "5-32",
+   "type": "journal-article",
+   "abstract": ""
+  },
+  "verified": true
+ },
+ "mardia1970": {
+  "note": "Multivariate skewness and kurtosis",
+  "crossref": {
+   "title": "Measures of multivariate skewness and kurtosis with applications",
+   "authors": [
+    "K. V. MARDIA"
+   ],
+   "venue": "Biometrika",
+   "year": 1970,
+   "volume": "57",
+   "issue": "3",
+   "pages": "519-530",
+   "type": "journal-article",
+   "abstract": ""
+  },
+  "verified": true
+ },
+ "fang1990": {
+  "note": "Symmetric multivariate (elliptical) distributions",
+  "crossref": {
+   "title": "Symmetric Multivariate and Related Distributions",
+   "authors": [
+    "Kai-Tai Fang",
+    "Samuel Kotz",
+    "Kai Wang Ng"
+   ],
+   "venue": "Springer US",
+   "year": 1990,
+   "volume": null,
+   "issue": null,
+   "pages": null,
+   "type": "book",
+   "abstract": ""
+  },
+  "verified": true
+ },
+ "berrett2020": {
+  "note": "Conditional permutation test (Berrett, Wang, Barber, Samworth)",
+  "crossref": {
+   "title": "The Conditional Permutation Test for Independence While Controlling for Confounders",
+   "authors": [
+    "Thomas B. Berrett",
+    "Yi Wang",
+    "Rina Foygel Barber",
+    "Richard J. Samworth"
+   ],
+   "venue": "Journal of the Royal Statistical Society Series B: Statistical Methodology",
+   "year": 2020,
+   "volume": "82",
+   "issue": "1",
+   "pages": "175-197",
+   "type": "journal-article",
+   "abstract": "Summary \n                   We propose a general new method, the conditional permutation test, for testing the conditional independence of variables X and Y given a potentially high dimensional random vector Z that may contain confounding factors. The test permutes entries of X non-uniformly, to respect the existing dependence between X and Z and thus to account for the presence of these confounders. Like the conditional randomization test of Candès and co-workers in 2018, our test relies on the availability of an approximation to the distribution of X|Z—whereas their test uses this estimate to draw new X-values, for our test we use this approximation to design an appropriate non-uniform distribution on permutations of the X-values already seen in the true data. We provide an efficient Markov chain Monte Carlo sampler for the implementation of our method and establish bounds on the type I error in terms of the error in the approximation of the conditional distribution of X|Z, finding that, for the worst-case test statistic, the inflation in type I error of the conditional permutation test is no larger than that of the conditional randomization test. We validate these theoretical results with experiments on simulated data and on the Capital Bikeshare data set."
+  },
+  "arxiv": {
+   "title": "The conditional permutation test for independence while controlling for confounders",
+   "authors": [
+    "Thomas B. Berrett",
+    "Yi Wang",
+    "Rina Foygel Barber",
+    "Richard J. Samworth"
+   ],
+   "year": 2018,
+   "journal_ref": null,
+   "doi": null,
+   "primary": "stat.ME",
+   "abstract": "We propose a general new method, the conditional permutation test, for testing the conditional independence of variables $X$ and $Y$ given a potentially high-dimensional random vector $Z$ that may contain confounding factors. The proposed test permutes entries of $X$ non-uniformly, so as to respect the existing dependence between $X$ and $Z$ and thus account for the presence of these confounders. Like the conditional randomization test of Candès et al. (2018), our test relies on the availability of an approximation to the distribution of $X \\mid Z$. While Candès et al. (2018)'s test uses this estimate to draw new $X$ values, for our test we use this approximation to design an appropriate non-uniform distribution on permutations of the $X$ values already seen in the true data. We provide an efficient Markov Chain Monte Carlo sampler for the implementation of our method, and establish bounds on the Type I error in terms of the error in the approximation of the conditional distribution of $X\\mid Z$, finding that, for the worst case test statistic, the inflation in Type I error of the conditional permutation test is no larger than that of the conditional randomization test. We validate these theoretical results with experiments on simulated data and on the Capital Bikeshare data set."
+  },
+  "verified": true
+ },
+ "candes2018": {
+  "note": "Model-X knockoffs, conditional randomization test",
+  "crossref": {
+   "title": "Panning for Gold: ‘Model-X’ Knockoffs for High Dimensional Controlled Variable Selection",
+   "authors": [
+    "Emmanuel Candès",
+    "Yingying Fan",
+    "Lucas Janson",
+    "Jinchi Lv"
+   ],
+   "venue": "Journal of the Royal Statistical Society Series B: Statistical Methodology",
+   "year": 2018,
+   "volume": "80",
+   "issue": "3",
+   "pages": "551-577",
+   "type": "journal-article",
+   "abstract": "Summary \n                   Many contemporary large-scale applications involve building interpretable models linking a large set of potential covariates to a response in a non-linear fashion, such as when the response is binary. Although this modelling problem has been extensively studied, it remains unclear how to control the fraction of false discoveries effectively even in high dimensional logistic regression, not to mention general high dimensional non-linear models. To address such a practical problem, we propose a new framework of ‘model-X’ knockoffs, which reads from a different perspective the knockoff procedure that was originally designed for controlling the false discovery rate in linear models. Whereas the knockoffs procedure is constrained to homoscedastic linear models with n⩾p, the key innovation here is that model-X knockoffs provide valid inference from finite samples in settings in which the conditional distribution of the response is arbitrary and completely unknown. Furthermore, this holds no matter the number of covariates. Correct inference in such a broad setting is achieved by constructing knockoff variables probabilistically instead of geometrically. To do this, our approach requires that the covariates are random (independent and identically distributed rows) with a distribution that is known, although we provide preliminary experimental evidence that our procedure is robust to unknown or estimated distributions. To our knowledge, no other procedure solves the controlled variable selection problem in such generality but, in the restricted settings where competitors exist, we demonstrate the superior power of knockoffs through simulations. Finally, we apply our procedure to data from a case–control study of Crohn's disease in the UK, making twice as many discoveries as the original analysis of the same data."
+  },
+  "arxiv": {
+   "title": "Panning for Gold: Model-X Knockoffs for High-dimensional Controlled Variable Selection",
+   "authors": [
+    "Emmanuel Candes",
+    "Yingying Fan",
+    "Lucas Janson",
+    "Jinchi Lv"
+   ],
+   "year": 2016,
+   "journal_ref": null,
+   "doi": null,
+   "primary": "stat.ME",
+   "abstract": "Many contemporary large-scale applications involve building interpretable models linking a large set of potential covariates to a response in a nonlinear fashion, such as when the response is binary. Although this modeling problem has been extensively studied, it remains unclear how to effectively control the fraction of false discoveries even in high-dimensional logistic regression, not to mention general high-dimensional nonlinear models. To address such a practical problem, we propose a new framework of $model$-$X$ knockoffs, which reads from a different perspective the knockoff procedure (Barber and Candès, 2015) originally designed for controlling the false discovery rate in linear models. Whereas the knockoffs procedure is constrained to homoscedastic linear models with $n\\ge p$, the key innovation here is that model-X knockoffs provide valid inference from finite samples in settings in which the conditional distribution of the response is arbitrary and completely unknown. Furthermore, this holds no matter the number of covariates. Correct inference in such a broad setting is achieved by constructing knockoff variables probabilistically instead of geometrically. To do this, our approach requires the covariates be random (independent and identically distributed rows) with a distribution that is known, although we provide preliminary experimental evidence that our procedure is robust to unknown/estimated distributions. To our knowledge, no other procedure solves the $controlled$ variable selection problem in such generality, but in the restricted settings where competitors exist, we demonstrate the superior power of knockoffs through simulations. Finally, we apply our procedure to data from a case-control study of Crohn's disease in the United Kingdom, making twice as many discoveries as the original analysis of the same data."
+  },
+  "verified": true
+ },
+ "chernozhukov2018": {
+  "note": "Double/debiased machine learning, cross-fitting",
+  "crossref": {
+   "title": "Double/debiased machine learning for treatment and structural parameters",
+   "authors": [
+    "Victor Chernozhukov",
+    "Denis Chetverikov",
+    "Mert Demirer",
+    "Esther Duflo",
+    "Christian Hansen",
+    "Whitney Newey",
+    "James Robins"
+   ],
+   "venue": "The Econometrics Journal",
+   "year": 2018,
+   "volume": "21",
+   "issue": "1",
+   "pages": "C1-C68",
+   "type": "journal-article",
+   "abstract": ""
+  },
+  "arxiv": {
+   "title": "Double/Debiased Machine Learning for Treatment and Causal Parameters",
+   "authors": [
+    "Victor Chernozhukov",
+    "Denis Chetverikov",
+    "Mert Demirer",
+    "Esther Duflo",
+    "Christian Hansen",
+    "Whitney Newey",
+    "James Robins"
+   ],
+   "year": 2016,
+   "journal_ref": null,
+   "doi": null,
+   "primary": "stat.ML",
+   "abstract": "Most modern supervised statistical/machine learning (ML) methods are explicitly designed to solve prediction problems very well. Achieving this goal does not imply that these methods automatically deliver good estimators of causal parameters. Examples of such parameters include individual regression coefficients, average treatment effects, average lifts, and demand or supply elasticities. In fact, estimates of such causal parameters obtained via naively plugging ML estimators into estimating equations for such parameters can behave very poorly due to the regularization bias. Fortunately, this regularization bias can be removed by solving auxiliary prediction problems via ML tools. Specifically, we can form an orthogonal score for the target low-dimensional parameter by combining auxiliary and main ML predictions. The score is then used to build a de-biased estimator of the target parameter which typically will converge at the fastest possible 1/root(n) rate and be approximately unbiased and normal, and from which valid confidence intervals for these parameters of interest may be constructed. The resulting method thus could be called a \"double ML\" method because it relies on estimating primary and auxiliary predictive models. In order to avoid overfitting, our construction also makes use of the K-fold sample splitting, which we call cross-fitting. This allows us to use a very broad set of ML predictive methods in solving the auxiliary and main prediction problems, such as random forest, lasso, ridge, deep neural nets, boosted trees, as well as various hybrids and aggregators of these methods."
+  },
+  "verified": true
+ },
+ "hosmer1980": {
+  "note": "Hosmer-Lemeshow goodness-of-fit test for logistic regression",
+  "crossref": {
+   "title": "Goodness of fit tests for the multiple logistic regression model",
+   "authors": [
+    "David W. Hosmer",
+    "Stanley Lemesbow"
+   ],
+   "venue": "Communications in Statistics - Theory and Methods",
+   "year": 1980,
+   "volume": "9",
+   "issue": "10",
+   "pages": "1043-1069",
+   "type": "journal-article",
+   "abstract": ""
+  },
+  "verified": true
+ },
+ "ichimura1993": {
+  "note": "Semiparametric least squares for single-index models",
+  "crossref": {
+   "title": "Semiparametric least squares (SLS) and weighted SLS estimation of single-index models",
+   "authors": [
+    "Hidehiko Ichimura"
+   ],
+   "venue": "Journal of Econometrics",
+   "year": 1993,
+   "volume": "58",
+   "issue": "1-2",
+   "pages": "71-120",
+   "type": "journal-article",
+   "abstract": ""
+  },
+  "verified": true
  }
 }
