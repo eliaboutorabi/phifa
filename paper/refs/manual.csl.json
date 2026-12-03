@@ -127,5 +127,53 @@
    ]
   },
   "URL": "https://econjwatch.org/articles/erroneous-erratum-to-accounting-fraud-article"
+ },
+ {
+  "id": "ke2017lightgbm",
+  "type": "paper-conference",
+  "title": "LightGBM: A Highly Efficient Gradient Boosting Decision Tree",
+  "author": [
+   {
+    "family": "Ke",
+    "given": "Guolin"
+   },
+   {
+    "family": "Meng",
+    "given": "Qi"
+   },
+   {
+    "family": "Finley",
+    "given": "Thomas"
+   },
+   {
+    "family": "Wang",
+    "given": "Taifeng"
+   },
+   {
+    "family": "Chen",
+    "given": "Wei"
+   },
+   {
+    "family": "Ma",
+    "given": "Weidong"
+   },
+   {
+    "family": "Ye",
+    "given": "Qiwei"
+   },
+   {
+    "family": "Liu",
+    "given": "Tie-Yan"
+   }
+  ],
+  "container-title": "Advances in Neural Information Processing Systems 30",
+  "issued": {
+   "date-parts": [
+    [
+     2017
+    ]
+   ]
+  },
+  "URL": "https://proceedings.neurips.cc/paper/2017/hash/6449f44a102fde848669bdd9eb6b76fa-Abstract.html"
  }
 ]

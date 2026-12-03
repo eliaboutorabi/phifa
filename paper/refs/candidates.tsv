@@ -109,3 +109,9 @@ candes2018	10.1111/rssb.12265	1610.02351	Model-X knockoffs, conditional randomiz
 chernozhukov2018	10.1111/ectj.12097	1608.00060	Double/debiased machine learning, cross-fitting
 hosmer1980	10.1080/03610928008827941		Hosmer-Lemeshow goodness-of-fit test for logistic regression
 ichimura1993	10.1016/0304-4076(93)90114-K		Semiparametric least squares for single-index models
+altman2023aml		2306.16424	Realistic synthetic AML transactions (AMLworld)
+chen2026transxion	10.1145/3770855.3817550	2604.17420	TransXion AML benchmark
+egressy2024		2306.11586	Provably powerful GNNs for directed multigraphs (Multi-GNN)
+blanusa2024gfp	10.1145/3677052.3698674		Graph Feature Preprocessor (cycle and fan features)
+lim2020hodge	10.1137/18M1223101		Hodge Laplacians on graphs
+bell2022pyamg	10.21105/joss.04142		PyAMG algebraic multigrid

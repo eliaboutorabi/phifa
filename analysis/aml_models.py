@@ -3,9 +3,10 @@
 Protocol. Transactions are ordered in time; the first 60% train, the next 20% validate, the last
 20% test. Features come from aml_features.py (causal protocol: each block is scored at its end,
 seeing the last three blocks). LightGBM with fixed hyper-parameters is trained on all laundering
-and a 25% random sample of the other training transactions (same sample for every feature set and
-seed), with early stopping on the full validation set's average precision; the decision threshold
-maximises F1 on the validation predictions averaged over seeds. Test predictions are averaged over
+and a 10% random sample of the other training transactions (same sample for every feature set and
+seed), with early stopping on the average precision of all validation laundering and a 10% sample of
+the other validation transactions; the decision threshold maximises F1 on the full validation set,
+with predictions averaged over seeds. Test predictions are averaged over
 SEEDS seeds. Metrics: average precision (AP) and F1 of the laundering class on the test set.
 
 Uncertainty. A stratified cluster bootstrap (1,000 draws) resamples laundering *schemes* (weakly
@@ -15,16 +16,33 @@ which are strongly dependent, enter or leave together.
 
 Experiments per dataset:
   ladder  RAW -> +DEG -> +FLOW -> +CYC (exact cycles, temporal cycles, parallel paths, reciprocity)
-          -> +CYC+TOPO; and +TOPO, +HODGE and +SCC in place of CYC, +CYC+HODGE, +CYC+SCC.
+          -> +CYC+TOPO; and +TOPO, +HODGE and +SCC in place of CYC, +CYC+HODGE, +CYC+SCC; and
+          RAW+CYC, RAW+TOPO (structure without degrees: is it informative on its own?).
   hp      the key sets again with a second hyper-parameter set.
   null    CYC and TOPO recomputed on a degree-preserving rewired graph.
   stress  models trained on the clean graph, tested on a test period in which every laundering
           transaction is routed through a fresh mule account.
   centered the key sets in the transductive protocol (lifetime degrees, centered windows).
+  strata  AP and recall on laundering that lies on a directed cycle (endpoints in one strongly
+          connected component of the hub-free window graph) and on the rest, each against all
+          normal transactions; also for the stress test.
+  ens     the headline comparison. With one fixed hyper-parameter set and three seeds, differences
+          between feature sets of a few points of AP change sign with the hyper-parameters (on
+          AMLworld: -0.06 under A, +0.02 under B for +CYC over +FLOW), so the paired bootstrap,
+          which holds the fitted models fixed, understates the uncertainty. For +FLOW, +CYC, +TOPO
+          and +CYC+TOPO we therefore fit, under each hyper-parameter set, REPS replicates (each its
+          own negative sample of the training period) of SEEDS seeds, keep the hyper-parameter set
+          with the higher validation AP of the averaged ensemble, and compare the ensembles. The
+          spread of the per-replicate differences is reported as the training variance. The null
+          (rewired CYC and TOPO), the stress test and the cycle strata are repeated with the
+          ensembles (the null uses the hyper-parameters chosen for the clean set).
+  pair    the same ensemble for +PAIR, the base plus one pairwise feature (2-cycles through the
+          pair: did the payee pay the payer back?), to ask whether a gain on cyclic laundering is
+          more than reciprocity.
 On AMLworld, recall is also broken down by the generator's laundering typology.
 
 Writes data/cache/aml/<dataset>_models.json (results/aml.json is assembled by aml_report.py).
-Usage: python3 aml_models.py amlworld|transxion [--only ladder,hp,null,stress,centered]
+Usage: python3 aml_models.py amlworld|transxion [--only ladder,strata,hp,null,stress,centered,ens,pair]
 """
 from __future__ import annotations
 
@@ -40,12 +58,13 @@ import numpy as np
 import pandas as pd
 from sklearn.metrics import average_precision_score, f1_score, precision_recall_curve
 
-from aml_features import CACHE, DATA, GROUPS, cache_name, load
+from aml_features import CACHE, DATA, GROUPS, cache_name, load, split_hops
 
 ROOT = Path(__file__).resolve().parents[1]
 SEEDS = int(__import__("os").environ.get("AML_SEEDS", 5))
+REPS = int(__import__("os").environ.get("AML_REPS", 4))
 B = 1000
-NEG_RATE = 0.25
+NEG_RATE = 0.1
 
 HODGE = [c for c in GROUPS["TOPO"] if c.startswith("hodge")]
 SCC = [c for c in GROUPS["TOPO"] if not c.startswith("hodge")]
@@ -62,11 +81,14 @@ LADDER = {
     "+SCC": BASE + SCC,
     "+CYC+HODGE": BASE + GROUPS["CYC"] + HODGE,
     "+CYC+SCC": BASE + GROUPS["CYC"] + SCC,
+    "RAW+CYC": GROUPS["RAW"] + GROUPS["CYC"],
+    "RAW+TOPO": GROUPS["RAW"] + GROUPS["TOPO"],
+    "+PAIR": BASE + ["cyc2"],       # base + one pairwise feature: did the payee pay the payer back?
 }
 KEY = ["+FLOW", "+CYC", "+TOPO", "+CYC+TOPO"]
 PAIRS = [("+DEG", "+FLOW"), ("+FLOW", "+CYC"), ("+FLOW", "+TOPO"), ("+CYC", "+TOPO"),
          ("+CYC", "+CYC+TOPO"), ("+FLOW", "+HODGE"), ("+FLOW", "+SCC"), ("+CYC", "+CYC+HODGE"),
-         ("+CYC", "+CYC+SCC")]
+         ("+CYC", "+CYC+SCC"), ("RAW", "+DEG"), ("RAW", "RAW+CYC"), ("RAW", "RAW+TOPO")]
 
 HP = {
     "A": dict(objective="binary", learning_rate=0.1, num_leaves=63, min_child_samples=50,
@@ -99,10 +121,11 @@ def best_threshold(y, p):
 def fit_set(F: pd.DataFrame, cols: list, trs, va, hp="A"):
     y = F.y.values
     X = F[cols].astype(np.float32)
+    vas = train_rows(y, va, seed=54321)       # early stopping: all validation laundering + 10% of the rest
     ms = []
     for s in range(SEEDS):
         m = lgb.LGBMClassifier(**HP[hp], random_state=s)
-        m.fit(X.iloc[trs], y[trs], eval_set=[(X.iloc[va], y[va])], eval_metric="average_precision",
+        m.fit(X.iloc[trs], y[trs], eval_set=[(X.iloc[vas], y[vas])], eval_metric="average_precision",
               callbacks=[lgb.early_stopping(50 if hp == "A" else 100, verbose=False)])
         ms.append(m)
     pv = np.mean([m.predict_proba(X.iloc[va])[:, 1] for m in ms], 0)
@@ -201,6 +224,61 @@ def ap_ci(y, p, cid, is_pos, seed=1, draws=1000):
     return [float(np.nanpercentile(v, 2.5)), float(np.nanpercentile(v, 97.5))]
 
 
+def subset_clusters(cid, is_pos, sel):
+    """Cluster ids and flags restricted to the rows in `sel`, renumbered."""
+    u, c = np.unique(cid[sel], return_inverse=True)
+    return c, is_pos[u]
+
+
+def strata_report(y, preds, ths, strata, cid, is_pos, pairs):
+    """AP and recall of each feature set on the laundering of each stratum against all normal
+    transactions, with cluster-bootstrap intervals for the paired differences."""
+    out = {}
+    for sname, m in strata.items():
+        sel = (y == 0) | m
+        ys = y[sel]
+        c, ip = subset_clusters(cid, is_pos, sel)
+        e = {"n_pos": int(ys.sum()), "schemes": int(ip.sum())}
+        for k, p in preds.items():
+            e[k] = {"ap": float(average_precision_score(ys, p[sel])), "recall": float((p[sel][ys == 1] >= ths[k]).mean()),
+                    "ap_ci": ap_ci(ys, p[sel], c, ip)}
+        e["pairs"] = bootstrap_pairs(ys, {k: p[sel] for k, p in preds.items()}, ths, pairs, c, ip)
+        out[sname] = e
+        print(f"  stratum {sname:8s} n_pos {e['n_pos']:5d} " + "  ".join(f"{k} {e[k]['ap']:.3f}" for k in preds)
+              + "  | " + "  ".join(f"{k} {v['d_ap']:+.3f} [{v['d_ap_ci'][0]:+.3f}, {v['d_ap_ci'][1]:+.3f}]"
+                                   for k, v in e["pairs"].items()), flush=True)
+    return out
+
+
+def fit_replicates(F, cols, y, tr, va, hp, reps=None):
+    """REPS replicates x SEEDS seeds of one feature set under one hyper-parameter set; replicate r
+    trains on all training laundering and its own 10% sample of the other training rows."""
+    reps = REPS if reps is None else reps
+    X = F[cols].astype(np.float32)
+    vas = train_rows(y, va, seed=54321)
+    out = []
+    for r in range(reps):
+        trs = train_rows(y, tr, seed=1000 + r)
+        ms = []
+        for s in range(SEEDS):
+            m = lgb.LGBMClassifier(**HP[hp], random_state=100 * r + s)
+            m.fit(X.iloc[trs], y[trs], eval_set=[(X.iloc[vas], y[vas])], eval_metric="average_precision",
+                  callbacks=[lgb.early_stopping(50 if hp == "A" else 100, verbose=False)])
+            ms.append(m)
+        out.append(ms)
+    return out
+
+
+def rep_predict(reps, X):
+    """Per-replicate predictions (mean over seeds), shape (reps, n)."""
+    Xf = X.astype(np.float32)
+    return np.array([np.mean([m.predict_proba(Xf)[:, 1] for m in ms], 0) for ms in reps])
+
+
+STRATA_SETS = ["+FLOW", "+CYC", "+TOPO", "+CYC+TOPO"]
+STRATA_PAIRS = [("+FLOW", "+CYC"), ("+FLOW", "+TOPO"), ("+FLOW", "+CYC+TOPO")]
+
+
 # ---------------------------------------------------------------- typology (AMLworld)
 
 def amlworld_typology(df: pd.DataFrame) -> np.ndarray:
@@ -241,6 +319,19 @@ def run(dataset: str, only: set):
         old = json.loads(out_path.read_text())
         res = old | res
     preds, ths, models = {}, {}, {}
+
+    # where the topology is: share of test transactions with each structure, by class
+    Ft = F.iloc[te]
+    yt = Ft.y.values == 1
+    marks = {"on a cycle of length <= 5": (Ft[["cyc2", "cyc3", "cyc4", "cyc5"]].sum(1) > 0).values,
+             "on a temporal cycle": (Ft.tcyc > 0).values,
+             "endpoints in one SCC": (Ft.scc_same > 0).values,
+             "parallel path of length 2 or 3": ((Ft.par2 + Ft.par3) > 0).values,
+             "Hodge circulation share > 0.5": (Ft.hodge_edge_share > 0.5).values,
+             "touches a hub": ((Ft.src_hub + Ft.dst_hub) > 0).values}
+    res["coverage"] = {k: {"laundering": float(v[yt].mean()), "normal": float(v[~yt].mean())}
+                       for k, v in marks.items()}
+    print(json.dumps(res["coverage"]), flush=True)
 
     if "ladder" in only:
         res["ladder"] = {}
@@ -303,13 +394,34 @@ def run(dataset: str, only: set):
         S = pd.read_parquet(cache_name(dataset, "past", "split"))
         St = S[S.is_test.values]
         ys = St.y.values
+        df2 = split_hops(df, te[0])
+        assert (df2.y.values == S.y.values).all()
+        cid2, is_pos2 = clusters(df2[S.is_test.values].reset_index(drop=True))
         res["stress"] = {"test_pos": int(ys.sum()), "n_test": int(len(St))}
+        ps = {}
         for name in KEY:
             if name not in models:
                 models[name], ths[name] = fit_set(F, LADDER[name], trs, va)
-            p = predict(models[name], St[LADDER[name]])
-            res["stress"][name] = metrics(ys, p, ths[name])
+            ps[name] = predict(models[name], St[LADDER[name]])
+            res["stress"][name] = metrics(ys, ps[name], ths[name]) | {"ap_ci": ap_ci(ys, ps[name], cid2, is_pos2)}
             print(f"  stress {name:12s} {res['stress'][name]}", flush=True)
+        cyc_s = (St.scc_same.values > 0) & (ys == 1)
+        res["stress_strata"] = strata_report(ys, {k: ps[k] for k in STRATA_SETS}, ths,
+                                             {"cyclic": cyc_s, "acyclic": (ys == 1) & ~cyc_s},
+                                             cid2, is_pos2, STRATA_PAIRS)
+        res["stress_coverage"] = {"endpoints in one SCC": float((St.scc_same.values[ys == 1] > 0).mean()),
+                                  "on a cycle of length <= 5": float((St[["cyc2", "cyc3", "cyc4", "cyc5"]].values[ys == 1].sum(1) > 0).mean())}
+        print(f"  stress coverage {res['stress_coverage']}", flush=True)
+
+    if "strata" in only:
+        # laundering on a directed cycle (its endpoints in one strongly connected component of the
+        # hub-free window graph, any length) against the rest; label-free, defined before fitting
+        P = np.load(CACHE / f"{dataset}_preds.npz")
+        Ft = F.iloc[te]
+        cyc = (Ft.scc_same.values > 0) & (y[te] == 1)
+        res["strata"] = strata_report(y[te], {k: P[k] for k in STRATA_SETS},
+                                      {k: res["ladder"][k]["threshold"] for k in STRATA_SETS},
+                                      {"cyclic": cyc, "acyclic": (y[te] == 1) & ~cyc}, cid, is_pos, STRATA_PAIRS)
 
     if "centered" in only:
         C = pd.read_parquet(cache_name(dataset, "centered", "none"))
@@ -324,6 +436,114 @@ def run(dataset: str, only: set):
                                                                  ("+CYC", "+CYC+TOPO")], cid, is_pos)
         print(f"  centered pairs {res['centered_pairs']}", flush=True)
 
+    if "ens" in only:
+        E = {"reps": REPS, "seeds": SEEDS, "ladder": {}}
+        pe, te_rep, th_e, chosen, fits = {}, {}, {}, {}, {}
+        for name in STRATA_SETS:
+            cols = LADDER[name]
+            best = None
+            for hp in HP:
+                reps_ = fit_replicates(F, cols, y, tr, va, hp)
+                pv = rep_predict(reps_, F[cols].iloc[va]).mean(0)
+                vap = float(average_precision_score(y[va], pv))
+                E.setdefault("val_ap", {}).setdefault(name, {})[hp] = vap
+                if best is None or vap > best[0]:
+                    best = (vap, hp, reps_, pv)
+            _, chosen[name], fits[name], pv = best
+            th_e[name] = best_threshold(y[va], pv)
+            te_rep[name] = rep_predict(fits[name], F[cols].iloc[te])
+            pe[name] = te_rep[name].mean(0)
+            E["ladder"][name] = metrics(y[te], pe[name], th_e[name]) | {
+                "hp": chosen[name], "ap_ci": ap_ci(y[te], pe[name], cid, is_pos),
+                "rep_ap": [float(average_precision_score(y[te], q)) for q in te_rep[name]]}
+            print(f"  ens {name:10s} hp {chosen[name]} val AP {E['val_ap'][name]}  test AP {E['ladder'][name]['ap']:.3f} "
+                  f"{E['ladder'][name]['ap_ci']}  F1 {E['ladder'][name]['f1']:.3f}  replicates "
+                  f"{np.round(E['ladder'][name]['rep_ap'], 3)}  ({time.time() - t0:.0f}s)", flush=True)
+        ens_pairs = [("+FLOW", "+CYC"), ("+FLOW", "+TOPO"), ("+FLOW", "+CYC+TOPO"), ("+CYC", "+CYC+TOPO")]
+        E["pairs"] = bootstrap_pairs(y[te], pe, th_e, ens_pairs, cid, is_pos)
+        for a, b in ens_pairs:
+            d = np.array(E["ladder"][b]["rep_ap"]) - np.array(E["ladder"][a]["rep_ap"])
+            E["pairs"][f"{a} -> {b}"] |= {"rep_d_ap": d.tolist(), "rep_d_ap_sd": float(d.std(ddof=1))}
+            v = E["pairs"][f"{a} -> {b}"]
+            print(f"  ens {a} -> {b}: dAP {v['d_ap']:+.3f} [{v['d_ap_ci'][0]:+.3f}, {v['d_ap_ci'][1]:+.3f}]  "
+                  f"dF1 {v['d_f1']:+.3f} [{v['d_f1_ci'][0]:+.3f}, {v['d_f1_ci'][1]:+.3f}]  replicate dAP "
+                  f"{np.round(d, 3)}", flush=True)
+        # cycle strata on the clean test period
+        cyc = (F.scc_same.values[te] > 0) & (y[te] == 1)
+        E["strata"] = strata_report(y[te], pe, th_e, {"cyclic": cyc, "acyclic": (y[te] == 1) & ~cyc},
+                                    cid, is_pos, STRATA_PAIRS)
+        # null: CYC and TOPO from the rewired graph, hyper-parameters as chosen for the clean set
+        R = pd.read_parquet(cache_name(dataset, "past", "rewire"))
+        pn, thn = {"+FLOW": pe["+FLOW"]}, {"+FLOW": th_e["+FLOW"]}
+        E["null"] = {}
+        for name in ["+CYC", "+TOPO", "+CYC+TOPO"]:
+            reps_ = fit_replicates(R, LADDER[name], y, tr, va, chosen[name])
+            thn[name] = best_threshold(y[va], rep_predict(reps_, R[LADDER[name]].iloc[va]).mean(0))
+            pn[name] = rep_predict(reps_, R[LADDER[name]].iloc[te]).mean(0)
+            E["null"][name] = metrics(y[te], pn[name], thn[name]) | {"ap_ci": ap_ci(y[te], pn[name], cid, is_pos)}
+            print(f"  ens null {name:10s} AP {E['null'][name]['ap']:.3f}", flush=True)
+        E["null_pairs"] = bootstrap_pairs(y[te], pn, thn, STRATA_PAIRS, cid, is_pos)
+        print(f"  ens null pairs " + "  ".join(f"{k} {v['d_ap']:+.3f} [{v['d_ap_ci'][0]:+.3f}, {v['d_ap_ci'][1]:+.3f}]"
+                                                 for k, v in E["null_pairs"].items()), flush=True)
+        del R
+        # stress: the clean ensembles on the mule-split test period
+        S = pd.read_parquet(cache_name(dataset, "past", "split"))
+        St = S[S.is_test.values]
+        ys = St.y.values
+        df2 = split_hops(df, te[0])
+        assert (df2.y.values == S.y.values).all()
+        cid2, is_pos2 = clusters(df2[S.is_test.values].reset_index(drop=True))
+        ps = {name: rep_predict(fits[name], St[LADDER[name]]).mean(0) for name in STRATA_SETS}
+        E["stress"] = {"test_pos": int(ys.sum()), "n_test": int(len(St))}
+        for name in STRATA_SETS:
+            E["stress"][name] = metrics(ys, ps[name], th_e[name]) | {"ap_ci": ap_ci(ys, ps[name], cid2, is_pos2)}
+            print(f"  ens stress {name:10s} AP {E['stress'][name]['ap']:.3f} {E['stress'][name]['ap_ci']}", flush=True)
+        E["stress_pairs"] = bootstrap_pairs(ys, ps, th_e, STRATA_PAIRS, cid2, is_pos2)
+        cyc_s = (St.scc_same.values > 0) & (ys == 1)
+        E["stress_strata"] = strata_report(ys, ps, th_e, {"cyclic": cyc_s, "acyclic": (ys == 1) & ~cyc_s},
+                                           cid2, is_pos2, STRATA_PAIRS)
+        E["stress_coverage"] = {"endpoints in one SCC": float((St.scc_same.values[ys == 1] > 0).mean()),
+                                "on a cycle of length <= 5": float((St[["cyc2", "cyc3", "cyc4", "cyc5"]].values[ys == 1].sum(1) > 0).mean())}
+        if dataset == "amlworld":
+            typ = amlworld_typology(df)[te]
+            E["typology"] = {name: {t: {"n": int((typ == t).sum()), "recall": float((pe[name] >= th_e[name])[typ == t].mean())}
+                                    for t in sorted(set(typ) - {"LICIT"})} for name in STRATA_SETS}
+        np.savez_compressed(CACHE / f"{dataset}_ens_preds.npz", **{k.replace("+", "p"): v for k, v in pe.items()})
+        res["ens"] = E
+
+    if "pair" in only:
+        # Is the gain on cyclic laundering more than reciprocity? +PAIR adds to the base a single
+        # pairwise feature, the number of 2-cycles through the pair (whether the payee paid the payer
+        # back in the window); same ensemble protocol as "ens", compared with its stored predictions.
+        E = res["ens"]
+        P = np.load(CACHE / f"{dataset}_ens_preds.npz")
+        pe = {k: P[k.replace("+", "p")] for k in STRATA_SETS}
+        th_e = {k: E["ladder"][k]["threshold"] for k in STRATA_SETS}
+        cols = LADDER["+PAIR"]
+        best = None
+        for hp in HP:
+            reps_ = fit_replicates(F, cols, y, tr, va, hp)
+            pv = rep_predict(reps_, F[cols].iloc[va]).mean(0)
+            vap = float(average_precision_score(y[va], pv))
+            E["val_ap"]["+PAIR"] = E["val_ap"].get("+PAIR", {}) | {hp: vap}
+            if best is None or vap > best[0]:
+                best = (vap, hp, reps_, pv)
+        _, hp_, reps_, pv = best
+        th_e["+PAIR"] = best_threshold(y[va], pv)
+        rp = rep_predict(reps_, F[cols].iloc[te])
+        pe["+PAIR"] = rp.mean(0)
+        E["ladder"]["+PAIR"] = metrics(y[te], pe["+PAIR"], th_e["+PAIR"]) | {
+            "hp": hp_, "ap_ci": ap_ci(y[te], pe["+PAIR"], cid, is_pos),
+            "rep_ap": [float(average_precision_score(y[te], q)) for q in rp]}
+        print(f"  ens +PAIR hp {hp_} test AP {E['ladder']['+PAIR']['ap']:.3f} {E['ladder']['+PAIR']['ap_ci']}", flush=True)
+        pp = [("+FLOW", "+PAIR"), ("+PAIR", "+CYC"), ("+PAIR", "+TOPO"), ("+PAIR", "+CYC+TOPO")]
+        E["pair_pairs"] = bootstrap_pairs(y[te], pe, th_e, pp, cid, is_pos)
+        cyc = (F.scc_same.values[te] > 0) & (y[te] == 1)
+        E["pair_strata"] = strata_report(y[te], pe, th_e, {"cyclic": cyc, "acyclic": (y[te] == 1) & ~cyc},
+                                         cid, is_pos, pp)
+        np.savez_compressed(CACHE / f"{dataset}_ens_preds.npz", **{k.replace("+", "p"): v for k, v in pe.items()})
+        res["ens"] = E
+
     out_path.write_text(json.dumps(res, indent=1))
     print(f"done {time.time() - t0:.0f}s", flush=True)
 
@@ -331,6 +551,6 @@ def run(dataset: str, only: set):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("dataset")
-    ap.add_argument("--only", default="ladder,hp,null,stress,centered")
+    ap.add_argument("--only", default="ladder,strata,hp,null,stress,centered")
     a = ap.parse_args()
     run(a.dataset, set(a.only.split(",")))

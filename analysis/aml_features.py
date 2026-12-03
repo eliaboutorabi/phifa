@@ -41,8 +41,8 @@ Accounts with more than HUB_CAP distinct counterparties in the window are remove
 path, SCC and return-distance computations (they would connect everything; they are flagged in
 DEG), but not from the Hodge decomposition.
 
-AMLworld is truncated at 2022-09-11 00:00: after that date the simulator emits almost only
-laundering transactions (655 of 1,083 transactions on 11-18 September are laundering), so any
+AMLworld is truncated at 2022-09-11 00:00: after that date the simulator emits mostly laundering
+transactions (655 of the 1,108 transactions on 11-18 September, against 0.09% before), so any
 feature that sees the density of the graph would detect them trivially.
 
 Output: data/cache/aml/<dataset>[_<mode>][_<variant>].parquet (one row per transaction, time order).
@@ -54,12 +54,13 @@ import argparse
 import time
 from pathlib import Path
 
-import networkx as nx
 import numpy as np
 import pandas as pd
 import scipy.sparse as sp
 from scipy.sparse.csgraph import connected_components, dijkstra
 from scipy.sparse.linalg import lsqr
+import pyamg
+from numba import njit
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
@@ -206,52 +207,154 @@ def hodge_residual(n: int, s: np.ndarray, d: np.ndarray, w: np.ndarray):
         return np.zeros(0), f, gross, pidx, pa, pb
     B = sp.csr_matrix((np.r_[np.ones(m), -np.ones(m)], (np.r_[np.arange(m), np.arange(m)],
                        np.r_[pb, pa])), shape=(m, n))
-    phi = lsqr(B, f, atol=LSQR_TOL, btol=LSQR_TOL, iter_lim=50000)[0]
+    phi = solve_potential(B, f)
     r = f - B @ phi
     den = np.linalg.norm(B.T @ f)
     HODGE_LOG.append(float(np.linalg.norm(B.T @ r) / den) if den > 0 else 0.0)
     return r, f, gross, pidx, pa, pb
 
 
-def cycle_counts(H: sp.csr_matrix, pair_times: dict, max_len: int = MAX_CYCLE):
-    """Enumerate the simple directed cycles of length 2..max_len of the graph H (binary, no
-    self-loops). Returns {(u, v): counts by length (index 0 = length 2)} and {(u, v): number of
-    cycles through the pair that can be traversed in strictly increasing time}."""
-    G = nx.DiGraph()
-    rr, cc = H.nonzero()
-    G.add_edges_from(zip(rr.tolist(), cc.tolist()))
-    cyc: dict[tuple, np.ndarray] = {}
-    tcyc: dict[tuple, int] = {}
-    for c in nx.simple_cycles(G, length_bound=max_len):
-        L = len(c)
-        if L < 2:
-            continue
-        pairs = [(c[i], c[(i + 1) % L]) for i in range(L)]
-        for p in pairs:
-            cyc.setdefault(p, np.zeros(max_len - 1))[L - 2] += 1
-        if temporal_ok(pairs, pair_times):
-            for p in pairs:
-                tcyc[p] = tcyc.get(p, 0) + 1
-    return cyc, tcyc
+def solve_potential(B: sp.csr_matrix, f: np.ndarray) -> np.ndarray:
+    """Least-squares potential phi = argmin |f - B phi|: the normal equations L phi = B^T f with
+    the graph Laplacian L = B^T B, grounded at one account per connected component and solved by
+    conjugate gradients preconditioned with aggregation algebraic multigrid (pyamg), then polished
+    by LSQR from that start if the divergence of the residual is not yet below 1e-10 of that of f.
+    The aggregation is unsmoothed: with smoothing, the coarse operators around accounts with
+    thousands of counterparties fill in (operator complexity above 100 on AMLworld windows)."""
+    n = B.shape[1]
+    L = (B.T @ B).tocsr()
+    rhs = B.T @ f
+    act = np.flatnonzero(L.diagonal() > 0)
+    phi = np.zeros(n)
+    if len(act) == 0:
+        return phi
+    La = L[act][:, act].tocsr()
+    # ground one account per connected component: the grounded Laplacian is positive definite,
+    # and since B^T f sums to zero on every component its solution solves the singular system
+    _, lab = connected_components(La, directed=False)
+    keep = np.ones(len(act), bool)
+    keep[np.unique(lab, return_index=True)[1]] = False
+    Lg = La[keep][:, keep].tocsr()
+    x = np.zeros(len(act))
+    if Lg.shape[0] > 500:
+        ml = pyamg.smoothed_aggregation_solver(Lg, symmetry="symmetric", smooth=None, max_coarse=300)
+        x[keep] = ml.solve(rhs[act][keep], tol=1e-13, accel="cg", maxiter=500)
+    elif Lg.shape[0] > 0:
+        x[keep] = np.linalg.solve(Lg.toarray(), rhs[act][keep])
+    phi[act] = x
+    den = np.linalg.norm(rhs)
+    if den > 0 and np.linalg.norm(B.T @ (f - B @ phi)) / den > 1e-10:
+        phi = lsqr(B, f, atol=LSQR_TOL, btol=LSQR_TOL, iter_lim=50000, x0=phi)[0]
+    return phi
 
 
-def temporal_ok(pairs: list, pair_times: dict) -> bool:
-    """Is there a rotation of the cycle and one transaction per pair with strictly increasing
-    times? Greedy earliest-next is optimal for a given starting pair."""
-    L = len(pairs)
+@njit(cache=True)
+def _edge_pos(indptr, indices, a, b):
+    lo, hi = indptr[a], indptr[a + 1]
+    while lo < hi:
+        mid = (lo + hi) // 2
+        if indices[mid] < b:
+            lo = mid + 1
+        else:
+            hi = mid
+    if lo < indptr[a + 1] and indices[lo] == b:
+        return lo
+    return -1
+
+
+@njit(cache=True)
+def _temporal_ok(epos, L, tptr, times):
+    """Is there a rotation of the cycle (pairs epos[0..L-1] in cycle order) and one transaction
+    per pair with strictly increasing times? Greedy earliest-next is optimal for a given start."""
     for r0 in range(L):
-        t = pair_times[pairs[r0]][0]
+        t = times[tptr[epos[r0]]]
         ok = True
         for j in range(1, L):
-            ts = pair_times[pairs[(r0 + j) % L]]
-            i = np.searchsorted(ts, t, side="right")
-            if i == len(ts):
+            e2 = epos[(r0 + j) % L]
+            lo, hi = tptr[e2], tptr[e2 + 1]
+            end = hi
+            while lo < hi:
+                mid = (lo + hi) // 2
+                if times[mid] <= t:
+                    lo = mid + 1
+                else:
+                    hi = mid
+            if lo == end:
                 ok = False
                 break
-            t = ts[i]
+            t = times[lo]
         if ok:
             return True
     return False
+
+
+@njit(cache=True)
+def _pair_cycles(indptr, indices, tptr, times, us, vs, maxlen):
+    """For each pair (u, v) with u -> v in the graph: the number of simple directed cycles of
+    length 2..maxlen through it (depth-first enumeration of simple paths v ~> u), and how many of
+    them can be traversed in time order."""
+    m = len(us)
+    counts = np.zeros((m, maxlen - 1), np.int64)
+    tcount = np.zeros(m, np.int64)
+    maxd = maxlen - 1
+    nodes = np.empty(maxd + 1, np.int64)
+    ptr = np.empty(maxd + 1, np.int64)
+    epos = np.empty(maxlen + 1, np.int64)
+    for i in range(m):
+        u, v = us[i], vs[i]
+        e0 = _edge_pos(indptr, indices, u, v)
+        if e0 < 0:
+            continue
+        epos[0] = e0
+        nodes[0] = v
+        ptr[0] = indptr[v]
+        d = 0
+        while d >= 0:
+            x = nodes[d]
+            if ptr[d] < indptr[x + 1]:
+                k = ptr[d]
+                ptr[d] += 1
+                y = indices[k]
+                if y == u:
+                    L = d + 2
+                    counts[i, L - 2] += 1
+                    epos[d + 1] = k
+                    if _temporal_ok(epos, L, tptr, times):
+                        tcount[i] += 1
+                    continue
+                if d + 1 >= maxd:
+                    continue
+                inpath = False
+                for j in range(d + 1):
+                    if nodes[j] == y:
+                        inpath = True
+                        break
+                if inpath:
+                    continue
+                epos[d + 1] = k
+                d += 1
+                nodes[d] = y
+                ptr[d] = indptr[y]
+            else:
+                d -= 1
+    return counts, tcount
+
+
+def cycle_counts(H: sp.csr_matrix, hs: np.ndarray, hd: np.ndarray, ht: np.ndarray,
+                 us: np.ndarray, vs: np.ndarray, max_len: int = MAX_CYCLE):
+    """Simple directed cycles of length 2..max_len through each pair (us[i], vs[i]) of the binary
+    graph H (no self-loops, indices sorted), and temporal cycles. hs, hd, ht: the transactions
+    behind H (one row per transaction) with their times."""
+    H = H.tocsr()
+    H.sort_indices()
+    o = np.lexsort((ht, hd, hs))
+    hs, hd, ht = hs[o], hd[o], ht[o]
+    key = hs.astype(np.int64) * H.shape[0] + hd
+    first = np.r_[True, key[1:] != key[:-1]]
+    tptr = np.r_[np.flatnonzero(first), len(key)].astype(np.int64)
+    assert len(tptr) - 1 == H.nnz, "transactions and graph disagree"
+    return _pair_cycles(H.indptr.astype(np.int64), H.indices.astype(np.int64), tptr,
+                        ht.astype(np.float64), us.astype(np.int64), vs.astype(np.int64), max_len)
 
 
 WINDOW_COLS = [
@@ -265,8 +368,18 @@ WINDOW_COLS = [
     "scc_same", "scc_size", "ret_dist"]
 
 
-def window_features(df: pd.DataFrame, mode: str = "past", verbose: bool = True) -> pd.DataFrame:
-    """All windowed features. df needs columns t (sorted), src, dst, val."""
+TIMES: dict = {}
+
+
+def _tick(key: str, t: float) -> float:
+    now = time.time()
+    TIMES[key] = TIMES.get(key, 0.0) + now - t
+    return now
+
+
+def window_features(df: pd.DataFrame, mode: str = "past", verbose: bool = True, only=None) -> pd.DataFrame:
+    """All windowed features. df needs columns t (sorted), src, dst, val. `only`: optional list of
+    blocks to compute (for profiling); the other rows stay zero."""
     lo_off, hi_off = WINDOWS[mode]
     block = blocks_of(df)
     nb = block.max() + 1
@@ -278,6 +391,9 @@ def window_features(df: pd.DataFrame, mode: str = "past", verbose: bool = True) 
     starts = np.searchsorted(block, np.arange(nb + 2))
     t0 = time.time()
     for b in range(nb):
+        if only is not None and b not in only:
+            continue
+        tk = time.time()
         lo, hi = starts[max(b + lo_off, 0)], starts[min(b + hi_off + 1, nb)]
         tgt = np.arange(starts[b], starts[b + 1])
         if len(tgt) == 0:
@@ -306,6 +422,7 @@ def window_features(df: pd.DataFrame, mode: str = "past", verbose: bool = True) 
         cols["w_src_div"][tgt], cols["w_dst_div"][tgt] = div[ts], div[td]
         cols["w_src_thru"][tgt], cols["w_dst_thru"][tgt] = np.log1p(thru[ts]), np.log1p(thru[td])
         hub = k > HUB_CAP
+        tk = _tick("degrees", tk)
         cols["src_hub"][tgt], cols["dst_hub"][tgt] = hub[ts], hub[td]
         # ---- reciprocity and balanced pairs (2-cycles, node level) ----
         recip = A.multiply(A.T)                       # symmetric: both directions present
@@ -317,6 +434,7 @@ def window_features(df: pd.DataFrame, mode: str = "past", verbose: bool = True) 
         kk = np.maximum(k, 1)
         cols["w_src_recip"][tgt], cols["w_dst_recip"][tgt] = nrec[ts] / kk[ts], nrec[td] / kk[td]
         cols["w_src_bal"][tgt], cols["w_dst_bal"][tgt] = nbal[ts] / kk[ts], nbal[td] / kk[td]
+        tk = _tick("reciprocity", tk)
         # ---- hub-free graph: exact cycles, parallel paths ----
         keepn = sp.diags((~hub).astype(np.float64))
         H = (keepn @ A @ keepn).tocsr()
@@ -325,16 +443,13 @@ def window_features(df: pd.DataFrame, mode: str = "past", verbose: bool = True) 
         H2 = (H @ H).tocsr()
         d2 = H2.diagonal()                            # number of 2-cycles at each node
         hl = (~hub[ls]) & (~hub[ld]) & nz
-        pair_times: dict[tuple, np.ndarray] = {}
-        if hl.any():
-            pt = pd.DataFrame({"u": ls[hl], "v": ld[hl], "t": wt[hl]}).groupby(["u", "v"]).t
-            pair_times = {k_: np.sort(v_.values) for k_, v_ in pt}
-        cyc, tcyc = cycle_counts(H, pair_times)
-        for j, (u, v) in enumerate(zip(ts, td)):
-            c = cyc.get((u, v))
-            if c is not None:
-                cols["cyc2"][tgt[j]], cols["cyc3"][tgt[j]], cols["cyc4"][tgt[j]], cols["cyc5"][tgt[j]] = c
-                cols["tcyc"][tgt[j]] = tcyc.get((u, v), 0)
+        pk = ts.astype(np.int64) * n + td
+        upk, pinv = np.unique(pk, return_inverse=True)
+        cnts, tc = cycle_counts(H, ls[hl], ld[hl], wt[hl], upk // n, upk % n)
+        for j, c in enumerate(("cyc2", "cyc3", "cyc4", "cyc5")):
+            cols[c][tgt] = cnts[pinv, j]
+        cols["tcyc"][tgt] = tc[pinv]
+        tk = _tick("cycles", tk)
         huv = np.asarray(H[ts, td]).ravel()
         hvu = np.asarray(H[td, ts]).ravel()
         for i0 in range(0, len(tgt), 50000):
@@ -344,6 +459,9 @@ def window_features(df: pd.DataFrame, mode: str = "past", verbose: bool = True) 
             cols["par2"][idx] = np.asarray(Hu.multiply(HTv).sum(1)).ravel()                # u->w->v
             walks3 = np.asarray(H2[u].multiply(HTv).sum(1)).ravel()                       # u->a->b->v
             cols["par3"][idx] = walks3 - huv[sl] * (d2[v] + d2[u]) + huv[sl] * hvu[sl]   # simple only
+        cols["par2"][tgt[self_t]] = 0.0               # a self-transfer has no parallel path
+        cols["par3"][tgt[self_t]] = 0.0
+        tk = _tick("parallel paths", tk)
         # ---- length-free: SCC and return distance ----
         _, lab = connected_components(H, directed=True, connection="strong")
         size = np.bincount(lab)
@@ -364,6 +482,7 @@ def window_features(df: pd.DataFrame, mode: str = "past", verbose: bool = True) 
             dist = dijkstra(sub, directed=True, unweighted=True, indices=uniq, limit=MAX_RETURN)
             rd[sel] = dist[sinv, [pos[x] for x in ts[sel]]]
         cols["ret_dist"][tgt] = np.where(np.isfinite(rd), rd + 1, 0)
+        tk = _tick("scc and return distance", tk)
         # ---- Hodge decomposition of value flow and of count flow (full window graph) ----
         for tag, w in (("", np.log1p(wv)), ("cnt_", np.ones_like(wv))):
             r, f, gross, pidx, pa, pb = hodge_residual(n, ls, ld, w)
@@ -388,9 +507,11 @@ def window_features(df: pd.DataFrame, mode: str = "past", verbose: bool = True) 
                 ng = np.bincount(pa, weights=g, minlength=n) + np.bincount(pb, weights=g, minlength=n)
                 ngs = ng / np.maximum(nf, 1e-12)
                 cols["hodge_src_grad"][tgt], cols["hodge_dst_grad"][tgt] = ngs[ts], ngs[td]
+        tk = _tick("hodge", tk)
         if verbose and (b % 20 == 0 or nb < 20):
             print(f"  block {b}/{nb}  window edges {hi - lo}  nodes {n}  hub-free edges {H.nnz}  "
-                  f"cycles {len(cyc)} pairs  max hodge rel {max(HODGE_LOG[-2:]):.1e}  {time.time() - t0:.0f}s",
+                  f"max hodge rel {max(HODGE_LOG[-2:]):.1e}  {time.time() - t0:.0f}s  "
+                  + " ".join(f"{k} {v:.0f}s" for k, v in TIMES.items()),
                   flush=True)
     return pd.DataFrame(cols, index=df.index)
 

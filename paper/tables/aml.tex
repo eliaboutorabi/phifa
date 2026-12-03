@@ -1,0 +1,13 @@
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+ & \multicolumn{4}{c}{TransXion} & \multicolumn{4}{c}{AMLworld HI-Small} \\
+\cmidrule(l){2-5}\cmidrule(l){6-9}
+Features & AP [95\% interval] & F1 & AP$_{\text{null}}$ & AP$_{\text{mule}}$ & AP [95\% interval] & F1 & AP$_{\text{null}}$ & AP$_{\text{mule}}$ \\
+\midrule
+base (raw, degree, flow) & 0.371 [0.293, 0.454] & 0.473 & -- & 0.343 & 0.532 [0.452, 0.611] & 0.540 & -- & 0.422 \\
+base + reverse transfer (R) & 0.379 [0.303, 0.463] & 0.485 & -- & -- & 0.538 [0.455, 0.617] & 0.543 & -- & -- \\
+base + exact cycles (C) & 0.383 [0.304, 0.471] & 0.489 & 0.371 & 0.307 & 0.549 [0.465, 0.628] & 0.551 & 0.531 & 0.401 \\
+base + topology (T) & 0.385 [0.312, 0.465] & 0.499 & 0.364 & 0.287 & 0.559 [0.474, 0.641] & 0.568 & 0.531 & 0.444 \\
+base + C + T & 0.387 [0.304, 0.475] & 0.494 & 0.364 & 0.296 & 0.563 [0.476, 0.645] & 0.572 & 0.533 & 0.426 \\
+\bottomrule
+\end{tabular}

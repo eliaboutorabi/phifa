@@ -6035,5 +6035,569 @@
   "publisher": "Elsevier BV",
   "URL": "http://dx.doi.org/10.1016/0304-4076(93)90114-K",
   "id": "ichimura1993"
+ },
+ {
+  "id": "altman2023aml",
+  "type": "article",
+  "title": "Realistic Synthetic Financial Transactions for Anti-Money Laundering Models",
+  "author": [
+   {
+    "family": "Altman",
+    "given": "Erik"
+   },
+   {
+    "family": "Blanuša",
+    "given": "Jovan"
+   },
+   {
+    "family": "Niederhäusern",
+    "given": "Luc von"
+   },
+   {
+    "family": "Egressy",
+    "given": "Béni"
+   },
+   {
+    "family": "Anghel",
+    "given": "Andreea"
+   },
+   {
+    "family": "Atasu",
+    "given": "Kubilay"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2023
+    ]
+   ]
+  },
+  "container-title": "arXiv preprint",
+  "number": "arXiv:2306.16424",
+  "URL": "https://arxiv.org/abs/2306.16424"
+ },
+ {
+  "type": "proceedings-article",
+  "title": "TransXion: A High-Fidelity Graph Benchmark for Realistic Anti-Money Laundering",
+  "author": [
+   {
+    "ORCID": "https://orcid.org/0009-0006-3318-0214",
+    "authenticated-orcid": false,
+    "given": "Keyang",
+    "family": "Chen",
+    "sequence": "first",
+    "affiliation": [
+     {
+      "name": "Fudan University, Shanghai, China"
+     }
+    ],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "ORCID": "https://orcid.org/0009-0009-0893-7512",
+    "authenticated-orcid": false,
+    "given": "Mingxuan",
+    "family": "Jiang",
+    "sequence": "additional",
+    "affiliation": [
+     {
+      "name": "Fudan University, Shanghai, China"
+     }
+    ],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "ORCID": "https://orcid.org/0009-0007-4150-6533",
+    "authenticated-orcid": false,
+    "given": "Yongsheng",
+    "family": "Zhao",
+    "sequence": "additional",
+    "affiliation": [
+     {
+      "name": "Fudan University, Shanghai, China"
+     }
+    ],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "ORCID": "https://orcid.org/0009-0007-0099-5879",
+    "authenticated-orcid": false,
+    "given": "Zeping",
+    "family": "Li",
+    "sequence": "additional",
+    "affiliation": [
+     {
+      "name": "Fudan University, Shanghai, China"
+     }
+    ],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "ORCID": "https://orcid.org/0009-0008-5162-2009",
+    "authenticated-orcid": false,
+    "given": "Zaiyuan",
+    "family": "Chen",
+    "sequence": "additional",
+    "affiliation": [
+     {
+      "name": "Fudan University, Shanghai, China"
+     }
+    ],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "ORCID": "https://orcid.org/0009-0005-1090-7903",
+    "authenticated-orcid": false,
+    "given": "Weiqi",
+    "family": "Luo",
+    "sequence": "additional",
+    "affiliation": [
+     {
+      "name": "Fudan University, Shanghai, China"
+     }
+    ],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "ORCID": "https://orcid.org/0000-0002-9646-3047",
+    "authenticated-orcid": false,
+    "given": "Zhixin",
+    "family": "Li",
+    "sequence": "additional",
+    "affiliation": [
+     {
+      "name": "Fudan University, Shanghai, China"
+     }
+    ],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "ORCID": "https://orcid.org/0000-0003-2230-7671",
+    "authenticated-orcid": false,
+    "given": "Sen",
+    "family": "Liu",
+    "sequence": "additional",
+    "affiliation": [
+     {
+      "name": "Fudan University, Shanghai, China"
+     }
+    ],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "ORCID": "https://orcid.org/0000-0002-1169-8032",
+    "authenticated-orcid": false,
+    "given": "Yinan",
+    "family": "Jing",
+    "sequence": "additional",
+    "affiliation": [
+     {
+      "name": "Fudan University, Shanghai, China"
+     }
+    ],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "ORCID": "https://orcid.org/0009-0007-4973-7942",
+    "authenticated-orcid": false,
+    "given": "Guangnan",
+    "family": "Ye",
+    "sequence": "additional",
+    "affiliation": [
+     {
+      "name": "Fudan University, Shanghai, China"
+     }
+    ],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "ORCID": "https://orcid.org/0009-0004-5236-7469",
+    "authenticated-orcid": false,
+    "given": "Xihong",
+    "family": "Wu",
+    "sequence": "additional",
+    "affiliation": [
+     {
+      "name": "Peking University, Beijing, China"
+     }
+    ],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "ORCID": "https://orcid.org/0000-0002-8577-4771",
+    "authenticated-orcid": false,
+    "given": "Hongfeng",
+    "family": "Chai",
+    "sequence": "additional",
+    "affiliation": [
+     {
+      "name": "Fudan University, Shanghai, China"
+     }
+    ],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2026,
+     8,
+     8
+    ]
+   ]
+  },
+  "container-title": "Proceedings of the 32nd ACM SIGKDD Conference on Knowledge Discovery and Data Mining V.2",
+  "page": "8707-8718",
+  "DOI": "10.1145/3770855.3817550",
+  "publisher": "ACM",
+  "URL": "http://dx.doi.org/10.1145/3770855.3817550",
+  "id": "chen2026transxion",
+  "note": "arXiv:2604.17420"
+ },
+ {
+  "id": "egressy2024",
+  "type": "article",
+  "title": "Provably Powerful Graph Neural Networks for Directed Multigraphs",
+  "author": [
+   {
+    "family": "Egressy",
+    "given": "Béni"
+   },
+   {
+    "family": "Niederhäusern",
+    "given": "Luc von"
+   },
+   {
+    "family": "Blanusa",
+    "given": "Jovan"
+   },
+   {
+    "family": "Altman",
+    "given": "Erik"
+   },
+   {
+    "family": "Wattenhofer",
+    "given": "Roger"
+   },
+   {
+    "family": "Atasu",
+    "given": "Kubilay"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2023
+    ]
+   ]
+  },
+  "container-title": "arXiv preprint",
+  "number": "arXiv:2306.11586",
+  "URL": "https://arxiv.org/abs/2306.11586"
+ },
+ {
+  "type": "proceedings-article",
+  "title": "Graph Feature Preprocessor: Real-time Subgraph-based Feature Extraction for Financial Crime Detection",
+  "author": [
+   {
+    "ORCID": "https://orcid.org/0000-0003-4915-6551",
+    "authenticated-orcid": false,
+    "given": "Jovan",
+    "family": "Blanuša",
+    "sequence": "first",
+    "affiliation": [
+     {
+      "name": "IBM Research Europe, Switzerland"
+     }
+    ],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "ORCID": "https://orcid.org/0009-0001-4580-936X",
+    "authenticated-orcid": false,
+    "given": "Maximo",
+    "family": "Cravero Baraja",
+    "sequence": "additional",
+    "affiliation": [
+     {
+      "name": "Caltech, USA"
+     }
+    ],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "ORCID": "https://orcid.org/0000-0002-6842-9036",
+    "authenticated-orcid": false,
+    "given": "Andreea",
+    "family": "Anghel",
+    "sequence": "additional",
+    "affiliation": [
+     {
+      "name": "IBM Research Europe, Switzerland"
+     }
+    ],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "ORCID": "https://orcid.org/0009-0000-0916-5985",
+    "authenticated-orcid": false,
+    "given": "Luc",
+    "family": "von Niederhäusern",
+    "sequence": "additional",
+    "affiliation": [
+     {
+      "name": "IBM Research Europe, Switzerland"
+     }
+    ],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "ORCID": "https://orcid.org/0009-0001-0978-0360",
+    "authenticated-orcid": false,
+    "given": "Erik",
+    "family": "Altman",
+    "sequence": "additional",
+    "affiliation": [
+     {
+      "name": "IBM Watson Research, USA"
+     }
+    ],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "ORCID": "https://orcid.org/0000-0001-5084-6651",
+    "authenticated-orcid": false,
+    "given": "Haris",
+    "family": "Pozidis",
+    "sequence": "additional",
+    "affiliation": [
+     {
+      "name": "IBM Research Europe, Switzerland"
+     }
+    ],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "ORCID": "https://orcid.org/0000-0002-4315-6780",
+    "authenticated-orcid": false,
+    "given": "Kubilay",
+    "family": "Atasu",
+    "sequence": "additional",
+    "affiliation": [
+     {
+      "name": "TU Delft, Netherlands"
+     }
+    ],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2024,
+     11,
+     14
+    ]
+   ]
+  },
+  "container-title": "Proceedings of the 5th ACM International Conference on AI in Finance",
+  "page": "222-230",
+  "DOI": "10.1145/3677052.3698674",
+  "publisher": "ACM",
+  "URL": "http://dx.doi.org/10.1145/3677052.3698674",
+  "id": "blanusa2024gfp"
+ },
+ {
+  "type": "journal-article",
+  "title": "Hodge Laplacians on Graphs",
+  "author": [
+   {
+    "given": "Lek-Heng",
+    "family": "Lim",
+    "sequence": "first",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2020,
+     1
+    ]
+   ]
+  },
+  "container-title": "SIAM Review",
+  "volume": "62",
+  "issue": "3",
+  "page": "685-715",
+  "DOI": "10.1137/18m1223101",
+  "publisher": "Society for Industrial & Applied Mathematics (SIAM)",
+  "URL": "http://dx.doi.org/10.1137/18M1223101",
+  "id": "lim2020hodge"
+ },
+ {
+  "type": "journal-article",
+  "title": "PyAMG: Algebraic Multigrid Solvers in Python",
+  "author": [
+   {
+    "given": "Nathan",
+    "family": "Bell",
+    "sequence": "first",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "ORCID": "https://orcid.org/0000-0002-5283-6104",
+    "authenticated-orcid": false,
+    "given": "Luke N.",
+    "family": "Olson",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "ORCID": "https://orcid.org/0000-0002-1076-9206",
+    "authenticated-orcid": false,
+    "given": "Jacob",
+    "family": "Schroder",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2022,
+     4,
+     18
+    ]
+   ]
+  },
+  "container-title": "Journal of Open Source Software",
+  "volume": "7",
+  "issue": "72",
+  "page": "4142",
+  "DOI": "10.21105/joss.04142",
+  "publisher": "The Open Journal",
+  "URL": "http://dx.doi.org/10.21105/joss.04142",
+  "id": "bell2022pyamg"
  }
 ]

@@ -1,0 +1,181 @@
+{
+ "unit_tests": {
+  "passed": 29,
+  "total": 29,
+  "tests": {
+   "triangle: one 3-cycle, no others": true,
+   "triangle: temporal cycle": true,
+   "triangle: SCC of size 3, return distance 3": true,
+   "triangle: all flow circulates (Hodge share 1)": true,
+   "triangle: no parallel paths": true,
+   "self-transfer: no cycle and no parallel path": true,
+   "path: no cycle, no circulation": true,
+   "transitive triangle: Hodge share 1/3 on every edge": true,
+   "transitive triangle: one 2-path 1->2->3 parallel to 1->3": true,
+   "transitive triangle: no directed cycle": true,
+   "2-cycle counted once per direction": true,
+   "reciprocity of node 1 = 2/2": true,
+   "balanced pairs of node 1 = 1/2 (equal counts with 2, unequal with 3)": true,
+   "5-cycle counted (cyc5 = 1)": true,
+   "6-cycle beyond the cap (all cyc = 0)": true,
+   "6-cycle seen by SCC and return distance 6": true,
+   "both cycles fully circulating (Hodge share 1)": true,
+   "rotated time order is a temporal cycle": true,
+   "simultaneous edges are not a temporal cycle": true,
+   "reversed order (1->2 at 1, 3->1 at 2, 2->3 at 3) is not a temporal cycle": true,
+   "rings of length 3-12: Hodge share 1 on every edge": true,
+   "ring: gradient share 0; path: gradient share 1": true,
+   "subdividing a ring edge: share stays 1, return distance 6 -> 7": true,
+   "mixed flow: subdivision changes the residual of the subdivided path (documented)": true,
+   "cycle through a hub is not counted, hub flagged": true,
+   "random digraphs: cycle and parallel-path counts equal brute force": true,
+   "cumulative out-degree of 1: 2, 2, 3 edges; distinct counterparties 2, 2, 2": true,
+   "edge 4->1 in block 2: in-degree of 1 is 1, out-degree of 4 is 1, out-degree of 1 is 3": true,
+   "pair counts are cumulative": true
+  }
+ },
+ "hodge_max_rel_divergence": 4.452637403589921e-16,
+ "planted_rings": {
+  "block": 218,
+  "n_rings": 40,
+  "lengths": [
+   2,
+   3,
+   4,
+   5,
+   6,
+   8,
+   10,
+   12
+  ],
+  "normal_edges": 8597,
+  "hodge_share_q95_normal": {
+   "hodge_edge_share": 1.310957030894218,
+   "hodge_cnt_edge_share": 0.8244935358607262
+  },
+  "hodge_grad_share_q05_normal": 0.1912188863998242,
+  "detect": {
+   "2": {
+    "n_edges": 80,
+    "exact_cycle_le5": 1.0,
+    "temporal_cycle_le5": 1.0,
+    "scc_same": 1.0,
+    "return_distance_found": 1.0,
+    "hodge_share_above_q95": 0.0,
+    "hodge_share_median": 0.14340256649769992,
+    "hodge_grad_share_below_q05": 0.725,
+    "hodge_grad_share_median": 0.14337908967527377,
+    "hodge_grad_share_auc": 0.9575869489356752
+   },
+   "3": {
+    "n_edges": 120,
+    "exact_cycle_le5": 1.0,
+    "temporal_cycle_le5": 1.0,
+    "scc_same": 1.0,
+    "return_distance_found": 1.0,
+    "hodge_share_above_q95": 0.16666666666666666,
+    "hodge_share_median": 0.967681050289262,
+    "hodge_grad_share_below_q05": 0.48333333333333334,
+    "hodge_grad_share_median": 0.19376106749846086,
+    "hodge_grad_share_auc": 0.8982203094102593
+   },
+   "4": {
+    "n_edges": 160,
+    "exact_cycle_le5": 1.0,
+    "temporal_cycle_le5": 1.0,
+    "scc_same": 1.0,
+    "return_distance_found": 1.0,
+    "hodge_share_above_q95": 0.1625,
+    "hodge_share_median": 1.0201421237461523,
+    "hodge_grad_share_below_q05": 0.5,
+    "hodge_grad_share_median": 0.1931005125772362,
+    "hodge_grad_share_auc": 0.9134538211003839
+   },
+   "5": {
+    "n_edges": 200,
+    "exact_cycle_le5": 1.0,
+    "temporal_cycle_le5": 1.0,
+    "scc_same": 1.0,
+    "return_distance_found": 1.0,
+    "hodge_share_above_q95": 0.185,
+    "hodge_share_median": 0.965118864435345,
+    "hodge_grad_share_below_q05": 0.45,
+    "hodge_grad_share_median": 0.21095792208442582,
+    "hodge_grad_share_auc": 0.8762190298941491
+   },
+   "6": {
+    "n_edges": 240,
+    "exact_cycle_le5": 0.004166666666666667,
+    "temporal_cycle_le5": 0.0,
+    "scc_same": 1.0,
+    "return_distance_found": 1.0,
+    "hodge_share_above_q95": 0.15416666666666667,
+    "hodge_share_median": 0.9809257435784804,
+    "hodge_grad_share_below_q05": 0.475,
+    "hodge_grad_share_median": 0.19988025268486903,
+    "hodge_grad_share_auc": 0.8934860998022566
+   },
+   "8": {
+    "n_edges": 320,
+    "exact_cycle_le5": 0.0,
+    "temporal_cycle_le5": 0.0,
+    "scc_same": 1.0,
+    "return_distance_found": 1.0,
+    "hodge_share_above_q95": 0.175,
+    "hodge_share_median": 0.9967509867955521,
+    "hodge_grad_share_below_q05": 0.396875,
+    "hodge_grad_share_median": 0.2255253561172179,
+    "hodge_grad_share_auc": 0.9027833110387344
+   },
+   "10": {
+    "n_edges": 400,
+    "exact_cycle_le5": 0.0025,
+    "temporal_cycle_le5": 0.0,
+    "scc_same": 1.0,
+    "return_distance_found": 1.0,
+    "hodge_share_above_q95": 0.1675,
+    "hodge_share_median": 0.9934811032532429,
+    "hodge_grad_share_below_q05": 0.4375,
+    "hodge_grad_share_median": 0.22025810381319605,
+    "hodge_grad_share_auc": 0.8945472257764335
+   },
+   "12": {
+    "n_edges": 480,
+    "exact_cycle_le5": 0.0,
+    "temporal_cycle_le5": 0.0,
+    "scc_same": 1.0,
+    "return_distance_found": 1.0,
+    "hodge_share_above_q95": 0.16666666666666666,
+    "hodge_share_median": 0.998332060388223,
+    "hodge_grad_share_below_q05": 0.44375,
+    "hodge_grad_share_median": 0.22313320975979098,
+    "hodge_grad_share_auc": 0.8913431526501493
+   }
+  },
+  "normal_rates": {
+   "exact_cycle_le5": 0.0027916715133185993,
+   "scc_same": 0.04652785855530999,
+   "hodge_share_median": 0.3172080787885048,
+   "hodge_grad_share_median": 0.9380472099228228
+  }
+ },
+ "recount": {
+  "transxion": {
+   "cycles_checked": 504,
+   "cycles_mismatch": 0,
+   "par_mismatch": 0,
+   "hodge_checked": 504,
+   "hodge_max_abs_diff_share": 1.3792487823368124e-12,
+   "scc_mismatch": 0
+  },
+  "amlworld": {
+   "cycles_checked": 900,
+   "cycles_mismatch": 0,
+   "par_mismatch": 0,
+   "hodge_checked": 896,
+   "hodge_max_abs_diff_share": 2.937390053414646e-10,
+   "scc_mismatch": 0,
+   "hodge_cg_components": 3
+  }
+ }
+}

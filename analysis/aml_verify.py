@@ -5,7 +5,8 @@
      hub removal, cumulative degrees);
   B  an independent recount on real windows: for sampled transactions, simple cycles and
      parallel paths are re-counted by brute-force path enumeration (networkx) and the Hodge
-     residual is re-solved with a direct sparse solver on the transaction's connected component;
+     residual is re-solved on the transaction's connected component with a direct sparse solver
+     (with Jacobi-preconditioned conjugate gradients for components of more than 50,000 accounts);
   C  a positive control: directed rings of length 2 to 12 are planted among ordinary accounts in
      TransXion, and each feature family is asked whether it sees them.
 
@@ -22,7 +23,7 @@ import networkx as nx
 import numpy as np
 import pandas as pd
 import scipy.sparse as sp
-from scipy.sparse.linalg import spsolve
+from scipy.sparse.linalg import LinearOperator, cg, spsolve
 from sklearn.metrics import roc_auc_score
 
 import aml_features as af
@@ -75,6 +76,10 @@ def part_a() -> dict:
     check("triangle: all flow circulates (Hodge share 1)", all(close(x, 1) for x in W.hodge_edge_share)
           and all(close(x, 1) for x in W.hodge_src_share))
     check("triangle: no parallel paths", W.par2.sum() == 0 and W.par3.sum() == 0)
+    df = toy([(1, 2), (2, 1), (1, 1), (1, 3), (3, 2), (2, 1)])
+    W = wf(df)
+    check("self-transfer: no cycle and no parallel path", (lambda r: (r.cyc2, r.cyc3, r.par2, r.par3, r.scc_same)
+                                                           == (0, 0, 0, 0, 0))(row(df, W, 1, 1)))
 
     # 2. a path has no circulation; a transitive triangle has one third
     df = toy([(1, 2), (2, 3)])
@@ -246,7 +251,14 @@ def part_b(dataset: str, n_sample: int = 300, seed: int = 0) -> dict:
             if len(nodes) < 2:
                 continue
             sub = L[nodes][:, nodes][1:, 1:]          # ground the first node
-            phi[nodes[1:]] = spsolve(sub.tocsc(), rhs[nodes[1:]])
+            if len(nodes) <= 50000:                   # direct sparse LU
+                phi[nodes[1:]] = spsolve(sub.tocsc(), rhs[nodes[1:]])
+            else:                                     # too large for LU: Jacobi-preconditioned CG
+                dg = sub.diagonal()
+                M = LinearOperator(sub.shape, matvec=lambda v, dg=dg: v / dg)
+                phi[nodes[1:]], info = cg(sub.tocsr(), rhs[nodes[1:]], rtol=1e-14, atol=0, maxiter=50000, M=M)
+                out["hodge_cg_components"] = out.get("hodge_cg_components", 0) + 1
+                assert info == 0, "Jacobi CG did not converge"
             phi[nodes[0]] = 0.0
         r_direct = f - Bm @ phi
         for i in pick:

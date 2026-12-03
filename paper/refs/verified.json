@@ -2261,5 +2261,154 @@
    "abstract": ""
   },
   "verified": true
+ },
+ "altman2023aml": {
+  "note": "Realistic synthetic AML transactions (AMLworld)",
+  "arxiv": {
+   "title": "Realistic Synthetic Financial Transactions for Anti-Money Laundering Models",
+   "authors": [
+    "Erik Altman",
+    "Jovan Blanuša",
+    "Luc von Niederhäusern",
+    "Béni Egressy",
+    "Andreea Anghel",
+    "Kubilay Atasu"
+   ],
+   "year": 2023,
+   "journal_ref": null,
+   "doi": null,
+   "primary": "cs.AI",
+   "abstract": "With the widespread digitization of finance and the increasing popularity of cryptocurrencies, the sophistication of fraud schemes devised by cybercriminals is growing. Money laundering -- the movement of illicit funds to conceal their origins -- can cross bank and national boundaries, producing complex transaction patterns. The UN estimates 2-5\\% of global GDP or \\$0.8 - \\$2.0 trillion dollars are laundered globally each year. Unfortunately, real data to train machine learning models to detect laundering is generally not available, and previous synthetic data generators have had significant shortcomings. A realistic, standardized, publicly-available benchmark is needed for comparing models and for the advancement of the area. To this end, this paper contributes a synthetic financial transaction dataset generator and a set of synthetically generated AML (Anti-Money Laundering) datasets. We have calibrated this agent-based generator to match real transactions as closely as possible and made the datasets public. We describe the generator in detail and demonstrate how the datasets generated can help compare different machine learning models in terms of their AML abilities. In a key way, using synthetic data in these comparisons can be even better than using real data: the ground truth labels are complete, whilst many laundering transactions in real data are never detected."
+  },
+  "verified": true
+ },
+ "chen2026transxion": {
+  "note": "TransXion AML benchmark",
+  "crossref": {
+   "title": "TransXion: A High-Fidelity Graph Benchmark for Realistic Anti-Money Laundering",
+   "authors": [
+    "Keyang Chen",
+    "Mingxuan Jiang",
+    "Yongsheng Zhao",
+    "Zeping Li",
+    "Zaiyuan Chen",
+    "Weiqi Luo",
+    "Zhixin Li",
+    "Sen Liu",
+    "Yinan Jing",
+    "Guangnan Ye",
+    "Xihong Wu",
+    "Hongfeng Chai"
+   ],
+   "venue": "Proceedings of the 32nd ACM SIGKDD Conference on Knowledge Discovery and Data Mining V.2",
+   "year": 2026,
+   "volume": null,
+   "issue": null,
+   "pages": "8707-8718",
+   "type": "proceedings-article",
+   "abstract": ""
+  },
+  "arxiv": {
+   "title": "TransXion: A High-Fidelity Graph Benchmark for Realistic Anti-Money Laundering",
+   "authors": [
+    "Keyang Chen",
+    "Mingxuan Jiang",
+    "Yongsheng Zhao",
+    "Zeping Li",
+    "Zaiyuan Chen",
+    "Weiqi Luo",
+    "Zhixin Li",
+    "Sen Liu",
+    "Yinan Jing",
+    "Guangnan Ye",
+    "Xihong Wu",
+    "Hongfeng Chai"
+   ],
+   "year": 2026,
+   "journal_ref": "Proceedings of the 32nd ACM SIGKDD Conference on Knowledge Discovery and Data Mining V.2 (KDD '26), 8707-8718, 2026",
+   "doi": "10.1145/3770855.3817550",
+   "primary": "cs.LG",
+   "abstract": "Money laundering poses severe risks to global financial systems, driving the widespread adoption of machine learning for transaction monitoring. However, progress remains stifled by the lack of realistic benchmarks. Existing transaction-graph datasets suffer from two pervasive limitations: (i) they provide sparse node-level semantics beyond anonymized identifiers, and (ii) they rely on template-driven anomaly injection, which biases benchmarks toward static structural motifs and yields overly optimistic assessments of model robustness. We propose TransXion, a benchmark ecosystem for Anti-Money Laundering (AML) research that integrates profile-aware simulation of normal activity with stochastic, non-template synthesis of illicit subgraphs.TransXion jointly models persistent entity profiles and conditional transaction behavior, enabling evaluation of \"out-of-character\" anomalies where observed activity contradicts an entity's socio-economic context. The resulting dataset comprises approximately 3 million transactions among 50,000 entities, each endowed with rich demographic and behavioral attributes. Empirical analyses show that TransXion reproduces key structural properties of payment networks, including heavy-tailed activity distributions and localized subgraph structure. Across a diverse array of detection models spanning multiple algorithmic paradigms, TransXion yields substantially lower detection performance than widely used benchmarks, demonstrating increased difficulty and realism. TransXion provides a more faithful testbed for developing context-aware and robust AML detection methods. The dataset and code are publicly available at https://github.com/chaos-max/TransXion."
+  },
+  "verified": true
+ },
+ "egressy2024": {
+  "note": "Provably powerful GNNs for directed multigraphs (Multi-GNN)",
+  "arxiv": {
+   "title": "Provably Powerful Graph Neural Networks for Directed Multigraphs",
+   "authors": [
+    "Béni Egressy",
+    "Luc von Niederhäusern",
+    "Jovan Blanusa",
+    "Erik Altman",
+    "Roger Wattenhofer",
+    "Kubilay Atasu"
+   ],
+   "year": 2023,
+   "journal_ref": null,
+   "doi": null,
+   "primary": "cs.LG",
+   "abstract": "This paper analyses a set of simple adaptations that transform standard message-passing Graph Neural Networks (GNN) into provably powerful directed multigraph neural networks. The adaptations include multigraph port numbering, ego IDs, and reverse message passing. We prove that the combination of these theoretically enables the detection of any directed subgraph pattern. To validate the effectiveness of our proposed adaptations in practice, we conduct experiments on synthetic subgraph detection tasks, which demonstrate outstanding performance with almost perfect results. Moreover, we apply our proposed adaptations to two financial crime analysis tasks. We observe dramatic improvements in detecting money laundering transactions, improving the minority-class F1 score of a standard message-passing GNN by up to 30%, and closely matching or outperforming tree-based and GNN baselines. Similarly impressive results are observed on a real-world phishing detection dataset, boosting three standard GNNs' F1 scores by around 15% and outperforming all baselines."
+  },
+  "verified": true
+ },
+ "blanusa2024gfp": {
+  "note": "Graph Feature Preprocessor (cycle and fan features)",
+  "crossref": {
+   "title": "Graph Feature Preprocessor: Real-time Subgraph-based Feature Extraction for Financial Crime Detection",
+   "authors": [
+    "Jovan Blanuša",
+    "Maximo Cravero Baraja",
+    "Andreea Anghel",
+    "Luc von Niederhäusern",
+    "Erik Altman",
+    "Haris Pozidis",
+    "Kubilay Atasu"
+   ],
+   "venue": "Proceedings of the 5th ACM International Conference on AI in Finance",
+   "year": 2024,
+   "volume": null,
+   "issue": null,
+   "pages": "222-230",
+   "type": "proceedings-article",
+   "abstract": ""
+  },
+  "verified": true
+ },
+ "lim2020hodge": {
+  "note": "Hodge Laplacians on graphs",
+  "crossref": {
+   "title": "Hodge Laplacians on Graphs",
+   "authors": [
+    "Lek-Heng Lim"
+   ],
+   "venue": "SIAM Review",
+   "year": 2020,
+   "volume": "62",
+   "issue": "3",
+   "pages": "685-715",
+   "type": "journal-article",
+   "abstract": "This is an elementary introduction to the Hodge Laplacian on a graph, a higher-order generalization of the graph Laplacian. We will discuss basic properties including cohomology and Hodge theory. The main feature of our approach is simplicity, requiring only knowledge of linear algebra and graph theory. We have also isolated the algebra from the topology to show that a large part of cohomology and Hodge theory is nothing more than the linear algebra of matrices satisfying $AB = 0$. For the remaining topological aspect, we cast our discussion entirely in terms of graphs as opposed to less familiar topological objects like simplicial complexes."
+  },
+  "verified": true
+ },
+ "bell2022pyamg": {
+  "note": "PyAMG algebraic multigrid",
+  "crossref": {
+   "title": "PyAMG: Algebraic Multigrid Solvers in Python",
+   "authors": [
+    "Nathan Bell",
+    "Luke N. Olson",
+    "Jacob Schroder"
+   ],
+   "venue": "Journal of Open Source Software",
+   "year": 2022,
+   "volume": "7",
+   "issue": "72",
+   "pages": "4142",
+   "type": "journal-article",
+   "abstract": ""
+  },
+  "verified": true
  }
 }
