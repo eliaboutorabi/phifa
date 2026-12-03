@@ -46,6 +46,7 @@ interface Dataset {
 		pairs: Record<string, Diff>;
 		null_pairs: Record<string, Diff>;
 		stress_pairs: Record<string, Diff>;
+		stress_strata: Record<'cyclic' | 'acyclic', { pairs: Record<string, Diff> }>;
 		pair_pairs: Record<string, Diff>;
 		strata: Record<
 			'cyclic' | 'acyclic',
@@ -71,6 +72,8 @@ const SETS = ['+FLOW', '+PAIR', '+CYC', '+TOPO', '+CYC+TOPO'] as const;
 const VS = ['+CYC', '+TOPO', '+CYC+TOPO'] as const;
 
 const diff = (e: Diff) => ({ d: e.d_ap, lo: e.d_ap_ci[0], hi: e.d_ap_ci[1] });
+/** a difference read the other way round */
+const neg = (e: { d: number; lo: number; hi: number }) => ({ d: -e.d, lo: -e.hi, hi: -e.lo });
 
 function dataset(key: 'transxion' | 'amlworld') {
 	const D = (A.datasets as unknown as Record<string, Dataset>)[key];
@@ -102,6 +105,8 @@ function dataset(key: 'transxion' | 'amlworld') {
 					stressHodge: diff(L.stress_pairs['+FLOW -> +HODGE']),
 					stressHodgeScc: diff(L.stress_pairs['+FLOW -> +HODGE+SCC1']),
 					cycHodge: diff(L.strata.cyclic.pairs['+FLOW -> +HODGE']),
+					// what component size and return distance add to H + S under the attack: T minus (H + S)
+					stressLen: neg(diff(L.stress_pairs['+TOPO -> +HODGE+SCC1'])),
 					circ: {
 						clean: circ.clean,
 						stressed: circ.stressed,
@@ -128,6 +133,10 @@ function dataset(key: 'transxion' | 'amlworld') {
 		cycToBoth: diff(E.pairs['+CYC -> +CYC+TOPO']),
 		nullGain: vsBase(E.null_pairs),
 		stressGain: vsBase(E.stress_pairs),
+		stressStrata: {
+			cyclic: vsBase(E.stress_strata.cyclic.pairs),
+			acyclic: vsBase(E.stress_strata.acyclic.pairs)
+		},
 		lenfree,
 		strata,
 		pair: {
