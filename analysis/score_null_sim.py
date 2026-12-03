@@ -264,11 +264,9 @@ def summarise(df=None) -> None:
                                  for nl in NULLS), flush=True)
 
 
-if __name__ == "__main__":
-    main(int(sys.argv[1]) if len(sys.argv) > 1 else 200)
-
-
 def figure() -> None:
+    """Rejection rates at the 5% level by design and sample size, for Moran's I and the neighbour
+    statistic, drawn at the paper's text width from results/score_null_sim.json."""
     import json
 
     import matplotlib.pyplot as plt
@@ -276,31 +274,45 @@ def figure() -> None:
     import style
     style.setup()
     R = json.loads((ROOT / "results" / "score_null_sim.json").read_text())["results"]
-    order = ["H0 logit", "H0 step", "H0 curved", "H1 additive", "H1 pocket", "H1 interact", "H1 off-index"]
+    order = ["H0 logit", "H0 step", "H0 curved", "H0 U-link", "H1 additive", "H1 pocket", "H1 interact",
+             "H1 off-index"]
+    order = [k for k in order if k in R]
     rows = [(k, n) for k in order for n in ("2000", "7000")]
-    y = np.arange(len(rows))[::-1]
+    gap = 0.45                                         # extra space between designs
+    y = -np.array([i + gap * (i // 2) for i in range(len(rows))], float)
     n_h0 = 2 * sum(k.startswith("H0") for k in order)
-    show = [("label", style.GREY, "o", "labels shuffled"), ("bin_cf", style.BLUE, "s", "20 score bins (cross-fitted)"),
-            ("bin_cf_fine", style.GOLD, "D", "fine score bins (cross-fitted)"),
-            ("bern_cf", style.VIOLET, "^", "Bernoulli (cross-fitted)")]
-    fig, ax = plt.subplots(1, 2, figsize=(7.0, 4.3), sharey=True)
-    for a, (stat, key, title) in zip(ax, (("moran", "reject_05_twosided", "Moran's $I$ on the graph (two-sided)"),
-                                          ("knn", "reject_05", "neighbour statistic (upper tail)"))):
+    show = [("label", style.GREY, "o", "labels shuffled"), ("bin_cf", style.BLUE, "s", "20 score bins"),
+            ("bin_cf_fine", style.GOLD, "D", "fine score bins"),
+            ("bern_cf", style.VIOLET, "^", "Bernoulli bootstrap")]
+    fig, ax = plt.subplots(1, 2, figsize=(style.TEXT_W, 3.35), sharey=True)
+    for m, (a, (stat, key, title)) in enumerate(zip(ax, (("moran", "reject_05_twosided", "Moran's $I$ on the graph, two-sided"),
+                                                         ("knn", "reject_05", "neighbour statistic, upper tail")))):
+        a.axhspan(y[n_h0 - 1] - 0.5 - gap / 2, y[0] + 0.5, color=style.LIGHT, alpha=0.45, lw=0, zorder=0)
         for j, (nl, c, mk, lab) in enumerate(show):
             v = [R[k][n][f"{stat}_{nl}"][key] * 100 for k, n in rows]
-            a.scatter(v, y + 0.18 - 0.12 * j, color=c, marker=mk, s=14, label=lab, zorder=3)
-        a.axvline(5, color=style.INK, lw=0.6, ls="--")
-        a.axhspan(len(rows) - n_h0 - 0.5, len(rows) - 0.5, color=style.LIGHT, alpha=0.35, lw=0)
-        a.set_xlim(-3, 103)
-        a.set_title(title)
-        a.set_xlabel("rejection rate at 5% (%)")
-        a.grid(axis="x", alpha=0.3)
+            a.scatter(v, y + 0.27 - 0.18 * j, color=c, marker=mk, s=9, lw=0, label=lab, zorder=3)
+        a.axvline(5, color=style.INK, lw=0.6, ls=(0, (3, 1.5)), zorder=2)
+        a.set_xlim(-2, 102)
+        a.set_ylim(y[-1] - 0.6, y[0] + 0.6)
+        a.set_xticks([0, 25, 50, 75, 100])
+        a.grid(axis="x", zorder=0)
+        a.set_xlabel("rejection rate at the 5% level (%)")
+        style.label(a, "ab"[m], title)
+    names = {"H0 logit": "logistic link", "H0 step": "step link", "H0 curved": "curved link",
+             "H0 U-link": "U-shaped link", "H1 additive": "additive", "H1 pocket": "pocket",
+             "H1 interact": "interaction", "H1 off-index": "off-index"}
     ax[0].set_yticks(y)
-    names = {"H0 logit": "$H_0$ logistic", "H0 step": "$H_0$ step link", "H1 additive": "$H_1$ additive",
-             "H1 pocket": "$H_1$ pocket", "H1 interact": "$H_1$ interaction", "H0 curved": "$H_0$ curved link",
-             "H1 off-index": "$H_1$ off-index"}
-    ax[0].set_yticklabels([f"{names[k]}, $n$={int(n):,}" for k, n in rows], fontsize=7)
+    ax[0].set_yticklabels([f"{'$H_0$' if k.startswith('H0') else '$H_1$'} {names[k]}, $n$ = {int(n):,}"
+                           for k, n in rows])
+    ax[1].tick_params(axis="y", length=0)
     h, l = ax[0].get_legend_handles_labels()
-    fig.legend(h, l, loc="lower center", ncol=4, fontsize=7, frameon=False)
-    fig.tight_layout(rect=(0, 0.055, 1, 1))
+    fig.legend(h, l, loc="outside lower center", ncol=4, fontsize=7, markerscale=1.3)
     fig.savefig(ROOT / "paper" / "figures" / "score_null_power.pdf")
+    plt.close(fig)
+
+
+if __name__ == "__main__":
+    if "--figure" in sys.argv:
+        figure()
+    else:
+        main(int(sys.argv[1]) if len(sys.argv) > 1 else 200)

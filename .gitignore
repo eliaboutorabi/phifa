@@ -43,6 +43,7 @@ data/cache/
 __pycache__/
 paper/main.pdf
 paper/*.toc
+paper/*Notes.bib
 data/*.npz
 paper/methods-note/*.aux
 paper/methods-note/*.log
@@ -52,6 +53,7 @@ paper/methods-note/*.out
 paper/methods-note/*.fls
 paper/methods-note/*.fdb_latexmk
 paper/methods-note/main.pdf
+paper/methods-note/*Notes.bib
 
 # Study 5 downloads (re-created by analysis/aml_download.py)
 data/amlworld/

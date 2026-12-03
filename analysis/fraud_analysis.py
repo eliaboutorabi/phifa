@@ -324,24 +324,46 @@ def main() -> None:
     fig_fraud(T)
 
 
-def fig_fraud(T: pd.DataFrame) -> None:
-    fig, ax = plt.subplots(1, 2, figsize=(7.0, 2.6))
-    order = ["raw28", "raw28+geo", "raw28+tda", "raw28+geo+tda", "ratios", "ratios+geo", "ratios+geo+tda", "geo", "tda"]
-    for k, model in enumerate(("rusboost", "hgb")):
+def fig_fraud(T: pd.DataFrame | None = None) -> None:
+    """Test-year AUC by feature set, one column wide; redraw alone with --figure."""
+    if T is None:
+        T = pd.read_csv(RES / "fraud_by_year.csv")
+    order = [("raw28", "28 raw items"), ("raw28+geo", "raw + geometry"), ("raw28+tda", "raw + topology"),
+             ("raw28+geo+tda", "raw + geometry + topology"), ("ratios", "15 ratio ranks"),
+             ("ratios+geo", "ratios + geometry"), ("ratios+geo+tda", "ratios + geometry + topology"),
+             ("geo", "geometry only"), ("tda", "topology only")]
+    gaps = {4: 0.5, 7: 1.0}
+    y, pos = [], 0.0
+    for j, _ in enumerate(order):
+        pos += gaps.get(j, 0.0)
+        y.append(pos)
+        pos += 1
+    y = -np.array(y)
+    fig, ax = plt.subplots(figsize=(style.COL_W, 2.55))
+    for model, off, mk, name in (("rusboost", 0.17, "o", "RUSBoost"), ("hgb", -0.17, "D", "gradient boosting")):
         sub = T[T.model == model]
-        for j, f in enumerate(order):
-            s = sub[sub.features == f]
-            ax[k].scatter(np.full(len(s), j), s.auc, s=6, color=style.GREY, alpha=0.6)
-            ax[k].scatter([j], [s.auc.mean()], s=28, color=style.BLUE if "tda" in f else style.GOLD, zorder=3)
-        ax[k].set_xticks(range(len(order)))
-        ax[k].set_xticklabels(order, rotation=45, ha="right", fontsize=7)
-        ax[k].set_title("RUSBoost" if model == "rusboost" else "Gradient boosting")
-        ax[k].grid(axis="y")
-    ax[0].set_ylabel("test-year AUC (2003-2008)")
-    fig.tight_layout()
+        for j, (f, _) in enumerate(order):
+            v = sub[sub.features == f].auc.values
+            ax.scatter(v, np.full(len(v), y[j] + off), s=5, color=style.GREY, alpha=0.55, lw=0, zorder=2)
+            ax.scatter([v.mean()], [y[j] + off], s=20 if mk == "o" else 14, marker=mk, zorder=3, lw=0,
+                       color=style.BLUE if "tda" in f else style.GOLD)
+        ax.scatter([], [], s=20 if mk == "o" else 14, marker=mk, color=style.INK, lw=0, label=f"{name}, mean")
+    ax.scatter([], [], s=5, color=style.GREY, lw=0, label="single test years")
+    ax.set_yticks(y)
+    ax.set_yticklabels([l for _, l in order])
+    ax.tick_params(axis="y", length=0)
+    ax.set_xlabel("test-year AUC, 2003--2008".replace("--", "\u2013"))
+    ax.grid(axis="x", alpha=0.6)
+    ax.set_axisbelow(True)
+    ax.legend(loc="upper left", ncol=1, borderaxespad=0.1, handletextpad=0.1)
+    ax.set_xlim(0.41, 0.79)
     fig.savefig(FIG / "fraud_auc.pdf")
     plt.close(fig)
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+    if "--figure" in sys.argv:
+        fig_fraud()
+    else:
+        main()

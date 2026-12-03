@@ -18,6 +18,7 @@ Writes results/linear_null.json.
 """
 from __future__ import annotations
 
+import json
 from pathlib import Path
 
 import numpy as np
@@ -222,34 +223,63 @@ def seed_stability(X, y, groups, plain, eps, B=200, seeds=range(1, 6)):
     return rows
 
 
-def figure(res: dict) -> None:
+def zone_scatter() -> dict:
+    """The danger-zone balls of the Taiwanese graph (eps = 0.15, seed 0) with their failure rates and
+    mean scores, recomputed without any permutations, for the figure."""
+    df = pd.read_csv(ROOT / "data" / "raw" / "taiwan" / "data.csv")
+    y = df["Bankrupt?"].values.astype(float)
+    A = df[list(ALTMAN.values())].rank(pct=True).values
+    score = score_of(A, y)
+    _, members, _ = ball_mapper_fast(A, 0.15, seed=0)
+    dz = score >= np.quantile(score, 0.9)
+    zb = [m for m in members if dz[m].mean() > 0.5 and len(m) >= 5]
+    return {"rate": [float(y[m].mean()) for m in zb], "score": [float(score[m].mean()) for m in zb],
+            "size": [len(m) for m in zb]}
+
+
+def figure(res: dict | None = None) -> None:
+    """One column: (a) the danger-zone balls, (b) Moran's I against the two nulls. Redraw alone with
+    python3 linear_null.py --figure (reads results/linear_null.json and the Taiwanese data)."""
     import matplotlib.pyplot as plt
     import style
     style.setup()
-    zs = res["taiwan"].pop("_zone_scatter")
-    fig, ax = plt.subplots(1, 2, figsize=(7.0, 2.6), gridspec_kw={"width_ratios": [1, 1.25]})
+    if res is None:
+        res = json.loads((ROOT / "results" / "linear_null.json").read_text())
+    zs = res["taiwan"].pop("_zone_scatter", None) or zone_scatter()
+    rho = spearmanr(zs["rate"], zs["score"])[0]
+    assert len(zs["rate"]) == res["taiwan"]["zone"]["n_zone_balls"]
+    assert abs(rho - res["taiwan"]["zone"]["spearman_rate_vs_score"]) < 1e-9
+    fig, ax = plt.subplots(2, 1, figsize=(style.COL_W, 3.85), gridspec_kw={"height_ratios": [1, 1.0]})
     sz = np.array(zs["size"], float)
-    ax[0].scatter(zs["score"], zs["rate"], s=4 + 3 * sz, color=style.ROSE, alpha=0.6, edgecolor=style.INK, lw=0.3)
-    ax[0].set_xlabel("mean linear score of ball")
-    ax[0].set_ylabel("failed share in ball")
-    ax[0].set_title(f"Balls in the danger zone (Spearman {res['taiwan']['zone']['spearman_rate_vs_score']:.2f})")
-    ax[0].grid(alpha=0.3)
+    a = ax[0]
+    a.scatter(zs["score"], np.array(zs["rate"]) * 100, s=3 + 1.6 * sz, color=style.ROSE, alpha=0.55,
+              edgecolor=style.INK, lw=0.3, zorder=3)
+    a.set_xlabel("mean logistic score of the ball")
+    a.set_ylabel("failed firms in the ball (%)")
+    style.label(a, "a", f"Taiwan: balls in the danger zone (Spearman {rho:.2f})")
+    a.grid(alpha=0.6)
+    a.set_axisbelow(True)
     rows = [("Taiwan", k, v) for k, v in res["taiwan"]["moran_score_null"].items()] + \
            [("AAER", k, v) for k, v in res["aaer"]["moran_score_null"].items()]
+    a = ax[1]
     for i, (lab, eps, r) in enumerate(rows):
-        for j, (key, col) in enumerate((("label_null", style.GREY), ("score_null", style.GOLD))):
+        for j, (key, col, name) in enumerate((("label_null", style.GREY, "labels shuffled"),
+                                              ("score_null", style.GOLD, "shuffled within score bins"))):
             q = r[key]
-            ax[1].plot([q["q05"], q["q95"]], [i + 0.13 * (2 * j - 1)] * 2, color=col, lw=4, solid_capstyle="butt",
-                       label=("labels shuffled" if j == 0 else "labels shuffled within score bins") if i == 0 else None)
-        ax[1].plot(r["morans_I"], i, "o", color=style.INK, ms=4, label="observed" if i == 0 else None)
-    ax[1].set_yticks(range(len(rows)))
-    ax[1].set_yticklabels([f"{lab}, $\\varepsilon={float(eps):.2f}$" for lab, eps, _ in rows], fontsize=7)
-    ax[1].invert_yaxis()
-    ax[1].set_xlabel("Moran's $I$ on the Ball Mapper graph (null: 5-95%)")
-    ax[1].legend(frameon=False, fontsize=6.5, loc="lower right")
-    ax[1].grid(alpha=0.3, axis="x")
-    fig.tight_layout()
-    fig.savefig(ROOT / "paper" / "figures" / "linear_null.pdf", dpi=300)
+            yy = i + 0.17 * (2 * j - 1)
+            a.plot([q["q05"], q["q95"]], [yy, yy], color=col, lw=3.2, solid_capstyle="butt", zorder=2,
+                   label=name if i == 0 else None)
+        a.plot(r["morans_I"], i, "o", color=style.INK, ms=3.5, zorder=3, label="observed" if i == 0 else None)
+    a.set_yticks(range(len(rows)))
+    a.set_yticklabels([f"{lab}, $\\varepsilon={float(eps):.2f}$" for lab, eps, _ in rows])
+    a.tick_params(axis="y", length=0)
+    a.set_ylim(len(rows) - 0.4, -0.6)
+    a.set_xlabel("Moran's $I$ of the outcome rate on the graph")
+    style.label(a, "b", "Moran's $I$ against the two nulls")
+    a.legend(loc="lower right", ncol=1, borderaxespad=0.2)
+    a.grid(alpha=0.6, axis="x")
+    a.set_axisbelow(True)
+    fig.savefig(ROOT / "paper" / "figures" / "linear_null.pdf")
     plt.close(fig)
 
 
@@ -261,4 +291,8 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+    if "--figure" in sys.argv:
+        figure()
+    else:
+        main()

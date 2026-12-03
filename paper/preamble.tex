@@ -1,0 +1,92 @@
+% Shared settings for the paper and the methods note (both REVTeX 4.2, reprint mode).
+
+% ---------------------------------------------------------------- citations and links
+\setcitestyle{authoryear,round,aysep={},yysep={,}}
+\definecolor{linkblue}{RGB}{28,62,120}
+\hypersetup{colorlinks=true,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue,
+  pdfauthor={Elham Aboutorabi},pdfborder={0 0 0}}
+\urlstyle{same}
+% References: small type, a hanging indent and a little space between entries.
+\renewcommand{\bibfont}{\small}
+\setlength{\bibhang}{1em}
+\setlength{\bibsep}{1.5pt plus 1pt}
+% REVTeX draws its own DOI links with a cyan border; draw them like every other link instead.
+\makeatletter
+\AtBeginDocument{%
+  \def\pdfstartlink@attr{attr{/Border[0 0 0]}}%
+  \def\@doi#1{\endgroup\@@startlink{\doibase#1}\textcolor{linkblue}{doi:\discretionary{}{}{}#1}\@@endlink}}
+\makeatother
+
+% ---------------------------------------------------------------- front matter
+\makeatletter
+\def\Dated@name{}                          % "December 2026", not "Dated: December 2026"
+\def\frontmatter@RRAP@format{\small\centering}  % and without the parentheses of the APS style
+\makeatother
+
+% ---------------------------------------------------------------- headings and lists
+% Section and subsection headings as in the APS style, with a little less space around them and
+% some room to shrink, so that a heading can still close a column.
+\makeatletter
+\def\section{\@startsection{section}{1}{\z@}{0.65cm \@plus1ex \@minus .25cm}{0.4cm}%
+  {\normalfont\small\bfseries\centering}}
+\def\subsection{\@startsection{subsection}{2}{\z@}{0.6cm \@plus1ex \@minus .25cm}{0.35cm}%
+  {\normalfont\small\bfseries\centering}}
+\makeatother
+% Run-in paragraph headings in bold, as topic sentences (REVTeX numbers them "a." otherwise).
+\makeatletter
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}%
+  {0.55\baselineskip plus 0.2\baselineskip minus 0.1\baselineskip}{-0.5em}%
+  {\normalfont\normalsize\bfseries}}
+\setcounter{secnumdepth}{3}
+\makeatother
+\setlist{itemsep=1pt,parsep=0pt,topsep=3pt,partopsep=0pt}
+\setlist[itemize]{leftmargin=1.1em,label=\textbullet}
+\setlist[enumerate]{leftmargin=1.4em}
+
+% ---------------------------------------------------------------- floats and tables
+\setlength{\textfloatsep}{12pt plus 3pt minus 3pt}
+\setlength{\floatsep}{10pt plus 3pt minus 2pt}
+\setlength{\dbltextfloatsep}{12pt plus 3pt minus 3pt}
+\setlength{\dblfloatsep}{10pt plus 3pt minus 2pt}
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\dbltopfraction}{0.92}
+\renewcommand{\bottomfraction}{0.6}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.8}
+\renewcommand{\dblfloatpagefraction}{0.88}
+\setcounter{topnumber}{3}
+\setcounter{dbltopnumber}{3}
+\setcounter{totalnumber}{4}
+% Ragged bottoms: with flush bottoms REVTeX stretches the few glue points of a short column into
+% visible gaps; ragged columns differ by a line at most and read better.
+% With ragged bottoms the negative penalty before headings would end columns early; drop it.
+\AtBeginDocument{\raggedbottom}
+\makeatletter\@secpenalty=0\makeatother
+\makeatletter                              % float pages start at the top, not centred
+\setlength\@fptop{0pt}\setlength\@fpsep{12pt plus 1fil}\setlength\@fpbot{0pt plus 1fil}
+\setlength\@dblfptop{0pt}\setlength\@dblfpsep{12pt plus 1fil}\setlength\@dblfpbot{0pt plus 1fil}
+\makeatother
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcommand{\tabsetup}{\footnotesize\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.08}}
+
+% ---------------------------------------------------------------- theorems and notation
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\newcommand{\VR}{\mathrm{VR}}
+\newcommand{\Dgm}{\mathrm{Dgm}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\tr}{\operatorname{tr}}
+
+\crefname{table}{Table}{Tables}
+\Crefname{table}{Table}{Tables}
+\crefname{figure}{Fig.}{Figs.}
+\Crefname{figure}{Figure}{Figures}
+\crefname{appendix}{Appendix}{Appendices}
+\crefname{section}{Sec.}{Secs.}
+\Crefname{section}{Section}{Sections}

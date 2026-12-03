@@ -70,9 +70,9 @@ def markets() -> None:
             lines.append(lab + " & " + " & ".join(cells) + r" \\")
         q = R["placebo_tau_quantiles_gk_protocol"]["L1 norm"]
         lines += [r"\midrule",
-                  r"\multicolumn{9}{@{}l}{Placebo quantiles of $\tau$ (50\%, 90\%, 95\%), $H_1$ $L^1$ norm: variance "
-                  + ", ".join(f(v, 2) for v in q["var"]) + "; spectral power " + ", ".join(f(v, 2) for v in q["psd"])
-                  + r"}\\", r"\bottomrule", r"\end{tabular}"]
+                  r"\multicolumn{9}{@{}l}{Placebo quantiles of $\tau$ (50\%, 90\%, 95\%) for the $H_1$ $L^1$ norm:} \\",
+                  r"\multicolumn{9}{@{}l}{\quad rolling variance " + ", ".join(f(v, 2) for v in q["var"])
+                  + "; spectral power " + ", ".join(f(v, 2) for v in q["psd"]) + r"}\\", r"\bottomrule", r"\end{tabular}"]
         (TAB / "markets_kendall_gk.tex").write_text("\n".join(lines) + "\n")
 
     dd = R["oos_drawdown"]
@@ -173,32 +173,33 @@ def fraud() -> None:
 
     B = R["ball_mapper"]
     lines = [r"\begin{tabular}{@{}lcc@{}}", r"\toprule", r"& $\varepsilon=0.45$ & $\varepsilon=0.55$ \\", r"\midrule"]
+    head = lambda t: (rf"\multicolumn{{3}}{{@{{}}l}}{{\emph{{{t}}}}}", None)
     rows = [("balls (edges)", lambda b: f"{b['n_balls']:,} ({b['n_edges']:,})"),
             ("median ball size", lambda b: f"{b['median_ball_size']:,.0f}"),
-            ("Moran's $I$ of AAER rate", lambda b: f(b["morans_I"])),
-            ("\\quad null mean; 95th percentile", lambda b: f"{f(b['morans_I_null_mean'])}; {f(b['morans_I_null_q95'])}"),
-            ("\\quad permutation $p$ (200 draws)", lambda b: pval(b["morans_I_p"], 200)),
-            ("top balls (a tenth of memberships): distinct firm-years", lambda b: f"{100 * b['top_balls_firm_share']:.1f}\\%"),
-            ("top balls: share of misstatements", lambda b: f"{100 * b['top_balls_fraud_capture']:.1f}\\%"),
-            ("\\quad null 95th percentile", lambda b: f"{100 * b['top_capture_null_q95']:.1f}\\%")]
-    if (RES / "linear_null.json").exists():
-        L = json.loads((RES / "linear_null.json").read_text())["aaer"]["moran_score_null"]
-        B = {k: {**v, "score": L[k]["score_null"], "bern": L[k]["bern_null_cf"]} for k, v in B.items()}
-        rows += [("Moran's $I$, labels shuffled within score bins:", lambda b: ""),
-                 ("\\quad null mean; 95th percentile", lambda b: f"{f(b['score']['mean'])}; {f(b['score']['q95'])}"),
-                 ("\\quad permutation $p$ (200 draws)", lambda b: f(b["score"]["p"], 2)),
-                 ("\\quad Bernoulli, cross-fitted: mean ($p$)",
-                  lambda b: f"{f(b['bern']['mean'])} ({f(b['bern']['p'], 2)})")]
-        TB = json.loads((RES / "linear_null.json").read_text())["aaer"].get("top_balls_score_null")
-        if TB:
-            B = {k: {**v, "tb": TB[k]} for k, v in B.items()}
-            rows += [("Top balls' share of misstatements, labels shuffled within score bins:", lambda b: ""),
-                     ("\\quad null mean; 95th percentile",
-                      lambda b: f"{100 * b['tb']['score_null']['mean']:.1f}\\%; {100 * b['tb']['score_null']['q95']:.1f}\\%"),
-                     ("\\quad permutation $p$; with cross-fitted bins",
-                      lambda b: f"{f(b['tb']['score_null']['p'], 2)}; {f(b['tb']['score_null_cf']['p'], 2)}")]
+            head("Moran's $I$ of the AAER rate"),
+            ("\\quad observed", lambda b: f(b["morans_I"])),
+            ("\\quad labels shuffled: mean; 95th pct.", lambda b: f"{f(b['morans_I_null_mean'])}; {f(b['morans_I_null_q95'])}"),
+            ("\\quad labels shuffled: $p$", lambda b: pval(b["morans_I_p"], 200))]
+    L = json.loads((RES / "linear_null.json").read_text())["aaer"] if (RES / "linear_null.json").exists() else None
+    if L:
+        B = {k: {**v, "score": L["moran_score_null"][k]["score_null"], "bern": L["moran_score_null"][k]["bern_null_cf"]}
+             for k, v in B.items()}
+        rows += [("\\quad score bins: mean; 95th pct.", lambda b: f"{f(b['score']['mean'])}; {f(b['score']['q95'])}"),
+                 ("\\quad score bins: $p$", lambda b: f(b["score"]["p"], 2)),
+                 ("\\quad Bernoulli: mean ($p$)", lambda b: f"{f(b['bern']['mean'])} ({f(b['bern']['p'], 2)})")]
+    rows += [head("Top balls (a tenth of memberships)"),
+             ("\\quad distinct firm-years", lambda b: f"{100 * b['top_balls_firm_share']:.1f}\\%"),
+             ("\\quad share of misstatements", lambda b: f"{100 * b['top_balls_fraud_capture']:.1f}\\%"),
+             ("\\quad labels shuffled: 95th pct.", lambda b: f"{100 * b['top_capture_null_q95']:.1f}\\%")]
+    TB = L.get("top_balls_score_null") if L else None
+    if TB:
+        B = {k: {**v, "tb": TB[k]} for k, v in B.items()}
+        rows += [("\\quad score bins: mean; 95th pct.",
+                  lambda b: f"{100 * b['tb']['score_null']['mean']:.1f}\\%; {100 * b['tb']['score_null']['q95']:.1f}\\%"),
+                 ("\\quad score bins: $p$; cross-fitted",
+                  lambda b: f"{f(b['tb']['score_null']['p'], 2)}; {f(b['tb']['score_null_cf']['p'], 2)}")]
     for name, fn in rows:
-        lines.append(f"{name} & {fn(B['0.45'])} & {fn(B['0.55'])} \\\\")
+        lines.append(f"{name} \\\\" if fn is None else f"{name} & {fn(B['0.45'])} & {fn(B['0.55'])} \\\\")
     lines += [r"\bottomrule", r"\end{tabular}"]
     (TAB / "fraud_bm.tex").write_text("\n".join(lines) + "\n")
 
@@ -246,22 +247,37 @@ def bankruptcy() -> None:
 
     cv = R["cv"]
     specs = [k for k in cv if " minus " not in k]
-    lines = [r"\begin{tabular}{@{}llcc@{}}", r"\toprule", r"Features & Model & AUC (s.d.) & AP (s.d.) \\", r"\midrule"]
-    lab = lambda k: (k.rsplit(" ", 1)[0].replace("Altman-5", "5 Altman-style ranks").replace("All-95", "all 95 ratios")
-                     .replace("geo", "geometry").replace("TDA", "topology"), k.rsplit(" ", 1)[1].replace("GBM", "boosting"))
+    feat = lambda k: (k.rsplit(" ", 1)[0].replace("Altman-5", "5 ranks").replace("All-95", "all 95 ratios")
+                      .replace("geo", "geometry").replace("TDA", "topology"))
+    model = lambda k: {"logit": "Logistic regression", "GBM": "Gradient boosting"}[k.rsplit(" ", 1)[1]]
+    lines = [r"\begin{tabular}{@{}lcc@{}}", r"\toprule", r"Features & AUC (s.d.) & AP (s.d.) \\", r"\midrule"]
+    last = None
     for k in specs:
-        a, m = lab(k)
-        v = cv[k]
-        lines.append(f"{a} & {m} & {f(v['auc_mean'])} ({f(v['auc_sd'])}) & {f(v['ap_mean'])} ({f(v['ap_sd'])}) \\\\")
-        if k in ("Altman-5 + geo + TDA logit", "Altman-5 + geo + TDA GBM"):
-            lines.append(r"\addlinespace")
-    lines += [r"\midrule", r"Comparison & & $\Delta$AUC (folds $>0$) & $\Delta$AP (folds $>0$) \\", r"\midrule"]
+        if model(k) != last:
+            if last is not None:
+                lines.append(r"\addlinespace")
+            lines.append(rf"\multicolumn{{3}}{{@{{}}l}}{{\emph{{{model(k)}}}}} \\")
+            last = model(k)
+        a, v = feat(k), cv[k]
+        base = a.split(" + ")[0]
+        name = a if a == base else r"\quad + " + a.split(" + ", 1)[1]
+        if k == "All-95 GBM":
+            lines.append(r"\addlinespace[2pt]")
+        lines.append(f"{name} & {f(v['auc_mean'])} ({f(v['auc_sd'])}) & {f(v['ap_mean'])} ({f(v['ap_sd'])}) \\\\")
+    lines += [r"\midrule", r"Paired difference & $\Delta$AUC (folds $>0$) & $\Delta$AP (folds $>0$) \\", r"\midrule"]
+    last = None
     for k in [k for k in cv if " minus " in k]:
         a, b = k.split(" minus ")
-        la, lb = lab(a)[0], lab(b)[0]
+        la, lb = feat(a), feat(b)
         extra = la.replace(lb, "").strip(" +") if la.startswith(lb) else la
+        root, given = lb.split(" + ")[0], lb.split(" + ")[1:]
+        head = f"{model(a)}, {root}"
+        if head != last:
+            lines.append(rf"\multicolumn{{3}}{{@{{}}l}}{{\emph{{{head}}}}} \\")
+            last = head
         v = cv[k]
-        lines.append(f"{lb}: $+$ {extra} & {lab(a)[1]} & {f(v['d_auc_mean'], 4, True)} ({100 * v['d_auc_share_positive']:.0f}\\%) & "
+        name = rf"\quad $+$ {extra}" + (f", given {' and '.join(given)}" if given else "")
+        lines.append(f"{name} & {f(v['d_auc_mean'], 4, True)} ({100 * v['d_auc_share_positive']:.0f}\\%) & "
                      f"{f(v['d_ap_mean'], 3, True)} ({100 * v['d_ap_share_positive']:.0f}\\%) \\\\")
     lines += [r"\bottomrule", r"\end{tabular}"]
     (TAB / "bankruptcy_cv.tex").write_text("\n".join(lines) + "\n")
@@ -345,17 +361,20 @@ def score_null_apps() -> None:
 
 
 def taiwan_power() -> None:
-    """Rejection rates of the score-null tests at the Taiwanese configuration (taiwan_power.py)."""
+    """Rejection rates of the score-null tests at the Taiwanese configuration (taiwan_power.py).
+    Laid out to fit one column: in-sample / cross-fitted rates in each cell, and the observed
+    p-values on two rows."""
     R = json.loads((RES / "taiwan_power.json").read_text())
     pct = lambda v: f"{100 * v:.0f}"
-    cols = [("knn", "kNN share"), ("moran_twosided", "Moran's $I$"), ("scan_max", "largest excess"),
-            ("scan_min", "smallest excess")]
+    stack = lambda a, b: rf"\begin{{tabular}}[b]{{@{{}}c@{{}}}}{a}\\{b}\end{{tabular}}"
+    cols = [("knn", stack("kNN", "share")), ("moran_twosided", stack("Moran's", "$I$")),
+            ("scan_max", stack("largest", "excess")), ("scan_min", stack("smallest", "excess"))]
     lines = [r"\begin{tabular}{@{}lccccc@{}}", r"\toprule",
-             "Design & " + " & ".join(c for _, c in cols) + r" & zone s.d. \\", r"\midrule"]
+             "Design & " + " & ".join(c for _, c in cols) + " & " + stack("zone", "s.d.") + r" \\", r"\midrule"]
     names = {"H0 linear": "no pocket (size)", "risky pocket 1%, rate 0.4": "risky pocket, rate 0.4",
              "risky pocket 1%, rate 0.2": "risky pocket, rate 0.2",
-             "safe pocket 1% in danger zone": "safe pocket (1\\%) in the zone",
-             "safe pocket 2% in danger zone": "safe pocket (2\\%) in the zone"}
+             "safe pocket 1% in danger zone": "safe pocket in the zone, 1\\%",
+             "safe pocket 2% in danger zone": "safe pocket in the zone, 2\\%"}
     for d, e in R["designs"].items():
         cells = [f"{pct(e['in_' + k])} / {pct(e['cf_' + k])}" for k, _ in cols] + [pct(e["in_zone_sd"])]
         lines.append(f"{names.get(d, d)} & " + " & ".join(cells) + r" \\")
@@ -365,11 +384,12 @@ def taiwan_power() -> None:
     if O:
         def two(o):
             return min(1.0, 2 * min(o[0], o[1]))
-        obs = [f"{f(O['in_knn'], 2)} / {f(O['cf_knn'], 2)}",
-               f"{f(two((O['in_moran_up'], O['in_moran_lo'])), 2)} / {f(two((O['cf_moran_up'], O['cf_moran_lo'])), 2)}",
-               f"{f(O['in_scan_max'], 2)} / {f(O['cf_scan_max'], 2)}", f"{f(O['in_scan_min'], 2)} / {f(O['cf_scan_min'], 2)}",
-               f(O["in_zone_sd"], 2)]
-        lines += [r"\midrule", "observed failures: $p$ & " + " & ".join(obs) + r" \\"]
+        ins = [f(O["in_knn"], 2), f(two((O["in_moran_up"], O["in_moran_lo"])), 2), f(O["in_scan_max"], 2),
+               f(O["in_scan_min"], 2), f(O["in_zone_sd"], 2)]
+        cfs = [f(O["cf_knn"], 2), f(two((O["cf_moran_up"], O["cf_moran_lo"])), 2), f(O["cf_scan_max"], 2),
+               f(O["cf_scan_min"], 2), "--"]
+        lines += [r"\midrule", "observed: $p$, in-sample bins & " + " & ".join(ins) + r" \\",
+                  r"\quad cross-fitted bins & " + " & ".join(cfs) + r" \\"]
     lines += [r"\bottomrule", r"\end{tabular}"]
     (TAB / "taiwan_power.tex").write_text("\n".join(lines) + "\n")
 
@@ -382,21 +402,21 @@ def markets_panel() -> None:
     # main universe: explained variance (markets.json) and calibration against the three twins
     M = json.loads((RES / "markets.json").read_text())
     ev, c = M["explained_variance"], U["us"]["calibration"]
-    ci = lambda e, k: f"{100 * e[k]:.1f}\\% [{100 * e[k + '_ci'][0]:.1f}, {100 * e[k + '_ci'][1]:.1f}]"
-    lines = [r"\begin{tabular}{@{}lccc@{}}", r"\toprule", r"& \multicolumn{3}{c}{Smoothing (days)} \\",
-             r"\cmidrule(l){2-4}", r"$R^2$ of log norm on \dots & 1 & 20 & 50 \\", r"\midrule",
+    ci = lambda e, k: f"{100 * e[k]:.1f} [{100 * e[k + '_ci'][0]:.1f}, {100 * e[k + '_ci'][1]:.1f}]"
+    lines = [r"\begin{tabular}{@{}lccc@{}}", r"\toprule", r"& \multicolumn{3}{c}{smoothing (days)} \\",
+             r"\cmidrule(l){2-4}", r"$R^2$ of the log norm on & 1 & 20 & 50 \\", r"\midrule",
              "log realised variance & " + " & ".join(f"{ev[f'smooth_{s}']['r2_on_log_rv']:.2f}" for s in (1, 20, 50)) + r" \\",
-             "log Gaussian-twin expectation & " + " & ".join(f"{ev[f'smooth_{s}']['r2_on_log_gauss_expected']:.2f}" for s in (1, 20, 50)) + r" \\",
-             rf"ceiling: one Gaussian draw on its expectation & {ev['smooth_1']['null_ceiling_r2']:.2f} & & \\",
-             rf"log elliptical-twin expectation (every fifth window) & {U['us']['variance']['r2_ellip_mean']:.2f} & & \\",
-             rf"ceiling: one elliptical draw on its expectation & {U['us']['variance']['ceiling_ellip']:.2f} & & \\",
-             r"\midrule", r"Null calibration (share of windows [95\% CI]) & above 95th pct. & below 5th pct. & \\", r"\midrule"]
+             "log Gaussian-twin mean & " + " & ".join(f"{ev[f'smooth_{s}']['r2_on_log_gauss_expected']:.2f}" for s in (1, 20, 50)) + r" \\",
+             rf"\quad ceiling: one Gaussian draw & {ev['smooth_1']['null_ceiling_r2']:.2f} & & \\",
+             rf"log elliptical-twin mean & {U['us']['variance']['r2_ellip_mean']:.2f} & & \\",
+             rf"\quad ceiling: one elliptical draw & {U['us']['variance']['ceiling_ellip']:.2f} & & \\",
+             r"\midrule", r"Share of windows, \% [95\% CI] & above 95th & below 5th & \\", r"\midrule"]
     for t, name in (("gauss", "Gaussian twins"), ("exact", "exact-covariance twins"), ("ellip", "elliptical twins")):
         e = c[f"norm_{t}"]
-        lines.append(f"\\quad {name} & {ci(e, 'above')} & {ci(e, 'below')} & \\\\")
+        lines.append(f"{name} & {ci(e, 'above')} & {ci(e, 'below')} & \\\\")
     pn = M["permutation_null"]
-    lines += [rf"\quad independent permutations (40 per window) & {100 * pn['share_above_95']:.1f}\% & {100 * pn['share_below_05']:.1f}\% & \\",
-              rf"\quad nominal & {100 * c['nominal']:.2f}\% & {100 * c['nominal']:.2f}\% & \\",
+    lines += [rf"independent permutations & {100 * pn['share_above_95']:.1f} & {100 * pn['share_below_05']:.1f} & \\",
+              rf"nominal & {100 * c['nominal']:.2f} & {100 * c['nominal']:.2f} & \\",
               r"\bottomrule", r"\end{tabular}"]
     (TAB / "markets_null.tex").write_text("\n".join(lines) + "\n")
     pc = lambda v: f"{100 * v:.1f}"
@@ -476,6 +496,7 @@ def elliptic() -> None:
             ("topo", "graph"), ("graph+topo", "graph"), ("geo", "topo"), ("graph+geo", "graph+topo"),
             ("graph+geo+topo", "graph+geo")]
     ci_ = lambda v: f"{f(v['mean'], 3, True)} [{f(v['lo'])}, {f(v['hi'])}]"
+    VS = {"AF+graph+agg": "AF + graph + agg.", "graph": "graph only"}
     lines = [r"\begin{tabular}{@{}llcccc@{}}", r"\toprule",
              r"& & \multicolumn{2}{c}{Random forest} & \multicolumn{2}{c}{Gradient boosting} \\",
              r"\cmidrule(l){3-4}\cmidrule(l){5-6}",
@@ -485,7 +506,7 @@ def elliptic() -> None:
         for m in ("rf", "hgb"):
             e = C[f"{m}: {a} vs {b}"]
             cells += [ci_(e["auc"]), ci_(e["ap"])]
-        lines.append(f"{ELL[a]} & {ELL[b].split(' (')[0]} & " + " & ".join(cells) + r" \\")
+        lines.append(f"{ELL[a]} & {VS.get(b, ELL[b].split(' (')[0])} & " + " & ".join(cells) + r" \\")
     lines += [r"\bottomrule", r"\end{tabular}"]
     (TAB / "elliptic_delta.tex").write_text("\n".join(lines) + "\n")
 

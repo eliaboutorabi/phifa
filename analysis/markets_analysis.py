@@ -482,7 +482,10 @@ def main() -> None:
     res["robustness"] = rob2
 
     dump_json(RES / "markets.json", res)
-    figures(d, spx, events, T, placebo, preds_60, y_60, mask_60)
+    # the figure inputs, so that `--figure` can redraw them without the analysis
+    fig_in = dict(d=d, spx=spx, events=events, T=T, placebo=placebo, preds=preds_60, y=y_60, mask=mask_60)
+    pd.to_pickle(fig_in, ROOT / "data" / "cache" / "markets_figures.pkl")
+    figures(**fig_in)
     web_export(d, R, spx, events)
     print(json.dumps({k: res[k] for k in ("explained_variance", "gaussian_null", "oos_drawdown", "oos_volatility")},
                      indent=1, default=str))
@@ -494,36 +497,61 @@ def main() -> None:
 
 def figures(d, spx, events, T, placebo, preds, y, mask) -> None:
     from matplotlib.dates import YearLocator, DateFormatter
+    from matplotlib.ticker import NullFormatter
+    peaks = {k: pd.Timestamp(v) for k, v in events.items() if k.startswith("S&P peak")}
+    gk = {k: pd.Timestamp(v) for k, v in events.items() if not k.startswith("S&P peak")}
 
-    # Fig 1: replication panel
-    fig, ax = plt.subplots(3, 1, figsize=(7.0, 5.6), sharex=True,
-                           gridspec_kw={"height_ratios": [1, 1.2, 1]})
+    # Fig 1: the replication panel
+    fig, ax = plt.subplots(3, 1, figsize=(style.TEXT_W, 4.0), sharex=True,
+                           gridspec_kw={"height_ratios": [1, 1.25, 1]})
     ax[0].semilogy(spx.index, spx.values, color=style.INK, lw=0.7)
-    ax[0].set_ylabel("S&P 500 (log)")
+    ax[0].set_ylabel("index level")
+    ax[0].yaxis.set_minor_formatter(NullFormatter())
+    from matplotlib.ticker import FuncFormatter
+    ax[0].set_yticks([500, 1000, 2000, 5000])
+    ax[0].yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:,.0f}"))
+    for k, t in peaks.items():
+        depth = k.split("(")[1].rstrip(")").replace("-", "\N{MINUS SIGN}")
+        ax[0].annotate(depth, (t, 0.04), xycoords=("data", "axes fraction"), xytext=(2, 0),
+                       textcoords="offset points", ha="left", va="bottom", fontsize=6.5, color=style.GREY)
     l1 = d["raw_h1_L1"]
-    ax[1].plot(l1.index, l1.values, color=style.LIGHT, lw=0.4, label="daily $\\|\\lambda\\|_1$")
-    ax[1].plot(l1.index, l1.rolling(20).mean(), color=style.BLUE, lw=0.9, label="20-day mean")
-    ax[1].plot(d.index, d["gauss_mean"].rolling(20).mean(), color=style.GOLD, lw=0.9, ls="--",
-               label="Gaussian null, same covariance (20-day mean)")
+    ax[1].plot(l1.index, l1.values, color=style.LIGHT, lw=0.35, label="daily norm", rasterized=True)
+    ax[1].plot(l1.index, l1.rolling(20).mean(), color=style.BLUE, lw=0.8, label="20-day mean")
+    ax[1].plot(d.index, d["gauss_mean"].rolling(20).mean(), color=style.INK, lw=0.7, ls=(0, (3, 1.5)),
+               label="Gaussian-twin expectation, 20-day mean")
     ax[1].set_yscale("log")
-    ax[1].set_ylabel("$H_1$ landscape $L^1$ norm")
-    ax[1].legend(loc="upper left", ncol=3)
-    ax[2].plot(d.index, d["rv"].rolling(20).mean(), color=style.ROSE, lw=0.8, label="realised variance (20-day mean)")
+    ax[1].set_ylabel("$\\|\\lambda\\|_1$ of $H_1$")
+    ax[1].set_ylim(1e-9, None)
+    ax[1].legend(loc="lower left", ncol=3, borderaxespad=0.3, frameon=True, facecolor="white", edgecolor="none",
+                 framealpha=0.9)
+    ax[2].plot(d.index, d["rv"].rolling(20).mean(), color=style.ROSE, lw=0.8, label="realised variance, 20-day mean")
     ax2 = ax[2].twinx()
-    ax2.plot(d.index, d["vix"], color=style.TEAL, lw=0.6, alpha=0.8, label="VIX")
+    ax2.plot(d.index, d["vix"], color=style.TEAL, lw=0.6, label="VIX (right axis)")
     ax2.spines["right"].set_visible(True)
+    ax2.spines["right"].set_linewidth(0.5)
     ax2.set_ylabel("VIX")
     ax[2].set_yscale("log")
-    ax[2].set_ylabel("Realised variance")
+    ax[2].set_ylabel("realised variance")
     h1, lab1 = ax[2].get_legend_handles_labels()
     h2, lab2 = ax2.get_legend_handles_labels()
-    ax[2].legend(h1 + h2, lab1 + lab2, loc="upper left", ncol=2)
+    leg = ax[2].legend(h1 + h2, lab1 + lab2, loc="upper left", ncol=2, borderaxespad=0.3, frameon=True,
+                       facecolor="white", edgecolor="none", framealpha=0.9)
+    leg.set_zorder(5)
+    ax[2].set_zorder(ax2.get_zorder() + 1)       # legend above the VIX line
+    ax[2].patch.set_visible(False)
     for a in ax:
-        for name, dt in events.items():
-            a.axvline(pd.Timestamp(dt), color=style.GREY, lw=0.5, ls=":")
+        for t in peaks.values():
+            a.axvline(t, color=style.GREY, lw=0.5, ls=":", zorder=0)
+        for t in gk.values():
+            a.axvline(t, color=style.GOLD, lw=0.6, ls=":", zorder=0)
+    style.label(ax[0], "a", "S&P 500, log scale, with the depth of each drawdown of 15% or more")
+    style.label(ax[1], "b", "$H_1$ landscape norm of 50-day windows of four index returns")
+    style.label(ax[2], "c", "realised variance and the VIX")
     ax[2].xaxis.set_major_locator(YearLocator(4))
+    ax[2].xaxis.set_minor_locator(YearLocator(1))
     ax[2].xaxis.set_major_formatter(DateFormatter("%Y"))
-    fig.align_ylabels(ax)
+    ax[2].set_xlim(d.index[0], d.index[-1])
+    fig.align_ylabels(list(ax))
     fig.savefig(FIG / "markets_timeseries.pdf")
     plt.close(fig)
 
@@ -532,71 +560,80 @@ def figures(d, spx, events, T, placebo, preds, y, mask) -> None:
     # and 7 in between, and the bars are densities per count, flat at 1/101 under the null.
     pu = pd.read_csv(ROOT / "data" / "panel_us.csv", index_col=0, parse_dates=True).dropna(subset=["gauss_count"])
     edges = np.concatenate([[-0.5], np.arange(4.5, 96, 7), [100.5]])
-    fig, ax = plt.subplots(1, 4, figsize=(7.2, 2.25), gridspec_kw={"width_ratios": [1, 1, 1, 1.1]})
-    for a, (col, colr, name) in zip(ax[:3], (("gauss_count", style.BLUE, "Gaussian twins"),
-                                              ("exact_count", style.VIOLET, "exact-covariance twins"),
-                                              ("ellip_count", style.GOLD, "elliptical twins"))):
+    fig, ax = plt.subplots(1, 4, figsize=(style.TEXT_W, 1.95), gridspec_kw={"width_ratios": [1, 1, 1, 1.05]})
+    for m, (a, (col, colr, name)) in enumerate(zip(ax[:3], (("gauss_count", style.GREY, "Gaussian twins"),
+                                                            ("exact_count", style.VIOLET, "exact-covariance twins"),
+                                                            ("ellip_count", style.GOLD, "elliptical twins")))):
         h, _ = np.histogram(pu[col], bins=edges)
         a.bar(edges[:-1], h / np.diff(edges) / len(pu) * 101, width=np.diff(edges), align="edge",
-              color=colr, alpha=0.85, edgecolor="white", lw=0.4)
-        a.axhline(1, color=style.INK, ls="--", lw=0.7)
+              color=colr, alpha=0.9, edgecolor="white", lw=0.4)
+        a.axhline(1, color=style.INK, ls=(0, (3, 1.5)), lw=0.6)
         a.set_xlim(-0.5, 100.5)
         a.set_ylim(0, 2.0)
-        a.set_title(name, fontsize=8)
-        a.set_xlabel("twins below observation")
-    ax[0].set_ylabel("density relative to uniform")
+        a.set_xticks([0, 50, 100])
+        style.label(a, "abc"[m], name)
+        a.set_xlabel("twins below the observation")
+    ax[0].set_ylabel("density, uniform $=1$")
     for a in ax[1:3]:
         a.set_yticklabels([])
     lx, ly = np.log10(pu["ellip_mean"]), np.log10(pu["L1"].where(pu["L1"] > 0))
     lo, hi = np.nanquantile(np.r_[lx, ly], [0.002, 0.998])
-    ax[3].scatter(lx, ly, s=1.5, alpha=0.25, color=style.INK, rasterized=True)
-    ax[3].plot([lo, hi], [lo, hi], color=style.GOLD, lw=0.8)
+    ax[3].scatter(lx, ly, s=1.2, alpha=0.3, color=style.GOLD, lw=0, rasterized=True)
+    ax[3].plot([lo, hi], [lo, hi], color=style.INK, lw=0.6)
     ax[3].set_xlim(lo, hi)
     ax[3].set_ylim(lo, hi)
-    ax[3].set_title("observed against expected", fontsize=8)
+    ax[3].set_aspect("equal")
+    style.label(ax[3], "d", "observed and expected")
     ax[3].set_xlabel("$\\log_{10}$ elliptical-twin mean")
-    ax[3].set_ylabel("$\\log_{10}$ observed $\\|\\lambda\\|_1$")
-    fig.tight_layout(w_pad=0.6)
+    ax[3].set_ylabel("$\\log_{10}$ observed norm")
     fig.savefig(FIG / "markets_null.pdf")
     plt.close(fig)
 
-    # Fig 3: pre-crash Kendall tau vs placebo distribution
-    fig, ax = plt.subplots(1, 2, figsize=(7.0, 2.6), sharey=True)
+    # Fig 3: pre-event Kendall tau against the placebo distribution over all 250-day stretches
+    fig, ax = plt.subplots(1, 2, figsize=(style.COL_W, 2.35), sharey=True)
     names = ["L1 norm", "Gaussian-expected L1", "Realised variance"]
-    cols = [style.BLUE, style.GOLD, style.ROSE]
+    cols = [style.BLUE, style.GREY, style.ROSE]
     for k, stat in enumerate(("var", "psd")):
         for j, (n, c) in enumerate(zip(names, cols)):
             v = placebo[n][stat]
-            parts = ax[k].violinplot([v], positions=[j], widths=0.7, showextrema=False)
+            parts = ax[k].violinplot([v], positions=[j], widths=0.75, showextrema=False)
             for pc in parts["bodies"]:
                 pc.set_facecolor(c)
-                pc.set_alpha(0.25)
+                pc.set_edgecolor("none")
+                pc.set_alpha(0.28)
             sub = T[(T.series == n)]
-            ax[k].scatter(np.full(len(sub), j) + np.linspace(-0.15, 0.15, len(sub)), sub[f"tau_{stat}"],
-                          s=10, color=c, zorder=3)
+            ax[k].scatter(np.full(len(sub), j) + np.linspace(-0.16, 0.16, len(sub)), sub[f"tau_{stat}"],
+                          s=7, color=c, zorder=3, lw=0)
         ax[k].set_xticks(range(3))
-        ax[k].set_xticklabels(["$H_1$ $L^1$ norm", "Gaussian\nexpected", "realised\nvariance"])
-        ax[k].set_title("rolling variance" if stat == "var" else "low-frequency spectral density")
-        ax[k].axhline(0, color=style.GREY, lw=0.5)
-    ax[0].set_ylabel("Kendall $\\tau$, 250 days before event")
-    fig.tight_layout()
+        ax[k].set_xticklabels(["$H_1$\nnorm", "Gaussian\nexpectation", "realised\nvariance"], fontsize=6.5)
+        ax[k].tick_params(axis="x", length=0)
+        ax[k].axhline(0, color=style.GREY, lw=0.4)
+        ax[k].set_xlim(-0.55, 2.55)
+    style.label(ax[0], "a", "rolling variance")
+    style.label(ax[1], "b", "low-frequency power")
+    ax[0].set_ylabel("Kendall $\\tau$, 250 days before the event")
+    ax[0].set_ylim(-1.02, 1.02)
     fig.savefig(FIG / "markets_kendall.pdf")
     plt.close(fig)
 
-    # Fig 4: OOS ROC curves (60-day, 10% drawdown)
+    # Fig 4: out-of-sample ROC curves (60-day, 10% drawdown)
     from sklearn.metrics import roc_curve
-    fig, ax = plt.subplots(figsize=(3.4, 3.0))
+    fig, ax = plt.subplots(figsize=(style.COL_W, 2.5))
     yy = y[mask].values.astype(int)
-    names = {"base": "base (RV, VIX, corr., eig. share)", "norm alone": "$H_1$ norm alone",
-             "base+norm": "base + $H_1$ norm", "base+excess": "base + excess over twins"}
-    for k, c in (("base", style.INK), ("norm alone", style.GOLD), ("base+norm", style.BLUE),
-                 ("base+excess", style.TEAL)):
+    names = {"base": "base", "norm alone": "norm alone", "base+norm": "base + norm",
+             "base+excess": "base + excess over twins"}
+    for k, c, ls in (("base", style.INK, "-"), ("norm alone", style.GOLD, "-"), ("base+norm", style.BLUE, "-"),
+                     ("base+excess", style.TEAL, (0, (3, 1.5)))):
         fpr, tpr, _ = roc_curve(yy, preds[k][mask].values)
-        ax.plot(fpr, tpr, color=c, lw=1, label=f"{names[k]} (AUC {roc_auc_score(yy, preds[k][mask].values):.3f})")
+        ax.plot(fpr, tpr, color=c, lw=0.9, ls=ls,
+                label=f"{names[k]}: {roc_auc_score(yy, preds[k][mask].values):.3f}")
     ax.plot([0, 1], [0, 1], color=style.GREY, lw=0.5, ls=":")
+    ax.set_xlim(0, 1)
+    ax.set_ylim(0, 1.005)
     ax.set_xlabel("false positive rate")
     ax.set_ylabel("true positive rate")
-    ax.legend(loc="lower right", fontsize=6.5)
+    ax.legend(loc="lower right", fontsize=6.5, title="model: out-of-sample AUC", title_fontsize=6.5,
+              alignment="right")
     fig.savefig(FIG / "markets_roc.pdf")
     plt.close(fig)
 
@@ -630,4 +667,8 @@ def web_export(d, R, spx, events) -> None:
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+    if "--figure" in sys.argv:          # redraw from the inputs saved by the last full run
+        figures(**pd.read_pickle(ROOT / "data" / "cache" / "markets_figures.pkl"))
+    else:
+        main()

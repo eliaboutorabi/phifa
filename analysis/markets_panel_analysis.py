@@ -28,6 +28,7 @@ paper/figures/markets_panel.pdf.
 """
 from __future__ import annotations
 
+import json
 from pathlib import Path
 
 import matplotlib.pyplot as plt
@@ -212,42 +213,88 @@ def main() -> None:
     figure(res)
 
 
-def figure(res: dict) -> None:
+def figure(res: dict | None = None) -> None:
+    """Figure of the ten universes; reads the result files, so it can be redrawn on its own
+    (python3 markets_panel_analysis.py --figure). The calibrated elliptical-null rates come from
+    markets_twin_calibration.py and are drawn when its result file exists."""
+    if res is None:
+        res = json.loads((RES / "markets_panel.json").read_text())["universes"]
+    cal_f = RES / "markets_twin_calibration.json"
+    cal = json.loads(cal_f.read_text())["universes"] if cal_f.exists() else {}
     keys = list(res)
-    lab = [res[k]["label"] for k in keys]
-    y = np.arange(len(keys))[::-1]
-    fig, ax = plt.subplots(1, 3, figsize=(7.2, 3.3), sharey=True, gridspec_kw={"width_ratios": [1.25, 1, 1]})
+    y = np.arange(len(keys))[::-1].astype(float)
     nom = 5 / (B + 1) * 100
-    for kind, col, off, name in (("gauss", style.GREY, 0.18, "Gaussian twin"), ("exact", style.VIOLET, 0.0, "exact-covariance twin"),
-                                 ("ellip", style.GOLD, -0.18, "elliptical twin")):
-        a = np.array([res[k]["calibration"][f"norm_{kind}"]["above"] for k in keys]) * 100
-        b = np.array([res[k]["calibration"][f"norm_{kind}"]["below"] for k in keys]) * 100
-        ax[0].scatter(b, y + off, color=col, s=13, marker="<", label=f"{name}, below 5th", zorder=3)
-        ax[0].scatter(a, y + off, color=col, s=13, marker=">", facecolor="none", lw=0.8, label=f"{name}, above 95th", zorder=3)
-    ax[0].axvline(nom, color=style.INK, lw=0.6, ls="--")
-    ax[0].set_yticks(y)
-    ax[0].set_yticklabels(lab)
+    fig, ax = plt.subplots(1, 4, figsize=(style.TEXT_W, 2.75), sharey=True,
+                           gridspec_kw={"width_ratios": [1.25, 0.8, 0.9, 0.9]})
+    kinds = (("gauss", style.GREY, "D", 0.2, "Gaussian twins"),
+             ("exact", style.VIOLET, "^", 0.0, "exact-covariance twins"),
+             ("ellip", style.GOLD, "o", -0.2, "elliptical twins (95% interval)"))
+    for j, side in enumerate(("below", "above")):
+        a = ax[j]
+        a.axvline(nom, color=style.INK, lw=0.6, ls=":", zorder=1)
+        for kind, col, mk, off, name in kinds:
+            c = [res[k]["calibration"][f"norm_{kind}"] for k in keys]
+            v = np.array([x[side] for x in c]) * 100
+            if kind == "ellip":
+                lo = np.array([x[f"{side}_ci"][0] for x in c]) * 100
+                hi = np.array([x[f"{side}_ci"][1] for x in c]) * 100
+                a.hlines(y + off, lo, hi, color=col, lw=0.9, zorder=2)
+            a.scatter(v, y + off, color=col, marker=mk, s=11 if mk != "o" else 13, lw=0, zorder=3,
+                      label=name if j == 0 else None)
+        if cal:
+            nv = np.array([cal[k][f"null_{side}"] for k in keys]) * 100
+            a.scatter(nv, y - 0.2, marker="|", s=40, color=style.INK, lw=1.0, zorder=4,
+                      label="truly elliptical windows" if j == 0 else None)
+        a.grid(axis="x", alpha=0.6)
+        a.set_axisbelow(True)
+    style.label(ax[0], "a", "norm below the 5th percentile of its twins")
+    style.label(ax[1], "b", "above the 95th")
     ax[0].set_xlabel("share of windows (%)")
-    ax[0].set_title("Norm outside its twins")
-    ax[0].grid(axis="x", alpha=0.3)
-    ax[0].legend(loc="upper center", bbox_to_anchor=(1.1, -0.2), ncol=3, fontsize=6.5)
-    g = np.array([res[k]["forecasts"]["volatility"]["oos_r2_gain"] for k in keys]) * 100
-    ax[1].barh(y, g, color=[style.BLUE if v > 0 else style.ROSE for v in g], height=0.55)
-    ax[1].axvline(0, color=style.INK, lw=0.6)
-    ax[1].set_xlabel("out-of-sample $R^2$ gain (%)")
-    ax[1].set_title("Volatility, +norm")
-    ax[1].grid(axis="x", alpha=0.3)
-    da = np.array([res[k]["forecasts"]["drawdown"]["delta_auc"] for k in keys])
-    lo = np.array([res[k]["forecasts"]["drawdown"]["ci95"][0] for k in keys])
-    hi = np.array([res[k]["forecasts"]["drawdown"]["ci95"][1] for k in keys])
-    ax[2].errorbar(da, y, xerr=[da - lo, hi - da], fmt="o", color=style.BLUE, ms=3.5, lw=0.8, capsize=1.5)
-    ax[2].axvline(0, color=style.INK, lw=0.6)
-    ax[2].set_xlabel(r"$\Delta$AUC, 95% CI")
-    ax[2].set_title("Drawdowns, +norm")
-    ax[2].grid(axis="x", alpha=0.3)
-    fig.tight_layout()
+    ax[1].set_xlabel("share (%)")
+    ax[0].set_xlim(-1, 50)
+    ax[1].set_xlim(-0.5, 10)
+    ax[0].set_yticks(y)
+    ax[0].set_yticklabels([res[k]["label"] for k in keys])
+    for a in ax:
+        a.tick_params(axis="y", length=0)
+    ax[0].set_ylim(-0.6, len(keys) - 0.4)
+    vol = [res[k]["forecasts"]["volatility"] for k in keys]
+    g = np.array([v["oos_r2_gain"] for v in vol]) * 100
+    gt = np.array([v["with_trace"]["oos_r2_gain"] for v in vol]) * 100
+    a = ax[2]
+    a.axvline(0, color=style.INK, lw=0.6, zorder=1)
+    a.hlines(y + 0.13, 0, g, color=style.BLUE, lw=0.8, zorder=2)
+    a.scatter(g, y + 0.13, color=style.BLUE, s=13, lw=0, zorder=3, label="norm added to HAR")
+    a.hlines(y - 0.13, 0, gt, color=style.BLUE, lw=0.8, alpha=0.6, zorder=2)
+    a.scatter(gt, y - 0.13, facecolor="white", edgecolor=style.BLUE, s=13, lw=0.8, zorder=3,
+              label="norm added to HAR + trace")
+    a.set_xlabel("$R^2$ gain (%)")
+    style.label(a, "c", "volatility forecast")
+    a.grid(axis="x", alpha=0.6)
+    a.set_axisbelow(True)
+    a.legend(loc="lower left", bbox_to_anchor=(0.0, 1.07), ncol=1, handletextpad=0.2, borderaxespad=0)
+    dd = [res[k]["forecasts"]["drawdown"] for k in keys]
+    da = np.array([d["delta_auc"] for d in dd])
+    lo = np.array([d["ci95"][0] for d in dd])
+    hi = np.array([d["ci95"][1] for d in dd])
+    a = ax[3]
+    a.axvline(0, color=style.INK, lw=0.6, zorder=1)
+    a.hlines(y, lo, hi, color=style.BLUE, lw=0.9, zorder=2)
+    a.scatter(da, y, color=style.BLUE, s=13, lw=0, zorder=3)
+    a.set_xlabel(r"$\Delta$AUC")
+    style.label(a, "d", "20-day drawdowns")
+    a.grid(axis="x", alpha=0.6)
+    a.set_axisbelow(True)
+    h, l = ax[0].get_legend_handles_labels()
+    ax[0].legend(h, l, loc="lower left", bbox_to_anchor=(0.0, 1.07), ncol=2, borderaxespad=0,
+                 handletextpad=0.2, columnspacing=1.0)
     fig.savefig(FIG / "markets_panel.pdf")
+    plt.close(fig)
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+    if "--figure" in sys.argv:
+        figure()
+    else:
+        main()
