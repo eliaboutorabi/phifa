@@ -13,7 +13,8 @@
    "volume": "28",
    "issue": "4",
    "pages": "511-533",
-   "type": "journal-article"
+   "type": "journal-article",
+   "abstract": ""
   },
   "verified": true
  },
@@ -30,7 +31,8 @@
    "volume": "33",
    "issue": "2",
    "pages": "249-274",
-   "type": "journal-article"
+   "type": "journal-article",
+   "abstract": ""
   },
   "verified": true
  },
@@ -48,7 +50,8 @@
    "volume": "37",
    "issue": "1",
    "pages": "103-120",
-   "type": "journal-article"
+   "type": "journal-article",
+   "abstract": ""
   },
   "verified": true
  },
@@ -64,7 +67,8 @@
    "volume": "46",
    "issue": "2",
    "pages": "255-308",
-   "type": "journal-article"
+   "type": "journal-article",
+   "abstract": ""
   },
   "verified": true
  },
@@ -81,7 +85,8 @@
    "volume": null,
    "issue": null,
    "pages": null,
-   "type": "monograph"
+   "type": "monograph",
+   "abstract": ""
   },
   "verified": true
  },
@@ -99,7 +104,8 @@
    "volume": "173",
    "issue": "1",
    "pages": "193-214",
-   "type": "journal-article"
+   "type": "journal-article",
+   "abstract": ""
   },
   "verified": true
  },
@@ -113,7 +119,8 @@
    "year": 2012,
    "journal_ref": "Journal of Machine Learning Research, 16 (2015), 77-102",
    "doi": null,
-   "primary": "math.AT"
+   "primary": "math.AT",
+   "abstract": "We define a new topological summary for data that we call the persistence landscape. Since this summary lies in a vector space, it is easy to combine with tools from statistics and machine learning, in contrast to the standard topological summaries. Viewed as a random variable with values in a Banach space, this summary obeys a strong law of large numbers and a central limit theorem. We show how a number of standard statistical tests can be used for statistical inference using this summary. We also prove that this summary is stable and that it can be used to provide lower bounds for the bottleneck and Wasserstein distances."
   },
   "verified": true
  },
@@ -136,13 +143,14 @@
    "year": 2015,
    "journal_ref": "Journal of Machine Learning Research 18 (2017), Number 8, 1-35",
    "doi": null,
-   "primary": "cs.CG"
+   "primary": "cs.CG",
+   "abstract": "Many datasets can be viewed as a noisy sampling of an underlying space, and tools from topological data analysis can characterize this structure for the purpose of knowledge discovery. One such tool is persistent homology, which provides a multiscale description of the homological features within a dataset. A useful representation of this homological information is a persistence diagram (PD). Efforts have been made to map PDs into spaces with additional structure valuable to machine learning tasks. We convert a PD to a finite-dimensional vector representation which we call a persistence image (PI), and prove the stability of this transformation with respect to small perturbations in the inputs. The discriminatory power of PIs is compared against existing methods, showing significant performance gains. We explore the use of PIs with vector-based machine learning tools, such as linear sparse support vector machines, which identify features containing discriminating topological information. Finally, high accuracy inference of parameter values from the dynamic output of a discrete dynamical system (the linked twist map) and a partial differential equation (the anisotropic Kuramoto-Sivashinsky equation) provide a novel application of the discriminatory power of PIs."
   },
   "verified": true
  },
  "singh2007": {
   "note": "Mapper",
-  "crossref_error": "HTTP Error 429: Too Many Requests",
+  "crossref_error": "HTTP Error 404: Not Found",
   "verified": false
  },
  "dlotko2019ballmapper": {
@@ -155,7 +163,8 @@
    "year": 2019,
    "journal_ref": null,
    "doi": null,
-   "primary": "math.AT"
+   "primary": "math.AT",
+   "abstract": "Topological data analysis provides a collection of tools to encapsulate and summarize the shape of data. Currently it is mainly restricted to \\emph{mapper algorithm} and \\emph{persistent homology}. In this paper we introduce new mapper--inspired descriptor that can be applied for exploratory data analysis."
   },
   "verified": true
  },
@@ -171,7 +180,8 @@
    "volume": "5",
    "issue": "3",
    "pages": "391-423",
-   "type": "journal-article"
+   "type": "journal-article",
+   "abstract": "Abstract \n                   We present an algorithm for the computation of Vietoris–Rips persistence barcodes and describe its implementation in the software Ripser. The method relies on implicit representations of the coboundary operator and the filtration order of the simplices, avoiding the explicit construction and storage of the filtration coboundary matrix. Moreover, it makes use of apparent pairs, a simple but powerful method for constructing a discrete gradient field from a total order on the simplices of a simplicial complex, which is also of independent interest. Our implementation shows substantial improvements over previous software both in time and memory usage."
   },
   "verified": true
  },
@@ -189,7 +199,8 @@
    "volume": "3",
    "issue": "29",
    "pages": "925",
-   "type": "journal-article"
+   "type": "journal-article",
+   "abstract": ""
   },
   "verified": true
  },
@@ -205,7 +216,8 @@
    "volume": null,
    "issue": null,
    "pages": "366-381",
-   "type": "book-chapter"
+   "type": "book-chapter",
+   "abstract": ""
   },
   "verified": true
  },
@@ -221,7 +233,8 @@
    "volume": "45",
    "issue": "1",
    "pages": "61-75",
-   "type": "journal-article"
+   "type": "journal-article",
+   "abstract": "This article surveys recent work of Carlsson and collaborators on applications of computational algebraic topology to problems of feature detection and shape recognition in high-dimensional data. The primary mathematical tool considered is a homology theory for point-cloud data sets—\n                     persistent homology \n                    —and a novel representation of this algebraic characterization—\n                     barcodes \n                    . We sketch an application of these techniques to the classification of natural images."
   },
   "verified": true
  },
@@ -241,7 +254,8 @@
    "volume": "6",
    "issue": "1",
    "pages": "17",
-   "type": "journal-article"
+   "type": "journal-article",
+   "abstract": ""
   },
   "verified": true
  },
@@ -258,7 +272,8 @@
    "volume": "4",
    "issue": null,
    "pages": "667963",
-   "type": "journal-article"
+   "type": "journal-article",
+   "abstract": "With the recent explosion in the amount, the variety, and the dimensionality of available data, identifying, extracting, and exploiting their underlying structure has become a problem of fundamental importance for data analysis and statistical learning. Topological data analysis (\n                     tda \n                    ) is a recent and fast-growing field providing a set of new topological and geometric tools to infer relevant features for possibly complex data. It proposes new well-founded mathematical theories and computational tools that can be used independently or in combination with other data analysis and statistical learning techniques. This article is a brief introduction, through a few selected topics, to basic fundamental and practical aspects of\n                     tda \n                    for nonexperts."
   },
   "verified": true
  },
@@ -280,7 +295,8 @@
    "year": 2020,
    "journal_ref": "NeurIPS 2020 workshop \"Topological Data Analysis and beyond\" (https://openreview.net/forum?id=fjQtZJOCTXf); JMLR 22 (https://www.jmlr.org/papers/v22/20-325.html)",
    "doi": null,
-   "primary": "cs.LG"
+   "primary": "cs.LG",
+   "abstract": "We introduce giotto-tda, a Python library that integrates high-performance topological data analysis with machine learning via a scikit-learn-compatible API and state-of-the-art C++ implementations. The library's ability to handle various types of data is rooted in a wide range of preprocessing techniques, and its strong focus on data exploration and interpretability is aided by an intuitive plotting API. Source code, binaries, examples, and documentation can be found at https://github.com/giotto-ai/giotto-tda."
   },
   "verified": true
  },
@@ -299,7 +315,8 @@
    "volume": null,
    "issue": null,
    "pages": "167-174",
-   "type": "book-chapter"
+   "type": "book-chapter",
+   "abstract": ""
   },
   "verified": true
  },
@@ -319,7 +336,8 @@
    "volume": "58",
    "issue": "1-4",
    "pages": "77-94",
-   "type": "journal-article"
+   "type": "journal-article",
+   "abstract": ""
   },
   "verified": true
  },
@@ -340,7 +358,8 @@
    "volume": "42",
    "issue": "6",
    "pages": "2301-2339",
-   "type": "journal-article"
+   "type": "journal-article",
+   "abstract": "Persistent homology is a method for probing topological properties of point clouds and functions. The method involves tracking the birth and death of topological features (2000) as one varies a tuning parameter. Features with short lifetimes are informally considered to be “topological noise,” and those with a long lifetime are considered to be “topological signal.” In this paper, we bring some statistical ideas to persistent homology. In particular, we derive confidence sets that allow us to separate topological signal from topological noise."
   },
   "verified": true
  },
@@ -361,7 +380,8 @@
    "volume": "45",
    "issue": "12",
    "pages": "14069-14080",
-   "type": "journal-article"
+   "type": "journal-article",
+   "abstract": ""
   },
   "verified": true
  },
@@ -378,7 +398,8 @@
    "volume": "491",
    "issue": null,
    "pages": "820-834",
-   "type": "journal-article"
+   "type": "journal-article",
+   "abstract": ""
   },
   "arxiv": {
    "title": "Topological Data Analysis of Financial Time Series: Landscapes of Crashes",
@@ -389,7 +410,8 @@
    "year": 2017,
    "journal_ref": null,
    "doi": "10.1016/j.physa.2017.09.028",
-   "primary": "q-fin.MF"
+   "primary": "q-fin.MF",
+   "abstract": "We explore the evolution of daily returns of four major US stock market indices during the technology crash of 2000, and the financial crisis of 2007-2009. Our methodology is based on topological data analysis (TDA). We use persistence homology to detect and quantify topological patterns that appear in multidimensional time series. Using a sliding window, we extract time-dependent point cloud data sets, to which we associate a topological space. We detect transient loops that appear in this space, and we measure their persistence. This is encoded in real-valued functions referred to as a 'persistence landscapes'. We quantify the temporal changes in persistence landscapes via their $L^p$-norms. We test this procedure on multidimensional time series generated by various non-linear and non-equilibrium models. We find that, in the vicinity of financial meltdowns, the $L^p$-norms exhibit strong growth prior to the primary peak, which ascends during a crash. Remarkably, the average spectral density at low frequencies of the time series of $L^p$-norms of the persistence landscapes demonstrates a strong rising trend for 250 trading days prior to either dotcom crash on 03/10/2000, or to the Lehman bankruptcy on 09/15/2008. Our study suggests that TDA provides a new type of econometric analysis, which goes beyond the standard statistical measures. The method can be used to detect early warning signals of imminent market crashes. We believe that this approach can be used beyond the analysis of financial time series presented here."
   },
   "verified": true
  },
@@ -403,7 +425,8 @@
    "year": 2017,
    "journal_ref": null,
    "doi": null,
-   "primary": "q-fin.MF"
+   "primary": "q-fin.MF",
+   "abstract": "We develop a topology data analysis-based method to detect early signs for critical transitions in financial data. From the time-series of multiple stock prices, we build time-dependent correlation networks, which exhibit topological structures. We compute the persistent homology associated to these structures in order to track the changes in topology when approaching a critical transition. As a case study, we investigate a portfolio of stocks during a period prior to the US financial crisis of 2007-2008, and show the presence of early signs of the critical transition."
   },
   "verified": true
  },
@@ -423,7 +446,8 @@
    "volume": "548",
    "issue": null,
    "pages": "123843",
-   "type": "journal-article"
+   "type": "journal-article",
+   "abstract": ""
   },
   "verified": true
  },
@@ -440,7 +464,8 @@
    "volume": "571",
    "issue": null,
    "pages": "125816",
-   "type": "journal-article"
+   "type": "journal-article",
+   "abstract": ""
   },
   "verified": true
  },
@@ -459,7 +484,8 @@
    "volume": "128",
    "issue": null,
    "pages": "107665",
-   "type": "journal-article"
+   "type": "journal-article",
+   "abstract": ""
   },
   "arxiv": {
    "title": "Why Topological Data Analysis Detects Financial Bubbles?",
@@ -472,7 +498,8 @@
    "year": 2023,
    "journal_ref": null,
    "doi": null,
-   "primary": "q-fin.ST"
+   "primary": "q-fin.ST",
+   "abstract": "We present a heuristic argument for the propensity of Topological Data Analysis (TDA) to detect early warning signals of critical transitions in financial time series. Our argument is based on the Log-Periodic Power Law Singularity (LPPLS) model, which characterizes financial bubbles as super-exponential growth (or decay) of an asset price superimposed with oscillations increasing in frequency and decreasing in amplitude when approaching a critical transition (tipping point). We show that whenever the LPPLS model is fitting with the data, TDA generates early warning signals. As an application, we illustrate this approach on a sample of positive and negative bubbles in the Bitcoin historical price."
   },
   "verified": true
  },
@@ -492,7 +519,8 @@
    "volume": "586",
    "issue": null,
    "pages": "126459",
-   "type": "journal-article"
+   "type": "journal-article",
+   "abstract": ""
   },
   "verified": true
  },
@@ -510,7 +538,8 @@
    "volume": "223",
    "issue": null,
    "pages": "119894",
-   "type": "journal-article"
+   "type": "journal-article",
+   "abstract": ""
   },
   "arxiv": {
    "title": "Uncertainty, volatility and the persistence norms of financial time series",
@@ -522,7 +551,8 @@
    "year": 2021,
    "journal_ref": null,
    "doi": null,
-   "primary": "q-fin.GN"
+   "primary": "q-fin.GN",
+   "abstract": "Norms of Persistent Homology introduced in topological data analysis are seen as indicators of system instability, analogous to the changing predictability that is captured in financial market uncertainty indexes. This paper demonstrates norms from the financial markets are significant in explaining financial uncertainty, whilst macroeconomic uncertainty is only explainable by market volatility. Meanwhile, volatility is insignificant in the determination of norms when uncertainty enters the regression. Persistence norms therefore have potential as a further tool in asset pricing, and also as a means of capturing signals from financial time series beyond volatility."
   },
   "verified": true
  },
@@ -540,7 +570,8 @@
    "volume": "103",
    "issue": null,
    "pages": "105996",
-   "type": "journal-article"
+   "type": "journal-article",
+   "abstract": ""
   },
   "verified": true
  },
@@ -556,7 +587,8 @@
    "volume": "163",
    "issue": null,
    "pages": "110630",
-   "type": "journal-article"
+   "type": "journal-article",
+   "abstract": ""
   },
   "arxiv": {
    "title": "Null-Validated Topological Signatures of Financial Market Dynamics",
@@ -566,7 +598,8 @@
    "year": 2026,
    "journal_ref": null,
    "doi": "10.1016/j.cnsns.2026.110630",
-   "primary": "q-fin.ST"
+   "primary": "q-fin.ST",
+   "abstract": "Financial markets exhibit temporal organization that is not fully captured by volatility measures or linear correlation structure. We study a null-validated topological approach for quantifying financial market complexity using Bitcoin daily log returns and the S&P 500 index as examples of cryptocurrency and broad U.S. equity market dynamics. The analysis uses the $L^1$ norm of the persistence landscapes computed from sliding-window delay embeddings. This quantity co-moves strongly with stochastic volatility during periods of market stress, but the strength and form of this relationship vary over time and differ between the two markets. Surrogate-based null models provide statistical validation of these observations. Rejection of shuffle surrogates rules out explanations based on marginal distributions alone, while departures from phase randomized surrogates indicate sensitivity to nonlinear and phase-dependent temporal organization beyond linear correlations. These results demonstrate that persistence landscape norms provide complementary information about market dynamics across market conditions."
   },
   "verified": true
  },
@@ -582,7 +615,8 @@
    "volume": "7",
    "issue": "3",
    "pages": "391-402",
-   "type": "journal-article"
+   "type": "journal-article",
+   "abstract": "&lt;abstract&gt;&lt;p&gt;We investigate market crashes and downturns through the lens of persistent homology and persistence landscape norms. Using individual stock price data from Yahoo! Finance, we find that the variation in the persistence landscape norm as well as other measures of persistence exhibit a marked increase followed by a decline prior to historic incidents. We show that basic descriptions of persistent homology may be useful in addition to more sophisticated tools like the persistence landscape norm.&lt;/p&gt;&lt;/abstract&gt;"
   },
   "verified": true
  },
@@ -600,7 +634,8 @@
    "volume": "14",
    "issue": "10",
    "pages": "408",
-   "type": "journal-article"
+   "type": "journal-article",
+   "abstract": "We propose a strictly causal early–warning framework for financial crises based on topological signal extraction from multivariate return streams. Sliding windows of daily log–returns are mapped to point clouds, from which Vietoris–Rips persistence diagrams are computed and summarised by persistence landscapes. A single, interpretable indicator is obtained as the L2 norm of the landscape and passed through a causal decision rule (with thresholds α,β and run–length parameters s,t) that suppresses isolated spikes and collapses bursts to time–stamped warnings. On four major U.S. equity indices (S&amp;P 500, NASDAQ, DJIA, Russell 2000) over 1999–2021, the method, at a fixed strictly causal operating point (α=β=3.1,s=57,t=16), attains a balanced precision–recall (F1≈0.50) with an average lead time of about 34 days. It anticipates two of the four canonical crises and issues a contemporaneous signal for the 2008 global financial crisis. Sensitivity analyses confirm the qualitative robustness of the detector, while comparisons with permissive spike rules and volatility–based baselines demonstrate substantially fewer false alarms at comparable recall. The approach delivers interpretable topology–based warnings and provides a reproducible route to combining persistent homology with causal event detection in financial time series."
   },
   "verified": true
  },
@@ -617,7 +652,8 @@
    "volume": "35",
    "issue": "3",
    "pages": "277-308",
-   "type": "journal-article"
+   "type": "journal-article",
+   "abstract": ""
   },
   "verified": true
  },
@@ -633,7 +669,8 @@
    "year": 2022,
    "journal_ref": null,
    "doi": null,
-   "primary": "q-fin.MF"
+   "primary": "q-fin.MF",
+   "abstract": "Topological Data Analysis (TDA) is a modern approach to Data Analysis focusing on the topological features of data; it has been widely studied in recent years and used extensively in Biology, Physics, and many other areas. However, financial markets have been studied slightly through TDA. Here we present a quick review of some recent applications of TDA on financial markets, including applications in the early detection of turbulence periods in financial markets and how TDA can help to get new insights while investing. Also, we propose a new turbulence index based on persistent homology -- the fundamental tool for TDA -- that seems to capture critical transitions in financial data; we tested our index with different financial time series (S&P500, Russel 2000, S&P/BMV IPC and Nikkei 225) and crash events (Black Monday crash, dot-com crash, 2007-08 crash and COVID-19 crash). Furthermore, we include an introduction to persistent homology so the reader can understand this paper without knowing TDA."
   },
   "verified": true
  },
@@ -651,7 +688,8 @@
    "volume": "147",
    "issue": null,
    "pages": "113222",
-   "type": "journal-article"
+   "type": "journal-article",
+   "abstract": ""
   },
   "verified": true
  },
@@ -669,7 +707,8 @@
    "volume": "138",
    "issue": null,
    "pages": "103432",
-   "type": "journal-article"
+   "type": "journal-article",
+   "abstract": ""
   },
   "arxiv": {
    "title": "Sparse Index Tracking via Topological Learning",
@@ -681,7 +720,8 @@
    "year": 2023,
    "journal_ref": null,
    "doi": null,
-   "primary": "cs.CE"
+   "primary": "cs.CE",
+   "abstract": "In this research, we introduce a novel methodology for the index tracking problem with sparse portfolios by leveraging topological data analysis (TDA). Utilizing persistence homology to measure the riskiness of assets, we introduce a topological method for data-driven learning of the parameters for regularization terms. Specifically, the Vietoris-Rips filtration method is utilized to capture the intricate topological features of asset movements, providing a robust framework for portfolio tracking. Our approach has the advantage of accommodating both $\\ell_1$ and $\\ell_2$ penalty terms without the requirement for expensive estimation procedures. We empirically validate the performance of our methodology against state-of-the-art sparse index tracking techniques, such as Elastic-Net and SLOPE, using a dataset that covers 23 years of S&P500 index and its constituent data. Our out-of-sample results show that this computationally efficient technique surpasses conventional methods across risk metrics, risk-adjusted performance, and trading expenses in varied market conditions. Furthermore, in turbulent markets, it not only maintains but also enhances tracking performance."
   },
   "verified": true
  },
@@ -699,7 +739,8 @@
    "volume": "25",
    "issue": "8",
    "pages": "1261-1291",
-   "type": "journal-article"
+   "type": "journal-article",
+   "abstract": ""
   },
   "arxiv": {
    "title": "Sparse Portfolio Selection via Topological Data Analysis based Clustering",
@@ -711,7 +752,8 @@
    "year": 2024,
    "journal_ref": null,
    "doi": null,
-   "primary": "q-fin.PM"
+   "primary": "q-fin.PM",
+   "abstract": "This paper uses topological data analysis (TDA) tools and introduces a data-driven clustering-based stock selection strategy tailored for sparse portfolio construction. Our asset selection strategy exploits the topological features of stock price movements to select a subset of topologically similar (different) assets for a sparse index tracking (Markowitz) portfolio. We introduce new distance measures, which serve as an input to the clustering algorithm, on the space of persistence diagrams and landscapes that consider the time component of a time series. We conduct an empirical analysis on the S\\&P index from 2009 to 2022, including a study on the COVID-19 data to validate the robustness of our methodology. Our strategy to integrate TDA with the clustering algorithm significantly enhanced the performance of sparse portfolios across various performance measures in diverse market scenarios."
   },
   "verified": true
  },
@@ -727,7 +769,8 @@
    "year": 2026,
    "journal_ref": null,
    "doi": null,
-   "primary": "q-fin.PM"
+   "primary": "q-fin.PM",
+   "abstract": "Topological Data Analysis (TDA), an emerging field in investment sciences, harnesses mathematical methods to extract data features based on shape, offering a promising alternative to classical portfolio selection methodologies. We utilize persistence landscapes, a type of summary statistics for persistent homology, to capture the topological variation of returns, blossoming a novel concept of ``Topological Risk\". Our proposed topological risk then quantifies portfolio risk by tracking time-varying topological properties of assets through the $L_p$ norm of the persistence landscape. Through optimization, we derive an optimal portfolio that minimizes this topological risk. Numerical experiments conducted using nearly a decade long S\\&P 500 data demonstrate the superior performance of our TDA-based portfolios in comparison to the seven popular portfolio optimization models and two benchmark portfolio strategies, the naive $1/N$ portfolio and the S\\&P 500 market index, in terms of excess mean return, and several financial ratios. The outcome remains consistent through out the computational analysis conducted for the varying size of holding and investment time horizon. These results underscore the potential of our TDA-based topological risk metric in providing a more comprehensive understanding of portfolio dynamics than traditional statistical measures. As such, it holds significant relevance for modern portfolio management practices."
   },
   "verified": true
  },
@@ -743,7 +786,8 @@
    "volume": "9",
    "issue": null,
    "pages": "100107",
-   "type": "journal-article"
+   "type": "journal-article",
+   "abstract": ""
   },
   "verified": true
  },
@@ -760,7 +804,8 @@
    "volume": "12",
    "issue": null,
    "pages": "100512",
-   "type": "journal-article"
+   "type": "journal-article",
+   "abstract": ""
   },
   "verified": true
  },
@@ -778,7 +823,8 @@
    "volume": "89",
    "issue": null,
    "pages": "102759",
-   "type": "journal-article"
+   "type": "journal-article",
+   "abstract": ""
   },
   "verified": true
  },
@@ -795,7 +841,8 @@
    "volume": "9",
    "issue": null,
    "pages": "572216",
-   "type": "journal-article"
+   "type": "journal-article",
+   "abstract": "In recent years, persistent homology (PH) and topological data analysis (TDA) have gained increasing attention in the fields of shape recognition, image analysis, data analysis, machine learning, computer vision, computational biology, brain functional networks, financial networks, haze detection, etc. In this article, we will focus on stock markets and demonstrate how TDA can be useful in this regard. We first explain signatures that can be detected using TDA, for three toy models of topological changes. We then showed how to go beyond network concepts like nodes (0-simplex) and links (1-simplex), and the standard minimal spanning tree or planar maximally filtered graph picture of the cross correlations in stock markets, to work with faces (2-simplex) or any\n                     k \n                    -dim simplex in TDA. By scanning through a full range of correlation thresholds in a procedure called filtration, we were able to examine robust topological features (i.e. less susceptible to random noise) in higher dimensions. To demonstrate the advantages of TDA, we collected time-series data from the Straits Times Index and Taiwan Capitalization Weighted Stock Index (TAIEX), and then computed barcodes, persistence diagrams, persistent entropy, the bottleneck distance, Betti numbers, and Euler characteristic. We found that during the periods of market crashes, the homology groups become less persistent as we vary the characteristic correlation. For both markets, we found consistent signatures associated with market crashes in the Betti numbers, Euler characteristics, and persistent entropy, in agreement with our theoretical expectations."
   },
   "verified": true
  },
@@ -814,7 +861,8 @@
    "volume": "301",
    "issue": null,
    "pages": "107523",
-   "type": "journal-article"
+   "type": "journal-article",
+   "abstract": ""
   },
   "arxiv": {
    "title": "Investigation of Flash Crash via Topological Data Analysis",
@@ -827,7 +875,8 @@
    "year": 2020,
    "journal_ref": null,
    "doi": null,
-   "primary": "q-fin.ST"
+   "primary": "q-fin.ST",
+   "abstract": "Topological data analysis has been acknowledged as one of the most successful mathematical data analytic methodologies in various fields including medicine, genetics, and image analysis. In this paper, we explore the potential of this methodology in finance by applying persistence landscape and dynamic time series analysis to analyze an extreme event in the stock market, known as Flash Crash. We will provide results of our empirical investigation to confirm the effectiveness of our new method not only for the characterization of this extreme event but also for its prediction purposes."
   },
   "verified": true
  },
@@ -844,7 +893,8 @@
    "volume": "162",
    "issue": null,
    "pages": "113868",
-   "type": "journal-article"
+   "type": "journal-article",
+   "abstract": ""
   },
   "verified": true
  },
@@ -861,7 +911,8 @@
    "volume": "657",
    "issue": null,
    "pages": "130194",
-   "type": "journal-article"
+   "type": "journal-article",
+   "abstract": ""
   },
   "verified": true
  },
@@ -881,7 +932,8 @@
    "volume": "13",
    "issue": "10",
    "pages": "875",
-   "type": "journal-article"
+   "type": "journal-article",
+   "abstract": "Change points caused by extreme events in global economic markets have been widely studied in the literature. However, existing techniques to identify change points rely on subjective judgments and lack robust methodologies. The objective of this paper is to generalize a novel approach that leverages topological data analysis (TDA) to extract topological features from time series data using persistent homology. In this approach, we use Taken’s embedding and sliding window techniques to transform the initial time series data into a high-dimensional topological space. Then, in this topological space, persistent homology is used to extract topological features which can give important information related to change points. As a case study, we analyzed 26 stocks over the last 12 years by using this method and found that there were two financial market volatility indicators derived from our method, denoted as L1 and L2. They serve as effective indicators of long-term and short-term financial market fluctuations, respectively. Moreover, significant differences are observed across markets in different regions and sectors by using these indicators. By setting a significance threshold of 98 % for the two indicators, we found that the detected change points correspond exactly to four major financial extreme events in the past twelve years: the intensification of the European debt crisis in 2011, Brexit in 2016, the outbreak of the COVID-19 pandemic in 2020, and the energy crisis triggered by the Russia–Ukraine war in 2022. Furthermore, benchmark comparisons with established univariate and multivariate CPD methods confirm that the TDA-based indicators consistently achieve superior F1 scores across different tolerance windows, particularly in capturing widely recognized consensus events."
   },
   "verified": true
  },
@@ -898,7 +950,8 @@
    "volume": "9",
    "issue": "1",
    "pages": "896-917",
-   "type": "journal-article"
+   "type": "journal-article",
+   "abstract": "&lt;abstract&gt;&lt;p&gt;An empirical investigation was held regarding whether topological properties associated with point clouds formed by cryptocurrencies' prices could contain information on (locally) explosive dynamics of the processes involved. Those dynamics are associated with financial bubbles. The Phillips, Shi and Yu &lt;sup&gt;[&lt;xref ref-type=\"bibr\" rid=\"b33\"&gt;33&lt;/xref&gt;,&lt;xref ref-type=\"bibr\" rid=\"b34\"&gt;34&lt;/xref&gt;]&lt;/sup&gt; (PSY) timestamping method as well as notions associated with the Topological Data Analysis (TDA) like persistent simplicial homology and landscapes were employed on a dataset consisting of the time series of daily closing prices of the Bitcoin, Ethereum, Ripple and Litecoin. The note provides some empirical evidence that TDA could be useful in detecting and timestamping financial bubbles. If robust, such an empirical conclusion opens some interesting paths of further research.&lt;/p&gt;&lt;/abstract&gt;"
   },
   "verified": true
  },
@@ -917,7 +970,8 @@
    "volume": "20",
    "issue": null,
    "pages": "100637",
-   "type": "journal-article"
+   "type": "journal-article",
+   "abstract": ""
   },
   "verified": true
  },
@@ -932,7 +986,8 @@
    "year": 2023,
    "journal_ref": null,
    "doi": null,
-   "primary": "stat.ME"
+   "primary": "stat.ME",
+   "abstract": "Topological Data Analysis (TDA) provides a toolkit for the study of the shape of high dimensional and complex data. While operating on a space of persistence diagrams is cumbersome, persistence norms provide a simple real value measure of multivariate data which is seeing greater adoption within finance. A growing literature seeks links between persistence norms and the summary statistics of the data being analysed. This short note targets the demonstration of differences in the persistence norms of the Datasaurus datasets of Matejka and Fitzmaurice. We show that persistence norms can be used as additional measures that often discriminate datasets with the same collection of summary statistics. Treating each of the data sets as a point cloud we construct the $L_1$ and $L_2$ persistence norms in dimensions 0 and 1. We show multivariate distributions with identical covariance and correlation matrices can have considerably different persistence norms. Through the example, we remind users of persistence norms of the importance of checking the distribution of the point clouds from which the norms are constructed."
   },
   "verified": true
  },
@@ -950,7 +1005,8 @@
    "volume": "52",
    "issue": "10",
    "pages": "10-20",
-   "type": "journal-article"
+   "type": "journal-article",
+   "abstract": ""
   },
   "verified": true
  },
@@ -968,7 +1024,8 @@
    "volume": "2",
    "issue": "5",
    "pages": "e1501495",
-   "type": "journal-article"
+   "type": "journal-article",
+   "abstract": "Researchers introduce the geometric concept of curvature toward the application of uncovering systemic risk and market fragility."
   },
   "verified": true
  },
@@ -987,7 +1044,8 @@
    "year": 2026,
    "journal_ref": null,
    "doi": null,
-   "primary": "stat.AP"
+   "primary": "stat.AP",
+   "abstract": "We present a topology-aware system based on mixup barcodes and persistent homology for financial decision making. The suggested approach uses topological summaries obtained from Takens delay embeddings of a univariate price series to quantify structural changes between reference and current market regimes. The 1-Wasserstein distance between persistence diagrams, a mixup barcode disruption index, and persistence entropy divergence are combined to provide a novel stress score. A Golden Cross trading method is dynamically modulated by this score, which transforms a binary buy/sell signal into a continuous position-sizing process. At embedding settings chosen by maximizing in-sample Sharpe over a 72-point grid, in-sample assessment on the S&P 500 and Bitcoin yields Sharpe ratios of 1.116 and 1.238, respectively, with much lower maximum drawdown compared with both Buy-and-Hold and the standard Golden Cross baseline. Our findings imply that topological summaries of market geometry include useful information that goes beyond traditional trend markers."
   },
   "verified": true
  },
@@ -1005,7 +1063,8 @@
    "volume": "156",
    "issue": null,
    "pages": "113475",
-   "type": "journal-article"
+   "type": "journal-article",
+   "abstract": ""
   },
   "arxiv": {
    "title": "Refining Understanding of Corporate Failure through a Topological Data Analysis Mapping of Altman's Z-Score Model",
@@ -1017,7 +1076,8 @@
    "year": 2020,
    "journal_ref": null,
    "doi": null,
-   "primary": "q-fin.GN"
+   "primary": "q-fin.GN",
+   "abstract": "Corporate failure resonates widely leaving practitioners searching for understanding of default risk. Managers seek to steer away from trouble, credit providers to avoid risky loans and investors to mitigate losses. Applying Topological Data Analysis tools this paper explores whether failing firms from the United States organise neatly along the five predictors of default proposed by the Z-score models. Firms are represented as a point cloud in a five dimensional space, one axis for each predictor. Visualising that cloud using Ball Mapper reveals failing firms are not often neighbours. As new modelling approaches vie to better predict firm failure, often using black boxes to deliver potentially over-fitting models, a timely reminder is sounded on the importance of evidencing the identification process. Value is added to the understanding of where in the parameter space failure occurs, and how firms might act to move away from financial distress. Further, lenders may find opportunity amongst subsets of firms that are traditionally considered to be in danger of bankruptcy but actually sit in characteristic spaces where failure has not occurred."
   },
   "verified": true
  },
@@ -1035,7 +1095,8 @@
    "volume": "30",
    "issue": "1",
    "pages": "53-77",
-   "type": "journal-article"
+   "type": "journal-article",
+   "abstract": ""
   },
   "arxiv": {
    "title": "Financial ratios and stock returns reappraised through a topological data analysis lens",
@@ -1047,7 +1108,8 @@
    "year": 2019,
    "journal_ref": null,
    "doi": null,
-   "primary": "q-fin.ST"
+   "primary": "q-fin.ST",
+   "abstract": "Firm financials are well established as return predictors, being the inspiration for a large set of anomalies in the asset pricing literature. Employing topological data analysis we revisit the question of association between seven of the most commonly studied financial ratios and stock returns. Specifically the TDA Ball Mapper algorithm is applied to visualise the point cloud of financial ratios as an abstract two-dimensional graph readily allowing for identification of interdependencies between factors. These relationships are seldom monotonic, opportunities for investors to profitably exploit this knowledge provided by TDA abound. Clear potential offered by the tools of TDA to shed new light on asset pricing models is demonstrated. Scope for benefit is limited only by the availability of information to the analyst."
   },
   "verified": true
  },
@@ -1063,7 +1125,8 @@
    "year": 2022,
    "journal_ref": null,
    "doi": null,
-   "primary": "q-fin.GN"
+   "primary": "q-fin.GN",
+   "abstract": "Finance is heavily influenced by data-driven decision-making. Meanwhile, our ability to comprehend the full informational content of data sets remains impeded by the tools we apply in analysis, especially where the data is high-dimensional. Presenting the Topological Data Analysis Ball Mapper algorithm this paper illuminates a new means of seeing the detail in data from data shape. With comparisons to existing approaches and illustrative examples, the value of the new tool is shown. Directions for employing Ball Mapper in practice are given and the benefits are reviewed."
   },
   "verified": true
  },
@@ -1079,7 +1142,8 @@
    "year": 2019,
    "journal_ref": null,
    "doi": null,
-   "primary": "econ.EM"
+   "primary": "econ.EM",
+   "abstract": "An understanding of the economic landscape in a world of ever increasing data necessitates representations of data that can inform policy, deepen understanding and guide future research. Topological Data Analysis offers a set of tools which deliver on all three calls. Abstract two-dimensional snapshots of multi-dimensional space readily capture non-monotonic relationships, inform of similarity between points of interest in parameter space, mapping such to outcomes. Specific examples show how some, but not all, countries have returned to Great Depression levels, and reappraise the links between real private capital growth and the performance of the economy. Theoretical and empirical expositions alike remind on the dangers of assuming monotonic relationships and discounting combinations of factors as determinants of outcomes; both dangers Topological Data Analysis addresses. Policy-makers can look at outcomes and target areas of the input space where such are not satisfactory, academics may additionally find evidence to motivate theoretical development, and practitioners can gain a rapid and robust base for decision making."
   },
   "verified": true
  },
@@ -1097,7 +1161,8 @@
    "volume": "305",
    "issue": null,
    "pages": "130789",
-   "type": "journal-article"
+   "type": "journal-article",
+   "abstract": ""
   },
   "arxiv": {
    "title": "Topological Clustering of Agents in Hidden Information Contagions: Application to Financial Markets",
@@ -1109,7 +1174,8 @@
    "year": 2024,
    "journal_ref": null,
    "doi": null,
-   "primary": "stat.ME"
+   "primary": "stat.ME",
+   "abstract": "Building on topological data analysis and expert knowledge, this study introduces a Mapper-based approach to cluster agents based on their tendency to be influenced by information spread. The context of our paper is financial markets with an aim to identify agents trading opportunistically on insider information while minimizing false positives, a critical challenge in financial market surveillance. We verify and demonstrate our methods using both synthetic and empirical data on insider networks and investor-level transactions in a stock market. Recognizing the sensitive nature of insider trading cases, we design a conservative approach to minimize false positives, ensuring that innocent agents are not wrongfully implicated. We find that the mapper-based method systematically outperforms other methods on synthetic data with ground truth. We also apply the method to empirical data and verify the results using a statistical validation method based on persistence homology. Our findings indicate that the proposed Mapper-based technique effectively identifies a subset of agents who tend to take advantage of inside information they have received. This method is highly adaptable to various applications involving the spread of information or diseases, where agents exhibit only indirect evidence of their carrier status (symptoms) through their behavior."
   },
   "verified": true
  },
@@ -1127,7 +1193,8 @@
    "volume": "7",
    "issue": "1",
    "pages": "166-195",
-   "type": "journal-article"
+   "type": "journal-article",
+   "abstract": ""
   },
   "verified": true
  },
@@ -1146,7 +1213,8 @@
    "volume": null,
    "issue": null,
    "pages": "432-442",
-   "type": "book-chapter"
+   "type": "book-chapter",
+   "abstract": ""
   },
   "verified": true
  },
@@ -1161,7 +1229,8 @@
    "year": 2025,
    "journal_ref": null,
    "doi": null,
-   "primary": "cs.LG"
+   "primary": "cs.LG",
+   "abstract": "Agencies such as Standard & Poor's and Moody's provide bank credit ratings that influence economic stability and decision-making by stakeholders. Accurate and timely predictions support informed decision-making, regulatory actions, and investor protection. However, a complete interbank connection graph is often unavailable due to privacy concerns, complicating the direct application of Graph Neural Networks (GNNs) for rating prediction. our research utilizes persistent homology to construct a network that captures relationships among banks and combines this with a traditional lending network to create a heterogeneous network that integrates information from both sources, leading to improved predictions. Experiments on a global, real-world dataset validate the effectiveness of HTGNN. This research has implications for investors and regulatory bodies in enhancing proactive risk mitigation and the implementation of effective market interventions.The code can be find at https://github.com/Liu-Jun-Yi/HTGNN."
   },
   "verified": true
  },
@@ -1176,7 +1245,8 @@
    "year": 2025,
    "journal_ref": null,
    "doi": null,
-   "primary": "cs.LG"
+   "primary": "cs.LG",
+   "abstract": "This paper introduces advanced techniques of Topological Data Analysis (TDA) for unsupervised anomaly detection and customer segmentation in banking data. Using the Mapper algorithm and persistent homology, we develop unsupervised procedures that uncover meaningful patterns in customers' banking data by exploiting topological information. The framework we present in this paper yields actionable insights that combine the abstract mathematical subject of topology with real-life use cases that are useful in industry."
   },
   "verified": true
  },
@@ -1191,7 +1261,8 @@
    "year": 2026,
    "journal_ref": null,
    "doi": null,
-   "primary": "stat.ME"
+   "primary": "stat.ME",
+   "abstract": "Topological Data Analysis Ball Mapper (TDABM) offers a model-free visualization of multivariate data which does not necessitate the information loss associated with dimensionality reduction. TDABM Dlotko (2019) produces a cover of a multidimensional point cloud using equal size balls, the radius of the ball is the only parameter. A TDABM visualization retains the full structure of the data. The graphs produced by TDABM can convey coloration according to further variables, model residuals, or variables within the multivariate data. An expanding literature makes use of the power of TDABM across Finance, Economics, Geography, Medicine and Chemistry amongst others. We provide an introduction to TDABM and the \\texttt{ballmapper} package for Stata."
   },
   "verified": true
  },
@@ -1207,7 +1278,8 @@
    "year": 2025,
    "journal_ref": null,
    "doi": null,
-   "primary": "math.GN"
+   "primary": "math.GN",
+   "abstract": "The Mapper algorithm, a technique within topological data analysis (TDA), constructs a simplified graphical representation of high-dimensional data to uncover its underlying shape and structural patterns. The algorithm has attracted significant attention from researchers and has been applied across various disciplines. However, to the best of the authors' knowledge, no comprehensive review currently exists on the Mapper algorithm and its variants as applied across different fields of study between 2007 and 2025. This review addresses this gap and serves as a valuable resource for researchers and practitioners aiming to apply or advance the algorithm. The reviewed literature comprises peer-reviewed articles retrieved from major academic databases, including Google Scholar, Web of Science, Scopus, JSTOR, PubMed, and IEEE Xplore, using the keywords 'topological data analysis,' 'mapper algorithm,' and 'topological graph.' The study further provides an overview and a comparative analysis of the suitability of the most commonly used filter functions and clustering algorithms within the Mapper framework. Additionally, it examines current trends, identifies limitations, and proposes future research directions for the Mapper algorithm and its variants, emphasizing the need for developing effective methodologies to streamline the analysis of high-dimensional data in the age of big data proliferation."
   },
   "verified": true
  },
@@ -1226,7 +1298,8 @@
    "volume": null,
    "issue": null,
    "pages": "765-776",
-   "type": "book-chapter"
+   "type": "book-chapter",
+   "abstract": ""
   },
   "verified": true
  },
@@ -1248,7 +1321,8 @@
    "volume": null,
    "issue": null,
    "pages": "946-951",
-   "type": "proceedings-article"
+   "type": "proceedings-article",
+   "abstract": ""
   },
   "arxiv": {
    "title": "ChainNet: Learning on Blockchain Graphs with Topological Features",
@@ -1264,7 +1338,8 @@
    "year": 2019,
    "journal_ref": null,
    "doi": null,
-   "primary": "cs.LG"
+   "primary": "cs.LG",
+   "abstract": "With emergence of blockchain technologies and the associated cryptocurrencies, such as Bitcoin, understanding network dynamics behind Blockchain graphs has become a rapidly evolving research direction. Unlike other financial networks, such as stock and currency trading, blockchain based cryptocurrencies have the entire transaction graph accessible to the public (i.e., all transactions can be downloaded and analyzed). A natural question is then to ask whether the dynamics of the transaction graph impacts the price of the underlying cryptocurrency. We show that standard graph features such as degree distribution of the transaction graph may not be sufficient to capture network dynamics and its potential impact on fluctuations of Bitcoin price. In contrast, the new graph associated topological features computed using the tools of persistent homology, are found to exhibit a high utility for predicting Bitcoin price dynamics. %explain higher order interactions among the nodes in Blockchain graphs and can be used to build much more accurate price prediction models. Using the proposed persistent homology-based techniques, we offer a new elegant, easily extendable and computationally light approach for graph representation learning on Blockchain."
   },
   "verified": true
  },
@@ -1285,7 +1360,8 @@
    "volume": null,
    "issue": null,
    "pages": "523-531",
-   "type": "book-chapter"
+   "type": "book-chapter",
+   "abstract": ""
   },
   "arxiv": {
    "title": "Dissecting Ethereum Blockchain Analytics: What We Learn from Topology and Geometry of Ethereum Graph",
@@ -1300,7 +1376,8 @@
    "year": 2019,
    "journal_ref": null,
    "doi": null,
-   "primary": "cs.SI"
+   "primary": "cs.SI",
+   "abstract": "Blockchain technology and, in particular, blockchain-based cryptocurrencies offer us information that has never been seen before in the financial world. In contrast to fiat currencies, all transactions of crypto-currencies and crypto-tokens are permanently recorded on distributed ledgers and are publicly available. As a result, this allows us to construct a transaction graph and to assess not only its organization but to glean relationships between transaction graph properties and crypto price dynamics. The ultimate goal of this paper is to facilitate our understanding on horizons and limitations of what can be learned on crypto-tokens from local topology and geometry of the Ethereum transaction network whose even global network properties remain scarcely explored. By introducing novel tools based on topological data analysis and functional data depth into Blockchain Data Analytics, we show that Ethereum network (one of the most popular blockchains for creating new crypto-tokens) can provide critical insights on price strikes of crypto-tokens that are otherwise largely inaccessible with conventional data sources and traditional analytic methods."
   },
   "verified": true
  },
@@ -1319,7 +1396,8 @@
    "volume": null,
    "issue": null,
    "pages": "4439-4445",
-   "type": "proceedings-article"
+   "type": "proceedings-article",
+   "abstract": "Recent proliferation of cryptocurrencies that allow for pseudo-anonymous transactions has resulted in a spike of various e-crime activities and, particularly, cryptocurrency payments in hacking attacks demanding ransom by encrypting sensitive user data. Currently, most hackers use Bitcoin for payments, and existing ransomware detection tools depend only on a couple of heuristics and/or tedious data gathering steps. By capitalizing on the recent advances in Topological Data Analysis, we propose a novel efficient and tractable framework to automatically predict new ransomware transactions in a ransomware family, given only limited records of past transactions. Moreover, our new methodology exhibits high utility to detect emergence of new ransomware families, that is, detecting ransomware with no past records of transactions."
   },
   "verified": true
  },
@@ -1339,7 +1417,8 @@
    "volume": null,
    "issue": null,
    "pages": "788-804",
-   "type": "book-chapter"
+   "type": "book-chapter",
+   "abstract": ""
   },
   "arxiv": {
    "title": "Topological Anomaly Detection in Dynamic Multilayer Blockchain Networks",
@@ -1353,7 +1432,8 @@
    "year": 2021,
    "journal_ref": null,
    "doi": null,
-   "primary": "cs.CR"
+   "primary": "cs.CR",
+   "abstract": "Motivated by the recent surge of criminal activities with cross-cryptocurrency trades, we introduce a new topological perspective to structural anomaly detection in dynamic multilayer networks. We postulate that anomalies in the underlying blockchain transaction graph that are composed of multiple layers are likely to also be manifested in anomalous patterns of the network shape properties. As such, we invoke the machinery of clique persistent homology on graphs to systematically and efficiently track evolution of the network shape and, as a result, to detect changes in the underlying network topology and geometry. We develop a new persistence summary for multilayer networks, called stacked persistence diagram, and prove its stability under input data perturbations. We validate our new topological anomaly detection framework in application to dynamic multilayer networks from the Ethereum Blockchain and the Ripple Credit Network, and demonstrate that our stacked PD approach substantially outperforms state-of-art techniques."
   },
   "verified": true
  },
@@ -1369,7 +1449,8 @@
    "year": 2021,
    "journal_ref": null,
    "doi": null,
-   "primary": "cs.LG"
+   "primary": "cs.LG",
+   "abstract": "There recently has been a surge of interest in developing a new class of deep learning (DL) architectures that integrate an explicit time dimension as a fundamental building block of learning and representation mechanisms. In turn, many recent results show that topological descriptors of the observed data, encoding information on the shape of the dataset in a topological space at different scales, that is, persistent homology of the data, may contain important complementary information, improving both performance and robustness of DL. As convergence of these two emerging ideas, we propose to enhance DL architectures with the most salient time-conditioned topological information of the data and introduce the concept of zigzag persistence into time-aware graph convolutional networks (GCNs). Zigzag persistence provides a systematic and mathematically rigorous framework to track the most important topological features of the observed data that tend to manifest themselves over time. To integrate the extracted time-conditioned topological descriptors into DL, we develop a new topological summary, zigzag persistence image, and derive its theoretical stability guarantees. We validate the new GCNs with a time-aware zigzag topological layer (Z-GCNETs), in application to traffic forecasting and Ethereum blockchain price prediction. Our results indicate that Z-GCNET outperforms 13 state-of-the-art methods on 4 time series datasets."
   },
   "verified": true
  },
@@ -1389,7 +1470,8 @@
    "year": 2019,
    "journal_ref": null,
    "doi": null,
-   "primary": "cs.SI"
+   "primary": "cs.SI",
+   "abstract": "Anti-money laundering (AML) regulations play a critical role in safeguarding financial systems, but bear high costs for institutions and drive financial exclusion for those on the socioeconomic and international margins. The advent of cryptocurrency has introduced an intriguing paradox: pseudonymity allows criminals to hide in plain sight, but open data gives more power to investigators and enables the crowdsourcing of forensic analysis. Meanwhile advances in learning algorithms show great promise for the AML toolkit. In this workshop tutorial, we motivate the opportunity to reconcile the cause of safety with that of financial inclusion. We contribute the Elliptic Data Set, a time series graph of over 200K Bitcoin transactions (nodes), 234K directed payment flows (edges), and 166 node features, including ones based on non-public data; to our knowledge, this is the largest labelled transaction data set publicly available in any cryptocurrency. We share results from a binary classification task predicting illicit transactions using variations of Logistic Regression (LR), Random Forest (RF), Multilayer Perceptrons (MLP), and Graph Convolutional Networks (GCN), with GCN being of special interest as an emergent new method for capturing relational information. The results show the superiority of Random Forest (RF), but also invite algorithmic work to combine the respective powers of RF and graph methods. Lastly, we consider visualization for analysis and explainability, which is difficult given the size and dynamism of real-world transaction graphs, and we offer a simple prototype capable of navigating the graph and observing model performance on illicit activity over time. With this tutorial and data set, we hope to a) invite feedback in support of our ongoing inquiry, and b) inspire others to work on this societally important challenge."
   },
   "verified": true
  },
@@ -1411,7 +1493,8 @@
    "year": 2024,
    "journal_ref": null,
    "doi": null,
-   "primary": "cs.LG"
+   "primary": "cs.LG",
+   "abstract": "Subgraph representation learning is a technique for analyzing local structures (or shapes) within complex networks. Enabled by recent developments in scalable Graph Neural Networks (GNNs), this approach encodes relational information at a subgroup level (multiple connected nodes) rather than at a node level of abstraction. We posit that certain domain applications, such as anti-money laundering (AML), are inherently subgraph problems and mainstream graph techniques have been operating at a suboptimal level of abstraction. This is due in part to the scarcity of annotated datasets of real-world size and complexity, as well as the lack of software tools for managing subgraph GNN workflows at scale. To enable work in fundamental algorithms as well as domain applications in AML and beyond, we introduce Elliptic2, a large graph dataset containing 122K labeled subgraphs of Bitcoin clusters within a background graph consisting of 49M node clusters and 196M edge transactions. The dataset provides subgraphs known to be linked to illicit activity for learning the set of \"shapes\" that money laundering exhibits in cryptocurrency and accurately classifying new criminal activity. Along with the dataset we share our graph techniques, software tooling, promising early experimental results, and new domain insights already gleaned from this approach. Taken together, we find immediate practical value in this approach and the potential for a new standard in anti-money laundering and forensic analytics in cryptocurrencies and other financial networks."
   },
   "verified": true
  },
@@ -1431,7 +1514,8 @@
    "volume": "58",
    "issue": "1",
    "pages": "199-235",
-   "type": "journal-article"
+   "type": "journal-article",
+   "abstract": "ABSTRACT \n                   We develop a state‐of‐the‐art fraud prediction model using a machine learning approach. We demonstrate the value of combining domain knowledge and machine learning methods in model building. We select our model input based on existing accounting theories, but we differ from prior accounting research by using raw accounting numbers rather than financial ratios. We employ one of the most powerful machine learning methods, ensemble learning, rather than the commonly used method of logistic regression. To assess the performance of fraud prediction models, we introduce a new performance evaluation metric commonly used in ranking problems that is more appropriate for the fraud prediction task. Starting with an identical set of theory‐motivated raw accounting numbers, we show that our new fraud prediction model outperforms two benchmark models by a large margin: the Dechow et al. logistic regression model based on financial ratios, and the Cecchini et al. support‐vector‐machine model with a financial kernel that maps raw accounting numbers into a broader set of ratios."
   },
   "verified": true
  },
@@ -1445,7 +1529,8 @@
    "volume": "60",
    "issue": "4",
    "pages": "1635-1646",
-   "type": "journal-article"
+   "type": "journal-article",
+   "abstract": ""
   },
   "verified": true
  },
@@ -1464,7 +1549,8 @@
    "volume": "28",
    "issue": "1",
    "pages": "17-82",
-   "type": "journal-article"
+   "type": "journal-article",
+   "abstract": ""
   },
   "verified": true
  },
@@ -1480,7 +1566,8 @@
    "volume": "23",
    "issue": "4",
    "pages": "589-609",
-   "type": "journal-article"
+   "type": "journal-article",
+   "abstract": ""
   },
   "verified": true
  },
@@ -1496,34 +1583,49 @@
    "volume": "17",
    "issue": "2",
    "pages": "77-172",
-   "type": "journal-article"
+   "type": "journal-article",
+   "abstract": "This monograph first describes the graph or network rep­resentation of Double-Entry bookkeeping both in theory and in practice. The representation serves as the intellectual basis for a series of applied computational works on pattern recognition and anomaly detection in corporate journal- entry audit settings. The second part of the monograph reviews the computational theory of pattern recognition and anomaly detection built on the Minimum Description Length (MDL) principle. The main part of the monograph describes how the computational MDL theory is applied to recognize patterns and detect anomalous transactions in graphs representing the journal entries of a large set of transactions extracted from real-world corporate entities' bookkeeping data."
   },
   "verified": true
  },
  "fujiwara2021": {
   "note": "Money flow network Japan bank",
-  "crossref_error": "HTTP Error 404: Not Found",
-  "verified": false
+  "crossref": {
+   "title": "Money flow network among firms’ accounts in a regional bank of Japan",
+   "authors": [
+    "Yoshi Fujiwara",
+    "Hiroyasu Inoue",
+    "Takayuki Yamaguchi",
+    "Hideaki Aoyama",
+    "Takuma Tanaka",
+    "Kentaro Kikuchi"
+   ],
+   "venue": "EPJ Data Science",
+   "year": 2021,
+   "volume": "10",
+   "issue": "1",
+   "pages": "19",
+   "type": "journal-article",
+   "abstract": "Abstract  In this study, we investigate the flow of money among bank accounts possessed by firms in a region by employing an exhaustive list of all the bank transfers in a regional bank in Japan, to clarify how the network of money flow is related to the economic activities of the firms. The network statistics and structures are examined and shown to be similar to those of a nationwide production network. Specifically, the bowtie analysis indicates what we refer to as a “walnut” structure with core and upstream/downstream components. To quantify the location of an individual account in the network, we used the Hodge decomposition method and found that the Hodge potential of the account has a significant correlation to its position in the bowtie structure as well as to its net flow of incoming and outgoing money and links, namely the net demand/supply of individual accounts. In addition, we used non-negative matrix factorization to identify important factors underlying the entire flow of money; it can be interpreted that these factors are associated with regional economic activities. One factor has a feature whereby the remittance source is localized to the largest city in the region, while the destination is scattered. The other factors correspond to the economic activities specific to different local places. This study serves as a basis for further investigation on the relationship between money flow and economic activities of firms."
+  },
+  "verified": true
  },
  "huang2014": {
   "note": "GHSOM fraudulent financial reporting",
   "crossref": {
-   "title": "A wrapper approach for feature selection based on Bat Algorithm and Optimum-Path Forest",
+   "title": "Topological pattern discovery and feature extraction for fraudulent financial reporting",
    "authors": [
-    "Douglas Rodrigues",
-    "Luís A.M. Pereira",
-    "Rodrigo Y.M. Nakamura",
-    "Kelton A.P. Costa",
-    "Xin-She Yang",
-    "André N. Souza",
-    "João Paulo Papa"
+    "Shin-Ying Huang",
+    "Rua-Huan Tsaih",
+    "Fang Yu"
    ],
    "venue": "Expert Systems with Applications",
    "year": 2014,
    "volume": "41",
-   "issue": "5",
-   "pages": "2250-2258",
-   "type": "journal-article"
+   "issue": "9",
+   "pages": "4360-4372",
+   "type": "journal-article",
+   "abstract": ""
   },
   "verified": true
  },
@@ -1541,7 +1643,8 @@
    "year": 2017,
    "journal_ref": null,
    "doi": null,
-   "primary": "cs.LG"
+   "primary": "cs.LG",
+   "abstract": "Learning to detect fraud in large-scale accounting data is one of the long-standing challenges in financial statement audits or fraud investigations. Nowadays, the majority of applied techniques refer to handcrafted rules derived from known fraud scenarios. While fairly successful, these rules exhibit the drawback that they often fail to generalize beyond known fraud scenarios and fraudsters gradually find ways to circumvent them. To overcome this disadvantage and inspired by the recent success of deep learning we propose the application of deep autoencoder neural networks to detect anomalous journal entries. We demonstrate that the trained network's reconstruction error obtainable for a journal entry and regularized by the entry's individual attribute probabilities can be interpreted as a highly adaptive anomaly assessment. Experiments on two real-world datasets of journal entries, show the effectiveness of the approach resulting in high f1-scores of 32.93 (dataset A) and 16.95 (dataset B) and less false positive alerts compared to state of the art baseline methods. Initial feedback received by chartered accountants and fraud examiners underpinned the quality of the approach in capturing highly relevant accounting anomalies."
   },
   "verified": true
  },
@@ -1560,7 +1663,8 @@
    "volume": "252",
    "issue": "2",
    "pages": "561-572",
-   "type": "journal-article"
+   "type": "journal-article",
+   "abstract": ""
   },
   "verified": true
  },
@@ -1584,7 +1688,8 @@
    "volume": "40",
    "issue": "1",
    "pages": "185-197",
-   "type": "journal-article"
+   "type": "journal-article",
+   "abstract": ""
   },
   "verified": true
  },
@@ -1601,7 +1706,8 @@
    "volume": null,
    "issue": null,
    "pages": null,
-   "type": "proceedings-article"
+   "type": "proceedings-article",
+   "abstract": ""
   },
   "verified": true
  },
@@ -1620,7 +1726,8 @@
    "year": 2021,
    "journal_ref": "Tenth International Conference on Learning Representations (ICLR), 2022",
    "doi": null,
-   "primary": "cs.LG"
+   "primary": "cs.LG",
+   "abstract": "Graph neural networks (GNNs) are a powerful architecture for tackling graph learning tasks, yet have been shown to be oblivious to eminent substructures such as cycles. We present TOGL, a novel layer that incorporates global topological information of a graph using persistent homology. TOGL can be easily integrated into any type of GNN and is strictly more expressive (in terms the Weisfeiler--Lehman graph isomorphism test) than message-passing GNNs. Augmenting GNNs with TOGL leads to improved predictive performance for graph and node classification tasks, both on synthetic data sets, which can be classified by humans using their topology but not by ordinary GNNs, and on real-world data."
   },
   "verified": true
  },
@@ -1639,7 +1746,8 @@
    "year": 2019,
    "journal_ref": null,
    "doi": null,
-   "primary": "stat.ML"
+   "primary": "stat.ML",
+   "abstract": "Persistence diagrams, the most common descriptors of Topological Data Analysis, encode topological properties of data and have already proved pivotal in many different applications of data science. However, since the (metric) space of persistence diagrams is not Hilbert, they end up being difficult inputs for most Machine Learning techniques. To address this concern, several vectorization methods have been put forward that embed persistence diagrams into either finite-dimensional Euclidean space or (implicit) infinite dimensional Hilbert space with kernels. In this work, we focus on persistence diagrams built on top of graphs. Relying on extended persistence theory and the so-called heat kernel signature, we show how graphs can be encoded by (extended) persistence diagrams in a provably stable way. We then propose a general and versatile framework for learning vectorizations of persistence diagrams, which encompasses most of the vectorization techniques used in the literature. We finally showcase the experimental strength of our setup by achieving competitive scores on classification tasks on real-life graph datasets."
   },
   "verified": true
  },
@@ -1657,7 +1765,8 @@
    "volume": "4",
    "issue": null,
    "pages": "681108",
-   "type": "journal-article"
+   "type": "journal-article",
+   "abstract": "The last decade saw an enormous boost in the field of computational topology: methods and concepts from algebraic and differential topology, formerly confined to the realm of pure mathematics, have demonstrated their utility in numerous areas such as computational biology personalised medicine, and time-dependent data analysis, to name a few. The newly-emerging domain comprising topology-based techniques is often referred to as topological data analysis (TDA). Next to their applications in the aforementioned areas, TDA methods have also proven to be effective in supporting, enhancing, and augmenting both classical machine learning and deep learning models. In this paper, we review the state of the art of a nascent field we refer to as “topological machine learning,” i.e., the successful symbiosis of topology-based methods and machine learning algorithms, such as deep neural networks. We identify common threads, current applications, and future challenges."
   },
   "verified": true
  },
@@ -1674,7 +1783,8 @@
    "volume": "13",
    "issue": "3",
    "pages": "253-263",
-   "type": "journal-article"
+   "type": "journal-article",
+   "abstract": ""
   },
   "verified": true
  },
@@ -1690,7 +1800,8 @@
    "volume": "7",
    "issue": "2",
    "pages": "174-196",
-   "type": "journal-article"
+   "type": "journal-article",
+   "abstract": ""
   },
   "verified": true
  },
@@ -1706,7 +1817,8 @@
    "volume": "11",
    "issue": "1",
    "pages": "193-197",
-   "type": "journal-article"
+   "type": "journal-article",
+   "abstract": ""
   },
   "verified": true
  },
@@ -1731,7 +1843,8 @@
    "volume": "461",
    "issue": "7260",
    "pages": "53-59",
-   "type": "journal-article"
+   "type": "journal-article",
+   "abstract": ""
   },
   "verified": true
  },
@@ -1749,7 +1862,8 @@
    "volume": "44",
    "issue": "3",
    "pages": "837",
-   "type": "journal-article"
+   "type": "journal-article",
+   "abstract": ""
   },
   "verified": true
  },
@@ -1766,7 +1880,8 @@
    "volume": "89",
    "issue": "428",
    "pages": "1303-1313",
-   "type": "journal-article"
+   "type": "journal-article",
+   "abstract": ""
   },
   "verified": true
  },
@@ -1783,7 +1898,8 @@
    "volume": "66",
    "issue": "5",
    "pages": "30-41",
-   "type": "journal-article"
+   "type": "journal-article",
+   "abstract": ""
   },
   "verified": true
  },
@@ -1802,7 +1918,8 @@
    "volume": "37",
    "issue": "4",
    "pages": "112-126",
-   "type": "journal-article"
+   "type": "journal-article",
+   "abstract": ""
   },
   "verified": true
  },
@@ -1819,7 +1936,8 @@
    "volume": "78",
    "issue": null,
    "pages": "91-114",
-   "type": "journal-article"
+   "type": "journal-article",
+   "abstract": ""
   },
   "verified": true
  },
@@ -1835,7 +1953,8 @@
    "year": 2017,
    "journal_ref": null,
    "doi": null,
-   "primary": "cs.CG"
+   "primary": "cs.CG",
+   "abstract": "In this article, we study the question of the statistical convergence of the 1-dimensional Mapper to its continuous analogue, the Reeb graph. We show that the Mapper is an optimal estimator of the Reeb graph, which gives, as a byproduct, a method to automatically tune its parameters and compute confidence regions on its topological features, such as its loops and flares. This allows to circumvent the issue of testing a large grid of parameters and keeping the most stable ones in the brute-force setting, which is widely used in visualization, clustering and feature selection with the Mapper."
   },
   "verified": true
  },
@@ -1854,7 +1973,8 @@
    "volume": "127",
    "issue": "1",
    "pages": "203-244",
-   "type": "journal-article"
+   "type": "journal-article",
+   "abstract": ""
   },
   "verified": true
  },
@@ -1871,7 +1991,8 @@
    "volume": "15",
    "issue": "3",
    "pages": "799-838",
-   "type": "journal-article"
+   "type": "journal-article",
+   "abstract": ""
   },
   "verified": true
  }

@@ -1,1 +1,377 @@
 @import 'tailwindcss';
+@import '@fontsource-variable/cinzel';
+@import '@fontsource-variable/cormorant-garamond';
+@import '@fontsource-variable/source-serif-4';
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/jetbrains-mono';
+@import 'katex/dist/katex.min.css';
+
+/*
+ * phifa design system. Night-sky navy, gold ink, serif reading type.
+ * Every colour used by charts lives here so SVG and canvas code can read
+ * the same tokens through getComputedStyle.
+ */
+:root {
+	--bg-0: #04060c;
+	--bg-1: #070b15;
+	--bg-2: #0c1222;
+	--bg-3: #121a2f;
+	--bg-4: #1a2440;
+	--panel: linear-gradient(180deg, rgba(18, 26, 47, 0.78), rgba(9, 14, 27, 0.86));
+	--panel-solid: #0d1426;
+
+	--ink: #ebe5d5;
+	--ink-bright: #fbf6e8;
+	--ink-dim: #bdb6a4;
+	--ink-faint: #8b8676;
+	--ink-ghost: #5d5a50;
+
+	--gold: #d8b26e;
+	--gold-bright: #f4d79c;
+	--gold-pale: #f9e9c4;
+	--gold-deep: #a5803f;
+	--gold-glow: rgba(242, 205, 135, 0.35);
+	--line: rgba(216, 178, 110, 0.26);
+	--line-strong: rgba(216, 178, 110, 0.5);
+	--line-faint: rgba(216, 178, 110, 0.12);
+
+	--teal: #5fd6cf;
+	--violet: #a493ff;
+	--rose: #f28db6;
+	--blue: #74a9ff;
+	--green: #84d9a2;
+	--amber: #f4b55f;
+	--red: #ff7f7f;
+	--teal-soft: rgba(95, 214, 207, 0.14);
+	--violet-soft: rgba(164, 147, 255, 0.14);
+	--rose-soft: rgba(242, 141, 182, 0.14);
+	--blue-soft: rgba(116, 169, 255, 0.13);
+	--gold-soft: rgba(216, 178, 110, 0.12);
+	--iridescent: linear-gradient(115deg, #6fd6e8 0%, #8f7cf7 38%, #ee8fbf 70%, #f6d29a 100%);
+
+	--font-display: 'Cinzel Variable', 'Cinzel', Georgia, serif;
+	--font-elegant: 'Cormorant Garamond Variable', 'Cormorant Garamond', Garamond, Georgia, serif;
+	--font-body: 'Source Serif 4 Variable', 'Source Serif 4', Georgia, 'Times New Roman', serif;
+	--font-ui: 'Inter Variable', Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+	--font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, monospace;
+
+	--measure: 43rem;
+	--plate: 64rem;
+	--wide: 78rem;
+	--radius: 14px;
+	--radius-sm: 9px;
+	--shadow: 0 18px 50px -20px rgba(0, 0, 0, 0.75), 0 2px 0 rgba(255, 255, 255, 0.02) inset;
+	--ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+	--topbar-h: 3.5rem;
+	color-scheme: dark;
+}
+
+html {
+	background: var(--bg-0);
+	color: var(--ink);
+	font-family: var(--font-body);
+	font-size: 17px;
+	line-height: 1.65;
+	-webkit-font-smoothing: antialiased;
+	scroll-behavior: smooth;
+	scroll-padding-top: calc(var(--topbar-h) + 1rem);
+}
+
+body {
+	margin: 0;
+	min-height: 100vh;
+	background:
+		radial-gradient(1200px 700px at 80% -10%, rgba(164, 147, 255, 0.08), transparent 60%),
+		radial-gradient(900px 600px at -10% 10%, rgba(95, 214, 207, 0.06), transparent 60%),
+		var(--bg-0);
+}
+
+::selection {
+	background: var(--gold-glow);
+	color: var(--ink-bright);
+}
+
+a {
+	color: var(--gold-bright);
+	text-decoration: none;
+	background-image: linear-gradient(var(--line-strong), var(--line-strong));
+	background-size: 100% 1px;
+	background-position: 0 100%;
+	background-repeat: no-repeat;
+	transition: color 0.2s var(--ease);
+}
+a:hover {
+	color: var(--gold-pale);
+}
+
+h1,
+h2,
+h3,
+h4 {
+	color: var(--ink-bright);
+	font-weight: 500;
+	line-height: 1.2;
+}
+h1 {
+	font-family: var(--font-display);
+	letter-spacing: 0.04em;
+}
+h2 {
+	font-family: var(--font-elegant);
+	font-size: 2rem;
+	font-weight: 600;
+	margin: 2.6rem 0 0.8rem;
+}
+h3 {
+	font-family: var(--font-elegant);
+	font-size: 1.45rem;
+	font-weight: 600;
+	margin: 2rem 0 0.5rem;
+}
+p {
+	margin: 0 0 1.05rem;
+}
+code {
+	font-family: var(--font-mono);
+	font-size: 0.86em;
+	background: var(--bg-3);
+	border: 1px solid var(--line-faint);
+	border-radius: 5px;
+	padding: 0.05em 0.35em;
+}
+hr {
+	border: 0;
+	height: 1px;
+	background: linear-gradient(90deg, transparent, var(--line-strong), transparent);
+	margin: 3rem 0;
+}
+
+/* ---------- layout primitives ---------- */
+.prose {
+	max-width: var(--measure);
+	margin-inline: auto;
+	padding-inline: 1.25rem;
+}
+.plate {
+	max-width: var(--plate);
+	margin-inline: auto;
+	padding-inline: 1.25rem;
+}
+.wide {
+	max-width: var(--wide);
+	margin-inline: auto;
+	padding-inline: 1.25rem;
+}
+.panel {
+	background: var(--panel);
+	border: 1px solid var(--line-faint);
+	border-radius: var(--radius);
+	box-shadow: var(--shadow);
+	backdrop-filter: blur(6px);
+}
+.eyebrow {
+	font-family: var(--font-ui);
+	font-size: 0.72rem;
+	letter-spacing: 0.22em;
+	text-transform: uppercase;
+	color: var(--gold);
+}
+.ui {
+	font-family: var(--font-ui);
+	font-size: 0.85rem;
+}
+.muted {
+	color: var(--ink-dim);
+}
+.faint {
+	color: var(--ink-faint);
+}
+.mono {
+	font-family: var(--font-mono);
+}
+.lede {
+	font-family: var(--font-elegant);
+	font-size: 1.45rem;
+	line-height: 1.45;
+	color: var(--ink-dim);
+}
+.iridescent {
+	background: var(--iridescent);
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent;
+}
+
+/* ---------- controls ---------- */
+.btn {
+	font-family: var(--font-ui);
+	font-size: 0.8rem;
+	letter-spacing: 0.04em;
+	color: var(--ink);
+	background: var(--bg-3);
+	border: 1px solid var(--line);
+	border-radius: 999px;
+	padding: 0.38rem 0.9rem;
+	cursor: pointer;
+	transition: all 0.2s var(--ease);
+}
+.btn:hover {
+	border-color: var(--line-strong);
+	color: var(--gold-pale);
+}
+.btn[aria-pressed='true'],
+.btn.active {
+	background: var(--gold-soft);
+	border-color: var(--gold);
+	color: var(--gold-bright);
+}
+.btn-primary {
+	background: linear-gradient(180deg, #e7c584, #b98d45);
+	border-color: transparent;
+	color: #1b1407;
+	font-weight: 600;
+}
+.btn-primary:hover {
+	color: #000;
+	filter: brightness(1.08);
+}
+input[type='range'] {
+	accent-color: var(--gold);
+	width: 100%;
+}
+select {
+	font-family: var(--font-ui);
+	font-size: 0.82rem;
+	background: var(--bg-3);
+	color: var(--ink);
+	border: 1px solid var(--line);
+	border-radius: 8px;
+	padding: 0.3rem 0.5rem;
+}
+label.control {
+	display: grid;
+	gap: 0.25rem;
+	font-family: var(--font-ui);
+	font-size: 0.75rem;
+	color: var(--ink-dim);
+	letter-spacing: 0.03em;
+}
+
+/* ---------- tables ---------- */
+table.data {
+	width: 100%;
+	border-collapse: collapse;
+	font-family: var(--font-ui);
+	font-size: 0.82rem;
+	font-variant-numeric: tabular-nums;
+}
+table.data th {
+	text-align: left;
+	font-weight: 600;
+	color: var(--gold);
+	border-bottom: 1px solid var(--line);
+	padding: 0.45rem 0.6rem;
+}
+table.data td {
+	border-bottom: 1px solid var(--line-faint);
+	padding: 0.4rem 0.6rem;
+	color: var(--ink);
+}
+table.data td.num,
+table.data th.num {
+	text-align: right;
+}
+
+/* ---------- markdown documents (review) ---------- */
+.doc h1 {
+	font-size: 2.2rem;
+}
+.doc table {
+	width: 100%;
+	border-collapse: collapse;
+	font-family: var(--font-ui);
+	font-size: 0.8rem;
+	margin: 1.5rem 0;
+}
+.doc th {
+	text-align: left;
+	color: var(--gold);
+	border-bottom: 1px solid var(--line);
+	padding: 0.4rem;
+}
+.doc td {
+	border-bottom: 1px solid var(--line-faint);
+	padding: 0.4rem;
+	vertical-align: top;
+}
+.doc ul,
+.doc ol {
+	padding-left: 1.3rem;
+}
+.doc li {
+	margin: 0.35rem 0;
+}
+.doc blockquote {
+	border-left: 2px solid var(--gold);
+	margin: 1.5rem 0;
+	padding: 0.2rem 1.2rem;
+	color: var(--ink-dim);
+	font-style: italic;
+}
+.doc .bibliography {
+	font-size: 0.88rem;
+	color: var(--ink-dim);
+}
+.doc .bibliography li {
+	margin: 0.5rem 0;
+}
+.doc .katex-display {
+	overflow-x: auto;
+	padding: 0.5rem 0;
+}
+.doc .callout {
+	border: 1px solid var(--line);
+	background: var(--gold-soft);
+	border-radius: var(--radius-sm);
+	padding: 0.8rem 1.1rem;
+	margin: 1.5rem 0;
+}
+
+/* ---------- figure chrome ---------- */
+.figure-caption {
+	font-family: var(--font-ui);
+	font-size: 0.78rem;
+	color: var(--ink-faint);
+	line-height: 1.5;
+	margin-top: 0.6rem;
+}
+.legend-swatch {
+	display: inline-block;
+	width: 0.9rem;
+	height: 2px;
+	vertical-align: middle;
+	margin-right: 0.35rem;
+}
+.stat {
+	font-family: var(--font-elegant);
+	font-size: 2.4rem;
+	color: var(--gold-bright);
+	line-height: 1;
+}
+.stat-label {
+	font-family: var(--font-ui);
+	font-size: 0.72rem;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--ink-faint);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+	* {
+		animation: none !important;
+		transition: none !important;
+	}
+}

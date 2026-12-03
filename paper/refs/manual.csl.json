@@ -1,0 +1,131 @@
+[
+ {
+  "id": "singh2007",
+  "type": "paper-conference",
+  "title": "Topological Methods for the Analysis of High Dimensional Data Sets and 3D Object Recognition",
+  "author": [
+   {
+    "family": "Singh",
+    "given": "Gurjeet"
+   },
+   {
+    "family": "Mémoli",
+    "given": "Facundo"
+   },
+   {
+    "family": "Carlsson",
+    "given": "Gunnar"
+   }
+  ],
+  "container-title": "Eurographics Symposium on Point-Based Graphics",
+  "page": "91-100",
+  "issued": {
+   "date-parts": [
+    [
+     2007
+    ]
+   ]
+  },
+  "DOI": "10.2312/SPBG/SPBG07/091-100",
+  "publisher": "The Eurographics Association"
+ },
+ {
+  "id": "ucitaiwan",
+  "type": "dataset",
+  "title": "Taiwanese Bankruptcy Prediction",
+  "author": [
+   {
+    "literal": "UCI Machine Learning Repository"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2020
+    ]
+   ]
+  },
+  "DOI": "10.24432/C5004D"
+ },
+ {
+  "id": "jarfraudrepo",
+  "type": "software",
+  "title": "FraudDetection: data and code for “Detecting Accounting Fraud in Publicly Traded U.S. Firms Using a Machine Learning Approach”",
+  "author": [
+   {
+    "family": "Bao",
+    "given": "Yang"
+   },
+   {
+    "family": "Ke",
+    "given": "Bin"
+   },
+   {
+    "family": "Li",
+    "given": "Bin"
+   },
+   {
+    "family": "Yu",
+    "given": "Y. Julia"
+   },
+   {
+    "family": "Zhang",
+    "given": "Jie"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2020
+    ]
+   ]
+  },
+  "URL": "https://github.com/JarFraud/FraudDetection"
+ },
+ {
+  "id": "walker2021",
+  "type": "article-journal",
+  "title": "Critique of an Article on Machine Learning in the Detection of Accounting Fraud",
+  "author": [
+   {
+    "family": "Walker",
+    "given": "Stephen"
+   }
+  ],
+  "container-title": "Econ Journal Watch",
+  "volume": "18",
+  "issue": "1",
+  "page": "61-70",
+  "issued": {
+   "date-parts": [
+    [
+     2021
+    ]
+   ]
+  },
+  "URL": "https://econjwatch.org/file_download/1185/WalkerMar2021.pdf"
+ },
+ {
+  "id": "walker2022",
+  "type": "article-journal",
+  "title": "Erroneous Erratum to Accounting Fraud Article",
+  "author": [
+   {
+    "family": "Walker",
+    "given": "Stephen"
+   }
+  ],
+  "container-title": "Econ Journal Watch",
+  "volume": "19",
+  "issue": "2",
+  "page": "190-203",
+  "issued": {
+   "date-parts": [
+    [
+     2022
+    ]
+   ]
+  },
+  "URL": "https://econjwatch.org/articles/erroneous-erratum-to-accounting-fraud-article"
+ }
+]

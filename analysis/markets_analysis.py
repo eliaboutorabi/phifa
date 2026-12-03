@@ -1,0 +1,495 @@
+"""Study 1, step 2: statistics, out-of-sample tests and figures for the market study.
+
+Reads data/markets_windows_w{30,50,100}.csv (from markets_compute.py).
+Writes paper/figures/markets_*.pdf, results/markets.json and static/data/markets.json.
+"""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+import statsmodels.api as sm
+from scipy import signal, stats
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import roc_auc_score
+from sklearn.preprocessing import StandardScaler
+
+import style
+import tda
+from markets_compute import load_returns
+
+ROOT = Path(__file__).resolve().parents[1]
+FIG = ROOT / "paper" / "figures"
+RES = ROOT / "results"
+WEB = ROOT / "static" / "data"
+for p in (FIG, RES, WEB):
+    p.mkdir(parents=True, exist_ok=True)
+style.setup()
+
+GK_EVENTS = {"Dot-com peak (GK)": "2000-03-10", "Lehman (GK)": "2008-09-15"}
+
+
+def load(w: int) -> pd.DataFrame:
+    return pd.read_csv(ROOT / "data" / f"markets_windows_w{w}.csv", parse_dates=["date"]).set_index("date")
+
+
+# ----------------------------------------------------------------------------
+# Events: S&P 500 drawdowns of at least 15% (peak dates), found mechanically.
+# ----------------------------------------------------------------------------
+
+def drawdown_episodes(px: pd.Series, thresh: float = 0.15) -> list[dict]:
+    episodes, peak_val, peak_date, in_dd, trough = [], px.iloc[0], px.index[0], False, None
+    for d, v in px.items():
+        if v > peak_val:
+            if in_dd:
+                episodes.append({"peak": peak_date, "trough": trough[0], "depth": trough[1]})
+                in_dd = False
+            peak_val, peak_date = v, d
+        else:
+            dd = v / peak_val - 1
+            if dd <= -thresh:
+                if not in_dd or dd < trough[1]:
+                    trough = (d, dd)
+                in_dd = True
+    if in_dd:
+        episodes.append({"peak": peak_date, "trough": trough[0], "depth": trough[1]})
+    return episodes
+
+
+# ----------------------------------------------------------------------------
+# Gidea-Katz style early-warning statistics
+# ----------------------------------------------------------------------------
+
+def rolling_variance(x: pd.Series, n: int = 500) -> pd.Series:
+    return x.rolling(n).var()
+
+
+def rolling_lowfreq_psd(x: pd.Series, n: int = 500, frac: float = 0.1) -> pd.Series:
+    v = x.values
+    out = np.full(len(v), np.nan)
+    for i in range(n - 1, len(v)):
+        f, p = signal.periodogram(v[i - n + 1 : i + 1], detrend="constant")
+        k = max(1, int(frac * len(f)))
+        out[i] = p[1 : k + 1].mean()
+    return pd.Series(out, index=x.index)
+
+
+def kendall_before(series: pd.Series, date: pd.Timestamp, n: int = 250) -> float:
+    s = series.loc[:date].dropna().iloc[-n:]
+    if len(s) < n:
+        return np.nan
+    return float(stats.kendalltau(np.arange(n), s.values)[0])
+
+
+def kendall_all(series: pd.Series, n: int = 250, step: int = 5) -> np.ndarray:
+    s = series.dropna().values
+    out = []
+    for i in range(n, len(s), step):
+        out.append(stats.kendalltau(np.arange(n), s[i - n : i])[0])
+    return np.array(out)
+
+
+# ----------------------------------------------------------------------------
+# Out-of-sample forecasting
+# ----------------------------------------------------------------------------
+
+def forward_drawdown(px: pd.Series, h: int, thr: float) -> pd.Series:
+    v = px.values
+    y = np.full(len(v), np.nan)
+    for i in range(len(v) - h):
+        y[i] = float(v[i + 1 : i + h + 1].min() / v[i] - 1 <= -thr)
+    return pd.Series(y, index=px.index)
+
+
+def expanding_logit(X: pd.DataFrame, y: pd.Series, start_year: int, gap: int) -> pd.Series:
+    pred = pd.Series(np.nan, index=X.index)
+    years = sorted(set(X.index.year))
+    pos = {d: i for i, d in enumerate(X.index)}
+    for Y in years:
+        if Y < start_year:
+            continue
+        test = X.index[(X.index.year == Y)]
+        test = test[~y.loc[test].isna()]
+        if len(test) == 0:
+            continue
+        cut = pos[test[0]] - gap
+        tr = X.index[:cut]
+        tr = tr[~y.loc[tr].isna()]
+        sc = StandardScaler().fit(X.loc[tr])
+        m = LogisticRegression(C=1.0, max_iter=2000).fit(sc.transform(X.loc[tr]), y.loc[tr])
+        pred.loc[test] = m.predict_proba(sc.transform(X.loc[test]))[:, 1]
+    return pred
+
+
+def block_bootstrap_auc_diff(y, p1, p0, block=60, B=1000, seed=0):
+    rng = np.random.default_rng(seed)
+    n = len(y)
+    nb = int(np.ceil(n / block))
+    diffs = []
+    for _ in range(B):
+        starts = rng.integers(0, n, nb)
+        idx = np.concatenate([(np.arange(s, s + block) % n) for s in starts])[:n]
+        yy = y[idx]
+        if yy.min() == yy.max():
+            continue
+        diffs.append(roc_auc_score(yy, p1[idx]) - roc_auc_score(yy, p0[idx]))
+    diffs = np.array(diffs)
+    return float(np.quantile(diffs, 0.025)), float(np.quantile(diffs, 0.975)), float((diffs <= 0).mean())
+
+
+def expanding_ols(X: pd.DataFrame, y: pd.Series, start_year: int, gap: int) -> pd.Series:
+    pred = pd.Series(np.nan, index=X.index)
+    pos = {d: i for i, d in enumerate(X.index)}
+    for Y in sorted(set(X.index.year)):
+        if Y < start_year:
+            continue
+        test = X.index[(X.index.year == Y)]
+        test = test[~y.loc[test].isna()]
+        if len(test) == 0:
+            continue
+        tr = X.index[: pos[test[0]] - gap]
+        tr = tr[~y.loc[tr].isna()]
+        m = sm.OLS(y.loc[tr], sm.add_constant(X.loc[tr])).fit()
+        pred.loc[test] = m.predict(sm.add_constant(X.loc[test], has_constant="add"))
+    return pred
+
+
+def diebold_mariano(e1: np.ndarray, e0: np.ndarray, lag: int = 22) -> tuple[float, float]:
+    """DM test on squared-error loss; positive stat => model 1 worse than model 0."""
+    d = e1 ** 2 - e0 ** 2
+    T = len(d)
+    dbar = d.mean()
+    gamma = [np.sum((d[k:] - dbar) * (d[: T - k] - dbar)) / T for k in range(lag + 1)]
+    lrv = gamma[0] + 2 * sum((1 - k / (lag + 1)) * gamma[k] for k in range(1, lag + 1))
+    stat = dbar / np.sqrt(lrv / T)
+    return float(stat), float(2 * (1 - stats.norm.cdf(abs(stat))))
+
+
+# ----------------------------------------------------------------------------
+
+def main() -> None:
+    R, vix = load_returns()
+    raw = ROOT / "data" / "raw" / "indices"
+    spx = pd.read_csv(raw / "GSPC.csv", parse_dates=["date"]).set_index("date")["close"]
+    spx = spx.reindex(R.index)
+    d = load(50)
+    res: dict = {"n_windows": int(len(d)), "start": str(d.index[0].date()), "end": str(d.index[-1].date())}
+
+    # one extra Gaussian draw per window: the "null ceiling" for explained variance
+    X = R.values
+    rng = np.random.default_rng(123)
+    draw = np.empty(len(d))
+    for j, t in enumerate(range(49, len(R))):
+        W = X[t - 49 : t + 1]
+        Z = rng.multivariate_normal(W.mean(0), np.cov(W.T), size=50)
+        draw[j] = tda.landscape_norm(tda.diagrams(Z)[1], 1)
+    d["gauss_draw"] = draw
+
+    # ---------------- 1. How much of the norm is second-moment information? ------
+    L = np.log(d["raw_h1_L1"])
+    expl = {}
+    for s in (1, 20, 50):
+        a = np.log(d["raw_h1_L1"].rolling(s).mean())
+        g = np.log(d["gauss_mean"].rolling(s).mean())
+        rv = np.log(d["rv"].rolling(s).mean())
+        dr = np.log(d["gauss_draw"].rolling(s).mean() + 1e-12)
+        m = a.notna()
+        expl[f"smooth_{s}"] = {
+            "r2_on_log_rv": float(np.corrcoef(a[m], rv[m])[0, 1] ** 2),
+            "r2_on_log_gauss_expected": float(np.corrcoef(a[m], g[m])[0, 1] ** 2),
+            "null_ceiling_r2": float(np.corrcoef(dr[m], g[m])[0, 1] ** 2),
+        }
+    Xr = sm.add_constant(pd.DataFrame({"log_rv": np.log(d.rv), "mean_corr": d.mean_corr}))
+    fit = sm.OLS(L, Xr).fit(cov_type="HAC", cov_kwds={"maxlags": 50})
+    expl["ols_logL1_on_logrv_corr"] = {"r2": float(fit.rsquared), "coef": fit.params.round(4).to_dict(),
+                                       "t": fit.tvalues.round(2).to_dict()}
+    res["explained_variance"] = expl
+
+    # Scaling check: theory says L1 ~ scale^2 for fixed shape
+    b = sm.OLS(L, sm.add_constant(np.log(d["scale"]))).fit().params.iloc[1]
+    res["scaling_exponent_logL1_on_logscale"] = float(b)
+
+    # ---------------- 2. Null-model calibration ---------------------------------
+    pct = d["gauss_pctl"].values
+    res["gaussian_null"] = {
+        "share_above_95": float((pct > 0.95).mean()),
+        "share_below_05": float((pct < 0.05).mean()),
+        "mean_percentile": float(pct.mean()),
+        "ks_uniform_p": float(stats.kstest(pct, "uniform").pvalue),
+    }
+    res["permutation_null"] = {
+        "share_above_95": float((d["perm_pctl"] > 0.95).mean()),
+        "share_below_05": float((d["perm_pctl"] < 0.05).mean()),
+        "median_ratio_obs_to_perm": float(np.median(d["raw_h1_L1"] / d["perm_mean"])),
+    }
+
+    # ---------------- 3. Events and Gidea-Katz trend statistics ------------------
+    eps = drawdown_episodes(spx.dropna(), 0.15)
+    events = {f"S&P peak {e['peak'].date()} ({e['depth']:.0%})": str(e["peak"].date()) for e in eps
+              if e["peak"] >= d.index[0] + pd.Timedelta(days=760)}
+    events.update(GK_EVENTS)
+    res["events"] = events
+
+    series = {
+        "L1 norm": d["raw_h1_L1"],
+        "L2 norm": d["raw_h1_L2"],
+        "Gaussian-expected L1": d["gauss_mean"],
+        "Realised variance": d["rv"],
+    }
+    stats_tbl = []
+    placebo = {}
+    for name, s in series.items():
+        var = rolling_variance(s)
+        psd = rolling_lowfreq_psd(s)
+        placebo[name] = {"var": kendall_all(var), "psd": kendall_all(psd)}
+        for ev, date in events.items():
+            dt = pd.Timestamp(date)
+            tv, tp = kendall_before(var, dt), kendall_before(psd, dt)
+            stats_tbl.append({
+                "series": name, "event": ev, "date": date,
+                "tau_var": tv, "tau_psd": tp,
+                "p_var": float((placebo[name]["var"] >= tv).mean()),
+                "p_psd": float((placebo[name]["psd"] >= tp).mean()),
+            })
+    T = pd.DataFrame(stats_tbl)
+    T.to_csv(RES / "markets_kendall.csv", index=False)
+    res["kendall"] = T.round(3).to_dict(orient="records")
+    res["placebo_tau_quantiles"] = {
+        k: {m: np.quantile(v[m], [0.5, 0.9, 0.95]).round(3).tolist() for m in ("var", "psd")}
+        for k, v in placebo.items()
+    }
+
+    # ---------------- 4. Out-of-sample: forward drawdown classification ---------
+    feats = pd.DataFrame({
+        "log_rv": np.log(d["rv"]),
+        "log_vix": np.log(d["vix"]),
+        "mean_corr": d["mean_corr"],
+        "log_L1": np.log(d["raw_h1_L1"].rolling(20).mean()),
+        "log_L2": np.log(d["raw_h1_L2"].rolling(20).mean()),
+        "excess_z": ((d["raw_h1_L1"] - d["gauss_mean"]) / d["gauss_sd"]).rolling(20).mean(),
+        "log_normL1": np.log(d["norm_h1_L1"].rolling(20).mean()),
+    }).dropna()
+    oos = {}
+    specs = {
+        "RV": ["log_rv"],
+        "RV+VIX": ["log_rv", "log_vix"],
+        "RV+VIX+corr": ["log_rv", "log_vix", "mean_corr"],
+        "L1 only": ["log_L1"],
+        "RV+VIX+corr+L1": ["log_rv", "log_vix", "mean_corr", "log_L1"],
+        "RV+VIX+corr+excess": ["log_rv", "log_vix", "mean_corr", "excess_z"],
+        "RV+VIX+corr+shape": ["log_rv", "log_vix", "mean_corr", "log_normL1"],
+    }
+    for h, thr in ((20, 0.05), (60, 0.10)):
+        y = forward_drawdown(spx, h, thr).reindex(feats.index)
+        preds = {k: expanding_logit(feats[v], y, 2000, h) for k, v in specs.items()}
+        mask = ~y.isna()
+        for p in preds.values():
+            mask &= ~p.isna()
+        yy = y[mask].values.astype(int)
+        block = {}
+        base = preds["RV+VIX+corr"][mask].values
+        for k, p in preds.items():
+            pv = p[mask].values
+            entry = {"auc": float(roc_auc_score(yy, pv))}
+            if k not in ("RV", "RV+VIX", "RV+VIX+corr", "L1 only"):
+                lo, hi, pneg = block_bootstrap_auc_diff(yy, pv, base, block=h)
+                entry.update({"delta_vs_base": entry["auc"] - float(roc_auc_score(yy, base)),
+                              "ci95": [lo, hi], "p_delta_le_0": pneg})
+            block[k] = entry
+        block["base_rate"] = float(yy.mean())
+        block["n"] = int(len(yy))
+        oos[f"dd{int(thr*100)}_h{h}"] = block
+        if h == 60:
+            preds_60, y_60, mask_60 = preds, y, mask
+    res["oos_drawdown"] = oos
+
+    # ---------------- 5. Out-of-sample HAR volatility forecasting ---------------
+    r = R["GSPC"]
+    r2 = r ** 2
+    tgt = np.log(r2[::-1].rolling(22).mean()[::-1].shift(-1) + 1e-10)  # mean over t+1..t+22
+    har = pd.DataFrame({
+        "rv_d": np.log(r2 + 1e-10),
+        "rv_w": np.log(r2.rolling(5).mean() + 1e-10),
+        "rv_m": np.log(r2.rolling(22).mean() + 1e-10),
+    })
+    har = har.join(feats[["log_L1", "excess_z", "log_vix", "log_normL1"]], how="inner").dropna()
+    tgt = tgt.reindex(har.index)
+    vf = {}
+    hspecs = {
+        "HAR": ["rv_d", "rv_w", "rv_m"],
+        "HAR+L1": ["rv_d", "rv_w", "rv_m", "log_L1"],
+        "HAR+VIX": ["rv_d", "rv_w", "rv_m", "log_vix"],
+        "HAR+VIX+L1": ["rv_d", "rv_w", "rv_m", "log_vix", "log_L1"],
+        "HAR+VIX+excess": ["rv_d", "rv_w", "rv_m", "log_vix", "excess_z"],
+    }
+    hp = {k: expanding_ols(har[v], tgt, 2000, 22) for k, v in hspecs.items()}
+    m = ~tgt.isna()
+    for p in hp.values():
+        m &= ~p.isna()
+    yv = tgt[m].values
+    for k, p in hp.items():
+        e = yv - p[m].values
+        ent = {"mse": float(np.mean(e ** 2))}
+        for bk in ("HAR", "HAR+VIX"):
+            if k != bk and k.startswith(bk):
+                e0 = yv - hp[bk][m].values
+                ent[f"oos_r2_vs_{bk}"] = float(1 - np.mean(e ** 2) / np.mean(e0 ** 2))
+                ent[f"dm_vs_{bk}"] = diebold_mariano(e, e0)
+        vf[k] = ent
+    res["oos_volatility"] = vf
+
+    # ---------------- 6. Robustness across window length --------------------------
+    rob = {}
+    for w in (30, 50, 100):
+        dw = load(w)
+        rob[w] = {
+            "corr_log_L1_log_rv": float(np.corrcoef(np.log(dw.raw_h1_L1 + 1e-12), np.log(dw.rv))[0, 1]),
+            "corr_log_L1_log_rv_smooth20": float(np.corrcoef(
+                np.log(dw.raw_h1_L1.rolling(20).mean()).dropna(),
+                np.log(dw.rv.rolling(20).mean()).dropna())[0, 1]),
+            "corr_normL1_top_eig_share": float(np.corrcoef(dw.norm_h1_L1, dw.top_eig_share)[0, 1]),
+        }
+        for col in ("raw_h1_L1", "raw_h1_L2"):
+            v, ps = rolling_variance(dw[col]), rolling_lowfreq_psd(dw[col])
+            for ev, date in GK_EVENTS.items():
+                rob[w][f"tau_var_{col}_{date}"] = kendall_before(v, pd.Timestamp(date))
+                rob[w][f"tau_psd_{col}_{date}"] = kendall_before(ps, pd.Timestamp(date))
+    res["robustness_window"] = rob
+
+    (RES / "markets.json").write_text(json.dumps(res, indent=1, default=str))
+    figures(d, spx, events, T, placebo, preds_60, y_60, mask_60)
+    web_export(d, R, spx, events)
+    print(json.dumps({k: res[k] for k in ("explained_variance", "gaussian_null", "oos_drawdown", "oos_volatility")},
+                     indent=1, default=str))
+
+
+# ----------------------------------------------------------------------------
+# Figures
+# ----------------------------------------------------------------------------
+
+def figures(d, spx, events, T, placebo, preds, y, mask) -> None:
+    from matplotlib.dates import YearLocator, DateFormatter
+
+    # Fig 1: replication panel
+    fig, ax = plt.subplots(3, 1, figsize=(7.0, 5.6), sharex=True,
+                           gridspec_kw={"height_ratios": [1, 1.2, 1]})
+    ax[0].semilogy(spx.index, spx.values, color=style.INK, lw=0.7)
+    ax[0].set_ylabel("S&P 500 (log)")
+    l1 = d["raw_h1_L1"]
+    ax[1].plot(l1.index, l1.values, color=style.LIGHT, lw=0.4, label="daily $\\|\\lambda\\|_1$")
+    ax[1].plot(l1.index, l1.rolling(20).mean(), color=style.BLUE, lw=0.9, label="20-day mean")
+    ax[1].plot(d.index, d["gauss_mean"].rolling(20).mean(), color=style.GOLD, lw=0.9, ls="--",
+               label="Gaussian null, same covariance (20-day mean)")
+    ax[1].set_yscale("log")
+    ax[1].set_ylabel("$H_1$ landscape $L^1$ norm")
+    ax[1].legend(loc="upper left", ncol=3)
+    ax[2].plot(d.index, d["rv"].rolling(20).mean(), color=style.ROSE, lw=0.8, label="realised variance (20-day mean)")
+    ax2 = ax[2].twinx()
+    ax2.plot(d.index, d["vix"], color=style.TEAL, lw=0.6, alpha=0.8, label="VIX")
+    ax2.spines["right"].set_visible(True)
+    ax2.set_ylabel("VIX")
+    ax[2].set_yscale("log")
+    ax[2].set_ylabel("Realised variance")
+    h1, lab1 = ax[2].get_legend_handles_labels()
+    h2, lab2 = ax2.get_legend_handles_labels()
+    ax[2].legend(h1 + h2, lab1 + lab2, loc="upper left", ncol=2)
+    for a in ax:
+        for name, dt in events.items():
+            a.axvline(pd.Timestamp(dt), color=style.GREY, lw=0.5, ls=":")
+    ax[2].xaxis.set_major_locator(YearLocator(4))
+    ax[2].xaxis.set_major_formatter(DateFormatter("%Y"))
+    fig.align_ylabels(ax)
+    fig.savefig(FIG / "markets_timeseries.pdf")
+    plt.close(fig)
+
+    # Fig 2: null calibration
+    fig, ax = plt.subplots(1, 3, figsize=(7.0, 2.3))
+    ax[0].hist(d["gauss_pctl"], bins=20, range=(0, 1), color=style.BLUE, alpha=0.85, density=True)
+    ax[0].axhline(1, color=style.GOLD, ls="--", lw=0.8)
+    ax[0].set_xlabel("percentile of observed $\\|\\lambda\\|_1$\nin covariance-matched Gaussian null")
+    ax[0].set_ylabel("density")
+    ax[1].hist(d["perm_pctl"], bins=20, range=(0, 1), color=style.ROSE, alpha=0.85, density=True)
+    ax[1].set_xlabel("percentile in independent-\npermutation null")
+    lx, ly = np.log10(d["gauss_mean"]), np.log10(d["raw_h1_L1"])
+    ax[2].scatter(lx, ly, s=1, alpha=0.15, color=style.INK, rasterized=True)
+    lims = [min(lx.min(), ly.min()), max(lx.max(), ly.max())]
+    ax[2].plot(lims, lims, color=style.GOLD, lw=0.8)
+    ax[2].set_xlabel("$\\log_{10}$ Gaussian-expected $\\|\\lambda\\|_1$")
+    ax[2].set_ylabel("$\\log_{10}$ observed $\\|\\lambda\\|_1$")
+    fig.tight_layout()
+    fig.savefig(FIG / "markets_null.pdf")
+    plt.close(fig)
+
+    # Fig 3: pre-crash Kendall tau vs placebo distribution
+    fig, ax = plt.subplots(1, 2, figsize=(7.0, 2.6), sharey=True)
+    names = ["L1 norm", "Gaussian-expected L1", "Realised variance"]
+    cols = [style.BLUE, style.GOLD, style.ROSE]
+    for k, stat in enumerate(("var", "psd")):
+        for j, (n, c) in enumerate(zip(names, cols)):
+            v = placebo[n][stat]
+            parts = ax[k].violinplot([v], positions=[j], widths=0.7, showextrema=False)
+            for pc in parts["bodies"]:
+                pc.set_facecolor(c)
+                pc.set_alpha(0.25)
+            sub = T[(T.series == n)]
+            ax[k].scatter(np.full(len(sub), j) + np.linspace(-0.15, 0.15, len(sub)), sub[f"tau_{stat}"],
+                          s=10, color=c, zorder=3)
+        ax[k].set_xticks(range(3))
+        ax[k].set_xticklabels(["$H_1$ $L^1$ norm", "Gaussian\nexpected", "realised\nvariance"])
+        ax[k].set_title("rolling variance" if stat == "var" else "low-frequency spectral density")
+        ax[k].axhline(0, color=style.GREY, lw=0.5)
+    ax[0].set_ylabel("Kendall $\\tau$, 250 days before event")
+    fig.tight_layout()
+    fig.savefig(FIG / "markets_kendall.pdf")
+    plt.close(fig)
+
+    # Fig 4: OOS ROC curves (60-day, 10% drawdown)
+    from sklearn.metrics import roc_curve
+    fig, ax = plt.subplots(figsize=(3.4, 3.0))
+    yy = y[mask].values.astype(int)
+    for k, c in (("RV+VIX+corr", style.INK), ("L1 only", style.GOLD), ("RV+VIX+corr+L1", style.BLUE),
+                 ("RV+VIX+corr+excess", style.TEAL)):
+        fpr, tpr, _ = roc_curve(yy, preds[k][mask].values)
+        ax.plot(fpr, tpr, color=c, lw=1, label=f"{k} (AUC {roc_auc_score(yy, preds[k][mask].values):.3f})")
+    ax.plot([0, 1], [0, 1], color=style.GREY, lw=0.5, ls=":")
+    ax.set_xlabel("false positive rate")
+    ax.set_ylabel("true positive rate")
+    ax.legend(loc="lower right", fontsize=6.5)
+    fig.savefig(FIG / "markets_roc.pdf")
+    plt.close(fig)
+
+
+def web_export(d, R, spx, events) -> None:
+    """Compact JSON for the browser demo: daily returns (for live PH in the browser)
+    plus the precomputed series and null bands."""
+    R = R.loc[d.index[0] - pd.Timedelta(days=120):]
+    out = {
+        "tickers": ["S&P 500", "DJIA", "NASDAQ", "Russell 2000"],
+        "dates": [x.strftime("%Y-%m-%d") for x in R.index],
+        "returns": np.round(R.values * 1e4).astype(int).tolist(),  # basis points
+        "spx": np.round(spx.reindex(R.index).values, 2).tolist(),
+        "window": 50,
+        "series": {
+            "date": [x.strftime("%Y-%m-%d") for x in d.index],
+            "L1": [float(f"{v:.4g}") for v in d["raw_h1_L1"]],
+            "L2": [float(f"{v:.4g}") for v in d["raw_h1_L2"]],
+            "gauss_mean": [float(f"{v:.4g}") for v in d["gauss_mean"]],
+            "gauss_q05": [float(f"{v:.4g}") for v in d["gauss_q05"]],
+            "gauss_q95": [float(f"{v:.4g}") for v in d["gauss_q95"]],
+            "gauss_pctl": [round(v, 3) for v in d["gauss_pctl"]],
+            "rv": [float(f"{v:.4g}") for v in d["rv"]],
+            "vix": [round(v, 2) for v in d["vix"]],
+            "mean_corr": [round(v, 3) for v in d["mean_corr"]],
+            "normL1": [float(f"{v:.4g}") for v in d["norm_h1_L1"]],
+        },
+        "events": events,
+    }
+    (WEB / "markets.json").write_text(json.dumps(out, separators=(",", ":")))
+
+
+if __name__ == "__main__":
+    main()

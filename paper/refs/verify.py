@@ -54,6 +54,7 @@ def crossref(doi: str) -> dict:
         "issue": d.get("issue"),
         "pages": d.get("page") or d.get("article-number"),
         "type": d.get("type"),
+        "abstract": re.sub(r"<[^>]+>", " ", d.get("abstract", "") or "").strip(),
     }
 
 
@@ -79,9 +80,24 @@ def arxiv(ids: list[str]) -> dict[str, dict]:
                 "journal_ref": (e.find("x:journal_ref", ns).text if e.find("x:journal_ref", ns) is not None else None),
                 "doi": (e.find("x:doi", ns).text if e.find("x:doi", ns) is not None else None),
                 "primary": e.find("x:primary_category", ns).attrib.get("term"),
+                "abstract": re.sub(r"\s+", " ", e.find("a:summary", ns).text).strip(),
             }
         time.sleep(3)
     return out
+
+
+def crossref_csl(doi: str) -> dict:
+    return json.loads(get("https://api.crossref.org/works/" + urllib.parse.quote(doi) +
+                          "/transform/application/vnd.citationstyles.csl+json"))
+
+
+def csl_from_arxiv(key: str, aid: str, m: dict) -> dict:
+    def split(name):
+        parts = name.split()
+        return {"family": parts[-1], "given": " ".join(parts[:-1])}
+    return {"id": key, "type": "article", "title": m["title"], "author": [split(a) for a in m["authors"]],
+            "issued": {"date-parts": [[m["year"]]]}, "container-title": "arXiv preprint",
+            "number": f"arXiv:{aid}", "URL": f"https://arxiv.org/abs/{aid}"}
 
 
 def bib_from_arxiv(key: str, aid: str, m: dict) -> str:
@@ -95,7 +111,7 @@ def main() -> None:
     rows = list(csv.DictReader(open(HERE / "candidates.tsv"), delimiter="\t"))
     ax_ids = [r["arxiv"] for r in rows if r["arxiv"]]
     ax = arxiv(ax_ids)
-    results, bibs, report = {}, [], []
+    results, bibs, report, csl = {}, [], [], []
     for r in rows:
         key, doi, aid = r["key"], r["doi"].strip(), r["arxiv"].strip()
         rec = {"note": r["note"]}
@@ -106,6 +122,13 @@ def main() -> None:
                 b = crossref_bib(doi)
                 b = re.sub(r"^@(\w+)\{[^,]*,", lambda m: f"@{m.group(1)}{{{key},", b.strip(), count=1)
                 bibs.append(b + "\n")
+                c = crossref_csl(doi)
+                keep = {k: c[k] for k in ("type", "title", "author", "issued", "container-title", "volume",
+                                          "issue", "page", "DOI", "publisher", "URL") if k in c}
+                keep["id"] = key
+                if aid:
+                    keep["note"] = f"arXiv:{aid}"
+                csl.append(keep)
                 ok = True
             except Exception as e:  # noqa: BLE001
                 rec["crossref_error"] = str(e)
@@ -115,6 +138,7 @@ def main() -> None:
                 rec["arxiv"] = ax[aid]
                 if not ok:
                     bibs.append(bib_from_arxiv(key, aid, ax[aid]))
+                    csl.append(csl_from_arxiv(key, aid, ax[aid]))
                     ok = True
             else:
                 rec["arxiv_error"] = "not found"
@@ -127,6 +151,7 @@ def main() -> None:
     (HERE / "verified.json").write_text(json.dumps(results, indent=1, ensure_ascii=False))
     (HERE / "verified.bib").write_text("".join(bibs))
     (HERE / "verify_report.txt").write_text("\n".join(report))
+    (HERE / "refs.csl.json").write_text(json.dumps(csl, indent=1, ensure_ascii=False))
     print("\n".join(report))
 
 

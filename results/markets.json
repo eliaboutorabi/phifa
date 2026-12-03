@@ -1,0 +1,586 @@
+{
+ "n_windows": 8739,
+ "start": "1992-03-13",
+ "end": "2026-11-27",
+ "explained_variance": {
+  "smooth_1": {
+   "r2_on_log_rv": 0.1961624545069457,
+   "r2_on_log_gauss_expected": 0.44802180854981727,
+   "null_ceiling_r2": NaN
+  },
+  "smooth_20": {
+   "r2_on_log_rv": 0.31636559610086323,
+   "r2_on_log_gauss_expected": 0.6386461539319253,
+   "null_ceiling_r2": 0.9627874571528824
+  },
+  "smooth_50": {
+   "r2_on_log_rv": 0.4042429426659774,
+   "r2_on_log_gauss_expected": 0.7637087656104479,
+   "null_ceiling_r2": 0.9829602969422854
+  },
+  "ols_logL1_on_logrv_corr": {
+   "r2": 0.39768983977041594,
+   "coef": {
+    "const": -1.4884,
+    "log_rv": 0.8407,
+    "mean_corr": -6.194
+   },
+   "t": {
+    "const": -2.31,
+    "log_rv": 14.43,
+    "mean_corr": -15.08
+   }
+  }
+ },
+ "scaling_exponent_logL1_on_logscale": 1.1116699695608414,
+ "gaussian_null": {
+  "share_above_95": 0.029293969561734752,
+  "share_below_05": 0.0815882824121753,
+  "mean_percentile": 0.4331330815882824,
+  "ks_uniform_p": 1.1410242110065875e-82
+ },
+ "permutation_null": {
+  "share_above_95": 0.0,
+  "share_below_05": 0.8590227714841515,
+  "median_ratio_obs_to_perm": 0.15144205183338977
+ },
+ "events": {
+  "S&P peak 1998-07-17 (-19%)": "1998-07-17",
+  "S&P peak 2000-03-24 (-49%)": "2000-03-24",
+  "S&P peak 2007-10-09 (-57%)": "2007-10-09",
+  "S&P peak 2018-09-20 (-20%)": "2018-09-20",
+  "S&P peak 2020-02-19 (-34%)": "2020-02-19",
+  "S&P peak 2022-01-03 (-25%)": "2022-01-03",
+  "S&P peak 2025-02-19 (-19%)": "2025-02-19",
+  "Dot-com peak (GK)": "2000-03-10",
+  "Lehman (GK)": "2008-09-15"
+ },
+ "kendall": [
+  {
+   "series": "L1 norm",
+   "event": "S&P peak 1998-07-17 (-19%)",
+   "date": "1998-07-17",
+   "tau_var": 0.221,
+   "tau_psd": 0.125,
+   "p_var": 0.359,
+   "p_psd": 0.382
+  },
+  {
+   "series": "L1 norm",
+   "event": "S&P peak 2000-03-24 (-49%)",
+   "date": "2000-03-24",
+   "tau_var": -0.154,
+   "tau_psd": -0.24,
+   "p_var": 0.498,
+   "p_psd": 0.553
+  },
+  {
+   "series": "L1 norm",
+   "event": "S&P peak 2007-10-09 (-57%)",
+   "date": "2007-10-09",
+   "tau_var": -0.717,
+   "tau_psd": -0.7,
+   "p_var": 0.828,
+   "p_psd": 0.854
+  },
+  {
+   "series": "L1 norm",
+   "event": "S&P peak 2018-09-20 (-20%)",
+   "date": "2018-09-20",
+   "tau_var": -0.591,
+   "tau_psd": -0.623,
+   "p_var": 0.705,
+   "p_psd": 0.781
+  },
+  {
+   "series": "L1 norm",
+   "event": "S&P peak 2020-02-19 (-34%)",
+   "date": "2020-02-19",
+   "tau_var": 0.484,
+   "tau_psd": -0.022,
+   "p_var": 0.24,
+   "p_psd": 0.456
+  },
+  {
+   "series": "L1 norm",
+   "event": "S&P peak 2022-01-03 (-25%)",
+   "date": "2022-01-03",
+   "tau_var": -0.028,
+   "tau_psd": -0.116,
+   "p_var": 0.459,
+   "p_psd": 0.501
+  },
+  {
+   "series": "L1 norm",
+   "event": "S&P peak 2025-02-19 (-19%)",
+   "date": "2025-02-19",
+   "tau_var": -0.491,
+   "tau_psd": -0.56,
+   "p_var": 0.651,
+   "p_psd": 0.745
+  },
+  {
+   "series": "L1 norm",
+   "event": "Dot-com peak (GK)",
+   "date": "2000-03-10",
+   "tau_var": -0.223,
+   "tau_psd": -0.313,
+   "p_var": 0.521,
+   "p_psd": 0.593
+  },
+  {
+   "series": "L1 norm",
+   "event": "Lehman (GK)",
+   "date": "2008-09-15",
+   "tau_var": 0.888,
+   "tau_psd": 0.887,
+   "p_var": 0.031,
+   "p_psd": 0.024
+  },
+  {
+   "series": "L2 norm",
+   "event": "S&P peak 1998-07-17 (-19%)",
+   "date": "1998-07-17",
+   "tau_var": 0.01,
+   "tau_psd": -0.068,
+   "p_var": 0.415,
+   "p_psd": 0.464
+  },
+  {
+   "series": "L2 norm",
+   "event": "S&P peak 2000-03-24 (-49%)",
+   "date": "2000-03-24",
+   "tau_var": -0.268,
+   "tau_psd": -0.322,
+   "p_var": 0.558,
+   "p_psd": 0.62
+  },
+  {
+   "series": "L2 norm",
+   "event": "S&P peak 2007-10-09 (-57%)",
+   "date": "2007-10-09",
+   "tau_var": -0.578,
+   "tau_psd": -0.626,
+   "p_var": 0.757,
+   "p_psd": 0.817
+  },
+  {
+   "series": "L2 norm",
+   "event": "S&P peak 2018-09-20 (-20%)",
+   "date": "2018-09-20",
+   "tau_var": -0.669,
+   "tau_psd": -0.717,
+   "p_var": 0.839,
+   "p_psd": 0.896
+  },
+  {
+   "series": "L2 norm",
+   "event": "S&P peak 2020-02-19 (-34%)",
+   "date": "2020-02-19",
+   "tau_var": 0.469,
+   "tau_psd": 0.075,
+   "p_var": 0.224,
+   "p_psd": 0.392
+  },
+  {
+   "series": "L2 norm",
+   "event": "S&P peak 2022-01-03 (-25%)",
+   "date": "2022-01-03",
+   "tau_var": -0.111,
+   "tau_psd": -0.141,
+   "p_var": 0.479,
+   "p_psd": 0.509
+  },
+  {
+   "series": "L2 norm",
+   "event": "S&P peak 2025-02-19 (-19%)",
+   "date": "2025-02-19",
+   "tau_var": -0.537,
+   "tau_psd": -0.601,
+   "p_var": 0.726,
+   "p_psd": 0.796
+  },
+  {
+   "series": "L2 norm",
+   "event": "Dot-com peak (GK)",
+   "date": "2000-03-10",
+   "tau_var": -0.39,
+   "tau_psd": -0.448,
+   "p_var": 0.615,
+   "p_psd": 0.693
+  },
+  {
+   "series": "L2 norm",
+   "event": "Lehman (GK)",
+   "date": "2008-09-15",
+   "tau_var": 0.913,
+   "tau_psd": 0.935,
+   "p_var": 0.022,
+   "p_psd": 0.003
+  },
+  {
+   "series": "Gaussian-expected L1",
+   "event": "S&P peak 1998-07-17 (-19%)",
+   "date": "1998-07-17",
+   "tau_var": -0.2,
+   "tau_psd": -0.288,
+   "p_var": 0.58,
+   "p_psd": 0.635
+  },
+  {
+   "series": "Gaussian-expected L1",
+   "event": "S&P peak 2000-03-24 (-49%)",
+   "date": "2000-03-24",
+   "tau_var": -0.05,
+   "tau_psd": -0.101,
+   "p_var": 0.474,
+   "p_psd": 0.506
+  },
+  {
+   "series": "Gaussian-expected L1",
+   "event": "S&P peak 2007-10-09 (-57%)",
+   "date": "2007-10-09",
+   "tau_var": 0.14,
+   "tau_psd": 0.402,
+   "p_var": 0.385,
+   "p_psd": 0.28
+  },
+  {
+   "series": "Gaussian-expected L1",
+   "event": "S&P peak 2018-09-20 (-20%)",
+   "date": "2018-09-20",
+   "tau_var": -0.724,
+   "tau_psd": -0.761,
+   "p_var": 0.884,
+   "p_psd": 0.902
+  },
+  {
+   "series": "Gaussian-expected L1",
+   "event": "S&P peak 2020-02-19 (-34%)",
+   "date": "2020-02-19",
+   "tau_var": -0.541,
+   "tau_psd": -0.588,
+   "p_var": 0.789,
+   "p_psd": 0.824
+  },
+  {
+   "series": "Gaussian-expected L1",
+   "event": "S&P peak 2022-01-03 (-25%)",
+   "date": "2022-01-03",
+   "tau_var": -0.982,
+   "tau_psd": -0.985,
+   "p_var": 0.98,
+   "p_psd": 0.981
+  },
+  {
+   "series": "Gaussian-expected L1",
+   "event": "S&P peak 2025-02-19 (-19%)",
+   "date": "2025-02-19",
+   "tau_var": 0.411,
+   "tau_psd": 0.459,
+   "p_var": 0.267,
+   "p_psd": 0.248
+  },
+  {
+   "series": "Gaussian-expected L1",
+   "event": "Dot-com peak (GK)",
+   "date": "2000-03-10",
+   "tau_var": -0.08,
+   "tau_psd": -0.137,
+   "p_var": 0.489,
+   "p_psd": 0.541
+  },
+  {
+   "series": "Gaussian-expected L1",
+   "event": "Lehman (GK)",
+   "date": "2008-09-15",
+   "tau_var": 0.997,
+   "tau_psd": 0.995,
+   "p_var": 0.02,
+   "p_psd": 0.025
+  },
+  {
+   "series": "Realised variance",
+   "event": "S&P peak 1998-07-17 (-19%)",
+   "date": "1998-07-17",
+   "tau_var": 0.416,
+   "tau_psd": 0.419,
+   "p_var": 0.374,
+   "p_psd": 0.351
+  },
+  {
+   "series": "Realised variance",
+   "event": "S&P peak 2000-03-24 (-49%)",
+   "date": "2000-03-24",
+   "tau_var": -0.951,
+   "tau_psd": -0.968,
+   "p_var": 0.965,
+   "p_psd": 0.976
+  },
+  {
+   "series": "Realised variance",
+   "event": "S&P peak 2007-10-09 (-57%)",
+   "date": "2007-10-09",
+   "tau_var": 0.793,
+   "tau_psd": 0.8,
+   "p_var": 0.121,
+   "p_psd": 0.121
+  },
+  {
+   "series": "Realised variance",
+   "event": "S&P peak 2018-09-20 (-20%)",
+   "date": "2018-09-20",
+   "tau_var": -0.36,
+   "tau_psd": -0.335,
+   "p_var": 0.694,
+   "p_psd": 0.684
+  },
+  {
+   "series": "Realised variance",
+   "event": "S&P peak 2020-02-19 (-34%)",
+   "date": "2020-02-19",
+   "tau_var": -0.926,
+   "tau_psd": -0.921,
+   "p_var": 0.954,
+   "p_psd": 0.951
+  },
+  {
+   "series": "Realised variance",
+   "event": "S&P peak 2022-01-03 (-25%)",
+   "date": "2022-01-03",
+   "tau_var": -0.231,
+   "tau_psd": -0.229,
+   "p_var": 0.639,
+   "p_psd": 0.638
+  },
+  {
+   "series": "Realised variance",
+   "event": "S&P peak 2025-02-19 (-19%)",
+   "date": "2025-02-19",
+   "tau_var": -0.913,
+   "tau_psd": -0.92,
+   "p_var": 0.948,
+   "p_psd": 0.951
+  },
+  {
+   "series": "Realised variance",
+   "event": "Dot-com peak (GK)",
+   "date": "2000-03-10",
+   "tau_var": -0.987,
+   "tau_psd": -0.989,
+   "p_var": 0.982,
+   "p_psd": 0.984
+  },
+  {
+   "series": "Realised variance",
+   "event": "Lehman (GK)",
+   "date": "2008-09-15",
+   "tau_var": 0.954,
+   "tau_psd": 0.968,
+   "p_var": 0.031,
+   "p_psd": 0.027
+  }
+ ],
+ "placebo_tau_quantiles": {
+  "L1 norm": {
+   "var": [
+    -0.167,
+    0.773,
+    0.859
+   ],
+   "psd": [
+    -0.115,
+    0.748,
+    0.835
+   ]
+  },
+  "L2 norm": {
+   "var": [
+    -0.165,
+    0.73,
+    0.872
+   ],
+   "psd": [
+    -0.128,
+    0.716,
+    0.853
+   ]
+  },
+  "Gaussian-expected L1": {
+   "var": [
+    -0.105,
+    0.871,
+    0.98
+   ],
+   "psd": [
+    -0.092,
+    0.874,
+    0.974
+   ]
+  },
+  "Realised variance": {
+   "var": [
+    0.208,
+    0.802,
+    0.906
+   ],
+   "psd": [
+    0.212,
+    0.809,
+    0.902
+   ]
+  }
+ },
+ "oos_drawdown": {
+  "dd5_h20": {
+   "RV": {
+    "auc": 0.6640289805702861
+   },
+   "RV+VIX": {
+    "auc": 0.6469279259959386
+   },
+   "RV+VIX+corr": {
+    "auc": 0.6403704086126268
+   },
+   "L1 only": {
+    "auc": 0.5981374256077798
+   },
+   "RV+VIX+corr+L1": {
+    "auc": 0.6327403430212736,
+    "delta_vs_base": -0.007630065591353263,
+    "ci95": [
+     -0.01971892344877269,
+     0.0031906379335082773
+    ],
+    "p_delta_le_0": 0.902
+   },
+   "RV+VIX+corr+excess": {
+    "auc": 0.6419727591582115,
+    "delta_vs_base": 0.0016023505455846632,
+    "ci95": [
+     -0.008278664166181381,
+     0.01278491974303171
+    ],
+    "p_delta_le_0": 0.368
+   },
+   "RV+VIX+corr+shape": {
+    "auc": 0.6367078300431754,
+    "delta_vs_base": -0.0036625785694514024,
+    "ci95": [
+     -0.014476887677604813,
+     0.0057529350903740535
+    ],
+    "p_delta_le_0": 0.753
+   },
+   "base_rate": 0.18274788795020008,
+   "n": 6747
+  },
+  "dd10_h60": {
+   "RV": {
+    "auc": 0.6353544464982542
+   },
+   "RV+VIX": {
+    "auc": 0.6069696446909016
+   },
+   "RV+VIX+corr": {
+    "auc": 0.5773149311973711
+   },
+   "L1 only": {
+    "auc": 0.47676138837543647
+   },
+   "RV+VIX+corr+L1": {
+    "auc": 0.5583981926473609,
+    "delta_vs_base": -0.018916738550010193,
+    "ci95": [
+     -0.05171409218961747,
+     0.004322935782352918
+    ],
+    "p_delta_le_0": 0.916
+   },
+   "RV+VIX+corr+excess": {
+    "auc": 0.5509001437666872,
+    "delta_vs_base": -0.026414787430683928,
+    "ci95": [
+     -0.055621963899295815,
+     -0.005432677612345393
+    ],
+    "p_delta_le_0": 0.997
+   },
+   "RV+VIX+corr+shape": {
+    "auc": 0.5522200041076196,
+    "delta_vs_base": -0.025094927089751473,
+    "ci95": [
+     -0.06193069134702433,
+     -0.0012272108172427755
+    ],
+    "p_delta_le_0": 0.987
+   },
+   "base_rate": 0.1613239898613389,
+   "n": 6707
+  }
+ },
+ "oos_volatility": {
+  "HAR": {
+   "mse": 0.5401026947185757
+  },
+  "HAR+L1": {
+   "mse": 0.532820052424077,
+   "oos_r2_vs_HAR": 0.013483810330354618,
+   "dm_vs_HAR": [
+    -0.857275478865164,
+    0.39129265698625937
+   ]
+  },
+  "HAR+VIX": {
+   "mse": 0.44230583117733047,
+   "oos_r2_vs_HAR": 0.18107086762861457,
+   "dm_vs_HAR": [
+    -5.865988583495779,
+    4.4646450980678765e-09
+   ]
+  },
+  "HAR+VIX+L1": {
+   "mse": 0.44383877608115746,
+   "oos_r2_vs_HAR": 0.17823262053446576,
+   "dm_vs_HAR": [
+    -5.4493451824719,
+    5.055560903244327e-08
+   ],
+   "oos_r2_vs_HAR+VIX": -0.003465803061529993,
+   "dm_vs_HAR+VIX": [
+    0.29651184035059497,
+    0.7668392260185404
+   ]
+  },
+  "HAR+VIX+excess": {
+   "mse": 0.44341596267486655,
+   "oos_r2_vs_HAR": 0.17901545944718622,
+   "dm_vs_HAR": [
+    -5.7492634471239255,
+    8.963306097342638e-09
+   ],
+   "oos_r2_vs_HAR+VIX": -0.0025098730771446753,
+   "dm_vs_HAR+VIX": [
+    0.37250514610775953,
+    0.7095167812067711
+   ]
+  }
+ },
+ "robustness_window": {
+  "30": {
+   "corr_log_L1_log_rv": 0.0786242398821001,
+   "corr_log_L1_log_rv_smooth20": 0.40945513492073193,
+   "corr_normL1_top_eig_share": -0.4936303810175728
+  },
+  "50": {
+   "corr_log_L1_log_rv": 0.4429044005405349,
+   "corr_log_L1_log_rv_smooth20": 0.5624638620399209,
+   "corr_normL1_top_eig_share": -0.6092839727638198
+  },
+  "100": {
+   "corr_log_L1_log_rv": 0.6597738194176523,
+   "corr_log_L1_log_rv_smooth20": 0.685630267945646,
+   "corr_normL1_top_eig_share": -0.7735392997256892
+  }
+ }
+}
