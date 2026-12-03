@@ -1,14 +1,15 @@
 # The phifa video
 
 A 4K video of the paper, made clip by clip with [Remotion](https://www.remotion.dev/) in the
-site's night theme. Narration by ElevenLabs (the ELI voice), backdrops by OpenAI's image model
-(`gpt-image-2.6-sunburst`), every chart drawn from the repository's own data and results.
+site's night theme. Narration and score by ElevenLabs (the ELI voice), conceptual slides by
+OpenAI's image model (`gpt-image-2.6-sunburst`), every chart drawn from the repository's own data
+and results, and other people's work cited on screen from the paper's verified bibliography.
 
 ## Clips
 
 | Clip | Composition | Script | Length |
 |---|---|---|---|
-| 1. Hello, and what to expect | `Intro` (60 fps), `IntroDraft` (30 fps) | `narration/01-intro.txt` | about 39 s |
+| 1. Hello, and what to expect | `Intro` (60 fps), `IntroDraft` (30 fps) | `narration/01-intro.txt` | about 41 s |
 
 ## Pipeline
 
@@ -16,13 +17,21 @@ site's night theme. Narration by ElevenLabs (the ELI voice), backdrops by OpenAI
 cd video && npm install
 # keys: ~/.phifa/keys.env with ELEVENLABS_API_KEY=… and OPENAI_API_KEY=… (never commit keys)
 python3 scripts/narrate.py 01-intro --tag eli --style 0.36 --speed 1.08   # voice + word timings
-python3 scripts/music.py 01-intro --seconds 40.5                          # quiet music bed
-python3 scripts/images.py intro-sky intro-orrery                          # backdrops (prompts in images/prompts.json)
+python3 scripts/master.py take 01-intro-eli                               # level the take to -16 LUFS (.wav)
+python3 scripts/music.py 01-intro --seed 5 --tag plan5b                   # score, sections fitted to the edit
+python3 scripts/master.py music 01-intro-music-plan5b 01-intro-music      # level the score to -20 LUFS (.wav)
+python3 scripts/images.py concept-balance concept-ring                    # slides (prompts in images/prompts.json)
 npx tsx scripts/prepare.ts                                                # data from src/lib, static/data, results/
-node scripts/stills.mjs Intro 1.9 13.9 34.4                               # check chosen moments
+node scripts/stills.mjs Intro 2.0 19.6 34.6                               # check chosen moments
 npx remotion studio src/index.ts                                          # preview in the browser
 npx remotion render src/index.ts Intro out/intro-4k.mp4 --scale=2         # 3840×2160, 60 fps
+python3 scripts/master.py mix out/intro-4k.mp4 out/intro-4k-master.mp4    # -14 LUFS, -1 dBTP, video copied
 ```
+
+To change only the sound of a clip, `node scripts/audio.mjs IntroDraft out/a.wav` renders the mix
+without frames; mux it over an earlier render and run `master.py mix` (see the script's header).
+The score's sections (`narration/<clip>.music.json`) follow the clip's scenes; when a take or the
+pauses change, move the section lengths with them and generate the score again.
 
 Compositions are laid out at 1920×1080 CSS pixels and rendered at scale 2, so text and vector
 figures are drawn natively at 4K. Each scene reads the time in seconds and keys its entrances on
@@ -33,7 +42,10 @@ the narration's word timings (`src/lib/narration.ts`), so a new take re-times th
 - Colours, type and furniture come from the site (`src/theme.ts` mirrors `src/routes/layout.css`).
 - Data are computed, never typed: `scripts/prepare.ts` runs the site's engine and reads
   `static/data/` and `results/`, like the pages do.
-- Generated images are backdrops and metaphors only, with no text, numbers or charts.
+- The page is plain (navy, hairline plate); generated images are conceptual slides only, with no
+  text, numbers or charts in them.
+- When the narration or a figure draws on someone else's work, cite it on screen (`src/refs.ts`,
+  author and year from `paper/refs/`).
 - Keep the narration accurate to the paper; the paper's numbers come from `results/`.
 - Generated audio and images are git-ignored; copies live in the project files
   (`phifa-video/`). Word timings (`public/audio/*.json`) are committed.

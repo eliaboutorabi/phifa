@@ -30,7 +30,7 @@ export const Question: React.FC<{ t: number }> = ({ t }) => {
 				<div
 					style={{
 						position: 'absolute',
-						left: 150,
+						left: 140,
 						top: 360,
 						width: 900,
 						opacity: 1 - out,
@@ -44,7 +44,7 @@ export const Question: React.FC<{ t: number }> = ({ t }) => {
 						style={{
 							fontFamily: F.elegant,
 							fontWeight: 600,
-							fontSize: 128,
+							fontSize: 120,
 							lineHeight: 1.02,
 							color: C.inkBright,
 							letterSpacing: '-0.01em',

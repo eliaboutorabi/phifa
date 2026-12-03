@@ -1,0 +1,118 @@
+{
+  "about": "A score fitted to the intro's edit, section by section (ElevenLabs music_v2_5 composition plan). Section lengths follow src/clips/intro/timeline.ts: title, persistent homology and the promise, the question, the five studies, the fifth study, the road ahead and the end card.",
+  "chunks": [
+    {
+      "text": "[Opening]",
+      "duration_ms": 3000,
+      "positive_styles": [
+        "cinematic documentary underscore",
+        "warm felt piano",
+        "soft sustained string pad",
+        "intimate and minimal",
+        "70 BPM",
+        "D major",
+        "begins immediately on a soft held chord",
+        "polished modern production",
+        "instrumental"
+      ],
+      "negative_styles": [
+        "silence",
+        "fade in from nothing",
+        "drums",
+        "percussion",
+        "vocals",
+        "choir",
+        "synth bass",
+        "epic trailer"
+      ]
+    },
+    {
+      "text": "[Theme]",
+      "duration_ms": 12500,
+      "positive_styles": [
+        "sparse felt piano motif in open fifths",
+        "gentle curious mood",
+        "soft sustained strings underneath",
+        "plenty of space for a narrator",
+        "steady and calm"
+      ],
+      "negative_styles": [
+        "drums",
+        "percussion",
+        "vocals",
+        "busy melody",
+        "loud"
+      ]
+    },
+    {
+      "text": "[Question]",
+      "duration_ms": 5000,
+      "positive_styles": [
+        "suspended unresolved chord held by the strings",
+        "piano pauses",
+        "a question hanging in the air",
+        "quiet and still"
+      ],
+      "negative_styles": [
+        "drums",
+        "percussion",
+        "vocals",
+        "resolution",
+        "loud"
+      ]
+    },
+    {
+      "text": "[Studies]",
+      "duration_ms": 10500,
+      "positive_styles": [
+        "soft repeating piano eighth notes",
+        "low cello line",
+        "patient and methodical",
+        "restrained forward motion",
+        "quiet"
+      ],
+      "negative_styles": [
+        "drums",
+        "percussion",
+        "vocals",
+        "crescendo",
+        "loud"
+      ]
+    },
+    {
+      "text": "[Lift]",
+      "duration_ms": 5000,
+      "positive_styles": [
+        "warm gentle lift",
+        "strings swell softly",
+        "hopeful D major",
+        "piano melody opens up",
+        "arrives and settles on a warm chord"
+      ],
+      "negative_styles": [
+        "drums",
+        "percussion",
+        "vocals",
+        "epic",
+        "brass"
+      ]
+    },
+    {
+      "text": "[Ending]",
+      "duration_ms": 6000,
+      "positive_styles": [
+        "calm resolution",
+        "final D major chord on piano and strings",
+        "the last chord is held and rings out to the very end",
+        "serene"
+      ],
+      "negative_styles": [
+        "drums",
+        "percussion",
+        "vocals",
+        "abrupt ending",
+        "new theme"
+      ]
+    }
+  ]
+}

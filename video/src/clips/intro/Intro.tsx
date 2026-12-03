@@ -5,7 +5,7 @@
 import React from 'react';
 import { AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame, useVideoConfig, interpolate } from 'remotion';
 import { Backdrop, Furniture } from '../../components/Backdrop';
-import { prog } from '../../lib/anim';
+import { prog, clamp, lerp } from '../../lib/anim';
 import { N, T, TAKE, MUSIC } from './timeline';
 import { Title } from './Title';
 import { Persistence } from './Persistence';
@@ -23,13 +23,18 @@ export const Intro: React.FC = () => {
 	// the page furniture comes in after the title and leaves for the end card
 	const furniture = prog(t, 0.4, 1.4) * (1 - prog(t, T.end - 1.9, T.end - 1.3));
 	const fadeIn = prog(t, 0, 0.8);
-	// the music sits under the voice and rises a little where nobody speaks
-	const speaking = (f: number) =>
-		N.segments.some((s) => {
-			const a = s.start * fps,
-				b = (s.start + (s.to - s.from)) * fps;
-			return f > a - 0.2 * fps && f < b + 0.1 * fps;
-		});
+	// how present the voice is at time t: 1 while ELI speaks, easing in 0.35 s before a sentence and
+	// off over 0.8 s after it, so the music swells only where nobody speaks and never steps
+	const voice = (u: number) =>
+		Math.max(
+			0,
+			...N.segments.map((s) => {
+				const a = s.start,
+					b = s.start + (s.to - s.from);
+				if (u >= a && u <= b) return 1;
+				return u < a ? clamp(1 - (a - u) / 0.35) : clamp(1 - (u - b) / 0.8);
+			})
+		);
 	return (
 		<AbsoluteFill style={{ background: '#04060c', fontVariantNumeric: 'lining-nums', fontKerning: 'normal' }}>
 			<AbsoluteFill style={{ opacity: fadeIn }}>
@@ -56,9 +61,10 @@ export const Intro: React.FC = () => {
 			<Audio
 				src={staticFile(MUSIC)}
 				volume={(f) => {
-					const base = speaking(f) ? 0.2 : 0.3;
+					// the take sits at -16 LUFS and the score at -20: under the voice the score is about 15 dB down
+					const base = lerp(0.6, 0.28, voice(f / fps));
 					const inn = interpolate(f, [0, 1.2 * fps], [0, 1], { extrapolateRight: 'clamp' });
-					const out = interpolate(f, [durationInFrames - 2.2 * fps, durationInFrames], [1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+					const out = interpolate(f, [durationInFrames - 1.4 * fps, durationInFrames], [1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
 					return base * inn * out;
 				}}
 			/>
