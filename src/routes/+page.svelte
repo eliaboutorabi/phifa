@@ -3,9 +3,10 @@
 	import { resolve } from '$app/paths';
 	import PointCloud from '#lib/components/PointCloud.svelte';
 	import { twoLoops } from '#lib/clouds.js';
-	import MK from '../../results/markets.json';
 	import FR from '../../results/fraud.json';
 	import BK from '../../results/bankruptcy.json';
+	import MP from '../../results/markets_panel.json';
+	import EL from '../../results/elliptic.json';
 
 	const cloud = twoLoops(5);
 	let eps = $state(0.32);
@@ -34,6 +35,9 @@
 	const bkd = (BK.cv as unknown as Record<string, { d_auc_mean: number }>)[
 		'All-95 + geo + TDA GBM minus All-95 + geo GBM'
 	];
+	const elDelta = (
+		EL.paired_block_bootstrap as unknown as Record<string, Record<string, { mean: number }>>
+	)['hgb: AF+graph+agg+topo vs AF+graph+agg'].ap;
 	const pct = (v: number, d = 0) => (100 * v).toFixed(d) + '%';
 
 	const studies = [
@@ -41,9 +45,9 @@
 			href: '/markets' as const,
 			tag: 'Study 1 · Equity markets',
 			title: 'Is there a topological crash signal?',
-			stat: pct(MK.gaussian_null.share_above_95, 1),
-			statLabel: 'of 8,739 windows beat their Gaussian twin at the 5% level',
-			text: 'Persistence landscapes of four US index returns, 1992–2026, against covariance-matched Gaussian clouds. The norm is a volatility and correlation index in disguise.'
+			stat: pct(MP.universes.us.calibration.norm_ellip.above, 1),
+			statLabel: 'of US index windows beat their elliptical twin at the 5% level (4.95% by chance)',
+			text: 'Persistence landscapes of returns in ten markets, from US indices to cryptocurrencies, against twins with the same covariance and tails. The norm is a volatility, correlation and tail index in disguise.'
 		},
 		{
 			href: '/fraud' as const,
@@ -60,6 +64,14 @@
 			stat: BK.neighbours['10'].lift.toFixed(1) + '×',
 			statLabel: 'concentration of failed firms among the neighbours of failed firms',
 			text: `6,819 Taiwanese firms in an Altman-style ratio space, with a Ball Mapper you can rebuild and recolour in your browser. Failure is local, and a straight line explains where; local topology adds ${bkd.d_auc_mean >= 0 ? '+' : ''}${bkd.d_auc_mean.toFixed(3)} AUC.`
+		},
+		{
+			href: '/network' as const,
+			tag: 'Study 4 · Payment networks',
+			title: 'The topology of a payment network',
+			stat: `${elDelta.mean >= 0 ? '+' : '−'}${Math.abs(elDelta.mean).toFixed(3)}`,
+			statLabel: 'change in average precision from adding ego-network topology to the best model',
+			text: `${EL.n_labelled.toLocaleString()} labelled Bitcoin transactions, with each neighbourhood's cycles and persistent homology computed live. Topology predicts illicit payments on its own, but the transaction's own features already know it.`
 		}
 	];
 </script>
@@ -68,7 +80,7 @@
 	<title>phifa · What does topology add to finance and accounting?</title>
 	<meta
 		name="description"
-		content="A critical review of topological data analysis in finance and accounting, with three null-calibrated case studies and interactive demos computed in the browser."
+		content="A critical review of topological data analysis in finance and accounting, with four null-calibrated case studies and interactive demos computed in the browser."
 	/>
 </svelte:head>
 
@@ -123,23 +135,25 @@
 			Topology draws faithful pictures. Ball Mapper shows where in ratio space misstatement and
 			failure concentrate, and the concentration survives permutation tests. But in our data the
 			pictures show what a linear score on the same ratios already knows: shuffle the labels among
-			firms with the same score and every pattern remains. As a <em>predictor</em> on sliding windows
-			and tabular data the record is no better: the celebrated landscape norm of return windows is explained
-			by volatility and correlation, and local persistent homology adds nothing to raw accounting data
-			and simple geometry.
+			firms with the same score and every pattern remains. As a <em>predictor</em> the record is no
+			better: the celebrated landscape norm of return windows is explained by volatility, correlation
+			and heavy tails in ten markets, and local persistent homology adds nothing to raw accounting
+			data, simple geometry or a transaction's own features.
 		</p>
 		<p>
-			The strongest case for topology remains data that are relational by nature: payment graphs,
-			ledgers and blockchains, where loops and flows are the object of interest rather than an
-			artefact of scale.
+			Relational data were the best hope, so we tested a payment network too. The topology of a
+			Bitcoin transaction's neighbourhood does carry signal, and illicit payments sit near fewer
+			cycles than licit ones, but nothing that the transaction's features do not already know. What
+			stays open is narrower: ledgers and account-based payments, where money can come back to where
+			it started.
 		</p>
 	</div>
 	<div class="principles panel">
 		<p class="eyebrow">Seven validation standards</p>
 		<ol class="ui">
 			<li>
-				Compare with a null that matches the claim (a Gaussian twin for "shape beyond covariance", a
-				linear-score null for "structure a linear model misses").
+				Compare with a null that matches the claim (an elliptical twin for "shape beyond covariance",
+				a linear-score null for "structure a linear model misses"), and check its power.
 			</li>
 			<li>Report volatility, correlation and VIX alongside any norm.</li>
 			<li>Use strictly past data, with a gap equal to the horizon.</li>
@@ -200,7 +214,7 @@
 	}
 	.studies {
 		display: grid;
-		grid-template-columns: repeat(3, 1fr);
+		grid-template-columns: repeat(2, 1fr);
 		gap: 1.2rem;
 		margin: 1rem auto 3rem;
 	}

@@ -17,6 +17,7 @@
 		type Pair
 	} from '#lib/tda/index.js';
 	import R from '../../../results/markets.json';
+	import P from '../../../results/markets_panel.json';
 
 	interface MarketData {
 		tickers: string[];
@@ -33,7 +34,7 @@
 	onMount(async () => {
 		try {
 			const r = await fetch(asset('data/markets.json'));
-			data = await r.json();
+			data = (await r.json()) as MarketData;
 			jumpTo('2008-09-12');
 		} catch {
 			failed = true;
@@ -171,6 +172,29 @@
 	const dd = R.oos_drawdown.dd5_h20 as unknown as Record<string, { auc: number; delta_vs_base?: number; ci95?: number[] }>;
 	const vol = R.oos_volatility as unknown as Record<string, { mse: number; oos_r2_vs_HAR?: number; dm_vs_HAR?: number[]; 'oos_r2_vs_HAR+VIX'?: number; 'dm_vs_HAR+VIX'?: number[] }>;
 	const pct = (v: number, d = 0) => (100 * v).toFixed(d) + '%';
+
+	// ---- ten universes, three twins (results/markets_panel.json) ----------------
+	type Cal = { above: number; below: number; above_ci: number[]; below_ci: number[] };
+	const NOM = 5 / 101;
+	const panel = Object.values(P.universes).map((u) => {
+		const c = u.calibration as unknown as Record<string, Cal>;
+		return {
+			label: u.label,
+			m: u.dim,
+			windows: u.twin_windows,
+			gauss: c.norm_gauss,
+			ellip: c.norm_ellip,
+			kurt: u.tails.median_kurtosis_ratio,
+			gain: u.forecasts.volatility.oos_r2_gain,
+			dm: u.forecasts.volatility.dm[1]
+		};
+	});
+	const off = (lo: number, hi: number) => NOM < lo || NOM > hi; // nominal outside the 95% interval
+	const calibrated = panel.filter(
+		(u) => !off(u.ellip.above_ci[0], u.ellip.above_ci[1]) && !off(u.ellip.below_ci[0], u.ellip.below_ci[1])
+	).length;
+	const gaussBelow = panel.map((u) => u.gauss.below);
+	const evp = P.events_pooled;
 </script>
 
 <svelte:head>
@@ -358,21 +382,89 @@
 </section>
 
 <section class="prose">
+	<h2>Ten markets, three kinds of twin</h2>
+	<p>
+		A Gaussian twin keeps a window's covariance but not its tails, and return windows have heavy
+		tails. Heavy tails make a dense core and a few far points, which form fewer loops, so against
+		Gaussian twins a real window looks as if it had <em>missing</em> topology. To separate the two we
+		repeated the test in ten universes (index blocks for the US, Europe, Asia-Pacific and the Americas,
+		US sector funds, ten large US stocks, a cross-asset block, four cryptocurrencies, and delay
+		embeddings of the S&P 500 and of Bitcoin), every fifth window, with {P.twins_per_window} twins of three kinds:
+		Gaussian; Gaussian with the window's covariance reproduced exactly; and <em>elliptical</em>, where
+		each whitened return keeps its length and gets a random direction, so that the twin keeps the
+		window's covariance and its tails and nothing else.
+	</p>
+	<p>
+		Against Gaussian twins the norm falls below the 5th percentile in {pct(Math.min(...gaussBelow))} to
+		{pct(Math.max(...gaussBelow))} of windows. Against elliptical twins that excess disappears in six
+		universes, and in {calibrated} of them both tails are within sampling error of the nominal 4.95%.
+		Where the norm still departs from its elliptical twins (sector funds, single stocks, the two delay
+		embeddings), it departs mostly <em>downwards</em>: fewer loops than a cloud with the same
+		covariance and tails, which is the opposite of a crash signal. Before {evp.events} drawdowns of 20% or more across
+		the ten universes, the norm's pre-crash trend has a placebo p below 0.1 {evp['norm_p_below_0.1']}
+		times, where {(0.1 * evp.events).toFixed(1)} would be expected by chance.
+	</p>
+</section>
+
+<section class="plate">
+	<table class="data">
+		<thead>
+			<tr>
+				<th>Universe</th>
+				<th class="num">m</th>
+				<th class="num">windows</th>
+				<th class="num">Gaussian twins: above / below</th>
+				<th class="num">elliptical twins: above / below</th>
+				<th class="num">kurtosis ratio</th>
+				<th class="num">volatility R² gain (p)</th>
+			</tr>
+		</thead>
+		<tbody>
+			{#each panel as u (u.label)}
+				<tr>
+					<td>{u.label}</td>
+					<td class="num">{u.m}</td>
+					<td class="num">{u.windows.toLocaleString()}</td>
+					<td class="num">
+						<span class:hot={off(u.gauss.above_ci[0], u.gauss.above_ci[1])}>{pct(u.gauss.above, 1)}</span> /
+						<span class:hot={off(u.gauss.below_ci[0], u.gauss.below_ci[1])}>{pct(u.gauss.below, 1)}</span>
+					</td>
+					<td class="num">
+						<span class:hot={off(u.ellip.above_ci[0], u.ellip.above_ci[1])}>{pct(u.ellip.above, 1)}</span> /
+						<span class:hot={off(u.ellip.below_ci[0], u.ellip.below_ci[1])}>{pct(u.ellip.below, 1)}</span>
+					</td>
+					<td class="num">{u.kurt.toFixed(2)}</td>
+					<td class="num">{u.gain >= 0 ? '+' : '−'}{pct(Math.abs(u.gain), 1)} ({u.dm.toFixed(2)})</td>
+				</tr>
+			{/each}
+		</tbody>
+	</table>
+	<p class="figure-caption">
+		Share of windows whose norm lies above the 95th or below the 5th percentile of its twins (4.95%
+		each if the twin were the right null); highlighted where the 95% block-bootstrap interval excludes
+		4.95%. Kurtosis ratio: median Mardia kurtosis of the windows relative to a Gaussian cloud. Last
+		column: out-of-sample gain from adding the norm to a HAR volatility model of the equal-weighted
+		portfolio (we use implied volatility only for the US), with the Diebold–Mariano p-value.
+	</p>
+</section>
+
+<section class="prose">
 	<h2>Does it forecast anything?</h2>
 	<p>
 		The decisive test is out of sample. With an expanding window and a gap equal to the forecast horizon,
 		we predicted a drawdown of 5% or more in the next 20 trading days. Realised volatility alone gives an
-		AUC of {dd['RV'].auc.toFixed(3)}; adding VIX, mean correlation and the landscape norm gives
-		{dd['RV+VIX+corr+L1'].auc.toFixed(3)} (difference {dd['RV+VIX+corr+L1'].delta_vs_base?.toFixed(3)}, 95% interval
-		{dd['RV+VIX+corr+L1'].ci95?.[0].toFixed(3)} to {dd['RV+VIX+corr+L1'].ci95?.[1].toFixed(3)}). For one-month-ahead
+		AUC of {dd['RV'].auc.toFixed(3)}; a model with VIX, mean correlation and the leading-eigenvalue
+		share gives {dd['base'].auc.toFixed(3)}, and adding the landscape norm to it gives
+		{dd['base+norm'].auc.toFixed(3)} (difference {dd['base+norm'].delta_vs_base?.toFixed(3)}, 95% interval
+		{dd['base+norm'].ci95?.[0].toFixed(3)} to {dd['base+norm'].ci95?.[1].toFixed(3)}). For one-month-ahead
 		realised volatility, a HAR model with VIX is not improved by the norm (out-of-sample
 		R² change {pct(vol['HAR+VIX+L1']['oos_r2_vs_HAR+VIX'] ?? 0, 2)}, Diebold–Mariano p = {(vol['HAR+VIX+L1']['dm_vs_HAR+VIX']?.[1] ?? 1).toFixed(2)}).
 	</p>
 	<p>
 		The honest summary is that the landscape norm of a return window is a nonlinear, noisy volatility
 		and correlation index. That is not nothing: it is a reason the original finding replicates where it
-		does. But a claim that topology "sees" a crash coming has to beat a Gaussian twin, and on this
-		evidence it does not.
+		does. But a claim that topology "sees" a crash coming has to beat a twin with the same covariance
+		and tails, and on this evidence it does not.
 	</p>
 	<M display tex={String.raw`\log\|\lambda\|_1 \approx \alpha + \beta\,\log \mathrm{RV} + \gamma\,\bar\rho,\qquad \hat\beta=${R.explained_variance.ols_logL1_on_logrv_corr.coef.log_rv.toFixed(2)},\ \hat\gamma=${R.explained_variance.ols_logL1_on_logrv_corr.coef.mean_corr.toFixed(1)}`} />
 </section>

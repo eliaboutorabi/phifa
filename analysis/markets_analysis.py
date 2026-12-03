@@ -471,23 +471,31 @@ def figures(d, spx, events, T, placebo, preds, y, mask) -> None:
     # and 7 in between, and the bars are densities per count, flat at 1/101 under the null.
     pu = pd.read_csv(ROOT / "data" / "panel_us.csv", index_col=0, parse_dates=True).dropna(subset=["gauss_count"])
     edges = np.concatenate([[-0.5], np.arange(4.5, 96, 7), [100.5]])
-    fig, ax = plt.subplots(1, 3, figsize=(7.0, 2.3))
-    for a, (col, colr, name) in zip(ax[:2], (("gauss_count", style.BLUE, "Gaussian twins"),
+    fig, ax = plt.subplots(1, 4, figsize=(7.2, 2.25), gridspec_kw={"width_ratios": [1, 1, 1, 1.1]})
+    for a, (col, colr, name) in zip(ax[:3], (("gauss_count", style.BLUE, "Gaussian twins"),
+                                              ("exact_count", style.VIOLET, "exact-covariance twins"),
                                               ("ellip_count", style.GOLD, "elliptical twins"))):
         h, _ = np.histogram(pu[col], bins=edges)
         a.bar(edges[:-1], h / np.diff(edges) / len(pu) * 101, width=np.diff(edges), align="edge",
               color=colr, alpha=0.85, edgecolor="white", lw=0.4)
         a.axhline(1, color=style.INK, ls="--", lw=0.7)
         a.set_xlim(-0.5, 100.5)
-        a.set_xlabel(f"twins (of 100) below the observed norm\n{name}")
+        a.set_ylim(0, 2.0)
+        a.set_title(name, fontsize=8)
+        a.set_xlabel("twins below observation")
     ax[0].set_ylabel("density relative to uniform")
-    lx, ly = np.log10(pu["ellip_mean"]), np.log10(pu["L1"])
-    ax[2].scatter(lx, ly, s=1.5, alpha=0.25, color=style.INK, rasterized=True)
-    lims = [min(lx.min(), ly.min()), max(lx.max(), ly.max())]
-    ax[2].plot(lims, lims, color=style.GOLD, lw=0.8)
-    ax[2].set_xlabel("$\\log_{10}$ elliptical-twin mean $\\|\\lambda\\|_1$")
-    ax[2].set_ylabel("$\\log_{10}$ observed $\\|\\lambda\\|_1$")
-    fig.tight_layout()
+    for a in ax[1:3]:
+        a.set_yticklabels([])
+    lx, ly = np.log10(pu["ellip_mean"]), np.log10(pu["L1"].where(pu["L1"] > 0))
+    lo, hi = np.nanquantile(np.r_[lx, ly], [0.002, 0.998])
+    ax[3].scatter(lx, ly, s=1.5, alpha=0.25, color=style.INK, rasterized=True)
+    ax[3].plot([lo, hi], [lo, hi], color=style.GOLD, lw=0.8)
+    ax[3].set_xlim(lo, hi)
+    ax[3].set_ylim(lo, hi)
+    ax[3].set_title("observed against expected", fontsize=8)
+    ax[3].set_xlabel("$\\log_{10}$ elliptical-twin mean")
+    ax[3].set_ylabel("$\\log_{10}$ observed $\\|\\lambda\\|_1$")
+    fig.tight_layout(w_pad=0.6)
     fig.savefig(FIG / "markets_null.pdf")
     plt.close(fig)
 

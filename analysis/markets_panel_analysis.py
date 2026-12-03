@@ -37,7 +37,7 @@ from sklearn.metrics import roc_auc_score
 import style
 from markets_analysis import (diebold_mariano, drawdown_episodes, expanding_logit, expanding_ols,
                               kendall_all, kendall_before, rolling_variance)
-from markets_panel import UNIVERSES
+from markets_panel import UNIVERSES, returns
 from util import dump_json
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -164,7 +164,8 @@ def main() -> None:
         kinds = ["gauss", "exact", "ellip"] + (["shuf"] if u.get("delay") else [])
         ent = {"label": u["label"], "tickers": u["tickers"], "dim": 4 if u.get("delay") else len(u["tickers"]),
                "start": str(d.index[0].date()), "end": str(d.index[-1].date()), "windows": int(len(d)),
-               "twin_windows": int(len(s)), "calibration": calibration(s, kinds)}
+               "twin_windows": int(len(s)), "bad_ticks_removed": int(returns(key)[1]["bad_ticks_removed"]),
+               "calibration": calibration(s, kinds)}
         L = lg(s["L1"])
         ent["variance"] = {"r2_log_trace": r2(L, lg(s["trace"])), "r2_gauss_mean": r2(L, lg(s["gauss_mean"])),
                            "r2_ellip_mean": r2(L, lg(s["ellip_mean"])),

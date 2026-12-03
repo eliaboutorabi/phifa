@@ -26,7 +26,7 @@
 \input{tables/fraud_bm}
 \end{table}
 
-\paragraph{Local topology does not improve prediction.} \Cref{tab:fraud-auc} and \cref{fig:fraud-auc} give the out-of-time results. The raw-item RUSBoost model reaches a mean AUC of 0.722 and the raw-item model outperforms the ratio-based one under both learners, consistent with the central finding of \citet{bao2020}. The topological features carry information on their own: alone, they give an AUC of 0.59 (RUSBoost) to 0.61 (gradient boosting), and they do slightly better than the geometry block alone (difference $+0.033$ and $+0.017$, with intervals that include zero). But that information is already in the accounting data. Adding topology to raw items, to raw items and geometry, or to ratios and geometry changes the AUC by between $-0.007$ and $+0.003$, and no interval excludes zero on the positive side (\cref{tab:fraud-delta}). The same holds under the firm-level recode, where all models lose a little accuracy and adding topology to raw items and geometry changes the RUSBoost AUC by $-0.009$ (95\% interval $-0.018$ to $0.000$). NDCG at the top 1\% is noisy with 261 misstatements over six years and does not change the conclusion.
+\paragraph{Local topology does not improve prediction.} \Cref{tab:fraud-auc} and \cref{fig:fraud-auc} give the out-of-time results. The raw-item RUSBoost model reaches a mean AUC of 0.722 and the raw-item model outperforms the ratio-based one under both learners, consistent with the central finding of \citet{bao2020}. The topological features carry information on their own: alone, they give an AUC of 0.59 (RUSBoost) to 0.61 (gradient boosting), and they do slightly better than the geometry block alone (difference $+0.033$ and $+0.017$, with intervals that include zero). But that information is already in the accounting data. Adding topology to raw items, to raw items and geometry, or to ratios and geometry changes the AUC by between $-0.007$ and $+0.003$, and no interval excludes zero on the positive side (\cref{tab:fraud-delta}). The same holds under the firm-level recode, where all models lose a little accuracy and adding topology to raw items and geometry changes the RUSBoost AUC by $-0.009$ (95\% interval $-0.018$ to $0.000$). A firm can appear in all six test years, so we also resample firms rather than firm-years; this changes the width of the intervals by less than 0.006 and changes no conclusion. NDCG at the top 1\% is small and noisy with 261 misstatements over six years (0.014 for RUSBoost on raw items, firm-clustered 95\% interval 0.002 to 0.032), and no difference in it excludes zero.
 
 \begin{table}[t]
 \centering\small
@@ -36,8 +36,8 @@
 
 \begin{table}[t]
 \centering\small
-\caption{Paired bootstrap differences in mean test-year AUC (500 replications, stratified within year). ``AAER case'': serial-fraud recode of \citet{bao2020}; ``Firm'': all training years of firms that misstate in the test year recoded. HGB: histogram gradient boosting.}\label{tab:fraud-delta}
-\input{tables/fraud_delta}
+\caption{Differences in the mean over test years of AUC and of NDCG at the top 1\%, with 95\% bootstrap intervals. ``Stratified'': misstating and clean firm-years resampled separately within each test year (500 replications); ``firm-clustered'': firms resampled with all their test years (1,000 replications). Serial-fraud recode by AAER case: the rule of \citet{bao2020}; firm-level recode: all training years of firms that misstate in the test year recoded. HGB: histogram gradient boosting.}\label{tab:fraud-delta}
+\resizebox{\linewidth}{!}{\input{tables/fraud_delta}}
 \end{table}
 
 \begin{figure}[t]

@@ -20,10 +20,12 @@
 
 None of the conclusions depends on how the score is fitted. With a cross-fitted score, coarser bins or the bin-free Bernoulli bootstrap, the upper-tail $p$-values of Moran's $I$ range from 0.33 to 0.63 on the Taiwanese graphs at $\varepsilon=0.15$ and $0.20$, and from 0.68 to 0.86 on the AAER graphs. Nor does it depend on the order in which the greedy pass visits the points: over five further seeded orders, Moran's $I$ on the Taiwanese graph at $\varepsilon=0.15$ varies between 0.43 and 0.68, always far above the label-permutation 95th percentile (0.09--0.10) and never significant against the score null ($p$ between 0.19 and 0.51); on the AAER graph at $\varepsilon=0.55$ it varies between 0.28 and 0.31, with score-null $p$ between 0.80 and 0.98.
 
+A non-rejection is only as informative as the test's power, and the companion note studies it by simulation. Against the linear-score null, Moran's $I$ keeps its size but has little power: at most 18\% against any alternative we simulate and at most 7\% against a pocket of risk. The share of cases among the ten nearest neighbours of cases does have power when the bins are fine: with cross-fitted bins of about 70 points it detects a pocket of risk that holds 1\% of 7,000 points in two thirds of samples. That statistic does not reject either: on the Taiwanese data it is 0.222 against a null mean of 0.222 with fine cross-fitted bins ($p=0.48$), and on the AAER panel 0.0139 against 0.0162 ($p=0.93$).
+
 \begin{table}[t]
 \centering\small
 \caption{The shape of failure in the Taiwanese data (6,819 firms, 220 failures), in the space of five Altman-style ranks. ``Labels shuffled'': 1,000 permutations of the failure labels. ``Shuffled within score bins'': labels permuted within 100 equal-count bins of an in-sample logistic score on the same five ranks (1,000 draws).}\label{tab:failure-shape}
-\input{tables/bankruptcy_shape}
+\resizebox{\linewidth}{!}{\input{tables/bankruptcy_shape}}
 \end{table}
 
 \begin{figure}[t]

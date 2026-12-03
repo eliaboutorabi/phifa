@@ -19,7 +19,7 @@
 	let egos = $state.raw<Ego[]>([]);
 	onMount(async () => {
 		const r = await fetch(asset('data/elliptic_egos.json'));
-		egos = (await r.json()).egos;
+		egos = ((await r.json()) as { egos: Ego[] }).egos;
 	});
 
 	type Group = 'illicit-loop' | 'illicit-tree' | 'licit-loop' | 'licit-tree';
@@ -120,7 +120,7 @@
 	<h1>The topology of a payment network</h1>
 	<p class="lede">
 		On returns and ratios, topology only ever saw geometry. A payment graph is different: a cycle is
-		money that comes back. If topology earns its keep anywhere in finance, it should be here. We take
+		money that splits and meets again. If topology earns its keep anywhere in finance, it should be here. We take
 		the {E.n_labelled.toLocaleString()} labelled Bitcoin transactions of the Elliptic data, describe the
 		neighbourhood of each by its cycles and its persistent homology, and ask whether that helps to
 		find the {E.n_illicit.toLocaleString()} illicit ones in the future.
@@ -136,10 +136,10 @@
 		</span>
 	</div>
 	<div>
-		<span class="stat">{(cyc.illicit_rate_cyclic / cyc.illicit_rate_acyclic).toFixed(2)}×</span>
+		<span class="stat">{cyc.ratio_obs_to_null.toFixed(2)}×</span>
 		<span class="stat-label">
-			illicit rate of transactions whose two-hop neighbourhood contains a cycle, relative to the rest
-			({pct(cyc.illicit_rate_cyclic)} against {pct(cyc.illicit_rate_acyclic)})
+			illicit transactions near a cycle, relative to random labelling within the same time step, degree
+			and neighbourhood size: illicit payments avoid cycles
 		</span>
 	</div>
 	<div>
@@ -218,6 +218,9 @@
 		(scams, malware, ransomware, Ponzi schemes) and {(E.n_labelled - E.n_illicit).toLocaleString()} licit;
 		the rest are unknown. We use the standard temporal split: train on steps 1–34, test on steps
 		35–49 ({E.n_test.toLocaleString()} labelled transactions, {E.n_test_illicit.toLocaleString()} illicit).
+		A Bitcoin transaction can only spend the outputs of earlier ones, so money never flows in a circle
+		here: we checked that the directed graph has no cycles at all. Every cycle in it is a place where
+		funds split and later merge again.
 	</p>
 
 	<h2>What we computed</h2>
@@ -271,13 +274,13 @@
 		)}). The neighbourhood's <em>shape</em> does not: adding cycle ranks and flag-complex persistence on
 		top changes it by {sgn(dTopo.mean)} ({sgn(dTopo.lo)} to {sgn(dTopo.hi)}), and topology alone reaches
 		an average precision of {S.hgb.topo.ap.toFixed(3)}, against {S.hgb.graph.ap.toFixed(3)} for ordinary graph
-		statistics. Cycles are real and rare: {pct(cyc.share_labelled_in_cycle)} of labelled transactions
-		have one within two hops, and their illicit rate is {pct(cyc.illicit_rate_cyclic)} against
-		{pct(cyc.illicit_rate_acyclic)} for the rest; with degree and neighbourhood size held fixed the
-		difference is {cyc.ratio_obs_to_null.toFixed(2)} times what chance gives (p = {Math.min(
-			cyc.p_low,
-			cyc.p_high
-		).toFixed(3)}).
+		statistics. That signal is real, but the transaction's own features already carry it. Cycles point
+		the other way from the usual story: {pct(cyc.share_labelled_in_cycle)} of labelled transactions have
+		one within two hops, and their illicit rate is {pct(cyc.illicit_rate_cyclic)} against
+		{pct(cyc.illicit_rate_acyclic)} for the rest. Part of that gap comes from the time step, degree and
+		neighbourhood size, but not all: holding all three fixed, illicit transactions sit near a cycle
+		{cyc.ratio_obs_to_null.toFixed(2)} times as often as random labelling would put them there
+		(permutation p = {Math.min(cyc.p_low, cyc.p_high).toFixed(4)}).
 	</p>
 
 	<h2>And over time?</h2>
@@ -299,19 +302,20 @@
 		<figcaption class="figure-caption">
 			F1 score of the illicit class by test time step.
 			{#each LINES as l, i (l.t)}<span style:color={l.c}>{l.t}</span>{i < LINES.length - 1 ? ', ' : '.'}{/each}
-			Every model fails after the shutdown at step 43, topology included.
+			Every model shown fails after the shutdown at step 43, topology included.
 		</figcaption>
 	</figure>
 
 	<h2>Reading</h2>
 	<p>
-		Relational data were supposed to be where topology wins. On the largest public labelled
-		transaction graph, the cycles and persistent homology of a transaction's neighbourhood add nothing
-		that its neighbours' features and simple graph statistics do not already carry, and a tree
-		ensemble with plain neighbour averages beats a graph neural network. This does not close the
-		question for every construction: higher-order and temporal topology (zigzag persistence across time
-		steps, cycles of the full graph rather than of ego networks) remain open, and the paper lists them.
-		But it means that "the data are relational" is not, by itself, a reason to expect topology to help.
+		Relational data were supposed to be where topology wins. On the standard public benchmark of
+		labelled transactions, the cycles and persistent homology of a transaction's neighbourhood add
+		nothing that its own features and its neighbours' averages do not already carry, a tree ensemble
+		beats a graph convolutional network, and topology does not rescue detection after the dark market closes.
+		This does not close the question everywhere. Bitcoin's transaction graph cannot contain money that
+		returns to its origin, so account-based payment networks and ledgers, where round-tripping is a
+		directed cycle, remain the natural next test, as does persistence across time steps. But "the data
+		are relational" is not, by itself, a reason to expect topology to help.
 		See the <a href={resolve('/paper')}>paper</a> for the full design and the intervals.
 	</p>
 </section>

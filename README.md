@@ -14,9 +14,10 @@ in-browser persistent-homology engine, and an interactive companion site.
 
 | Study | Data | Question | Short answer |
 |---|---|---|---|
-| 1. Markets | Daily S&P 500, DJIA, NASDAQ, Russell 2000, VIX, 1992–2026 | Do persistence landscapes of return windows (Gidea & Katz 2018) carry information beyond volatility and correlation? | Rarely: the norm sits inside the range of covariance-matched Gaussian clouds and adds nothing out of sample. |
+| 1. Markets | US index returns and VIX, 1992–2026, plus nine more universes (regional indices, sector ETFs, large caps, cross-asset, crypto, delay embeddings) | Do persistence landscapes of return windows (Gidea & Katz 2018) carry information beyond volatility, correlation and tails? | No: elliptical twins (same covariance and radial law) calibrate the norm in six of ten universes, the rest depart mainly towards fewer loops; Gaussian twins mistake heavy tails for missing topology; nothing is added to VIX out of sample. |
 | 2. Accounting fraud | AAER benchmark of Bao et al. (2020), 146,045 firm-years | Does local topology of a firm-year's neighbourhood in ratio space predict misstatement out of time? Where do misstatements sit? | Misstatement is spatially clustered on the Ball Mapper graph, but a linear score on the same ratios explains the clustering; local topology does not add to raw accounting items. |
 | 3. Corporate failure | UCI Taiwanese bankruptcy data, 6,819 company records | Can Ball Mapper's picture of failure be tested, and does local topology predict failure? | Failure is strongly localised and a linear danger zone is heterogeneous, but a linear score explains both; local topology adds nothing. |
+| 4. Payment networks | Elliptic Bitcoin transaction graph (Weber et al. 2019), 203,769 transactions | Do cycles and persistent homology of a transaction's neighbourhood help to detect illicit payments in later periods? | Informative alone, redundant given the transaction's features; trees beat a GCN; every model using transaction features fails after the dark-market shutdown; illicit transactions sit near fewer cycles. |
 
 ## Reproduce
 

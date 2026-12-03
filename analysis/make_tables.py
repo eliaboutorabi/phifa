@@ -67,6 +67,20 @@ def markets() -> None:
     lines.append(r"\midrule")
     lines.append(rf"Base rate; $n$ & \multicolumn{{2}}{{c}}{{{dd['dd5_h20']['base_rate']:.3f}; {dd['dd5_h20']['n']:,}}} & "
                  rf"\multicolumn{{2}}{{c}}{{{dd['dd10_h60']['base_rate']:.3f}; {dd['dd10_h60']['n']:,}}} \\")
+    rob = R.get("robustness")
+    if rob:
+        rl = [r"\begin{tabular}{@{}lrcccc@{}}", r"\toprule",
+              r"Window, norm & windows & no $H_1$ & $R^2$ on log RV & $\Delta$AUC, 5\% in 20 days [95\% CI] & volatility $R^2$ gain (DM $p$) \\",
+              r"\midrule"]
+        for k, lab in (("w30_L1", "30 days, $L^1$"), ("w50_L1", "50 days, $L^1$"), ("w100_L1", "100 days, $L^1$"),
+                       ("w50_L2", "50 days, $L^2$")):
+            e = rob[k]
+            rl.append(f"{lab} & {e['windows']:,} & {100 * e['share_zero_norm']:.1f}\\% & {e['r2_log_norm_on_log_rv']:.2f} & "
+                      f"{f(e['dd5_h20_delta_auc'], 3, True)} [{f(e['dd5_h20_ci95'][0])}, {f(e['dd5_h20_ci95'][1])}] & "
+                      f"{f(100 * e['vol_oos_r2_vs_HAR_VIX'], 2, True)}\\% ({e['vol_dm'][1]:.2f}) \\\\")
+        rl += [r"\bottomrule", r"\end{tabular}"]
+        (TAB / "markets_robust.tex").write_text("\n".join(rl) + "\n")
+
     v = R["oos_volatility"]
     lines += [r"\midrule", r"Volatility, 22 days ahead & MSE & \multicolumn{3}{l}{out-of-sample $R^2$ vs benchmark (DM $p$)} \\", r"\midrule"]
     vn = {"HAR": ("HAR", None), "HAR+L1": (r"HAR + $H_1$ norm", "HAR"), "HAR+VIX": ("HAR + VIX", "HAR"),
@@ -302,6 +316,111 @@ def score_null_apps() -> None:
     (TAB / "score_null_apps.tex").write_text("\n".join(lines) + "\n")
 
 
+def markets_panel() -> None:
+    """Study 1, ten universes: null calibration (a) and what the norm adds (b)."""
+    P = json.loads((RES / "markets_panel.json").read_text())
+    U = P["universes"]
+
+    # main universe: explained variance (markets.json) and calibration against the three twins
+    M = json.loads((RES / "markets.json").read_text())
+    ev, c = M["explained_variance"], U["us"]["calibration"]
+    ci = lambda e, k: f"{100 * e[k]:.1f}\\% [{100 * e[k + '_ci'][0]:.1f}, {100 * e[k + '_ci'][1]:.1f}]"
+    lines = [r"\begin{tabular}{@{}lccc@{}}", r"\toprule", r"& \multicolumn{3}{c}{Smoothing (days)} \\",
+             r"\cmidrule(l){2-4}", r"$R^2$ of log norm on \dots & 1 & 20 & 50 \\", r"\midrule",
+             "log realised variance & " + " & ".join(f"{ev[f'smooth_{s}']['r2_on_log_rv']:.2f}" for s in (1, 20, 50)) + r" \\",
+             "log Gaussian-twin expectation & " + " & ".join(f"{ev[f'smooth_{s}']['r2_on_log_gauss_expected']:.2f}" for s in (1, 20, 50)) + r" \\",
+             rf"ceiling: one Gaussian draw on its expectation & {ev['smooth_1']['null_ceiling_r2']:.2f} & & \\",
+             rf"log elliptical-twin expectation (every fifth window) & {U['us']['variance']['r2_ellip_mean']:.2f} & & \\",
+             rf"ceiling: one elliptical draw on its expectation & {U['us']['variance']['ceiling_ellip']:.2f} & & \\",
+             r"\midrule", r"Null calibration (share of windows [95\% CI]) & above 95th pct. & below 5th pct. & \\", r"\midrule"]
+    for t, name in (("gauss", "Gaussian twins"), ("exact", "exact-covariance twins"), ("ellip", "elliptical twins")):
+        e = c[f"norm_{t}"]
+        lines.append(f"\\quad {name} & {ci(e, 'above')} & {ci(e, 'below')} & \\\\")
+    pn = M["permutation_null"]
+    lines += [rf"\quad independent permutations (40 per window) & {100 * pn['share_above_95']:.1f}\% & {100 * pn['share_below_05']:.1f}\% & \\",
+              rf"\quad nominal & {100 * c['nominal']:.2f}\% & {100 * c['nominal']:.2f}\% & \\",
+              r"\bottomrule", r"\end{tabular}"]
+    (TAB / "markets_null.tex").write_text("\n".join(lines) + "\n")
+    pc = lambda v: f"{100 * v:.1f}"
+    lines = [r"\begin{tabular}{@{}lrrcccc@{}}", r"\toprule",
+             r"& & & \multicolumn{3}{c}{norm above 95th / below 5th percentile (\%)} & kurtosis \\",
+             r"\cmidrule(l){4-6}",
+             r"Universe & $m$ & windows & Gaussian & exact & elliptical & ratio \\", r"\midrule"]
+    for k, u in U.items():
+        c = u["calibration"]
+        cells = [f"{pc(c[f'norm_{t}']['above'])} / {pc(c[f'norm_{t}']['below'])}" for t in ("gauss", "exact", "ellip")]
+        lines.append(f"{u['label'].replace('&', r'\&')} & {u['dim']} & {u['twin_windows']:,} & " + " & ".join(cells)
+                     + f" & {u['tails']['median_kurtosis_ratio']:.2f} \\\\")
+    lines += [r"\midrule", rf"Nominal & & & \multicolumn{{3}}{{c}}{{{100 * 5 / (P['twins_per_window'] + 1):.2f} / "
+              rf"{100 * 5 / (P['twins_per_window'] + 1):.2f}}} & 1.00 \\", r"\bottomrule", r"\end{tabular}"]
+    (TAB / "markets_panel_null.tex").write_text("\n".join(lines) + "\n")
+
+    lines = [r"\begin{tabular}{@{}lccccc@{}}", r"\toprule",
+             r"& \multicolumn{2}{c}{$R^2$ of log norm on} & Volatility: & Drawdowns: & Trend tests \\",
+             r"\cmidrule(l){2-3}",
+             r"Universe & log trace & elliptical mean (ceiling) & $R^2$ gain, \% (DM $p$) & $\Delta$AUC [95\% CI] & $p<0.1$: norm / trace \\",
+             r"\midrule"]
+    for k, u in U.items():
+        v, fc, tr = u["variance"], u["forecasts"], u["trends"]
+        vol, dd = fc["volatility"], fc["drawdown"]
+        lines.append(f"{u['label'].replace('&', r'\&')} & {v['r2_log_trace']:.2f} & {v['r2_ellip_mean']:.2f} ({v['ceiling_ellip']:.2f}) & "
+                     f"{f(100 * vol['oos_r2_gain'], 2, True)} ({vol['dm'][1]:.2f}) & "
+                     f"{f(dd['delta_auc'], 3, True)} [{f(dd['ci95'][0])}, {f(dd['ci95'][1])}] & "
+                     f"{tr['norm_p_below_0.1']} / {tr['trace_p_below_0.1']} of {tr['events']} \\\\")
+    lines += [r"\bottomrule", r"\end{tabular}"]
+    (TAB / "markets_panel_info.tex").write_text("\n".join(lines) + "\n")
+
+
+ELL = {"LF":"local features (LF)", "LF+graph": "LF + graph", "LF+graph+topo": "LF + graph + topology",
+       "LF+graph+cloud": "LF + graph + cloud", "AF": "all features (AF)", "AF+graph": "AF + graph",
+       "AF+graph+agg": "AF + graph + aggregation", "AF+graph+agg+topo": "AF + graph + agg.\\ + topology",
+       "AF+graph+agg+cloud": "AF + graph + agg.\\ + cloud", "graph": "graph only", "topo": "topology only",
+       "graph+topo": "graph + topology"}
+
+
+def elliptic() -> None:
+    """Study 4: models on the Elliptic transaction graph, and paired differences."""
+    R = json.loads((RES / "elliptic.json").read_text())
+    S, C, n = R["summary"], R["paired_block_bootstrap"], R["feature_counts"]
+    lines = [r"\begin{tabular}{@{}lrcccccccc@{}}", r"\toprule",
+             r"& & \multicolumn{4}{c}{Random forest} & \multicolumn{4}{c}{Gradient boosting} \\",
+             r"\cmidrule(l){3-6}\cmidrule(l){7-10}",
+             r"Features & $k$ & AUC & AP & F1 & AP$_{>43}$ & AUC & AP & F1 & AP$_{>43}$ \\", r"\midrule"]
+    for key, lab in ELL.items():
+        cells = []
+        for m in ("rf", "hgb"):
+            e = S[m][key]
+            cells += [f(e["auc"]), f(e["ap"]), f(e["f1"]), f(e["ap_post_shutdown"])]
+        lines.append(f"{lab} & {n[key]} & " + " & ".join(cells) + r" \\")
+        if key in ("LF+graph+cloud", "AF+graph+agg+cloud"):
+            lines.append(r"\addlinespace")
+    lines.append(r"\midrule")
+    for key, lab in (("GCN", "GCN, full graph (AF)"), ("SGC", "SGC, full graph (AF)")):
+        if key in S.get("graph", {}):
+            e = S["graph"][key]
+            lines.append(f"{lab} & 165 & {f(e['auc'])} & {f(e['ap'])} & {f(e['f1'])} & {f(e['ap_post_shutdown'])} "
+                         r"& \multicolumn{4}{c}{} \\")
+    lines += [r"\bottomrule", r"\end{tabular}"]
+    (TAB / "elliptic.tex").write_text("\n".join(lines) + "\n")
+
+    rows = [("LF+graph", "LF"), ("LF+graph+topo", "LF+graph"), ("LF+graph+cloud", "LF+graph"), ("AF", "LF"),
+            ("AF+graph+agg", "AF"), ("AF+graph+agg+topo", "AF+graph+agg"), ("AF+graph+agg+cloud", "AF+graph+agg"),
+            ("topo", "graph"), ("graph+topo", "graph")]
+    ci_ = lambda v: f"{f(v['mean'], 3, True)} [{f(v['lo'])}, {f(v['hi'])}]"
+    lines = [r"\begin{tabular}{@{}llcccc@{}}", r"\toprule",
+             r"& & \multicolumn{2}{c}{Random forest} & \multicolumn{2}{c}{Gradient boosting} \\",
+             r"\cmidrule(l){3-4}\cmidrule(l){5-6}",
+             r"Features & vs & $\Delta$AUC & $\Delta$AP & $\Delta$AUC & $\Delta$AP \\", r"\midrule"]
+    for a, b in rows:
+        cells = []
+        for m in ("rf", "hgb"):
+            e = C[f"{m}: {a} vs {b}"]
+            cells += [ci_(e["auc"]), ci_(e["ap"])]
+        lines.append(f"{ELL[a]} & {ELL[b].split(' (')[0]} & " + " & ".join(cells) + r" \\")
+    lines += [r"\bottomrule", r"\end{tabular}"]
+    (TAB / "elliptic_delta.tex").write_text("\n".join(lines) + "\n")
+
+
 def engine() -> None:
     E = json.loads((RES / "engine_validation.json").read_text())
     txt = (f"{E['n_clouds']} random clouds ({E['sizes'].replace('t(3)', '$t_3$').replace('n in [10, 89], d in [2, 6]', '$n\\in[10,89]$ points in $\\R^d$, $d\\in[2,6]$')}) matched every finite $H_0$ and $H_1$ pair "
@@ -317,6 +436,6 @@ if __name__ == "__main__":
     markets()
     score_null_sim()
     score_null_apps()
-    for p in ("fraud", "bankruptcy"):
+    for p in ("fraud", "bankruptcy", "elliptic", "markets_panel"):
         if (RES / f"{p}.json").exists():
             globals()[p]() if p in globals() else None

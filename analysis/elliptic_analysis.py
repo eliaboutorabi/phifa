@@ -172,7 +172,9 @@ def cycle_test(Z, B=2000, seed=1):
     gin, gout = G[:, names.index("g_in")], G[:, names.index("g_out")]
     e2 = G[:, names.index("g_ego2_n")]
     cyc = T[:, tn.index("t_beta1_ego2")] > 0
-    strata = pd.Series(list(zip(np.minimum(gin, 5), np.minimum(gout, 5), pd.qcut(e2, 10, labels=False, duplicates="drop"))))
+    # strata: time step x capped in- and out-degree x decile of two-hop neighbourhood size
+    strata = pd.Series(list(zip(Z["ts"], np.minimum(gin, 5), np.minimum(gout, 5),
+                                pd.qcut(e2, 10, labels=False, duplicates="drop"))))
     codes = pd.factorize(strata)[0]
     groups = [np.where(codes == k)[0] for k in np.unique(codes)]
     obs = y[cyc].sum()
@@ -189,6 +191,20 @@ def cycle_test(Z, B=2000, seed=1):
             "illicit_in_cyclic_null_mean": float(null.mean()), "ratio_obs_to_null": float(obs / null.mean()),
             "p_low": float((1 + (null <= obs).sum()) / (B + 1)), "p_high": float((1 + (null >= obs).sum()) / (B + 1)),
             "n_strata": len(groups)}
+
+
+def graph_facts() -> dict:
+    """Facts about the raw graph that the paper states: size, and that it is a directed acyclic graph
+    (a transaction can only spend outputs of earlier transactions), so every cycle is undirected."""
+    from scipy.sparse.csgraph import connected_components
+    _, X, _, A = load()
+    ts = X[:, 0].astype(int)
+    r, c = A.nonzero()
+    _, strong = connected_components(A, directed=True, connection="strong")
+    n_weak, _ = connected_components(A, directed=False)
+    return {"nodes": int(A.shape[0]), "edges": int(A.nnz), "self_loops": int(A.diagonal().sum()),
+            "strong_components_larger_than_one": int((np.bincount(strong) > 1).sum()),
+            "edges_across_time_steps": int((ts[r] != ts[c]).sum()), "weak_components": int(n_weak)}
 
 
 def main() -> None:
@@ -238,7 +254,10 @@ def main() -> None:
     bystep.to_csv(RES / "elliptic_by_step.csv", index=False)
     res = {"n_labelled": int(len(y)), "n_illicit": int(y.sum()), "n_train": int(tr.sum()), "n_test": int(te.sum()),
            "n_test_illicit": int(yt.sum()), "summary": summary, "paired_block_bootstrap": comps,
-           "cycle_test": cycle_test(Z),
+           "test_base_rate_pre_shutdown": float(yt[tt < SHUTDOWN].mean()),
+           "test_base_rate_post_shutdown": float(yt[tt >= SHUTDOWN].mean()),
+           "test_n_post_shutdown": int((tt >= SHUTDOWN).sum()), "test_illicit_post_shutdown": int(yt[tt >= SHUTDOWN].sum()),
+           "graph": graph_facts(), "cycle_test": cycle_test(Z),
            "feature_counts": {k: int(v.shape[1]) for k, v in sets.items()}}
     dump_json(RES / "elliptic.json", res)
     print(json.dumps(res["cycle_test"], indent=1))
@@ -254,7 +273,7 @@ def figure(bystep: pd.DataFrame, summary: dict) -> None:
         d = bystep[(bystep.model == m) & (bystep.features == k)]
         ax[0].plot(d.step, d.f1, "-o", ms=2.5, lw=1.2, color=c, label=lab)
     ax[0].axvline(SHUTDOWN - 0.5, color=style.GREY, lw=0.8, ls="--")
-    ax[0].text(SHUTDOWN - 0.3, 0.02, "dark market\nshutdown", fontsize=6, color=style.GREY)
+    ax[0].text(SHUTDOWN - 0.3, 0.55, "dark market\nshutdown", fontsize=6, color=style.GREY)
     ax[0].set_xlabel("test time step")
     ax[0].set_ylabel("illicit F1")
     ax[0].set_ylim(0, 1)
@@ -265,8 +284,8 @@ def figure(bystep: pd.DataFrame, summary: dict) -> None:
     aps = [summary["rf"][n]["ap"] for n in names]
     cols = [style.BLUE if ("topo" in n or "cloud" in n) else style.GOLD for n in names]
     ax[1].barh(range(len(names)), aps, color=cols, alpha=0.85)
-    for extra, c in (("GCN", style.ROSE), ("SGC", style.VIOLET)):
-        ax[1].axvline(summary["graph"][extra]["ap"], color=c, lw=1, ls=":", label=extra)
+    for extra, c, ls in (("GCN", style.ROSE, "--"), ("SGC", style.VIOLET, ":")):
+        ax[1].axvline(summary["graph"][extra]["ap"], color=c, lw=1, ls=ls, label=extra)
     ax[1].set_yticks(range(len(names)))
     ax[1].set_yticklabels([n.replace("+", " + ") for n in names], fontsize=6.5)
     ax[1].invert_yaxis()
