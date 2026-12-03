@@ -1,0 +1,105 @@
+{
+ "reps": 200,
+ "draws": 200,
+ "alpha": 0.05,
+ "link_check": {
+  "failure_rate_by_cf_score_bin": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0029,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0029,
+   0.0029,
+   0.0088,
+   0.0117,
+   0.0059,
+   0.0176,
+   0.0293,
+   0.0381,
+   0.0469,
+   0.1202,
+   0.3588
+  ],
+  "spearman_bin_vs_rate": 0.927448145176174
+ },
+ "designs": {
+  "H0 linear": {
+   "cases_median": 220.0,
+   "in_knn": 0.025,
+   "in_moran_twosided": 0.03,
+   "in_scan_max": 0.025,
+   "in_scan_min": 0.075,
+   "cf_knn": 0.095,
+   "cf_moran_twosided": 0.035,
+   "cf_scan_max": 0.01,
+   "cf_scan_min": 0.07,
+   "in_zone_sd": 0.035
+  },
+  "risky pocket 1%, rate 0.4": {
+   "cases_median": 220.0,
+   "in_knn": 0.835,
+   "in_moran_twosided": 0.215,
+   "in_scan_max": 0.62,
+   "in_scan_min": 0.05,
+   "cf_knn": 0.88,
+   "cf_moran_twosided": 0.245,
+   "cf_scan_max": 0.64,
+   "cf_scan_min": 0.045,
+   "in_zone_sd": 0.15
+  },
+  "risky pocket 1%, rate 0.2": {
+   "cases_median": 219.0,
+   "in_knn": 0.22,
+   "in_moran_twosided": 0.05,
+   "in_scan_max": 0.4,
+   "in_scan_min": 0.09,
+   "cf_knn": 0.345,
+   "cf_moran_twosided": 0.065,
+   "cf_scan_max": 0.34,
+   "cf_scan_min": 0.065,
+   "in_zone_sd": 0.085
+  },
+  "safe pocket 1% in danger zone": {
+   "cases_median": 219.0,
+   "in_knn": 0.24,
+   "in_moran_twosided": 0.02,
+   "in_scan_max": 0.03,
+   "in_scan_min": 0.395,
+   "cf_knn": 0.345,
+   "cf_moran_twosided": 0.01,
+   "cf_scan_max": 0.025,
+   "cf_scan_min": 0.38,
+   "in_zone_sd": 0.275
+  },
+  "safe pocket 2% in danger zone": {
+   "cases_median": 221.0,
+   "in_knn": 0.465,
+   "in_moran_twosided": 0.045,
+   "in_scan_max": 0.02,
+   "in_scan_min": 0.495,
+   "cf_knn": 0.535,
+   "cf_moran_twosided": 0.06,
+   "cf_scan_max": 0.01,
+   "cf_scan_min": 0.505,
+   "in_zone_sd": 0.5
+  }
+ },
+ "observed": {
+  "in_knn": 0.5664335664335665,
+  "in_moran_up": 0.6723276723276723,
+  "in_moran_lo": 0.32867132867132864,
+  "in_scan_max": 0.9500499500499501,
+  "in_scan_min": 0.06993006993006994,
+  "in_zone_sd": 0.6103896103896104,
+  "cf_knn": 0.46353646353646355,
+  "cf_moran_up": 0.5844155844155844,
+  "cf_moran_lo": 0.4165834165834166,
+  "cf_scan_max": 0.919080919080919,
+  "cf_scan_min": 0.14385614385614387
+ }
+}

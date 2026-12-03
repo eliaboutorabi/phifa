@@ -51,6 +51,30 @@ def markets() -> None:
               r"\bottomrule", r"\end{tabular}"]
     (TAB / "markets_kendall.tex").write_text("\n".join(lines) + "\n")
 
+    # the same two events under the protocol Gidea and Katz state they follow (kernel-detrended residuals)
+    if "kendall_gk_protocol" in R:
+        g = {}
+        for k in R["kendall_gk_protocol"]:
+            g.setdefault(k["event"], {})[k["series"]] = k
+        lines = [r"\begin{tabular}{@{}l" + "rrrr" * 2 + "@{}}", r"\toprule",
+                 r"& \multicolumn{4}{c}{Dot-com peak, 2000-03-10} & \multicolumn{4}{c}{Lehman, 2008-09-15} \\",
+                 r"\cmidrule(l){2-5}\cmidrule(l){6-9}",
+                 r"Series & $\tau_{\mathrm{var}}$ & $p$ & $\tau_{\mathrm{psd}}$ & $p$ & $\tau_{\mathrm{var}}$ & $p$ "
+                 r"& $\tau_{\mathrm{psd}}$ & $p$ \\", r"\midrule"]
+        for s_, lab in zip(series, [r"$H_1$ $L^1$ norm", r"$H_1$ $L^2$ norm", r"Gaussian-expected $L^1$",
+                                    "Realised variance"]):
+            cells = []
+            for e in ("Dot-com peak (GK)", "Lehman (GK)"):
+                k = g[e][s_]
+                cells += [f(k["tau_var"], 2), f(k["p_var"], 2), f(k["tau_psd"], 2), f(k["p_psd"], 2)]
+            lines.append(lab + " & " + " & ".join(cells) + r" \\")
+        q = R["placebo_tau_quantiles_gk_protocol"]["L1 norm"]
+        lines += [r"\midrule",
+                  r"\multicolumn{9}{@{}l}{Placebo quantiles of $\tau$ (50\%, 90\%, 95\%), $H_1$ $L^1$ norm: variance "
+                  + ", ".join(f(v, 2) for v in q["var"]) + "; spectral power " + ", ".join(f(v, 2) for v in q["psd"])
+                  + r"}\\", r"\bottomrule", r"\end{tabular}"]
+        (TAB / "markets_kendall_gk.tex").write_text("\n".join(lines) + "\n")
+
     dd = R["oos_drawdown"]
     lines = [r"\begin{tabular}{@{}lcccc@{}}", r"\toprule",
              r"& \multicolumn{2}{c}{5\% drawdown in 20 days} & \multicolumn{2}{c}{10\% drawdown in 60 days} \\",
@@ -153,7 +177,7 @@ def fraud() -> None:
             ("median ball size", lambda b: f"{b['median_ball_size']:,.0f}"),
             ("Moran's $I$ of AAER rate", lambda b: f(b["morans_I"])),
             ("\\quad null mean; 95th percentile", lambda b: f"{f(b['morans_I_null_mean'])}; {f(b['morans_I_null_q95'])}"),
-            ("\\quad permutation $p$ (200 draws)", lambda b: "$<0.005$" if b["morans_I_p"] == 0 else f(b["morans_I_p"])),
+            ("\\quad permutation $p$ (200 draws)", lambda b: pval(b["morans_I_p"], 200)),
             ("top balls (a tenth of memberships): distinct firm-years", lambda b: f"{100 * b['top_balls_firm_share']:.1f}\\%"),
             ("top balls: share of misstatements", lambda b: f"{100 * b['top_balls_fraud_capture']:.1f}\\%"),
             ("\\quad null 95th percentile", lambda b: f"{100 * b['top_capture_null_q95']:.1f}\\%")]
@@ -206,6 +230,8 @@ def bankruptcy() -> None:
     rows = [("balls (edges)", lambda e: f"{bm[e]['n_balls']:,} ({bm[e]['n_edges']:,})"),
             ("balls containing a failed firm", lambda e: f"{bm[e]['balls_with_any_bankrupt']}"),
             ("firms in top balls holding half of failures", lambda e: f"{100 * bm[e]['firm_share_to_cover_half_of_bankrupt']:.1f}\\%"),
+            ("\\quad labels shuffled: mean (lower-tail $p$)",
+             lambda e: f"{100 * bm[e]['cover_half_null_mean']:.1f}\\% ({pval(bm[e]['cover_half_p_lower'], 500)})"),
             ("Moran's $I$ of failed share", lambda e: f(bm[e]["morans_I"])),
             ("\\quad labels shuffled: 95th percentile ($p$)",
              lambda e: f"{f(ms[e]['label_null']['q95'])} ({pval(ms[e]['label_null']['p'], 1000)})"),
@@ -251,7 +277,7 @@ def score_null_sim() -> None:
     nulls = ["label", "bin_in", "bin_cf", "bin_cf_fine", "bern_in", "bern_cf"]
     head = ["labels", "bins", "bins, CF", "fine bins, CF", "Bernoulli", "Bernoulli, CF"]
     lab = {"H0 logit": "$H_0$: logistic", "H0 step": "$H_0$: step link", "H0 curved": "$H_0$: curved link",
-           "H1 additive": "$H_1$: additive", "H1 pocket": "$H_1$: pocket", "H1 interact": "$H_1$: interaction",
+           "H0 U-link": "$H_0$: U-shaped link", "H1 additive": "$H_1$: additive", "H1 pocket": "$H_1$: pocket", "H1 interact": "$H_1$: interaction",
            "H1 off-index": "$H_1$: off-index"}
     lab = {k: v for k, v in lab.items() if k in res}
     lines = [r"\begin{tabular}{@{}ll" + "c" * len(nulls) + "@{}}", r"\toprule",
@@ -318,6 +344,36 @@ def score_null_apps() -> None:
     (TAB / "score_null_apps.tex").write_text("\n".join(lines) + "\n")
 
 
+def taiwan_power() -> None:
+    """Rejection rates of the score-null tests at the Taiwanese configuration (taiwan_power.py)."""
+    R = json.loads((RES / "taiwan_power.json").read_text())
+    pct = lambda v: f"{100 * v:.0f}"
+    cols = [("knn", "kNN share"), ("moran_twosided", "Moran's $I$"), ("scan_max", "largest excess"),
+            ("scan_min", "smallest excess")]
+    lines = [r"\begin{tabular}{@{}lccccc@{}}", r"\toprule",
+             "Design & " + " & ".join(c for _, c in cols) + r" & zone s.d. \\", r"\midrule"]
+    names = {"H0 linear": "no pocket (size)", "risky pocket 1%, rate 0.4": "risky pocket, rate 0.4",
+             "risky pocket 1%, rate 0.2": "risky pocket, rate 0.2",
+             "safe pocket 1% in danger zone": "safe pocket (1\\%) in the zone",
+             "safe pocket 2% in danger zone": "safe pocket (2\\%) in the zone"}
+    for d, e in R["designs"].items():
+        cells = [f"{pct(e['in_' + k])} / {pct(e['cf_' + k])}" for k, _ in cols] + [pct(e["in_zone_sd"])]
+        lines.append(f"{names.get(d, d)} & " + " & ".join(cells) + r" \\")
+        if d == "H0 linear":
+            lines.append(r"\midrule")
+    O = R.get("observed")
+    if O:
+        def two(o):
+            return min(1.0, 2 * min(o[0], o[1]))
+        obs = [f"{f(O['in_knn'], 2)} / {f(O['cf_knn'], 2)}",
+               f"{f(two((O['in_moran_up'], O['in_moran_lo'])), 2)} / {f(two((O['cf_moran_up'], O['cf_moran_lo'])), 2)}",
+               f"{f(O['in_scan_max'], 2)} / {f(O['cf_scan_max'], 2)}", f"{f(O['in_scan_min'], 2)} / {f(O['cf_scan_min'], 2)}",
+               f(O["in_zone_sd"], 2)]
+        lines += [r"\midrule", "observed failures: $p$ & " + " & ".join(obs) + r" \\"]
+    lines += [r"\bottomrule", r"\end{tabular}"]
+    (TAB / "taiwan_power.tex").write_text("\n".join(lines) + "\n")
+
+
 def markets_panel() -> None:
     """Study 1, ten universes: null calibration (a) and what the norm adds (b)."""
     P = json.loads((RES / "markets_panel.json").read_text())
@@ -344,29 +400,37 @@ def markets_panel() -> None:
               r"\bottomrule", r"\end{tabular}"]
     (TAB / "markets_null.tex").write_text("\n".join(lines) + "\n")
     pc = lambda v: f"{100 * v:.1f}"
-    lines = [r"\begin{tabular}{@{}lrrcccc@{}}", r"\toprule",
-             r"& & & \multicolumn{3}{c}{norm above 95th / below 5th percentile (\%)} & kurtosis \\",
-             r"\cmidrule(l){4-6}",
-             r"Universe & $m$ & windows & Gaussian & exact & elliptical & ratio \\", r"\midrule"]
+    # the elliptical-twin test is not exact; markets_twin_calibration.py gives its rejection rates for truly
+    # elliptical windows matched to each universe (parametric bootstrap)
+    TC = json.loads((RES / "markets_twin_calibration.json").read_text())["universes"]
+    # Mardia ratio of a Gaussian window of n points (unbiased covariance): E = ((n-1)/n)^2 (n-1)/(n+1)
+    n = P["window"]
+    kurt_ref = ((n - 1) / n) ** 2 * (n - 1) / (n + 1)
+    lines = [r"\begin{tabular}{@{}lrrccccc@{}}", r"\toprule",
+             r"& & & \multicolumn{4}{c}{norm above 95th / below 5th percentile (\%)} & kurtosis \\",
+             r"\cmidrule(l){4-7}",
+             r"Universe & $m$ & windows & Gaussian & exact & elliptical & elliptical null & ratio \\", r"\midrule"]
     for k, u in U.items():
         c = u["calibration"]
         cells = [f"{pc(c[f'norm_{t}']['above'])} / {pc(c[f'norm_{t}']['below'])}" for t in ("gauss", "exact", "ellip")]
+        cells.append(f"{pc(TC[k]['null_above'])} / {pc(TC[k]['null_below'])}")
         lines.append(f"{u['label'].replace('&', r'\&')} & {u['dim']} & {u['twin_windows']:,} & " + " & ".join(cells)
                      + f" & {u['tails']['median_kurtosis_ratio']:.2f} \\\\")
-    lines += [r"\midrule", rf"Nominal & & & \multicolumn{{3}}{{c}}{{{100 * 5 / (P['twins_per_window'] + 1):.2f} / "
-              rf"{100 * 5 / (P['twins_per_window'] + 1):.2f}}} & 1.00 \\", r"\bottomrule", r"\end{tabular}"]
+    lines += [r"\midrule", rf"Nominal; Gaussian window & & & \multicolumn{{4}}{{c}}{{{100 * 5 / (P['twins_per_window'] + 1):.2f} / "
+              rf"{100 * 5 / (P['twins_per_window'] + 1):.2f}}} & {kurt_ref:.2f} \\", r"\bottomrule", r"\end{tabular}"]
     (TAB / "markets_panel_null.tex").write_text("\n".join(lines) + "\n")
 
-    lines = [r"\begin{tabular}{@{}lccccc@{}}", r"\toprule",
-             r"& \multicolumn{2}{c}{$R^2$ of log norm on} & Volatility: & Drawdowns: & Trend tests \\",
-             r"\cmidrule(l){2-3}",
-             r"Universe & log trace & elliptical mean (ceiling) & $R^2$ gain, \% (DM $p$) & $\Delta$AUC [95\% CI] & $p<0.1$: norm / trace \\",
+    lines = [r"\begin{tabular}{@{}lcccccc@{}}", r"\toprule",
+             r"& \multicolumn{2}{c}{$R^2$ of log norm on} & \multicolumn{2}{c}{Volatility: $R^2$ gain, \% (DM $p$)} & Drawdowns: & Trend tests \\",
+             r"\cmidrule(l){2-3}\cmidrule(l){4-5}",
+             r"Universe & log trace & elliptical mean (ceiling) & norm & norm, + trace & $\Delta$AUC [95\% CI] & $p<0.1$: norm / trace \\",
              r"\midrule"]
     for k, u in U.items():
         v, fc, tr = u["variance"], u["forecasts"], u["trends"]
         vol, dd = fc["volatility"], fc["drawdown"]
         lines.append(f"{u['label'].replace('&', r'\&')} & {v['r2_log_trace']:.2f} & {v['r2_ellip_mean']:.2f} ({v['ceiling_ellip']:.2f}) & "
                      f"{f(100 * vol['oos_r2_gain'], 2, True)} ({vol['dm'][1]:.2f}) & "
+                     f"{f(100 * vol['with_trace']['oos_r2_gain'], 2, True)} ({vol['with_trace']['dm'][1]:.2f}) & "
                      f"{f(dd['delta_auc'], 3, True)} [{f(dd['ci95'][0])}, {f(dd['ci95'][1])}] & "
                      f"{tr['norm_p_below_0.1']} / {tr['trace_p_below_0.1']} of {tr['events']} \\\\")
     lines += [r"\bottomrule", r"\end{tabular}"]
@@ -377,7 +441,9 @@ ELL = {"LF":"local features (LF)", "LF+graph": "LF + graph", "LF+graph+topo": "L
        "LF+graph+cloud": "LF + graph + cloud", "AF": "all features (AF)", "AF+graph": "AF + graph",
        "AF+graph+agg": "AF + graph + aggregation", "AF+graph+agg+topo": "AF + graph + agg.\\ + topology",
        "AF+graph+agg+cloud": "AF + graph + agg.\\ + cloud", "graph": "graph only", "topo": "topology only",
-       "graph+topo": "graph + topology"}
+       "graph+topo": "graph + topology", "topo_h0": "topology: $H_0$ only", "topo_h1": "topology: $H_1$ only",
+       "topo_cycle_rank": "topology: cycle ranks only", "geo": "edge lengths only (geo)",
+       "graph+geo": "graph + geo", "graph+geo+topo": "graph + geo + topology"}
 
 
 def elliptic() -> None:
@@ -394,7 +460,7 @@ def elliptic() -> None:
             e = S[m][key]
             cells += [f(e["auc"]), f(e["ap"]), f(e["f1"]), f(e["ap_post_shutdown"])]
         lines.append(f"{lab} & {n[key]} & " + " & ".join(cells) + r" \\")
-        if key in ("LF+graph+cloud", "AF+graph+agg+cloud"):
+        if key in ("LF+graph+cloud", "AF+graph+agg+cloud", "graph+topo"):
             lines.append(r"\addlinespace")
     lines.append(r"\midrule")
     for key, lab in (("GCN", "GCN, full graph (AF)"), ("SGC", "SGC, full graph (AF)")):
@@ -406,8 +472,9 @@ def elliptic() -> None:
     (TAB / "elliptic.tex").write_text("\n".join(lines) + "\n")
 
     rows = [("LF+graph", "LF"), ("LF+graph+topo", "LF+graph"), ("LF+graph+cloud", "LF+graph"), ("AF", "LF"),
-            ("AF+graph+agg", "AF"), ("AF+graph+agg+topo", "AF+graph+agg"), ("AF+graph+agg+cloud", "AF+graph+agg"),
-            ("topo", "graph"), ("graph+topo", "graph")]
+            ("AF+graph+agg", "AF+graph"), ("AF+graph+agg+topo", "AF+graph+agg"), ("AF+graph+agg+cloud", "AF+graph+agg"),
+            ("topo", "graph"), ("graph+topo", "graph"), ("geo", "topo"), ("graph+geo", "graph+topo"),
+            ("graph+geo+topo", "graph+geo")]
     ci_ = lambda v: f"{f(v['mean'], 3, True)} [{f(v['lo'])}, {f(v['hi'])}]"
     lines = [r"\begin{tabular}{@{}llcccc@{}}", r"\toprule",
              r"& & \multicolumn{2}{c}{Random forest} & \multicolumn{2}{c}{Gradient boosting} \\",
@@ -660,6 +727,6 @@ if __name__ == "__main__":
     markets()
     score_null_sim()
     score_null_apps()
-    for p in ("fraud", "bankruptcy", "elliptic", "markets_panel", "aml"):
+    for p in ("fraud", "bankruptcy", "elliptic", "markets_panel", "taiwan_power", "aml"):
         if (RES / f"{p}.json").exists():
             globals()[p]() if p in globals() else None

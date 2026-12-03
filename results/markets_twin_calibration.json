@@ -1,0 +1,445 @@
+{
+ "B": 100,
+ "nominal": 0.04950495049504951,
+ "universes": {
+  "us": {
+   "label": "US indices",
+   "dim": 4,
+   "twin_windows": 1748,
+   "surrogate_windows": 400,
+   "null_below": 0.0525,
+   "null_below_se": 0.01115165346484547,
+   "null_above": 0.0325,
+   "null_above_se": 0.008866192813152667,
+   "null_mean_pct": 0.48325
+  },
+  "europe": {
+   "label": "European indices",
+   "dim": 4,
+   "twin_windows": 1684,
+   "surrogate_windows": 400,
+   "null_below": 0.0175,
+   "null_below_se": 0.006556247020971678,
+   "null_above": 0.0575,
+   "null_above_se": 0.011639775556255371,
+   "null_mean_pct": 0.51275
+  },
+  "asia": {
+   "label": "Asia-Pacific indices",
+   "dim": 4,
+   "twin_windows": 1317,
+   "surrogate_windows": 400,
+   "null_below": 0.0325,
+   "null_below_se": 0.008866192813152667,
+   "null_above": 0.045,
+   "null_above_se": 0.01036520622081394,
+   "null_mean_pct": 0.49607500000000004
+  },
+  "americas": {
+   "label": "Americas indices",
+   "dim": 4,
+   "twin_windows": 1465,
+   "surrogate_windows": 400,
+   "null_below": 0.0425,
+   "null_below_se": 0.010086345968684596,
+   "null_above": 0.045,
+   "null_above_se": 0.01036520622081394,
+   "null_mean_pct": 0.489375
+  },
+  "sectors": {
+   "label": "US sector ETFs",
+   "dim": 9,
+   "twin_windows": 1394,
+   "surrogate_windows": 400,
+   "null_below": 0.0725,
+   "null_below_se": 0.012965699942540702,
+   "null_above": 0.02,
+   "null_above_se": 0.007,
+   "null_mean_pct": 0.44732500000000003
+  },
+  "stocks": {
+   "label": "US large caps",
+   "dim": 10,
+   "twin_windows": 1748,
+   "surrogate_windows": 400,
+   "null_below": 0.085,
+   "null_below_se": 0.013944084767384343,
+   "null_above": 0.0125,
+   "null_above_se": 0.0055551215108222435,
+   "null_mean_pct": 0.377
+  },
+  "cross": {
+   "label": "Cross-asset ETFs",
+   "dim": 4,
+   "twin_windows": 1034,
+   "surrogate_windows": 400,
+   "null_below": 0.0525,
+   "null_below_se": 0.01115165346484547,
+   "null_above": 0.045,
+   "null_above_se": 0.01036520622081394,
+   "null_mean_pct": 0.49205
+  },
+  "crypto": {
+   "label": "Cryptocurrencies",
+   "dim": 4,
+   "twin_windows": 652,
+   "surrogate_windows": 400,
+   "null_below": 0.0625,
+   "null_below_se": 0.012103072956898178,
+   "null_above": 0.035,
+   "null_above_se": 0.009188987974744553,
+   "null_mean_pct": 0.46259999999999996
+  },
+  "spx_delay": {
+   "label": "S&P 500, delay embedding",
+   "dim": 4,
+   "twin_windows": 1747,
+   "surrogate_windows": 400,
+   "null_below": 0.03,
+   "null_below_se": 0.00852936105461599,
+   "null_above": 0.0525,
+   "null_above_se": 0.01115165346484547,
+   "null_mean_pct": 0.5228499999999999
+  },
+  "btc_delay": {
+   "label": "Bitcoin, delay embedding",
+   "dim": 4,
+   "twin_windows": 881,
+   "surrogate_windows": 400,
+   "null_below": 0.0475,
+   "null_below_se": 0.010635289135702893,
+   "null_above": 0.0775,
+   "null_above_se": 0.013369157602481915,
+   "null_mean_pct": 0.522675
+  }
+ },
+ "comparison": {
+  "us": {
+   "below": {
+    "observed": 0.04233409610983982,
+    "observed_ci": [
+     0.031464530892448515,
+     0.05377574370709382
+    ],
+    "null": 0.0525,
+    "null_se": 0.01115165346484547,
+    "excess": -0.010165903890160179,
+    "excess_ci": [
+     -0.03470539307219284,
+     0.014373585291872486
+    ]
+   },
+   "above": {
+    "observed": 0.04519450800915332,
+    "observed_ci": [
+     0.030878146453089245,
+     0.06121281464530892
+    ],
+    "null": 0.0325,
+    "null_se": 0.008866192813152667,
+    "excess": 0.012694508009153317,
+    "excess_ci": [
+     -0.01037134984575891,
+     0.035760365864065544
+    ]
+   },
+   "departs_below": false,
+   "departs_above": false
+  },
+  "europe": {
+   "below": {
+    "observed": 0.04809976247030879,
+    "observed_ci": [
+     0.0332541567695962,
+     0.06472684085510688
+    ],
+    "null": 0.0175,
+    "null_se": 0.006556247020971678,
+    "excess": 0.030599762470308788,
+    "excess_ci": [
+     0.010283236293656704,
+     0.05091628864696087
+    ]
+   },
+   "above": {
+    "observed": 0.04275534441805225,
+    "observed_ci": [
+     0.030878859857482184,
+     0.05522565320665083
+    ],
+    "null": 0.0575,
+    "null_se": 0.011639775556255371,
+    "excess": -0.01474465558194775,
+    "excess_ci": [
+     -0.04060327815927736,
+     0.011113966995381863
+    ]
+   },
+   "departs_below": true,
+   "departs_above": false
+  },
+  "asia": {
+   "below": {
+    "observed": 0.044798785117691725,
+    "observed_ci": [
+     0.032649962034927864,
+     0.057725892179195035
+    ],
+    "null": 0.0325,
+    "null_se": 0.008866192813152667,
+    "excess": 0.012298785117691724,
+    "excess_ci": [
+     -0.009129848603337758,
+     0.033727418838721206
+    ]
+   },
+   "above": {
+    "observed": 0.051632498101746395,
+    "observed_ci": [
+     0.03644646924829157,
+     0.06681852695520121
+    ],
+    "null": 0.045,
+    "null_se": 0.01036520622081394,
+    "excess": 0.006632498101746397,
+    "excess_ci": [
+     -0.01873179515349654,
+     0.03199679135698934
+    ]
+   },
+   "departs_below": false,
+   "departs_above": false
+  },
+  "americas": {
+   "below": {
+    "observed": 0.06279863481228669,
+    "observed_ci": [
+     0.04641638225255973,
+     0.08054607508532423
+    ],
+    "null": 0.0425,
+    "null_se": 0.010086345968684596,
+    "excess": 0.020298634812286685,
+    "excess_ci": [
+     -0.005817102937482402,
+     0.04641437256205577
+    ]
+   },
+   "above": {
+    "observed": 0.032081911262798635,
+    "observed_ci": [
+     0.020477815699658702,
+     0.04505119453924915
+    ],
+    "null": 0.045,
+    "null_se": 0.01036520622081394,
+    "excess": -0.012918088737201364,
+    "excess_ci": [
+     -0.036660342987767124,
+     0.010824165513364396
+    ]
+   },
+   "departs_below": false,
+   "departs_above": false
+  },
+  "sectors": {
+   "below": {
+    "observed": 0.08106169296987087,
+    "observed_ci": [
+     0.06384505021520803,
+     0.09827833572453372
+    ],
+    "null": 0.0725,
+    "null_se": 0.012965699942540702,
+    "excess": 0.008561692969870874,
+    "excess_ci": [
+     -0.022133938034258758,
+     0.0392573239740005
+    ]
+   },
+   "above": {
+    "observed": 0.01291248206599713,
+    "observed_ci": [
+     0.007173601147776184,
+     0.019368723098995694
+    ],
+    "null": 0.02,
+    "null_se": 0.007,
+    "excess": -0.00708751793400287,
+    "excess_ci": [
+     -0.022101466443681425,
+     0.007926430575675688
+    ]
+   },
+   "departs_below": false,
+   "departs_above": false
+  },
+  "stocks": {
+   "below": {
+    "observed": 0.13272311212814644,
+    "observed_ci": [
+     0.10869565217391304,
+     0.15560640732265446
+    ],
+    "null": 0.085,
+    "null_se": 0.013944084767384343,
+    "excess": 0.047723112128146436,
+    "excess_ci": [
+     0.011707756553665537,
+     0.08373846770262733
+    ]
+   },
+   "above": {
+    "observed": 0.009725400457665904,
+    "observed_ci": [
+     0.004576659038901602,
+     0.015446224256292907
+    ],
+    "null": 0.0125,
+    "null_se": 0.0055551215108222435,
+    "excess": -0.002774599542334097,
+    "excess_ci": [
+     -0.014943668405800222,
+     0.009394469321132028
+    ]
+   },
+   "departs_below": true,
+   "departs_above": false
+  },
+  "cross": {
+   "below": {
+    "observed": 0.05415860735009671,
+    "observed_ci": [
+     0.03479206963249516,
+     0.07640232108317214
+    ],
+    "null": 0.0525,
+    "null_se": 0.01115165346484547,
+    "excess": 0.001658607350096715,
+    "excess_ci": [
+     -0.028517413451976267,
+     0.0318346281521697
+    ]
+   },
+   "above": {
+    "observed": 0.04448742746615087,
+    "observed_ci": [
+     0.029013539651837523,
+     0.061895551257253385
+    ],
+    "null": 0.045,
+    "null_se": 0.01036520622081394,
+    "excess": -0.0005125725338491274,
+    "excess_ci": [
+     -0.026647579168718686,
+     0.02562243410102043
+    ]
+   },
+   "departs_below": false,
+   "departs_above": false
+  },
+  "crypto": {
+   "below": {
+    "observed": 0.0598159509202454,
+    "observed_ci": [
+     0.03067484662576687,
+     0.09355828220858896
+    ],
+    "null": 0.0625,
+    "null_se": 0.012103072956898178,
+    "excess": -0.0026840490797545996,
+    "excess_ci": [
+     -0.04207079802752552,
+     0.036702699868016324
+    ]
+   },
+   "above": {
+    "observed": 0.046012269938650305,
+    "observed_ci": [
+     0.021434049079754606,
+     0.0736196319018405
+    ],
+    "null": 0.035,
+    "null_se": 0.009188987974744553,
+    "excess": 0.011012269938650301,
+    "excess_ci": [
+     -0.02069275905708154,
+     0.04271729893438214
+    ]
+   },
+   "departs_below": false,
+   "departs_above": false
+  },
+  "spx_delay": {
+   "below": {
+    "observed": 0.07727532913566114,
+    "observed_ci": [
+     0.061247853463079566,
+     0.09502003434459072
+    ],
+    "null": 0.03,
+    "null_se": 0.00852936105461599,
+    "excess": 0.04727532913566114,
+    "excess_ci": [
+     0.023513669884393,
+     0.07103698838692928
+    ]
+   },
+   "above": {
+    "observed": 0.07155123068116771,
+    "observed_ci": [
+     0.05552375500858615,
+     0.08815111619919863
+    ],
+    "null": 0.0525,
+    "null_se": 0.01115165346484547,
+    "excess": 0.019051230681167715,
+    "excess_ci": [
+     -0.008222843997282354,
+     0.046325305359617784
+    ]
+   },
+   "departs_below": true,
+   "departs_above": false
+  },
+  "btc_delay": {
+   "below": {
+    "observed": 0.1112372304199773,
+    "observed_ci": [
+     0.07491486946651532,
+     0.15096481271282633
+    ],
+    "null": 0.0475,
+    "null_se": 0.010635289135702893,
+    "excess": 0.0637372304199773,
+    "excess_ci": [
+     0.02037342705885846,
+     0.10710103378109613
+    ]
+   },
+   "above": {
+    "observed": 0.04086265607264472,
+    "observed_ci": [
+     0.022701475595913734,
+     0.06242905788876277
+    ],
+    "null": 0.0775,
+    "null_se": 0.013369157602481915,
+    "excess": -0.03663734392735528,
+    "excess_ci": [
+     -0.06951889154465536,
+     -0.0037557963100551955
+    ]
+   },
+   "departs_below": true,
+   "departs_above": false
+  }
+ },
+ "departs_below": [
+  "europe",
+  "stocks",
+  "spx_delay",
+  "btc_delay"
+ ],
+ "departs_above": []
+}

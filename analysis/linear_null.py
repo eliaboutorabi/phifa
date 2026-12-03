@@ -195,7 +195,10 @@ def aaer() -> dict:
     nn = np.full((len(y), 10), -1)
     for t in np.unique(sub.fyear.values):
         idx = np.where(sub.fyear.values == t)[0]
-        nn[idx] = idx[cKDTree(X[idx]).query(X[idx], k=11)[1][:, 1:]]
+        q = cKDTree(X[idx]).query(X[idx], k=12)[1]
+        # drop the query row by identity: with tied (duplicate) points the first neighbour need not be self
+        keep = q != np.arange(len(idx))[:, None]
+        nn[idx] = idx[np.array([r[k][:10] for r, k in zip(q, keep)])]
     stat = lambda lab: lab[nn[lab == 1]].mean()
     obs = stat(y)
     rng = np.random.default_rng(8)

@@ -16,8 +16,16 @@ For every labelled node we compute four blocks (unsupervised; no labels are used
          persistence, and the median birth of the H1 classes);
   cloud  the Study 2/3 construction: persistent homology of the transaction and its 20 nearest
          neighbours in feature space (same time step), raw and scale-free;
+  geo    the same feature distances without homology (control for the topo block): mean, median,
+         maximum, minimum, sum and SD of the edge lengths of the capped two-hop ego graph, and the
+         mean and maximum distance from the transaction to its direct neighbours;
   agg    our own neighbour aggregation: means of the 93 local features over in-neighbours,
          out-neighbours and the two-hop neighbourhood (a GraphSAGE-style propagation).
+
+The feature space for all distances is the 20 leading principal components of the standardised local
+features, with the scaler and the components fitted on the training steps (1-34) only. Two indicators
+for the descriptive cycle test are also stored: whether the two-hop neighbourhood contains a cycle
+(near) and whether the transaction itself lies on a cycle of it (on).
 
 Writes data/elliptic_features.npz (git-ignored).
 """
@@ -31,6 +39,7 @@ import pandas as pd
 import scipy.sparse as sp
 from joblib import Parallel, delayed
 from ripser import ripser
+from scipy.sparse.csgraph import connected_components
 from scipy.spatial import cKDTree
 from scipy.spatial.distance import pdist
 from sklearn.decomposition import PCA
@@ -56,6 +65,13 @@ def load():
     y = cls.loc[ids].map({"1": 1, "2": 0, "unknown": -1}).values.astype(int)
     X = F.iloc[:, 1:].values.astype(np.float64)  # column 0 of X is the time step
     return ids, X, y, A
+
+
+def feature_space(LF: np.ndarray, ts: np.ndarray, train_max: int = 34) -> np.ndarray:
+    """Standardise and project onto 20 principal components fitted on time steps <= train_max."""
+    fit = ts <= train_max
+    sc = StandardScaler().fit(LF[fit])
+    return PCA(20, random_state=0).fit(sc.transform(LF[fit])).transform(sc.transform(LF))
 
 
 def ego(U: sp.csr_matrix, i: int, hops: int, cap: int | None = None) -> np.ndarray:
@@ -98,12 +114,29 @@ def node_features(i: int, U, Z, tri, deg_in, deg_out):
     h0 = dg[0][np.isfinite(dg[0][:, 1]), 1]
     h1 = dg[1]
     fin = np.isfinite(h1[:, 1]) if len(h1) else np.array([], bool)
+    # the same filtration values without homology: edge-length statistics of the capped ego graph and the
+    # distances from the transaction to its direct neighbours (a geometric control for the topo block)
+    nb = U.indices[U.indptr[i]:U.indptr[i + 1]]
+    dc = np.linalg.norm(Z[nb] - Z[i], axis=1) if len(nb) else np.zeros(1)
+    ww = w - 1e-9
+    geo = {"e_w_mean": ww.mean() if len(ww) else 0.0, "e_w_median": float(np.median(ww)) if len(ww) else 0.0,
+           "e_w_max": ww.max() if len(ww) else 0.0, "e_w_min": ww.min() if len(ww) else 0.0,
+           "e_w_sum": ww.sum(), "e_w_std": ww.std() if len(ww) else 0.0, "e_dc_mean": dc.mean(), "e_dc_max": dc.max()}
+    # does the two-hop neighbourhood contain a cycle ("near"), and does the transaction itself lie on a cycle
+    # of its two-hop ego graph ("on": two of its neighbours are joined by a path that avoids it)?
+    rest = e2[1:]
+    nbpos = np.isin(rest, nb)
+    on = False
+    if nbpos.sum() > 1:
+        _, comp = connected_components(U[rest][:, rest], directed=False)
+        on = bool(len(np.unique(comp[nbpos])) < nbpos.sum())
+    cyc = {"x_near_cycle": float(E2 - V2 + 1 > 0), "x_on_cycle": float(on)}
     t.update({"t_h0_total": h0.sum(), "t_h0_max": h0.max() if len(h0) else 0.0,
               "t_h0_mean": h0.mean() if len(h0) else 0.0,
               "t_h1_count": float(len(h1)), "t_h1_essential": float((~fin).sum()),
               "t_h1_total_finite": float((h1[fin, 1] - h1[fin, 0]).sum()) if fin.any() else 0.0,
               "t_h1_birth_median": float(np.median(h1[:, 0])) if len(h1) else 0.0})
-    return g, t
+    return g, t, geo, cyc
 
 
 def cloud_features(i: int, Zt: np.ndarray, members: np.ndarray, tree: cKDTree, k: int = 20):
@@ -121,8 +154,8 @@ def cloud_features(i: int, Zt: np.ndarray, members: np.ndarray, tree: cKDTree, k
 def chunk(rows, U, Z, tri, deg_in, deg_out):
     out = []
     for i in rows:
-        g, t = node_features(i, U, Z, tri, deg_in, deg_out)
-        out.append({**g, **t})
+        g, t, geo, cyc = node_features(i, U, Z, tri, deg_in, deg_out)
+        out.append({**g, **t, **geo, **cyc})
     return out
 
 
@@ -142,8 +175,9 @@ def main() -> None:
     deg_in = np.asarray(A.sum(0)).ravel()
     deg_out = np.asarray(A.sum(1)).ravel()
     tri = np.asarray((U @ U).multiply(U).sum(1)).ravel() / 2
-    # feature space for distances: standardised local features reduced to 20 principal components
-    Z = PCA(20, random_state=0).fit_transform(StandardScaler().fit_transform(LF))
+    # feature space for distances: standardised local features reduced to 20 principal components,
+    # fitted on the transactions of the training steps only (inductive: no test-period covariates)
+    Z = feature_space(LF, ts)
     lab = np.where(y >= 0)[0]
     parts = np.array_split(lab, 64)
     res = Parallel(n_jobs=-1, verbose=0)(delayed(chunk)(p, U, Z, tri, deg_in, deg_out) for p in parts)
@@ -169,6 +203,10 @@ def main() -> None:
                         graph_names=np.array([c for c in GT if c.startswith("g_")]),
                         topo=GT[[c for c in GT if c.startswith("t_")]].values,
                         topo_names=np.array([c for c in GT if c.startswith("t_")]),
+                        geo=GT[[c for c in GT if c.startswith("e_")]].values,
+                        geo_names=np.array([c for c in GT if c.startswith("e_")]),
+                        cyc=GT[[c for c in GT if c.startswith("x_")]].values,
+                        cyc_names=np.array([c for c in GT if c.startswith("x_")]),
                         cloud=C.values, cloud_names=np.array(C.columns))
     print(GT.describe().T.round(3).to_string())
     print(C.describe().T.round(3).to_string())

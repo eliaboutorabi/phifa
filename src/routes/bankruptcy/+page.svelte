@@ -8,6 +8,7 @@
 	import { logisticScores, scoreBins, shuffleWithin } from '#lib/stats.js';
 	import R from '../../../results/bankruptcy.json';
 	import LN from '../../../results/linear_null.json';
+	import TP from '../../../results/taiwan_power.json';
 
 	interface Bk {
 		dims: string[];
@@ -283,7 +284,10 @@
 		{m15.morans_I.toFixed(2)}, far above its permutation 95th percentile of {m15.label_null.q95.toFixed(
 			2
 		)}: neighbouring regions have similar failure rates. Half of all failures can be covered by
-		balls holding {pct(bm15.firm_share_to_cover_half_of_bankrupt, 1)} of firms.
+		balls holding {pct(bm15.firm_share_to_cover_half_of_bankrupt, 1)} of firms, against {pct(
+			bm15.cover_half_null_mean,
+			1
+		)} when labels are shuffled.
 	</p>
 	<p>
 		The localisation is not uniform either. A logistic score on the same five ratios defines a
@@ -372,7 +376,9 @@
 			fraud study
 		</a>. Ball Mapper draws a faithful and readable picture of where failure has concentrated, which
 		is useful for explaining a score to an analyst, but in these data the picture is the picture of
-		a linear score.
+		a linear score, as far as the test can see. Simulated on these firms, the neighbour test finds a
+		pocket of 1% of firms that fail at a rate of 40% in {pct(TP.designs['risky pocket 1%, rate 0.4'].in_knn, 0)}
+		of samples, but one that fails at 20% in only {pct(TP.designs['risky pocket 1%, rate 0.2'].in_knn, 0)}.
 	</p>
 </section>
 
