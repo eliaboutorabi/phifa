@@ -168,7 +168,7 @@ export const chapters: Chapter[] = [
 		minutes: 10,
 		part: 'Graphs',
 		icon: NetworkIcon,
-		usedIn: 'Study 4',
+		usedIn: 'Studies 4 and 5',
 		goals: [
 			'Filter a weighted graph and its flag complex',
 			'Separate cycles that triangles fill from essential ones',

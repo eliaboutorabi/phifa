@@ -16,7 +16,7 @@
 
 	const bib = `@misc{aboutorabi2026topology,
   title  = {What Does Topology Add? A Critical Review of Topological Data
-            Analysis in Finance and Accounting, with Four Null-Calibrated
+            Analysis in Finance and Accounting, with Five Null-Calibrated
             Case Studies},
   author = {Aboutorabi, Elham},
   year   = {2026},
@@ -28,7 +28,7 @@
 		{
 			n: '1',
 			t: 'Introduction',
-			d: 'The question every topological feature has to answer, and eight contributions.'
+			d: 'The question every topological feature has to answer, and nine contributions.'
 		},
 		{
 			n: '2',
@@ -68,6 +68,12 @@
 		},
 		{
 			n: '8',
+			t: 'Study 5: laundering rings',
+			d: 'Hodge flow, strongly connected components and exact cycle counts on TransXion and AMLworld, with bagged ensembles, intervals over laundering schemes, a rewired null, planted rings and pass-through accounts.',
+			href: '/laundering' as const
+		},
+		{
+			n: '9',
 			t: 'Discussion',
 			d: 'What topology adds, seven validation standards, a ranked research agenda, limitations.'
 		}
@@ -79,7 +85,7 @@
 	<title>Paper · phifa</title>
 	<meta
 		name="description"
-		content="What Does Topology Add? A critical review of topological data analysis in finance and accounting, with four null-calibrated case studies."
+		content="What Does Topology Add? A critical review of topological data analysis in finance and accounting, with five null-calibrated case studies."
 	/>
 </svelte:head>
 
@@ -87,42 +93,55 @@
 	icon={PaperIcon}
 	eyebrow="Working paper · December 2026"
 	title="What Does Topology Add?"
-	subtitle="A critical review of topological data analysis in finance and accounting, with four null-calibrated case studies"
+	subtitle="A critical review of topological data analysis in finance and accounting, with five null-calibrated case studies"
 />
 
 <section class="plate paper-top">
 	<div class="abstract panel">
 		<p class="eyebrow"><Icon icon={PaperIcon} size={15} />Abstract</p>
 		<p>
-			Topological data analysis (TDA) promises to see the shape of financial data: loops in clouds
-			of returns before a crash, pockets of ratio space where fraud and failure gather, cycles in
-			payment networks. We review the use of persistent homology and Mapper-type methods in markets,
-			corporate finance, credit, accounting, surveillance and blockchains, and we test the field’s
-			central claims against null models that match them. Three elementary results frame the tests:
-			the norm of a persistence landscape is a power sum of bar lengths, and for Gaussian and, more
-			generally, elliptical data its expectation factors into the trace of the covariance matrix
-			times a function of the normalised spectrum and the radial law. In ten markets, from US and
-			international index blocks to single stocks, cryptocurrencies and delay embeddings, the
-			landscape-norm crash signal of Gidea and Katz stays within the range of elliptical twins,
-			clouds with each window’s covariance and radial law and nothing else, in six once the twin
-			test’s own bias in high dimension is calibrated, and in the other four it departs from them
-			only by having fewer loops, not more; Gaussian twins mistake heavy tails for missing topology
-			in 8–43% of windows. The pre-crash trends of Gidea and Katz replicate under their protocol,
-			but trends that strong are common at ordinary dates and the covariance alone produces them;
-			trend tests before 46 drawdowns fire about as often as chance, and out of sample the norm adds
-			nothing to VIX, nor to volatility models that include the window’s own variance. On the AAER
-			misstatement benchmark and on Taiwanese bankruptcies, Ball Mapper shows spatial concentration
-			of misstatement and failure far beyond label permutations, but a null that shuffles labels
-			within bins of a linear score reproduces all of it, including with a statistic that, at the
-			size of the Taiwanese data, would have found a strong pocket of risk, though rarely a moderate
-			one. On the Elliptic Bitcoin transaction graph, the topology of a transaction’s neighbourhood
+			Topological data analysis (TDA) promises to reveal the shape of financial data: loops in
+			clouds of returns before a crash, pockets of ratio space where fraud and failure gather, and
+			cycles in payment networks. We review its uses in markets, corporate finance, credit,
+			accounting and blockchains, and we test the field’s central claims against null models that
+			match them. Three elementary results frame the tests: the norm of a persistence landscape is a
+			power sum of bar lengths, and for elliptical data, Gaussian data included, its expectation is
+			the trace of the covariance matrix times a function of the normalised spectrum and the radial
+			law.
+		</p>
+		<p>
+			In ten markets, from index blocks to single stocks, cryptocurrencies and delay embeddings, we
+			compare the landscape-norm crash signal of Gidea and Katz with <em>elliptical twins</em>,
+			clouds that share each window’s covariance and radial law and nothing else. Once the twin
+			test’s own bias in high dimension is calibrated, the norm stays within the range of its twins
+			in six markets, and in the other four it falls short of them, with fewer loops, never more;
+			Gaussian twins mistake heavy tails for missing topology in 8–43% of windows. The pre-crash
+			trends of Gidea and Katz replicate under their protocol, but trends as strong are common at
+			ordinary dates, and the covariance alone produces them. Before 46 drawdowns the trend test
+			fires about as often as chance, and out of sample the norm adds nothing to VIX, nor to
+			volatility models that include the window’s own variance.
+		</p>
+		<p>
+			On the AAER misstatement benchmark and on Taiwanese bankruptcies, Ball Mapper shows
+			misstatement and failure concentrated far beyond what label permutations produce, but
+			shuffling labels within bins of a linear score reproduces all of it, with a test that at the
+			size of the Taiwanese data would usually find a strong pocket of risk, though rarely a
+			moderate one. On the Elliptic Bitcoin graph, the topology of a transaction’s neighbourhood
 			predicts illicit activity on its own, mostly through the feature distances along its edges
-			rather than its homology, but adds nothing to the transaction’s features, graph neural
-			networks do no better than trees, and illicit transactions sit near fewer cycles than licit
-			ones. Nowhere does topology add materially to the predictors a practitioner would already use.
-			Topological summaries are faithful pictures of second moments, tails and linear scores. We
-			release an in-browser persistence engine, an interactive companion site, a methods note on
-			testing outcome maps and seven validation standards.
+			rather than its homology, but it adds nothing to the transaction’s own features, and graph
+			neural networks do no better than trees.
+		</p>
+		<p>
+			On two synthetic payment benchmarks with labelled laundering, TransXion and AMLworld, exact
+			cycles and length-free topology (Hodge circulation and strongly connected components) add a
+			few points of average precision over all laundering, a tenth to a fifth on laundering that
+			moves in a directed cycle, and nothing on a degree-preserving rewired graph. On AMLworld the
+			length-free features keep a gain when a pass-through account is inserted into every laundering
+			transfer, while exact cycle counts lose. Topology thus adds to the predictors a practitioner
+			would already use only where money goes round, and even there by a margin that single model
+			fits cannot resolve; elsewhere it gives faithful pictures of second moments, tails and linear
+			scores. We release an in-browser persistence engine, an interactive companion site, a methods
+			note on testing outcome maps, and seven validation standards.
 		</p>
 	</div>
 	<aside class="side">
@@ -202,9 +221,12 @@
 	.abstract {
 		padding: 1.4rem 1.6rem;
 	}
+	.abstract p:not(.eyebrow) {
+		font-size: 0.98rem;
+		margin: 0 0 0.8rem;
+	}
 	.abstract p:last-child {
 		margin: 0;
-		font-size: 0.98rem;
 	}
 	.side {
 		display: grid;
