@@ -7,7 +7,9 @@ drawn firm brings all of its test firm-years, the metric is computed per test ye
 resampled rows and averaged over the six years. NDCG at the top 1% is resampled the same way.
 
 Reads the cached predictions of fraud_analysis.py (no model is refitted) and adds
-"cluster_bootstrap" to results/fraud.json.
+"cluster_bootstrap" to results/fraud.json. With --firm, the same for the firm-level recode
+(raw28, raw28+geo, raw28+geo+tda; 3 + 3 seeds as in fraud_analysis.py), added as
+"firm_recode" -> "cluster_bootstrap"; the refitted summary must equal the published one.
 """
 from __future__ import annotations
 
@@ -87,5 +89,30 @@ def main(B: int = 1000) -> None:
     print(json.dumps(out["differences"], indent=1))
 
 
+def main_firm(B: int = 1000) -> None:
+    """Firm-clustered intervals for the firm-level recode (a second external review asked for them)."""
+    df, sets = load()
+    strict = {k: sets[k] for k in LEVELS}
+    T, preds = summarise(run_models(df, strict, mode="firm", n_rus=3, n_hgb=3))
+    path = RES / "fraud.json"
+    res = json.loads(path.read_text())
+    agg = T.groupby(["model", "features"])[["auc", "ndcg1"]].mean().reset_index().round(4)
+    pub = {(r["model"], r["features"]): r for r in res["firm_recode"]["summary"]}
+    for r in agg.to_dict(orient="records"):
+        q = pub[(r["model"], r["features"])]
+        assert abs(q["auc"] - r["auc"]) < 1e-4 and abs(q["ndcg1"] - r["ndcg1"]) < 1e-4, (r, q)
+    fy = year_index(df)
+    draws = cluster_bootstrap(preds, fy, B=B)
+    out = {"B": B, "differences": {}}
+    for model in ("rusboost", "hgb"):
+        for a, b in (("raw28+geo", "raw28"), ("raw28+geo+tda", "raw28+geo")):
+            out["differences"][f"{model}: {a} vs {b}"] = {
+                m: ci(draws[(model, a)][m] - draws[(model, b)][m]) for m in ("auc", "ndcg1")}
+    res["firm_recode"]["cluster_bootstrap"] = out
+    dump_json(path, res)
+    print(json.dumps(out["differences"], indent=1))
+
+
 if __name__ == "__main__":
-    main()
+    import sys
+    main_firm() if "--firm" in sys.argv else main()

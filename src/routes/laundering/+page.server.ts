@@ -5,6 +5,7 @@
  */
 import A from '../../../results/aml.json';
 import V from '../../../results/aml_verify.json';
+import LF from '../../../results/aml_lenfree.json';
 import type { PageServerLoad } from './$types';
 
 type Iv = [number, number];
@@ -45,6 +46,7 @@ interface Dataset {
 		pairs: Record<string, Diff>;
 		null_pairs: Record<string, Diff>;
 		stress_pairs: Record<string, Diff>;
+		stress_strata: Record<'cyclic' | 'acyclic', { pairs: Record<string, Diff> }>;
 		pair_pairs: Record<string, Diff>;
 		strata: Record<
 			'cyclic' | 'acyclic',
@@ -55,10 +57,23 @@ interface Dataset {
 	};
 }
 
+/** The part of a data set's entry in results/aml_lenfree.json that the page reads. */
+interface Lenfree {
+	stress_pairs: Record<string, Diff>;
+	strata: { cyclic: { pairs: Record<string, Diff> } };
+	laundering_feature_medians: Record<
+		string,
+		{ clean: number; stressed: number; clean_cyclic: number | null; stressed_cyclic: number | null }
+	>;
+	pair_overlap?: { same_direction_normal: number };
+}
+
 const SETS = ['+FLOW', '+PAIR', '+CYC', '+TOPO', '+CYC+TOPO'] as const;
 const VS = ['+CYC', '+TOPO', '+CYC+TOPO'] as const;
 
 const diff = (e: Diff) => ({ d: e.d_ap, lo: e.d_ap_ci[0], hi: e.d_ap_ci[1] });
+/** a difference read the other way round */
+const neg = (e: { d: number; lo: number; hi: number }) => ({ d: -e.d, lo: -e.hi, hi: -e.lo });
 
 function dataset(key: 'transxion' | 'amlworld') {
 	const D = (A.datasets as unknown as Record<string, Dataset>)[key];
@@ -81,6 +96,26 @@ function dataset(key: 'transxion' | 'amlworld') {
 	);
 	const pairCyc = E.pair_strata.cyclic.pairs;
 	const single = D.ladder;
+	// the length-free parts of T: H, the Hodge shares; S, the same-component flag
+	const L = (LF as unknown as Record<string, Lenfree | undefined>)[key];
+	const circ = L?.laundering_feature_medians.hodge_edge_share;
+	const lenfree =
+		L && circ
+			? {
+					stressHodge: diff(L.stress_pairs['+FLOW -> +HODGE']),
+					stressHodgeScc: diff(L.stress_pairs['+FLOW -> +HODGE+SCC1']),
+					cycHodge: diff(L.strata.cyclic.pairs['+FLOW -> +HODGE']),
+					// what component size and return distance add to H + S under the attack: T minus (H + S)
+					stressLen: neg(diff(L.stress_pairs['+TOPO -> +HODGE+SCC1'])),
+					circ: {
+						clean: circ.clean,
+						stressed: circ.stressed,
+						cycClean: circ.clean_cyclic,
+						cycStressed: circ.stressed_cyclic
+					},
+					pairSame: L.pair_overlap?.same_direction_normal ?? null
+				}
+			: null;
 	return {
 		n: D.data.transactions,
 		accounts: D.data.accounts,
@@ -98,6 +133,11 @@ function dataset(key: 'transxion' | 'amlworld') {
 		cycToBoth: diff(E.pairs['+CYC -> +CYC+TOPO']),
 		nullGain: vsBase(E.null_pairs),
 		stressGain: vsBase(E.stress_pairs),
+		stressStrata: {
+			cyclic: vsBase(E.stress_strata.cyclic.pairs),
+			acyclic: vsBase(E.stress_strata.acyclic.pairs)
+		},
+		lenfree,
 		strata,
 		pair: {
 			cycFlowPair: diff(pairCyc['+FLOW -> +PAIR']),

@@ -20,13 +20,19 @@ the same ranks fitted in sample (as in the paper) or cross-fitted (five folds):
            least 10 firms, E and V from the bin rates (upper tail for the largest, lower for the smallest;
            a scan statistic that looks for one unusual region);
   zone_sd  the paper's danger-zone test: size-weighted SD of the failure rates of the radius-0.15 balls
-           lying mostly in the top decile of the in-sample score (upper tail; in-sample bins only).
+           lying mostly in the top decile of the in-sample score (upper tail; the zone is always defined
+           by the in-sample score, the permutations by either set of bins).
+
+The per-sample p-values are written to results/taiwan_power_reps.csv, and the JSON also reports
+size-adjusted power: rejection rates at the critical p-value that keeps each test's empirical size
+under the no-pocket design at most 5% (the cross-fitted kNN share rejects a true null in about 10% of
+samples at the nominal level).
 
 Also records the observed failure rate in 20 bins of a cross-fitted score, to check that the link is
 monotone (the null is valid only when the fitted linear score orders firms as the true index does), and
 the p-values of the same tests on the observed failures (1,000 null draws).
 
-Usage:  python3 taiwan_power.py [reps] [B]   (default 100 and 200)
+Usage:  python3 taiwan_power.py [reps] [B]   (default 100 and 200; the paper uses 200 and 200)
         python3 taiwan_power.py --observed    (only add the observed p-values to the existing JSON)
 Writes results/taiwan_power.json.
 """
@@ -172,8 +178,9 @@ def tests(s: Setup, yv: np.ndarray, B: int, rng, seed: int) -> dict:
         out[f"{name}_moran_up"], out[f"{name}_moran_lo"] = p_up(mo, mn), p_lo(mo, mn)
         (smx, smn), (nmx, nmn) = s.scan(Y1, pexp), s.scan(Ys, pexp)
         out[f"{name}_scan_max"], out[f"{name}_scan_min"] = p_up(smx[0], nmx), p_lo(smn[0], nmn)
-        if name == "in":
-            out["in_zone_sd"] = p_up(s.zone_sd(Y1, p_in)[0], s.zone_sd(Ys, p_in))
+        # the danger zone is always the top decile of the in-sample score; with cross-fitted bins only
+        # the permutations change (same draws as the other cross-fitted tests, so no extra randomness)
+        out[f"{name}_zone_sd"] = p_up(s.zone_sd(Y1, p_in)[0], s.zone_sd(Ys, p_in))
     return out
 
 
@@ -193,10 +200,39 @@ def observed(B: int = 1000) -> dict:
     return {k: float(v) for k, v in tests(s, s.y, B, np.random.default_rng(7), 0).items()}
 
 
+TESTS = ["knn", "moran", "scan_max", "scan_min", "zone_sd"]
+
+
+def pvals(g: pd.DataFrame, nl: str, k: str) -> np.ndarray:
+    """p-values of one test in one simulated design; Moran's I is two-sided (twice the smaller tail)."""
+    if k == "moran":
+        return np.minimum(1.0, 2 * np.minimum(g[f"{nl}_moran_up"], g[f"{nl}_moran_lo"])).values
+    return g[f"{nl}_{k}"].values
+
+
+def size_adjusted(df: pd.DataFrame, alpha: float = 0.05) -> dict:
+    """Power at a critical value that keeps the empirical size of each test at most alpha: the largest
+    p-value c with P(p <= c | no pocket) <= alpha, estimated from the no-pocket design."""
+    h0 = df[df.design == "H0 linear"]
+    out = {"alpha": alpha, "critical_p": {}, "size": {}, "designs": {}}
+    for nl in ("in", "cf"):
+        for k in TESTS:
+            p0 = np.sort(pvals(h0, nl, k))
+            ok = [c for c in np.unique(p0) if (p0 <= c).mean() <= alpha]
+            c = float(max(ok)) if ok else 0.0
+            out["critical_p"][f"{nl}_{k}"] = c
+            out["size"][f"{nl}_{k}"] = float((p0 <= c).mean())
+    for d, g in df.groupby("design", sort=False):
+        out["designs"][d] = {f"{nl}_{k}": float((pvals(g, nl, k) <= out["critical_p"][f"{nl}_{k}"]).mean())
+                             for nl in ("in", "cf") for k in TESTS}
+    return out
+
+
 def main(reps: int = 100, B: int = 200, n_jobs: int = 1) -> None:
     jobs = [(d, r) for d in DESIGNS for r in range(reps)]
     df = pd.DataFrame(Parallel(n_jobs=n_jobs, verbose=0)(delayed(one)(d, r, B) for d, r in jobs))
-    df.to_csv(ROOT / "data" / "taiwan_power.csv", index=False)
+    # the per-sample p-values are kept, so that rejection rates at other critical values can be checked
+    df.round(6).to_csv(ROOT / "results" / "taiwan_power_reps.csv", index=False)
     # is the observed link monotone? failure rate in 20 equal-count bins of a cross-fitted score
     s = Setup()
     _, p_cf = scores(s.A, s.y, 0)
@@ -216,9 +252,11 @@ def main(reps: int = 100, B: int = 200, n_jobs: int = 1) -> None:
             e[f"{nl}_moran_twosided"] = float(((g[f"{nl}_moran_up"] <= 0.025) | (g[f"{nl}_moran_lo"] <= 0.025)).mean())
             e[f"{nl}_scan_max"] = float((g[f"{nl}_scan_max"] <= 0.05).mean())
             e[f"{nl}_scan_min"] = float((g[f"{nl}_scan_min"] <= 0.05).mean())
-        e["in_zone_sd"] = float((g["in_zone_sd"] <= 0.05).mean())
+            e[f"{nl}_zone_sd"] = float((g[f"{nl}_zone_sd"] <= 0.05).mean())
         res["designs"][d] = e
         print(d, e, flush=True)
+    res["size_adjusted"] = size_adjusted(df)
+    print("size-adjusted", res["size_adjusted"], flush=True)
     dump_json(ROOT / "results" / "taiwan_power.json", res)
 
 
@@ -236,4 +274,6 @@ if __name__ == "__main__":
     if sys.argv[1:] == ["--observed"]:
         add_observed()
     else:
-        main(int(sys.argv[1]) if len(sys.argv) > 1 else 100, int(sys.argv[2]) if len(sys.argv) > 2 else 200)
+        import os
+        main(int(sys.argv[1]) if len(sys.argv) > 1 else 100, int(sys.argv[2]) if len(sys.argv) > 2 else 200,
+             n_jobs=int(os.environ.get("N_JOBS", 1)))

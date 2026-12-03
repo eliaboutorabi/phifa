@@ -36,13 +36,17 @@ Experiments per dataset:
           spread of the per-replicate differences is reported as the training variance. The null
           (rewired CYC and TOPO), the stress test and the cycle strata are repeated with the
           ensembles (the null uses the hyper-parameters chosen for the clean set).
+  lenfree the topology block split into the features that survive an inserted intermediary (Hodge
+          shares, same-component flag) and the two that do not (component size, return distance),
+          clean and mule-split test periods (results/aml_lenfree.json; a second external review).
   pair    the same ensemble for +PAIR, the base plus one pairwise feature (2-cycles through the
           pair: did the payee pay the payer back?), to ask whether a gain on cyclic laundering is
           more than reciprocity.
 On AMLworld, recall is also broken down by the generator's laundering typology.
 
 Writes data/cache/aml/<dataset>_models.json (results/aml.json is assembled by aml_report.py).
-Usage: python3 aml_models.py amlworld|transxion [--only ladder,strata,hp,null,stress,centered,ens,pair]
+Usage: python3 aml_models.py amlworld|transxion [--only ladder,strata,hp,null,stress,centered,ens,pair,lenfree]
+       python3 aml_models.py amlworld|transxion --only overlap   (adds pair_overlap to aml_lenfree.json)
 """
 from __future__ import annotations
 
@@ -58,7 +62,7 @@ import numpy as np
 import pandas as pd
 from sklearn.metrics import average_precision_score, f1_score, precision_recall_curve
 
-from aml_features import CACHE, DATA, GROUPS, cache_name, load, split_hops
+from aml_features import CACHE, DATA, GROUPS, blocks_of, cache_name, load, split_hops
 
 ROOT = Path(__file__).resolve().parents[1]
 SEEDS = int(__import__("os").environ.get("AML_SEEDS", 5))
@@ -544,8 +548,132 @@ def run(dataset: str, only: set):
         np.savez_compressed(CACHE / f"{dataset}_ens_preds.npz", **{k.replace("+", "p"): v for k, v in pe.items()})
         res["ens"] = E
 
+    if "lenfree" in only:
+        lenfree(dataset, df, F, y, tr, va, te, cid, is_pos, t0)
+        return
+
     out_path.write_text(json.dumps(res, indent=1))
     print(f"done {time.time() - t0:.0f}s", flush=True)
+
+
+# the topology block split by what an inserted intermediary does to each feature: the Hodge shares
+# and the same-component flag do not depend on the length of a ring; the size of the component and
+# the return distance double when every transfer of a ring is routed through a pass-through account
+LENFREE = {"+FLOW": BASE, "+TOPO": BASE + GROUPS["TOPO"], "+HODGE": BASE + HODGE,
+           "+HODGE+SCC1": BASE + HODGE + ["scc_same"]}
+
+
+def lenfree(dataset, df, F, y, tr, va, te, cid, is_pos, t0):
+    """A second external review: the length-free block T bundles features that survive subdivision
+    (Hodge shares, same strongly connected component) with two that do not (component size, return
+    distance). Same ensemble protocol as "ens" (both hyper-parameter sets, REPS x SEEDS, the set with
+    the higher validation AP), for the base, T, the Hodge shares alone, and the Hodge shares with the
+    same-component flag, on the clean and on the mule-split test period. Also: how the Hodge features
+    see round trips, whose opposite flows cancel in the net pair flow. Writes results/aml_lenfree.json
+    (one entry per data set; +FLOW and +TOPO repeat the published ensembles as a check)."""
+    from sklearn.metrics import roc_auc_score
+    out = {"reps": REPS, "seeds": SEEDS, "sets": {k: len(v) for k, v in LENFREE.items()}, "ladder": {}, "val_ap": {}}
+    fits, th, pe = {}, {}, {}
+    for name, cols in LENFREE.items():
+        best = None
+        for hp in HP:
+            reps_ = fit_replicates(F, cols, y, tr, va, hp)
+            pv = rep_predict(reps_, F[cols].iloc[va]).mean(0)
+            vap = float(average_precision_score(y[va], pv))
+            out["val_ap"].setdefault(name, {})[hp] = vap
+            if best is None or vap > best[0]:
+                best = (vap, hp, reps_, pv)
+        _, hp_, fits[name], pv = best
+        th[name] = best_threshold(y[va], pv)
+        pe[name] = rep_predict(fits[name], F[cols].iloc[te]).mean(0)
+        out["ladder"][name] = metrics(y[te], pe[name], th[name]) | {"hp": hp_, "ap_ci": ap_ci(y[te], pe[name], cid, is_pos)}
+        print(f"  lenfree {name:12s} hp {hp_} AP {out['ladder'][name]['ap']:.3f}  ({time.time() - t0:.0f}s)", flush=True)
+    pairs = [("+FLOW", "+TOPO"), ("+FLOW", "+HODGE"), ("+FLOW", "+HODGE+SCC1"), ("+TOPO", "+HODGE+SCC1")]
+    out["pairs"] = bootstrap_pairs(y[te], pe, th, pairs, cid, is_pos)
+    cyc = (F.scc_same.values[te] > 0) & (y[te] == 1)
+    out["strata"] = strata_report(y[te], pe, th, {"cyclic": cyc, "acyclic": (y[te] == 1) & ~cyc}, cid, is_pos, pairs[:3])
+    S = pd.read_parquet(cache_name(dataset, "past", "split"))
+    St = S[S.is_test.values]
+    ys = St.y.values
+    df2 = split_hops(df, te[0])
+    assert (df2.y.values == S.y.values).all()
+    cid2, is_pos2 = clusters(df2[S.is_test.values].reset_index(drop=True))
+    ps = {name: rep_predict(fits[name], St[LENFREE[name]]).mean(0) for name in LENFREE}
+    out["stress"] = {"test_pos": int(ys.sum()), "n_test": int(len(St))}
+    for name in LENFREE:
+        out["stress"][name] = metrics(ys, ps[name], th[name]) | {"ap_ci": ap_ci(ys, ps[name], cid2, is_pos2)}
+        print(f"  lenfree stress {name:12s} AP {out['stress'][name]['ap']:.3f}", flush=True)
+    out["stress_pairs"] = bootstrap_pairs(ys, ps, th, pairs, cid2, is_pos2)
+    cyc_s = (St.scc_same.values > 0) & (ys == 1)
+    out["stress_strata"] = strata_report(ys, ps, th, {"cyclic": cyc_s, "acyclic": (ys == 1) & ~cyc_s},
+                                         cid2, is_pos2, pairs[:3])
+    # what the intermediaries do to each topology feature, on laundering of the clean and stressed test
+    Lc, Ls = F.iloc[te][y[te] == 1], St[ys == 1]
+    out["laundering_feature_medians"] = {
+        c: {"clean": float(Lc[c].median()), "stressed": float(Ls[c].median()),
+            "clean_cyclic": float(Lc[Lc.scc_same > 0][c].median()) if (Lc.scc_same > 0).any() else None,
+            "stressed_cyclic": float(Ls[Ls.scc_same > 0][c].median()) if (Ls.scc_same > 0).any() else None}
+        for c in GROUPS["TOPO"]}
+    # round trips: opposite flows cancel in the net pair flow, so a balanced round trip has circulating
+    # and gradient share near 0; low gradient share is how the Hodge block sees it
+    Ft = F.iloc[te]
+    rt = (y[te] == 1) & (Ft.ret_dist.values == 2)
+    longer = (y[te] == 1) & (Ft.ret_dist.values >= 3)
+    nrm = y[te] == 0
+    rtb = {}
+    for c in ("hodge_edge_share", "hodge_grad_share", "hodge_cnt_edge_share", "hodge_cnt_grad_share"):
+        e = {"laundering_round_trip": float(np.median(Ft[c].values[rt])) if rt.any() else None,
+             "laundering_longer_cycle": float(np.median(Ft[c].values[longer])) if longer.any() else None,
+             "normal": float(np.median(Ft[c].values[nrm]))}
+        if rt.any():
+            sel = rt | nrm
+            e["auc_round_trip_vs_normal_low_is_laundering"] = float(roc_auc_score(rt[sel], -Ft[c].values[sel]))
+        rtb[c] = e
+    out["round_trips"] = {"n": int(rt.sum()), "n_longer": int(longer.sum()), "features": rtb}
+    out["pair_overlap"] = pair_overlap(df, te)
+    path = ROOT / "results" / "aml_lenfree.json"
+    allres = json.loads(path.read_text()) if path.exists() else {}
+    allres[dataset] = out
+    path.write_text(json.dumps(allres, indent=1))
+    print(f"lenfree done {time.time() - t0:.0f}s", flush=True)
+
+
+def pair_overlap(df: pd.DataFrame, te: np.ndarray) -> dict:
+    """Share of the test period's laundering transfers whose two accounts exchange another transfer in
+    the same window (blocks b-2 to b), by direction and by label. In the stress test the laundering
+    transfer u -> v becomes u -> m -> v while that other traffic stays on the direct pair, so the two
+    legs close a triangle with it and part of their flow becomes circulation in the Hodge
+    decomposition (with unit weights, a third of each leg)."""
+    b = blocks_of(df)
+    s, d, lab = df.src.values, df.dst.values, df.y.values
+    pa = np.where(s < d, s + "|" + d, d + "|" + s)
+    idx = pd.Series(np.arange(len(df))).groupby(pa).indices
+    bad = te[lab[te] == 1]
+    keys = ["any_other", "same_direction_normal", "reverse_normal", "same_direction_laundering", "reverse_laundering"]
+    cnt = dict.fromkeys(keys, 0)
+    for i in bad:
+        js = idx[pa[i]]
+        js = js[(js != i) & (b[js] >= b[i] - 2) & (b[js] <= b[i])]
+        if len(js) == 0:
+            continue
+        same = s[js] == s[i]
+        cnt["any_other"] += 1
+        cnt["same_direction_normal"] += bool(((lab[js] == 0) & same).any())
+        cnt["reverse_normal"] += bool(((lab[js] == 0) & ~same).any())
+        cnt["same_direction_laundering"] += bool(((lab[js] == 1) & same).any())
+        cnt["reverse_laundering"] += bool(((lab[js] == 1) & ~same).any())
+    return {"n": int(len(bad))} | {k: v / len(bad) for k, v in cnt.items()}
+
+
+def overlap_only(dataset: str):
+    """--only overlap: add pair_overlap to an existing results/aml_lenfree.json entry."""
+    df = load(dataset)
+    _, _, te = split_index(len(df))
+    path = ROOT / "results" / "aml_lenfree.json"
+    allres = json.loads(path.read_text())
+    allres[dataset]["pair_overlap"] = pair_overlap(df, te)
+    path.write_text(json.dumps(allres, indent=1))
+    print(dataset, allres[dataset]["pair_overlap"], flush=True)
 
 
 if __name__ == "__main__":
@@ -553,4 +681,7 @@ if __name__ == "__main__":
     ap.add_argument("dataset")
     ap.add_argument("--only", default="ladder,strata,hp,null,stress,centered")
     a = ap.parse_args()
-    run(a.dataset, set(a.only.split(",")))
+    if a.only == "overlap":
+        overlap_only(a.dataset)
+    else:
+        run(a.dataset, set(a.only.split(",")))

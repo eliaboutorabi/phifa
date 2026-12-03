@@ -436,9 +436,9 @@
 		and they lose it too, because the ring is now six transfers long. A <em>
 			strongly connected component
 		</em>
-		is a set of accounts that can all reach each other along payments, so whether payer and payee
-		share one asks whether a transfer lies on a directed cycle of any length: it sees every ring,
-		but it also flags the ordinary friends who paid each other back. The
+		is a set of accounts that can all reach each other along payments, so whether payer and payee share
+		one asks whether a transfer lies on a directed cycle of any length: it sees every ring, but it also
+		flags the ordinary friends who paid each other back. The
 		<em>Hodge decomposition</em> splits the flow of money into a part that runs downhill along a potential,
 		like wages towards spending and bills towards suppliers, and a part that goes round. A ring has no
 		downhill, so almost none of its flow is gradient, whatever its length and however many intermediaries
@@ -556,7 +556,8 @@
 			Test average precision of the bagged ensembles, with 95% intervals that resample laundering
 			schemes. Switch to the stress test to route every laundering transfer of the test period
 			through a fresh pass-through account: every model loses, exact cycle counts fall below the
-			base on both benchmarks, and only topology on AMLworld keeps a gain over it.
+			base on both benchmarks, and only topology on AMLworld keeps a gain over it, on laundering
+			that does not go round.
 		</figcaption>
 	</figure>
 	<p>
@@ -569,7 +570,7 @@
 		{sgn(tx.gain['+CYC'].d)} from exact cycles and {sgn(tx.gain['+TOPO'].d)} from topology on TransXion,
 		with intervals that include zero ({iv(tx.gain['+CYC'])} and {iv(tx.gain['+TOPO'])}), and
 		{sgn(aml.gain['+CYC'].d)} and {sgn(aml.gain['+TOPO'].d)} on AMLworld, where both intervals exclude
-		it. There the length-free block also adds to exact cycles ({sgn(aml.cycToBoth.d)}; {iv(
+		it. There the topology block also adds to exact cycles ({sgn(aml.cycToBoth.d)}; {iv(
 			aml.cycToBoth
 		)}).
 	</p>
@@ -675,17 +676,45 @@
 		Routing every laundering transfer of the test period through a fresh intermediary, so that each
 		of its cycles doubles in length, lowers every model’s average precision, but not equally. Exact
 		cycle counts turn from a gain into a loss on both benchmarks ({sgn(tx.stressGain['+CYC'].d)} on TransXion
-		and {sgn(aml.stressGain['+CYC'].d)} on AMLworld, both intervals below zero). The length-free block
-		behaves as designed on AMLworld, where it keeps a gain of {sgn(aml.stressGain['+TOPO'].d)} ({iv(
-			aml.stressGain['+TOPO']
-		)}), but not on TransXion, where it loses {num(-tx.stressGain['+TOPO'].d)}: the trees there have
-		learnt the short return distances and small components of clean laundering, and the
-		intermediaries change both. On a degree-preserving rewiring of the graph, which keeps every
-		degree and flow feature and destroys every cycle, the cycle and topology blocks add nothing ({sgn(
-			tx.nullGain['+CYC+TOPO'].d
-		)}
+		and {sgn(aml.stressGain['+CYC'].d)} on AMLworld, both intervals below zero). The topology block keeps
+		a gain of {sgn(aml.stressGain['+TOPO'].d)} ({iv(aml.stressGain['+TOPO'])}) on AMLworld and loses {num(
+			-tx.stressGain['+TOPO'].d
+		)} on TransXion. Neither keeps its gain where the gain was: on laundering that lies on a directed
+		cycle, topology changes the average precision by {sgn(tx.stressStrata.cyclic['+TOPO'].d)} on TransXion
+		({iv(tx.stressStrata.cyclic['+TOPO'])}) and {sgn(aml.stressStrata.cyclic['+TOPO'].d)} on AMLworld
+		({iv(aml.stressStrata.cyclic['+TOPO'])}). What it keeps on AMLworld it earns on laundering that
+		does not go round ({sgn(aml.stressStrata.acyclic['+TOPO'].d)}). On a degree-preserving rewiring
+		of the graph, which keeps every degree and flow feature and destroys every cycle, the cycle and
+		topology blocks add nothing ({sgn(tx.nullGain['+CYC+TOPO'].d)}
 		and {sgn(aml.nullGain['+CYC+TOPO'].d)}): the gain comes from real structure.
 	</p>
+	{#if tx.lenfree}
+		<p>
+			Length-free is not the same as robust to intermediaries. On TransXion the Hodge shares alone,
+			which do not depend on how long a cycle is, lose {num(-tx.lenfree.stressHodge.d)} under the attack
+			({iv(tx.lenfree.stressHodge)}), more than the full topology block. The intermediary changes
+			the flow, not just the lengths. Most of TransXion’s cyclic laundering is round trips, which
+			the Hodge decomposition sees as opposite flows that cancel; a pass-through account in each leg
+			turns a round trip into a four-account loop whose money really goes round (median circulating
+			share of cyclic laundering from {num(tx.lenfree.circ.cycClean ?? 0, 2)} to {num(
+				tx.lenfree.circ.cycStressed ?? 0,
+				2
+			)}).{#if tx.lenfree.pairSame !== null}
+				And {pct(tx.lenfree.pairSame)} of its laundering transfers share their pair of accounts with a
+				normal transfer in the same direction and window, so the two legs close a triangle with it and
+				part of their flow becomes circulation too.{/if} Models trained on clean laundering misread the
+			new picture.{#if aml.lenfree}
+				On AMLworld the Hodge shares change little under the attack ({sgn(
+					aml.lenfree.stressHodge.d
+				)};
+				{iv(aml.lenfree.stressHodge)}), and the gain the block keeps comes from component size and
+				return distance ({sgn(aml.lenfree.stressLen.d)}; {iv(aml.lenfree.stressLen)}), the two
+				features that do depend on length. For a transfer that is not on a cycle both are constant,
+				so what they add comes through the transfers that are on one, most of them normal. Our
+				reading is that they help the trees tell normal transfers on large cycles from small rings:
+				knowledge of the normal background, which the attack leaves alone.{/if}
+		</p>
+	{/if}
 
 	<h2>The positive control</h2>
 	<figure class="chart">

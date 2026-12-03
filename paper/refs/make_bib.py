@@ -21,6 +21,8 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
+import arxiv_fallback
+
 HERE = Path(__file__).parent
 UA = {"User-Agent": "phifa-citation-check/1.0 (research; python urllib)"}
 # Print years for articles whose Crossref record has only an online (advance-access) date.
@@ -180,7 +182,11 @@ def crossref_entry(key: str, doi: str) -> tuple[str, int]:
 
 def arxiv_entries(items: dict[str, str]) -> dict[str, tuple[str, int]]:
     url = "https://export.arxiv.org/api/query?id_list=" + ",".join(items.values()) + "&max_results=200"
-    x = get(url).decode()
+    try:
+        x = get(url).decode()
+    except Exception as e:  # noqa: BLE001  (HTTP 429 when the API is busy)
+        print("arXiv API failed, reading the abstract pages instead:", e)
+        x = arxiv_fallback.feed(list(items.values())).decode()
     out = {}
     for e in x.split("<entry>")[1:]:
         aid = re.search(r"<id>http://arxiv.org/abs/([^<]+)</id>", e).group(1)

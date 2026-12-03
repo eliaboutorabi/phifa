@@ -18,6 +18,16 @@ def f(v, d=3, sign=False):
     return s.replace("-", "$-$") if not sign else s.replace("-", "$-$").replace("+", "$+$")
 
 
+def fp(p: float) -> str:
+    """A p-value to two decimals, or to three where two would round it up to 0.05 or 0.10, so that a
+    table never shows (0.05) for a p-value the text counts as below 0.05."""
+    for d in (2, 3, 4):
+        s = f"{p:.{d}f}"
+        if not any(p < t <= float(s) for t in (0.05, 0.10)):
+            return s
+    return s
+
+
 def markets() -> None:
     R = json.loads((RES / "markets.json").read_text())
     rows = {}
@@ -149,22 +159,29 @@ def fraud() -> None:
         m, rest = c.split(": ")
         a, b = rest.split(" vs ")
         return ("RUSBoost" if m == "rusboost" else "HGB"), LAB[a], LAB[b]
-    CB = R.get("cluster_bootstrap", {}).get("differences", {})
-
+    # point estimates: the exact difference of the test metrics (Table fraud_auc), not a bootstrap mean,
+    # so that the two interval columns share one estimate
     def ci_(v):
-        return f"{f(v['mean'], 3, True)} [{f(v['lo'])}, {f(v['hi'])}]" if v else "--"
-    lines = [r"\begin{tabular}{@{}lllccc@{}}", r"\toprule",
-             r"& & & \multicolumn{2}{c}{$\Delta$AUC [95\% CI]} & $\Delta$NDCG@1\% [95\% CI] \\",
-             r"\cmidrule(l){4-5}\cmidrule(l){6-6}",
-             r"Model & Features & vs & stratified & firm-clustered & firm-clustered \\", r"\midrule"]
-    for name, block in (("AAER case", R["paired_bootstrap_delta_auc"]),
-                        ("Firm", R["firm_recode"]["paired_bootstrap_delta_auc"])):
+        return f"[{f(v['lo'])}, {f(v['hi'])}]" if v else "--"
+    lines = [r"\begin{tabular}{@{}lllcccccc@{}}", r"\toprule",
+             r"& & & \multicolumn{3}{c}{$\Delta$AUC} & \multicolumn{2}{c}{$\Delta$NDCG@1\%} \\",
+             r"\cmidrule(l){4-6}\cmidrule(l){7-8}",
+             r"Model & Features & vs & estimate & stratified & firm-clustered & estimate & firm-clustered \\",
+             r"\midrule"]
+    for name, sec in (("AAER case", R), ("Firm", R["firm_recode"])):
         title = "Serial-fraud recode by AAER case" if name == "AAER case" else "Firm-level recode"
-        lines.append(rf"\multicolumn{{6}}{{@{{}}l}}{{\emph{{{title}}}}} \\")
-        for c, v in block.items():
+        Sx = {(r["model"], r["features"]): r for r in sec["summary"]}
+        CB = sec.get("cluster_bootstrap", {}).get("differences", {})
+        lines.append(rf"\multicolumn{{8}}{{@{{}}l}}{{\emph{{{title}}}}} \\")
+        for c, v in sec["paired_bootstrap_delta_auc"].items():
             m, a, b = lab(c)
-            cb = CB.get(c, {}) if name == "AAER case" else {}
-            lines.append(f"{m} & {a} & {b} & {ci_(v)} & {ci_(cb.get('auc'))} & {ci_(cb.get('ndcg1'))} \\\\")
+            mod, rest = c.split(": ")
+            fa, fb = rest.split(" vs ")
+            d_auc = Sx[(mod, fa)]["auc"] - Sx[(mod, fb)]["auc"]
+            d_nd = Sx[(mod, fa)]["ndcg1"] - Sx[(mod, fb)]["ndcg1"]
+            cb = CB.get(c, {})
+            lines.append(f"{m} & {a} & {b} & {f(d_auc, 3, True)} & {ci_(v)} & {ci_(cb.get('auc'))} & "
+                         f"{f(d_nd, 3, True)} & {ci_(cb.get('ndcg1'))} \\\\")
         if name == "AAER case":
             lines.append(r"\midrule")
     lines += [r"\bottomrule", r"\end{tabular}"]
@@ -373,13 +390,23 @@ def taiwan_power() -> None:
              "Design & " + " & ".join(c for _, c in cols) + " & " + stack("zone", "s.d.") + r" \\", r"\midrule"]
     names = {"H0 linear": "no pocket (size)", "risky pocket 1%, rate 0.4": "risky pocket, rate 0.4",
              "risky pocket 1%, rate 0.2": "risky pocket, rate 0.2",
-             "safe pocket 1% in danger zone": "safe pocket in the zone, 1\\%",
-             "safe pocket 2% in danger zone": "safe pocket in the zone, 2\\%"}
+             "safe pocket 1% in danger zone": "safe pocket in zone, 1\\%",
+             "safe pocket 2% in danger zone": "safe pocket in zone, 2\\%"}
+    cols5 = [k for k, _ in cols] + ["zone_sd"]
     for d, e in R["designs"].items():
-        cells = [f"{pct(e['in_' + k])} / {pct(e['cf_' + k])}" for k, _ in cols] + [pct(e["in_zone_sd"])]
+        cells = [f"{pct(e['in_' + k])} / {pct(e['cf_' + k])}" for k in cols5]
         lines.append(f"{names.get(d, d)} & " + " & ".join(cells) + r" \\")
         if d == "H0 linear":
             lines.append(r"\midrule")
+    SA = R.get("size_adjusted")
+    if SA:   # power at the empirical critical p-value of the no-pocket design (taiwan_power.size_adjusted)
+        lines += [r"\midrule", r"\multicolumn{6}{@{}l}{\emph{Size-adjusted}} \\"]
+        for d, e in SA["designs"].items():
+            if d == "H0 linear":
+                continue
+            kk = [k.replace("_twosided", "") for k in cols5]
+            cells = [f"{pct(e['in_' + k])} / {pct(e['cf_' + k])}" for k in kk]
+            lines.append(f"{names.get(d, d)} & " + " & ".join(cells) + r" \\")
     O = R.get("observed")
     if O:
         def two(o):
@@ -387,8 +414,8 @@ def taiwan_power() -> None:
         ins = [f(O["in_knn"], 2), f(two((O["in_moran_up"], O["in_moran_lo"])), 2), f(O["in_scan_max"], 2),
                f(O["in_scan_min"], 2), f(O["in_zone_sd"], 2)]
         cfs = [f(O["cf_knn"], 2), f(two((O["cf_moran_up"], O["cf_moran_lo"])), 2), f(O["cf_scan_max"], 2),
-               f(O["cf_scan_min"], 2), "--"]
-        lines += [r"\midrule", "observed: $p$, in-sample bins & " + " & ".join(ins) + r" \\",
+               f(O["cf_scan_min"], 2), f(O["cf_zone_sd"], 2)]
+        lines += [r"\midrule", "observed $p$, in-sample bins & " + " & ".join(ins) + r" \\",
                   r"\quad cross-fitted bins & " + " & ".join(cfs) + r" \\"]
     lines += [r"\bottomrule", r"\end{tabular}"]
     (TAB / "taiwan_power.tex").write_text("\n".join(lines) + "\n")
@@ -449,8 +476,8 @@ def markets_panel() -> None:
         v, fc, tr = u["variance"], u["forecasts"], u["trends"]
         vol, dd = fc["volatility"], fc["drawdown"]
         lines.append(f"{u['label'].replace('&', r'\&')} & {v['r2_log_trace']:.2f} & {v['r2_ellip_mean']:.2f} ({v['ceiling_ellip']:.2f}) & "
-                     f"{f(100 * vol['oos_r2_gain'], 2, True)} ({vol['dm'][1]:.2f}) & "
-                     f"{f(100 * vol['with_trace']['oos_r2_gain'], 2, True)} ({vol['with_trace']['dm'][1]:.2f}) & "
+                     f"{f(100 * vol['oos_r2_gain'], 2, True)} ({fp(vol['dm'][1])}) & "
+                     f"{f(100 * vol['with_trace']['oos_r2_gain'], 2, True)} ({fp(vol['with_trace']['dm'][1])}) & "
                      f"{f(dd['delta_auc'], 3, True)} [{f(dd['ci95'][0])}, {f(dd['ci95'][1])}] & "
                      f"{tr['norm_p_below_0.1']} / {tr['trace_p_below_0.1']} of {tr['events']} \\\\")
     lines += [r"\bottomrule", r"\end{tabular}"]
@@ -516,7 +543,7 @@ AML_SETS = {"RAW": "raw transaction features", "+DEG": "+ degrees", "+FLOW": "+ 
             "+CYC+SCC": "base + C + SCC", "RAW+CYC": "raw + exact cycles", "RAW+TOPO": "raw + topology",
             "+PAIR": "base + reverse transfer (R)"}
 AML_SHORT = {"+FLOW": "base", "+CYC": "base + C", "+TOPO": "base + T", "+CYC+TOPO": "base + C + T",
-             "+PAIR": "base + R"}
+             "+PAIR": "base + R", "+HODGE": "base + H", "+HODGE+SCC1": "base + H + S"}
 AML_DS = {"transxion": "TransXion", "amlworld": "AMLworld HI-Small"}
 
 
@@ -557,14 +584,15 @@ def aml() -> None:
              "Comparison" + r" & $\Delta$AP [95\% interval] & $\Delta$F1 [95\% interval]" * len(ds) + r" \\",
              r"\midrule"]
 
-    def block(title, get, pairs):
+    def block(title, get, pairs, partial=False):
         rows = []
         for a, b in pairs:
             es = [get(D[d], f"{a} -> {b}") for d in ds]
-            if any(e is None for e in es):
+            if all(e is None for e in es) or (not partial and any(e is None for e in es)):
                 continue
             rows.append(rf"\quad {AML_SHORT.get(b, b)} vs {AML_SHORT.get(a, a)} & "
-                        + " & ".join(f"{dci(e)} & {dci(e, 'f1')}" for e in es) + r" \\")
+                        + " & ".join(f"{dci(e)} & {dci(e, 'f1')}" if e is not None else "-- & --" for e in es)
+                        + r" \\")
         if rows:
             lines.append(rf"\multicolumn{{{1 + 2 * len(ds)}}}{{@{{}}l}}{{\emph{{{title}}}}} \\")
             lines.extend(rows)
@@ -579,7 +607,35 @@ def aml() -> None:
     block("Bagged ensembles, against base + R, laundering on a directed cycle",
           g("ens", "pair_strata", "cyclic", "pairs"), [("+FLOW", "+PAIR"), ("+PAIR", "+CYC"), ("+PAIR", "+TOPO")])
     block("Bagged ensembles, rewired graph (null)", g("ens", "null_pairs"), P3)
-    block("Bagged ensembles, mule inserted on every test laundering transaction", g("ens", "stress_pairs"), P3)
+    block("Bagged ensembles, pass-through (mule) account inserted into every test laundering transfer",
+          g("ens", "stress_pairs"), P3)
+    block("Bagged ensembles, pass-through account inserted, laundering on a directed cycle",
+          g("ens", "stress_strata", "cyclic", "pairs"), P3)
+    block("Bagged ensembles, pass-through account inserted, laundering not on a directed cycle",
+          g("ens", "stress_strata", "acyclic", "pairs"), P3)
+    # length-free parts of T (aml_models.py --only lenfree): H, the 11 Hodge features; S, the same-component flag
+    LF = json.loads((RES / "aml_lenfree.json").read_text()) if (RES / "aml_lenfree.json").exists() else {}
+    if any(d in LF for d in ds):
+        P_LF = [("+FLOW", "+HODGE"), ("+FLOW", "+HODGE+SCC1")]
+
+        def flip(e):   # "b -> a" read as "a -> b": negate the differences and swap the interval ends
+            if e is None:
+                return None
+            return {"d_ap": -e["d_ap"], "d_ap_ci": [-e["d_ap_ci"][1], -e["d_ap_ci"][0]],
+                    "d_f1": -e["d_f1"], "d_f1_ci": [-e["d_f1_ci"][1], -e["d_f1_ci"][0]]}
+
+        def gl(*path):
+            def get(Dd, k):
+                L = LF.get([d for d in ds if D[d] is Dd][0], {})
+                a, b = k.split(" -> ")
+                e = _dig(L, *path, k)
+                return e if e is not None else flip(_dig(L, *path, f"{b} -> {a}"))
+            return get
+        block("Bagged ensembles, length-free parts of T, all laundering", gl("pairs"), P_LF, True)
+        block("Bagged ensembles, length-free parts of T, laundering on a directed cycle",
+              gl("strata", "cyclic", "pairs"), P_LF, True)
+        block("Bagged ensembles, length-free parts of T, pass-through account inserted", gl("stress_pairs"),
+              P_LF + [("+HODGE+SCC1", "+TOPO")], True)
     block("Single models (3 seeds), hyper-parameters A", g("pairs"), P3)
     block("Single models (3 seeds), hyper-parameters B", g("hp_B_pairs"), [("+FLOW", "+CYC"), ("+FLOW", "+TOPO")])
     block("Single models (3 seeds), transductive protocol", g("centered_pairs"), [("+FLOW", "+CYC"), ("+FLOW", "+TOPO")])
@@ -654,6 +710,10 @@ def aml() -> None:
                 e = E["strata"][st]["pairs"][f"+FLOW -> {k}"]
                 M[f"{tag}{sn}d{nm}"] = f(e["d_ap"], 3, True)
                 M[f"{tag}{sn}d{nm}Lo"], M[f"{tag}{sn}d{nm}Hi"] = f(e["d_ap_ci"][0]), f(e["d_ap_ci"][1])
+                # the same strata of the stressed test period (pass-through account in every laundering transfer)
+                e = E["stress_strata"][st]["pairs"][f"+FLOW -> {k}"]
+                M[f"{tag}Stress{sn}d{nm}"] = f(e["d_ap"], 3, True)
+                M[f"{tag}Stress{sn}d{nm}Lo"], M[f"{tag}Stress{sn}d{nm}Hi"] = f(e["d_ap_ci"][0]), f(e["d_ap_ci"][1])
             M[f"{tag}RepSd{nm}"] = f(E["pairs"][f"+FLOW -> {k}"]["rep_d_ap_sd"])
         e = E["pairs"]["+CYC -> +CYC+TOPO"]
         M[f"{tag}dCycToCycTopo"] = f(e["d_ap"], 3, True)
@@ -714,6 +774,50 @@ def aml() -> None:
         nn = words[len(named)] if len(named) < len(words) else str(len(named))
         M["AmlTypTopoUpText"] = (f"all {nn}" if len(up) == len(named)
                                  else f"{len(up)} of the {len(named)}")
+    LF = json.loads((RES / "aml_lenfree.json").read_text()) if (RES / "aml_lenfree.json").exists() else {}
+    for d in ds:
+        if d not in LF:
+            continue
+        tag, L = {"transxion": "Tx", "amlworld": "Aml"}[d], LF[d]
+        for nm, k in (("Hodge", "+HODGE"), ("HodgeScc", "+HODGE+SCC1")):
+            for where, blk in (("Clean", "pairs"), ("Stress", "stress_pairs")):
+                e = L[blk][f"+FLOW -> {k}"]
+                M[f"{tag}Lf{where}d{nm}"] = f(e["d_ap"], 3, True)
+                M[f"{tag}Lf{where}d{nm}Lo"], M[f"{tag}Lf{where}d{nm}Hi"] = f(e["d_ap_ci"][0]), f(e["d_ap_ci"][1])
+            M[f"{tag}Lf{nm}AP"] = f(L["ladder"][k]["ap"])
+            M[f"{tag}LfStress{nm}AP"] = f(L["stress"][k]["ap"])
+            # the same comparisons on laundering that lies on a directed cycle (clean and stressed test)
+            for where, blk in (("Cyc", "strata"), ("StressCyc", "stress_strata")):
+                e = L[blk]["cyclic"]["pairs"][f"+FLOW -> {k}"]
+                M[f"{tag}Lf{where}d{nm}"] = f(e["d_ap"], 3, True)
+                M[f"{tag}Lf{where}d{nm}Lo"], M[f"{tag}Lf{where}d{nm}Hi"] = f(e["d_ap_ci"][0]), f(e["d_ap_ci"][1])
+        for where, blk in (("Cyc", "strata"), ("StressCyc", "stress_strata")):
+            e = L[blk]["cyclic"]["pairs"]["+FLOW -> +TOPO"]
+            M[f"{tag}Lf{where}dTopo"] = f(e["d_ap"], 3, True)
+        # what the length-dependent parts of T (component size, return distance) add to H + S under the
+        # stress test: T minus (H + S), sign flipped from the stored H + S minus T
+        for where, blk in (("Clean", "pairs"), ("Stress", "stress_pairs")):
+            e = L[blk]["+TOPO -> +HODGE+SCC1"]
+            M[f"{tag}Lf{where}dLen"] = f(-e["d_ap"], 3, True)
+            M[f"{tag}Lf{where}dLenLo"], M[f"{tag}Lf{where}dLenHi"] = f(-e["d_ap_ci"][1]), f(-e["d_ap_ci"][0])
+        med = L["laundering_feature_medians"]
+        # circulating share of laundering transfers (value weights), clean and stressed test period
+        c = med["hodge_edge_share"]
+        M[f"{tag}LfCircClean"], M[f"{tag}LfCircStress"] = f(c["clean"], 2), f(c["stressed"], 2)
+        M[f"{tag}LfCircCycClean"], M[f"{tag}LfCircCycStress"] = f(c["clean_cyclic"], 2), f(c["stressed_cyclic"], 2)
+        c = med["hodge_grad_share"]
+        M[f"{tag}LfGradClean"], M[f"{tag}LfGradStress"] = f(c["clean"], 2), f(c["stressed"], 2)
+        if "pair_overlap" in L:
+            M[f"{tag}PairSameNormal"] = f"{100 * L['pair_overlap']['same_direction_normal']:.0f}"
+        M[f"{tag}LfRetClean"], M[f"{tag}LfRetStress"] = (f"{med['ret_dist']['clean_cyclic']:.0f}",
+                                                       f"{med['ret_dist']['stressed_cyclic']:.0f}")
+        M[f"{tag}LfSizeClean"], M[f"{tag}LfSizeStress"] = (f"{med['scc_size']['clean_cyclic']:,.0f}",
+                                                         f"{med['scc_size']['stressed_cyclic']:,.0f}")
+        rt = L["round_trips"]["features"]["hodge_grad_share"]
+        if rt.get("laundering_round_trip") is not None:
+            M[f"{tag}RtGradMed"] = f(rt["laundering_round_trip"], 2)
+            M[f"{tag}RtGradMedNormal"] = f(rt["normal"], 2)
+            M[f"{tag}RtGradAuc"] = f(rt["auc_round_trip_vs_normal_low_is_laundering"], 2)
     V = R.get("verify", {})
     if V:
         M["VerTests"] = str(V["unit_tests"]["passed"])
@@ -729,6 +833,13 @@ def aml() -> None:
         M["VerRingGradMedHi"] = f(max(e["hodge_grad_share_median"] for e in long_), 2)
         M["VerRingGradMedNormal"] = f(P["normal_rates"]["hodge_grad_share_median"], 2)
         M["VerRingSccNormal"] = f"{100 * P['normal_rates']['scc_same']:.1f}"
+        two = P["detect"]["2"]   # round trips: the two transfers cancel in the net pair flow
+        M["VerRingTwoGradMed"] = f(two["hodge_grad_share_median"], 2)
+        M["VerRingTwoCircMed"] = f(two["hodge_share_median"], 2)
+        M["VerRingTwoAuc"] = f(two["hodge_grad_share_auc"], 2)
+        M["VerRingTwoFlag"] = f"{100 * two['hodge_grad_share_below_q05']:.0f}"
+        M["VerRingFlagLo"] = f"{100 * min(e['hodge_grad_share_below_q05'] for e in long_):.0f}"
+        M["VerRingFlagHi"] = f"{100 * max(e['hodge_grad_share_below_q05'] for e in long_):.0f}"
     lines = [f"\\newcommand{{\\aml{k}}}{{{v}}}" for k, v in M.items()]
     (TAB / "aml_numbers.tex").write_text("% generated by analysis/make_tables.py from results/aml.json\n"
                                          + "\n".join(lines) + "\n")

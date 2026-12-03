@@ -14,6 +14,9 @@ Round 2 (prompted by an external review): cross-fitted (out-of-fold) score bins,
 bootstrap Y* ~ Bernoulli(p-hat) with no bins (in-sample and cross-fitted), both tails, the
 numerator and denominator of Moran's I, and stability across greedy-order seeds.
 
+Round 3 (a second external review): `--connected taiwan|aaer` repeats Moran's I without the isolated
+balls, which add to its denominator but not to its numerator.
+
 Writes results/linear_null.json.
 """
 from __future__ import annotations
@@ -283,6 +286,62 @@ def figure(res: dict | None = None) -> None:
     plt.close(fig)
 
 
+def moran_connected(X, y, groups, plain, eps, B, seed, bern=None) -> dict:
+    """Moran's I on the graph without its isolated balls. Isolated balls add to N, to the mean and to
+    the denominator of I but not to its numerator, so at fine radii, where many balls are isolated,
+    where the cases fall relative to them moves I. Here N, the mean rate and the denominator are
+    taken over the balls that share a point with another ball, under the data and under both nulls
+    (and, if `bern` gives fitted probabilities, a Bernoulli bootstrap drawn after them)."""
+    _, members, edges = ball_mapper_fast(X, eps, seed=0)
+    E = np.array(list(edges.keys()))
+    keep = np.unique(E)
+    pos = np.full(len(members), -1)
+    pos[keep] = np.arange(len(keep))
+    Ec = pos[E]
+    rows = np.concatenate([np.full(len(members[j]), i) for i, j in enumerate(keep)])
+    M = sp.csr_matrix((np.ones(len(rows)), (rows, np.concatenate([members[j] for j in keep]))),
+                      shape=(len(keep), len(y)))
+    size = np.asarray(M.sum(1)).ravel()
+    rate = lambda lab: (M @ lab) / size
+    obs = morans_i(rate(y), Ec)
+    rng = np.random.default_rng(seed)
+    out = {"eps": eps, "balls": len(members), "connected_balls": int(len(keep)), "morans_I": obs, "permutations": B}
+    nulls = [("label_null", plain), ("score_null", groups)] + ([("bern_null_cf", bern)] if bern is not None else [])
+    for name, g in nulls:
+        draw = (lambda: shuffle_within(y, g, rng)) if name != "bern_null_cf" else (lambda: (rng.random(len(y)) < g).astype(float))
+        null = np.array([morans_i(rate(draw()), Ec) for _ in range(B)])
+        out[name] = {"mean": float(null.mean()), "q05": float(np.quantile(null, 0.05)),
+                     "q95": float(np.quantile(null, 0.95)), "p": float((1 + (null >= obs).sum()) / (B + 1)),
+                     "p_lower": float((1 + (null <= obs).sum()) / (B + 1))}
+    return out
+
+
+def connected(which: str) -> None:
+    """Add "moran_connected" (Moran's I without isolated balls) to results/linear_null.json."""
+    path = ROOT / "results" / "linear_null.json"
+    res = json.loads(path.read_text())
+    if which == "taiwan":
+        df = pd.read_csv(ROOT / "data" / "raw" / "taiwan" / "data.csv")
+        y = df["Bankrupt?"].values.astype(float)
+        A = df[list(ALTMAN.values())].rank(pct=True).values
+        groups = bins_of(score_of(A, y), 100)
+        folds = list(StratifiedKFold(5, shuffle=True, random_state=0).split(A, y))
+        pcf = score_cf(A, y, folds)   # as in taiwan()
+        out = {str(e): moran_connected(A, y, groups, [np.arange(len(y))], e, 1000, 31, bern=pcf)
+               for e in (0.10, 0.15, 0.20)}
+    else:
+        df, _ = load()
+        sub = df[df.fyear.between(1991, 2014)].reset_index(drop=True)
+        X, y = sub[BM_COLS].values, sub.misstate.values.astype(float)
+        groups = bins_of(score_of(X, y), 20, strata=sub.fyear.values)
+        years = [np.where(sub.fyear.values == t)[0] for t in np.unique(sub.fyear.values)]
+        out = {str(e): moran_connected(X, y, groups, years, e, 200, 32) for e in (0.45, 0.55)}
+    for k, v in out.items():
+        print(which, k, json.dumps(v), flush=True)
+    res[which]["moran_connected"] = out
+    dump_json(path, res)
+
+
 def main() -> None:
     res = {"taiwan": taiwan(), "aaer": aaer()}
     figure(res)
@@ -294,5 +353,7 @@ if __name__ == "__main__":
     import sys
     if "--figure" in sys.argv:
         figure()
+    elif "--connected" in sys.argv:
+        connected(sys.argv[sys.argv.index("--connected") + 1])
     else:
         main()

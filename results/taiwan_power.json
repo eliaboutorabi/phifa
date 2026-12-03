@@ -34,11 +34,12 @@
    "in_moran_twosided": 0.03,
    "in_scan_max": 0.025,
    "in_scan_min": 0.075,
+   "in_zone_sd": 0.035,
    "cf_knn": 0.095,
    "cf_moran_twosided": 0.035,
    "cf_scan_max": 0.01,
    "cf_scan_min": 0.07,
-   "in_zone_sd": 0.035
+   "cf_zone_sd": 0.08
   },
   "risky pocket 1%, rate 0.4": {
    "cases_median": 220.0,
@@ -46,11 +47,12 @@
    "in_moran_twosided": 0.215,
    "in_scan_max": 0.62,
    "in_scan_min": 0.05,
+   "in_zone_sd": 0.15,
    "cf_knn": 0.88,
    "cf_moran_twosided": 0.245,
    "cf_scan_max": 0.64,
    "cf_scan_min": 0.045,
-   "in_zone_sd": 0.15
+   "cf_zone_sd": 0.23
   },
   "risky pocket 1%, rate 0.2": {
    "cases_median": 219.0,
@@ -58,11 +60,12 @@
    "in_moran_twosided": 0.05,
    "in_scan_max": 0.4,
    "in_scan_min": 0.09,
+   "in_zone_sd": 0.085,
    "cf_knn": 0.345,
    "cf_moran_twosided": 0.065,
    "cf_scan_max": 0.34,
    "cf_scan_min": 0.065,
-   "in_zone_sd": 0.085
+   "cf_zone_sd": 0.135
   },
   "safe pocket 1% in danger zone": {
    "cases_median": 219.0,
@@ -70,11 +73,12 @@
    "in_moran_twosided": 0.02,
    "in_scan_max": 0.03,
    "in_scan_min": 0.395,
+   "in_zone_sd": 0.275,
    "cf_knn": 0.345,
    "cf_moran_twosided": 0.01,
    "cf_scan_max": 0.025,
    "cf_scan_min": 0.38,
-   "in_zone_sd": 0.275
+   "cf_zone_sd": 0.39
   },
   "safe pocket 2% in danger zone": {
    "cases_median": 221.0,
@@ -82,11 +86,12 @@
    "in_moran_twosided": 0.045,
    "in_scan_max": 0.02,
    "in_scan_min": 0.495,
+   "in_zone_sd": 0.5,
    "cf_knn": 0.535,
    "cf_moran_twosided": 0.06,
    "cf_scan_max": 0.01,
    "cf_scan_min": 0.505,
-   "in_zone_sd": 0.5
+   "cf_zone_sd": 0.55
   }
  },
  "observed": {
@@ -100,6 +105,96 @@
   "cf_moran_up": 0.5844155844155844,
   "cf_moran_lo": 0.4165834165834166,
   "cf_scan_max": 0.919080919080919,
-  "cf_scan_min": 0.14385614385614387
+  "cf_scan_min": 0.14385614385614387,
+  "cf_zone_sd": 0.6623376623376623
+ },
+ "size_adjusted": {
+  "alpha": 0.05,
+  "critical_p": {
+   "in_knn": 0.0845771144278607,
+   "in_moran": 0.07960199004975124,
+   "in_scan_max": 0.1691542288557214,
+   "in_scan_min": 0.03482587064676617,
+   "in_zone_sd": 0.04975124378109453,
+   "cf_knn": 0.024875621890547265,
+   "cf_moran": 0.06965174129353234,
+   "cf_scan_max": 0.18407960199004975,
+   "cf_scan_min": 0.029850746268656716,
+   "cf_zone_sd": 0.03980099502487562
+  },
+  "size": {
+   "in_knn": 0.05,
+   "in_moran": 0.05,
+   "in_scan_max": 0.05,
+   "in_scan_min": 0.05,
+   "in_zone_sd": 0.035,
+   "cf_knn": 0.045,
+   "cf_moran": 0.05,
+   "cf_scan_max": 0.05,
+   "cf_scan_min": 0.045,
+   "cf_zone_sd": 0.045
+  },
+  "designs": {
+   "H0 linear": {
+    "in_knn": 0.05,
+    "in_moran": 0.05,
+    "in_scan_max": 0.05,
+    "in_scan_min": 0.05,
+    "in_zone_sd": 0.035,
+    "cf_knn": 0.045,
+    "cf_moran": 0.05,
+    "cf_scan_max": 0.05,
+    "cf_scan_min": 0.045,
+    "cf_zone_sd": 0.045
+   },
+   "risky pocket 1%, rate 0.4": {
+    "in_knn": 0.88,
+    "in_moran": 0.285,
+    "in_scan_max": 0.7,
+    "in_scan_min": 0.025,
+    "in_zone_sd": 0.15,
+    "cf_knn": 0.855,
+    "cf_moran": 0.305,
+    "cf_scan_max": 0.715,
+    "cf_scan_min": 0.03,
+    "cf_zone_sd": 0.19
+   },
+   "risky pocket 1%, rate 0.2": {
+    "in_knn": 0.285,
+    "in_moran": 0.085,
+    "in_scan_max": 0.55,
+    "in_scan_min": 0.06,
+    "in_zone_sd": 0.085,
+    "cf_knn": 0.225,
+    "cf_moran": 0.1,
+    "cf_scan_max": 0.485,
+    "cf_scan_min": 0.04,
+    "cf_zone_sd": 0.125
+   },
+   "safe pocket 1% in danger zone": {
+    "in_knn": 0.305,
+    "in_moran": 0.03,
+    "in_scan_max": 0.065,
+    "in_scan_min": 0.37,
+    "in_zone_sd": 0.275,
+    "cf_knn": 0.245,
+    "cf_moran": 0.03,
+    "cf_scan_max": 0.06,
+    "cf_scan_min": 0.36,
+    "cf_zone_sd": 0.365
+   },
+   "safe pocket 2% in danger zone": {
+    "in_knn": 0.56,
+    "in_moran": 0.06,
+    "in_scan_max": 0.055,
+    "in_scan_min": 0.45,
+    "in_zone_sd": 0.5,
+    "cf_knn": 0.47,
+    "cf_moran": 0.075,
+    "cf_scan_max": 0.03,
+    "cf_scan_min": 0.44,
+    "cf_zone_sd": 0.51
+   }
+  }
  }
 }
