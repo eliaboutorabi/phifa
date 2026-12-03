@@ -8,6 +8,7 @@ export const REF = {
 	zomorodian2005: 'Zomorodian & Carlsson (2005)',
 	bubenik2015: 'Bubenik (2015)',
 	gidea2018: 'Gidea & Katz (2018)',
+	corsi2009: 'Corsi (2009)',
 	bao2020: 'Bao et al. (2020)',
 	liang2016: 'Liang et al. (2016)',
 	dlotko2019: 'Dłotko (2019)',

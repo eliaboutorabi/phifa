@@ -1,0 +1,198 @@
+{
+  "about": "Score for clip 3, sections fitted to src/clips/markets/timeline.ts: chapter card, Gidea and Katz, ten markets, the Gaussian expectation, the twins, the calibrated panel, the trends, forecasts, verdict, next.",
+  "chunks": [
+    {
+      "text": "[Opening]",
+      "duration_ms": 7700,
+      "positive_styles": [
+        "cinematic documentary underscore",
+        "warm felt piano",
+        "soft sustained string pad",
+        "intimate and minimal",
+        "72 BPM",
+        "B minor",
+        "begins immediately on a soft held chord",
+        "polished modern production",
+        "instrumental"
+      ],
+      "negative_styles": [
+        "drums",
+        "percussion",
+        "vocals",
+        "choir",
+        "loud",
+        "busy melody",
+        "silence",
+        "fade in from nothing"
+      ]
+    },
+    {
+      "text": "[Origin]",
+      "duration_ms": 17010,
+      "positive_styles": [
+        "low piano ostinato with a quiet pulse",
+        "a slow build of unease",
+        "soft strings rising underneath",
+        "plenty of space for a narrator"
+      ],
+      "negative_styles": [
+        "drums",
+        "percussion",
+        "vocals",
+        "choir",
+        "loud",
+        "busy melody"
+      ]
+    },
+    {
+      "text": "[Rebuild]",
+      "duration_ms": 9530,
+      "positive_styles": [
+        "broader and steadier",
+        "open fifths in the piano",
+        "determined, methodical"
+      ],
+      "negative_styles": [
+        "drums",
+        "percussion",
+        "vocals",
+        "choir",
+        "loud",
+        "busy melody"
+      ]
+    },
+    {
+      "text": "[Expectation]",
+      "duration_ms": 19270,
+      "positive_styles": [
+        "clear and calm",
+        "light repeating piano figure",
+        "quiet cello line",
+        "analytical"
+      ],
+      "negative_styles": [
+        "drums",
+        "percussion",
+        "vocals",
+        "choir",
+        "loud",
+        "busy melody"
+      ]
+    },
+    {
+      "text": "[Twins]",
+      "duration_ms": 30140,
+      "positive_styles": [
+        "exploratory and gentle",
+        "piano melody in the middle register",
+        "strings join softly",
+        "patient forward motion"
+      ],
+      "negative_styles": [
+        "drums",
+        "percussion",
+        "vocals",
+        "choir",
+        "loud",
+        "busy melody"
+      ]
+    },
+    {
+      "text": "[Ten markets]",
+      "duration_ms": 12990,
+      "positive_styles": [
+        "wider and warmer",
+        "sustained strings",
+        "a sense of breadth",
+        "quiet"
+      ],
+      "negative_styles": [
+        "drums",
+        "percussion",
+        "vocals",
+        "choir",
+        "loud",
+        "busy melody"
+      ]
+    },
+    {
+      "text": "[Trends]",
+      "duration_ms": 32700,
+      "positive_styles": [
+        "suspenseful but restrained",
+        "low cello pulse",
+        "sparse piano chords",
+        "tension that does not resolve",
+        "quiet"
+      ],
+      "negative_styles": [
+        "drums",
+        "percussion",
+        "vocals",
+        "choir",
+        "loud",
+        "busy melody",
+        "crescendo",
+        "resolution"
+      ]
+    },
+    {
+      "text": "[Forecasts]",
+      "duration_ms": 17620,
+      "positive_styles": [
+        "sober and still",
+        "held string chord",
+        "single piano notes",
+        "reflective"
+      ],
+      "negative_styles": [
+        "drums",
+        "percussion",
+        "vocals",
+        "choir",
+        "loud",
+        "busy melody",
+        "resolution"
+      ]
+    },
+    {
+      "text": "[Verdict]",
+      "duration_ms": 16740,
+      "positive_styles": [
+        "a gentle lift",
+        "strings swell softly and settle",
+        "warm D major",
+        "clarity"
+      ],
+      "negative_styles": [
+        "drums",
+        "percussion",
+        "vocals",
+        "choir",
+        "loud",
+        "busy melody",
+        "epic",
+        "brass"
+      ]
+    },
+    {
+      "text": "[Next]",
+      "duration_ms": 7910,
+      "positive_styles": [
+        "warm and forward-looking",
+        "calm resolution",
+        "final D major chord on piano and strings held and ringing out to the very end"
+      ],
+      "negative_styles": [
+        "drums",
+        "percussion",
+        "vocals",
+        "choir",
+        "loud",
+        "busy melody",
+        "abrupt ending",
+        "new theme"
+      ]
+    }
+  ]
+}

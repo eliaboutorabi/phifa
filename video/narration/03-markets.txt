@@ -1,0 +1,10 @@
+In 2018, Gidea and Katz turned stock returns into shapes. Each window of fifty trading days, on four US indices, becomes a cloud of fifty points in four dimensions. In the year before the dot-com crash, and the year before Lehman, the variance of its landscape norm rose steadily.
+We rebuilt the study on nearly thirty-five years of data, and on nine more markets, from European indices to Bitcoin.
+First, the norm follows its Gaussian expectation, a number set by the window's covariance alone. That expectation explains forty-five per cent of the norm's day-to-day variation: almost as much as it explains of a draw from the null itself.
+Second, the twins. Against Gaussian twins, the norm is too often too small: below their fifth percentile in eight per cent of windows, not five. The cause is the tails. Returns have more extreme days than a Gaussian cloud, and a dense core with a few far points has fewer loops of middling size. Elliptical twins keep the tails, and the excess is gone.
+Across all ten markets, the norm is never above its twins more often than a truly elliptical cloud would be. Where it departs, it has fewer loops, not more.
+Third, the famous trends. Under the original protocol, both replicate. But trends this strong are common: against every other year in the sample, none is significant at five per cent. And the norm's Gaussian expectation, which knows only the covariance, trends about as strongly before both crashes. Before Lehman, that is rising volatility. Before the dot-com peak, it is changing correlation.
+Across forty-six drawdowns in ten markets, the trend test fires before seven, where chance alone would give four or five.
+Out of sample, the norm adds nothing to the VIX, for drawdowns or for next month's volatility.
+So in markets, the landscape norm is a noisy index of volatility, correlation and tails. Against a fair null, it adds nothing new. And the null matters as much as the statistic.
+Next, maps of firms: fraud and failure.

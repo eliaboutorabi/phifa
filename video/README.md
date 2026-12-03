@@ -11,9 +11,11 @@ and results, and other people's work cited on screen from the paper's verified b
 |---|---|---|---|
 | 1. Hello, and what to expect | `Intro` (60 fps), `IntroDraft` (30 fps) | `narration/01-intro.txt` | about 41 s |
 | 2. The tools | `Tools` (60 fps), `ToolsDraft` (30 fps) | `narration/02-tools.txt` | about 2 min 25 s |
+| 3. Markets (Study 1) | `Markets` (60 fps), `MarketsDraft` (30 fps) | `narration/03-markets.txt` | about 2 min 52 s |
 
 Every clip sits in `ClipShell` (`src/components/ClipShell.tsx`): backdrop, plate and footer, the
 narration as one segment per sentence with short fades, and the score ducked under the voice.
+Chapters open on `ChapterCard` and close on `RoadAhead`, the series' six stops with the next one lit.
 
 ## Pipeline
 
@@ -27,6 +29,7 @@ python3 scripts/master.py music 01-intro-music-plan5b 01-intro-music      # leve
 python3 scripts/images.py concept-balance concept-ring                    # slides (prompts in images/prompts.json)
 npx tsx scripts/prepare.ts                                                # data from src/lib, static/data, results/
 npx tsx scripts/prepare-tools.ts                                          # clip 2's figures (engine + results/)
+python3 scripts/prepare-markets.py                                        # clip 3's figures (results/, checked)
 node scripts/stills.mjs Intro 2.0 19.6 34.6                               # check chosen moments
 npx remotion studio src/index.ts                                          # preview in the browser
 npx remotion render src/index.ts Intro out/intro-4k.mp4 --scale=2         # 3840×2160, 60 fps
