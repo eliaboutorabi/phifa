@@ -222,8 +222,9 @@
 			cycles than licit ones, but nothing that the transaction’s features do not already know.
 			Between bank accounts, where money can come back to where it started, topology finally adds
 			something: on two synthetic laundering benchmarks it lifts average precision by a tenth to a
-			fifth on laundering that goes round, and by a few points overall. Whether real ledgers and
-			payment data behave the same way is the question that stays open.
+			fifth on laundering that goes round, and by a few points overall, though not against a
+			launderer who routes every transfer through an intermediary. Whether real ledgers and payment
+			data behave the same way is the question that stays open.
 		</p>
 	</div>
 	<div class="principles panel">

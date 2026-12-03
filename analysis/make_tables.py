@@ -609,6 +609,10 @@ def aml() -> None:
     block("Bagged ensembles, rewired graph (null)", g("ens", "null_pairs"), P3)
     block("Bagged ensembles, pass-through (mule) account inserted into every test laundering transfer",
           g("ens", "stress_pairs"), P3)
+    block("Bagged ensembles, pass-through account inserted, laundering on a directed cycle",
+          g("ens", "stress_strata", "cyclic", "pairs"), P3)
+    block("Bagged ensembles, pass-through account inserted, laundering not on a directed cycle",
+          g("ens", "stress_strata", "acyclic", "pairs"), P3)
     # length-free parts of T (aml_models.py --only lenfree): H, the 11 Hodge features; S, the same-component flag
     LF = json.loads((RES / "aml_lenfree.json").read_text()) if (RES / "aml_lenfree.json").exists() else {}
     if any(d in LF for d in ds):
@@ -706,6 +710,10 @@ def aml() -> None:
                 e = E["strata"][st]["pairs"][f"+FLOW -> {k}"]
                 M[f"{tag}{sn}d{nm}"] = f(e["d_ap"], 3, True)
                 M[f"{tag}{sn}d{nm}Lo"], M[f"{tag}{sn}d{nm}Hi"] = f(e["d_ap_ci"][0]), f(e["d_ap_ci"][1])
+                # the same strata of the stressed test period (pass-through account in every laundering transfer)
+                e = E["stress_strata"][st]["pairs"][f"+FLOW -> {k}"]
+                M[f"{tag}Stress{sn}d{nm}"] = f(e["d_ap"], 3, True)
+                M[f"{tag}Stress{sn}d{nm}Lo"], M[f"{tag}Stress{sn}d{nm}Hi"] = f(e["d_ap_ci"][0]), f(e["d_ap_ci"][1])
             M[f"{tag}RepSd{nm}"] = f(E["pairs"][f"+FLOW -> {k}"]["rep_d_ap_sd"])
         e = E["pairs"]["+CYC -> +CYC+TOPO"]
         M[f"{tag}dCycToCycTopo"] = f(e["d_ap"], 3, True)
@@ -788,9 +796,10 @@ def aml() -> None:
             M[f"{tag}Lf{where}dTopo"] = f(e["d_ap"], 3, True)
         # what the length-dependent parts of T (component size, return distance) add to H + S under the
         # stress test: T minus (H + S), sign flipped from the stored H + S minus T
-        e = L["stress_pairs"]["+TOPO -> +HODGE+SCC1"]
-        M[f"{tag}LfStressdLen"] = f(-e["d_ap"], 3, True)
-        M[f"{tag}LfStressdLenLo"], M[f"{tag}LfStressdLenHi"] = f(-e["d_ap_ci"][1]), f(-e["d_ap_ci"][0])
+        for where, blk in (("Clean", "pairs"), ("Stress", "stress_pairs")):
+            e = L[blk]["+TOPO -> +HODGE+SCC1"]
+            M[f"{tag}Lf{where}dLen"] = f(-e["d_ap"], 3, True)
+            M[f"{tag}Lf{where}dLenLo"], M[f"{tag}Lf{where}dLenHi"] = f(-e["d_ap_ci"][1]), f(-e["d_ap_ci"][0])
         med = L["laundering_feature_medians"]
         # circulating share of laundering transfers (value weights), clean and stressed test period
         c = med["hodge_edge_share"]
