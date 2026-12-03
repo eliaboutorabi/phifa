@@ -80,7 +80,7 @@ bibliography: ./refs.json
 ---
 
 <script lang="ts">
-\timport DocHeader from '#lib/components/DocHeader.svelte';
+\timport DocHeader from '#lib/components/DocHeader.svelte';\n\timport { ReviewIcon } from '#lib/icons.js';
 </script>
 
 <svelte:head>
@@ -88,7 +88,7 @@ bibliography: ./refs.json
 \t<meta name="description" content="A critical review of topological data analysis in finance and accounting: market crash signals, volatility, portfolios, credit, fraud, blockchain, deployment and validation standards." />
 </svelte:head>
 
-<DocHeader eyebrow="Literature review" title="Topological Data Analysis in Finance and Accounting" subtitle="A critical review: the state of the art, what has been deployed, and where the open problems are" />
+<DocHeader icon={ReviewIcon} eyebrow="Literature review" title="Topological Data Analysis in Finance and Accounting" subtitle="A critical review: the state of the art, what has been deployed, and where the open problems are" />
 
 <div class="prose doc">
 

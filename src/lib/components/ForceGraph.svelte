@@ -14,6 +14,7 @@
 		forceY
 	} from 'd3-force';
 	import { scaleLinear, scaleSqrt } from 'd3-scale';
+	import { theme } from '#lib/theme.svelte.js';
 
 	interface GNode {
 		id: number;
@@ -36,6 +37,8 @@
 		selected?: number | null;
 		onselect?: (id: number | null) => void;
 		seed?: number;
+		/** largest node radius in px (default: from the number of nodes) */
+		maxR?: number | null;
 	}
 	let {
 		nodes,
@@ -46,22 +49,34 @@
 		valueLabel = 'rate',
 		selected = null,
 		onselect,
-		seed = 1
+		seed = 1,
+		maxR = null
 	}: Props = $props();
 
 	type SimNode = GNode & { x: number; y: number; vx?: number; vy?: number; r: number };
 
 	const top = $derived(vmax ?? Math.max(1e-9, ...nodes.map((n) => n.value)));
+	// the colour ramp follows the theme (night: navy to rose; day: paper to rose)
+	const ramp = $derived(
+		theme.palette['ramp-0']
+			? [
+					theme.palette['ramp-0'],
+					theme.palette['ramp-1'],
+					theme.palette['ramp-2'],
+					theme.palette['ramp-3']
+				]
+			: ['#24304f', '#5fd6cf', '#f4d79c', '#f28db6']
+	);
 	const colour = $derived(
 		scaleLinear<string>()
 			.domain([0, top * 0.33, top * 0.66, top])
-			.range(['#24304f', '#5fd6cf', '#f4d79c', '#f28db6'])
+			.range(ramp)
 			.clamp(true)
 	);
 	const radius = $derived(
 		scaleSqrt()
 			.domain([0, Math.max(1, ...nodes.map((n) => n.size))])
-			.range([1.5, Math.max(5, Math.min(22, 900 / Math.sqrt(nodes.length + 1)))])
+			.range([1.5, maxR ?? Math.max(5, Math.min(22, 900 / Math.sqrt(nodes.length + 1)))])
 	);
 
 	// The layout depends only on the graph's structure (ids, sizes, links), so recolouring the
@@ -156,7 +171,7 @@
 					y1={l.source.y}
 					x2={l.target.x}
 					y2={l.target.y}
-					stroke="rgba(216,178,110,0.22)"
+					stroke="var(--line)"
 					stroke-width={Math.min(2.2, 0.5 + Math.log1p(l.w) * 0.25)}
 					opacity={neighbours && !(neighbours.has(l.source.id) && neighbours.has(l.target.id))
 						? 0.15
@@ -172,7 +187,7 @@
 					cy={n.y}
 					r={n.r}
 					fill={colour(valueOf.get(n.id) ?? 0)}
-					stroke={selected === n.id ? '#fbf6e8' : 'rgba(4,6,12,0.7)'}
+					stroke={selected === n.id ? 'var(--ink-bright)' : 'var(--bg-0)'}
 					stroke-width={selected === n.id ? 2 : 0.6}
 					opacity={neighbours && !neighbours.has(n.id) ? 0.25 : 0.95}
 					role="button"
@@ -198,8 +213,7 @@
 	{/if}
 	<div class="scale ui">
 		<span>{valueLabel}</span>
-		<span class="bar" style:background="linear-gradient(90deg, #24304f, #5fd6cf, #f4d79c, #f28db6)"
-		></span>
+		<span class="bar"></span>
 		<span class="ticks">
 			{#each legendStops as v, i (i)}<span>{fmt(v)}</span>{/each}
 		</span>
@@ -207,13 +221,17 @@
 </div>
 
 <style>
+	.bar {
+		background: linear-gradient(90deg, var(--ramp-0), var(--ramp-1), var(--ramp-2), var(--ramp-3));
+	}
 	.fg {
 		position: relative;
 	}
 	.tip {
 		position: absolute;
 		transform: translate(12px, -50%);
-		background: rgba(9, 14, 27, 0.95);
+		background: var(--tooltip-bg);
+		box-shadow: var(--shadow-soft);
 		border: 1px solid var(--line);
 		border-radius: 8px;
 		padding: 0.4rem 0.6rem;

@@ -9,6 +9,9 @@ in-browser persistent-homology engine, and an interactive companion site.
 - **Methods note:** `static/paper/phifa-methods-note.pdf` ("Is it the shape or the score?",
   source in `paper/methods-note/`)
 - **Review:** `docs/review.md`, also rendered at `/review` on the site
+- **Tutorial:** `/tutorial` on the site, ten interactive chapters on everything the paper assumes
+  (point clouds, Rips complexes, homology, persistence, landscapes, null models, Ball Mapper,
+  testing maps, honest evaluation, graph cycles). The site has a day and a night theme.
 
 ## The four studies
 

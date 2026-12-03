@@ -1,9 +1,18 @@
 <script lang="ts">
-	let { eyebrow = '', title, subtitle = '' }: { eyebrow?: string; title: string; subtitle?: string } = $props();
+	import Icon from '#lib/components/Icon.svelte';
+	type IconData = readonly (readonly [string, { readonly [key: string]: string | number }])[];
+	let {
+		eyebrow = '',
+		title,
+		subtitle = '',
+		icon = null
+	}: { eyebrow?: string; title: string; subtitle?: string; icon?: IconData | null } = $props();
 </script>
 
 <header class="plate doc-head">
-	{#if eyebrow}<p class="eyebrow">{eyebrow}</p>{/if}
+	{#if eyebrow}<p class="eyebrow">
+			{#if icon}<Icon {icon} size={15} />{/if}{eyebrow}
+		</p>{/if}
 	<h1>{title}</h1>
 	{#if subtitle}<p class="lede">{subtitle}</p>{/if}
 	<div class="rule"></div>

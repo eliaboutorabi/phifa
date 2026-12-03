@@ -1,4 +1,6 @@
 <script lang="ts">
+	import Icon from '#lib/components/Icon.svelte';
+	import { FailureIcon, ShuffleIcon, RefreshIcon } from '#lib/icons.js';
 	import { onMount } from 'svelte';
 	import { asset, resolve } from '$app/paths';
 	import ForceGraph from '#lib/components/ForceGraph.svelte';
@@ -126,7 +128,7 @@
 </svelte:head>
 
 <section class="plate head">
-	<p class="eyebrow">Study 3 · Corporate failure</p>
+	<p class="eyebrow"><Icon icon={FailureIcon} size={15} />Study 3 · Corporate failure</p>
 	<h1>The shape of corporate failure</h1>
 	<p class="lede">
 		Altman's Z-score draws a straight line through ratio space: firms on one side are safe, firms on
@@ -207,7 +209,7 @@
 					selected = null;
 				}}
 			>
-				Redraw the ε-net (new random order)
+				<Icon icon={ShuffleIcon} size={15} />Redraw the ε-net (new random order)
 			</button>
 			<fieldset class="colour">
 				<legend>Colour the balls by</legend>
@@ -218,7 +220,9 @@
 					</label>
 				{/each}
 				{#if colourBy === 'shuffled' || colourBy === 'scoreShuffled'}
-					<button class="btn tiny-btn" onclick={() => (draw += 1)}>New draw</button>
+					<button class="btn tiny-btn" onclick={() => (draw += 1)}>
+						<Icon icon={RefreshIcon} size={13} />New draw
+					</button>
 				{/if}
 				<p class="faint tiny">{COLOURS.find((c) => c.k === colourBy)?.d}.</p>
 			</fieldset>
