@@ -5,7 +5,7 @@
 \midrule
 observed share & 22.8\% & 22.2\% & 21.9\% \\
 \quad labels shuffled: 95th percentile & 4.4\% & 4.0\% & 3.8\% \\
-\quad shuffled within score bins: mean ($p$) & & 22.3\% (0.53) & \\
+\quad shuffled within score bins ($k=10$ only): mean ($p$) & -- & 22.3\% (0.53) & -- \\
 lift over the base rate & 7.1 & 6.9 & 6.8 \\
 failed firms with no failed neighbour & 34.5\% & 24.5\% & 15.5\% \\
 \midrule
@@ -17,6 +17,7 @@ balls containing a failed firm & 192 & 175 & 136 \\
 firms in top balls holding half of failures & 2.4\% & 3.8\% & 4.3\% \\
 Moran's $I$ of failed share & 0.748 & 0.533 & 0.503 \\
 \quad labels shuffled: 95th percentile ($p$) & 0.171 ($<0.001$) & 0.095 ($<0.001$) & 0.086 ($<0.001$) \\
-\quad shuffled within score bins: mean ($p$) & 0.968 (0.97) & 0.583 (0.72) & 0.499 (0.46) \\
+\quad shuffled within score bins: mean ($p$; lower-tail $p$) & 0.968 (0.97; 0.03) & 0.583 (0.72; 0.28) & 0.499 (0.46; 0.54) \\
+\quad Bernoulli bootstrap, cross-fitted score: mean ($p$; lower-tail $p$) & 0.906 (0.86; 0.14) & 0.554 (0.58; 0.42) & 0.474 (0.35; 0.65) \\
 \bottomrule
 \end{tabular}

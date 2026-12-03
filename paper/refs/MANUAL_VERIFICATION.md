@@ -35,3 +35,24 @@ Each was checked against its primary landing page on 2026-12-03.
 | key | registry | added | source |
 |---|---|---|---|
 | bao2022erratum | Crossref: title "Erratum", no authors, JAR 60(4):1635–1646 (2022) | `key` for sorting and labels; note that it corrects Bao et al. (2020) | Crossref `update-to` of 10.1111/1475-679X.12454 points to 10.1111/1475-679x.12292 (Bao et al. 2020), type erratum, 4 Aug 2022 |
+
+## Round 2 corrections (December 3, 2026)
+
+Prompted by an external review of the draft.
+
+- **edelsbrunner2002**: the Crossref record lists family names only; given names (Herbert, David, Afra) taken from the article's title page (DOI 10.1007/s00454-002-2885-2).
+- **mantegna1999**: Crossref gives "R.N."; cited as Rosario N. Mantegna, as on the article.
+- **dlotko2019macro, dlotko2022bmfinance, dlotko2023datasaurus**: the arXiv records spell the name without diacritics; standardised to Paweł Dłotko as in his journal records (e.g. dlotko2024ejf, qiu2020).
+- **arvanitis2024**: "explocivity" is the published title's spelling (Crossref and the AIMS Mathematics page); kept and marked [sic].
+- **chen2021zgcnets**: the arXiv record has no journal reference; OpenAlex links the work to its ICML 2021 record in Proceedings of Machine Learning Research, vol. 139 (https://proceedings.mlr.press/v139/chen21o.html). Cited as that proceedings paper, without page numbers, which we could not read from our environment.
+- **bao2022erratum**: the unsigned notice is now listed under the corporate author "Journal of Accounting Research", so that natbib prints its year in the citation.
+- **kim2021flash**: the second author's given name is spelled "Younng-Jin" in both the Crossref record and the authors' own arXiv submission (2008.11558); we keep that spelling.
+
+## Methods note references (round 2)
+
+- `hosmer1980` (DOI 10.1080/03610928008827941): Crossref, and OpenAlex which copies it, spell the
+  second author "Stanley Lemesbow". Every other Crossref record of the same author (for example
+  "Modeling the Severity of Illness of ICU Patients") reads Lemeshow, the spelling of the test's
+  name. `make_bib.py` overrides the author list (NAMES).
+- `berrett2020`, `candes2018`, `chernozhukov2018`, `ichimura1993`: Crossref records agree with the
+  arXiv records where both exist; no correction.

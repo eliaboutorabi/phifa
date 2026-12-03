@@ -5419,5 +5419,621 @@
   "publisher": "JSTOR",
   "URL": "http://dx.doi.org/10.2307/2332142",
   "id": "moran1950"
+ },
+ {
+  "id": "kipf2017",
+  "type": "article",
+  "title": "Semi-Supervised Classification with Graph Convolutional Networks",
+  "author": [
+   {
+    "family": "Kipf",
+    "given": "Thomas N."
+   },
+   {
+    "family": "Welling",
+    "given": "Max"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2016
+    ]
+   ]
+  },
+  "container-title": "arXiv preprint",
+  "number": "arXiv:1609.02907",
+  "URL": "https://arxiv.org/abs/1609.02907"
+ },
+ {
+  "id": "wu2019sgc",
+  "type": "article",
+  "title": "Simplifying Graph Convolutional Networks",
+  "author": [
+   {
+    "family": "Wu",
+    "given": "Felix"
+   },
+   {
+    "family": "Zhang",
+    "given": "Tianyi"
+   },
+   {
+    "family": "Souza",
+    "given": "Amauri Holanda de"
+   },
+   {
+    "family": "Fifty",
+    "given": "Christopher"
+   },
+   {
+    "family": "Yu",
+    "given": "Tao"
+   },
+   {
+    "family": "Weinberger",
+    "given": "Kilian Q."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2019
+    ]
+   ]
+  },
+  "container-title": "arXiv preprint",
+  "number": "arXiv:1902.07153",
+  "URL": "https://arxiv.org/abs/1902.07153"
+ },
+ {
+  "id": "hamilton2017",
+  "type": "article",
+  "title": "Inductive Representation Learning on Large Graphs",
+  "author": [
+   {
+    "family": "Hamilton",
+    "given": "William L."
+   },
+   {
+    "family": "Ying",
+    "given": "Rex"
+   },
+   {
+    "family": "Leskovec",
+    "given": "Jure"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2017
+    ]
+   ]
+  },
+  "container-title": "arXiv preprint",
+  "number": "arXiv:1706.02216",
+  "URL": "https://arxiv.org/abs/1706.02216"
+ },
+ {
+  "type": "journal-article",
+  "title": "Random Forests",
+  "author": [
+   {
+    "given": "Leo",
+    "family": "Breiman",
+    "sequence": "first",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2001,
+     10
+    ]
+   ]
+  },
+  "container-title": "Machine Learning",
+  "volume": "45",
+  "issue": "1",
+  "page": "5-32",
+  "DOI": "10.1023/a:1010933404324",
+  "publisher": "Springer Science and Business Media LLC",
+  "URL": "http://dx.doi.org/10.1023/A:1010933404324",
+  "id": "breiman2001"
+ },
+ {
+  "type": "journal-article",
+  "title": "Measures of multivariate skewness and kurtosis with applications",
+  "author": [
+   {
+    "given": "K. V.",
+    "family": "MARDIA",
+    "sequence": "first",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     1970
+    ]
+   ]
+  },
+  "container-title": "Biometrika",
+  "volume": "57",
+  "issue": "3",
+  "page": "519-530",
+  "DOI": "10.1093/biomet/57.3.519",
+  "publisher": "Oxford University Press (OUP)",
+  "URL": "http://dx.doi.org/10.1093/biomet/57.3.519",
+  "id": "mardia1970"
+ },
+ {
+  "type": "book",
+  "title": "Symmetric Multivariate and Related Distributions",
+  "author": [
+   {
+    "given": "Kai-Tai",
+    "family": "Fang",
+    "sequence": "first",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Samuel",
+    "family": "Kotz",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Kai Wang",
+    "family": "Ng",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     1990
+    ]
+   ]
+  },
+  "container-title": [],
+  "DOI": "10.1007/978-1-4899-2937-2",
+  "publisher": "Springer US",
+  "URL": "http://dx.doi.org/10.1007/978-1-4899-2937-2",
+  "id": "fang1990"
+ },
+ {
+  "type": "journal-article",
+  "title": "The Conditional Permutation Test for Independence While Controlling for Confounders",
+  "author": [
+   {
+    "given": "Thomas B.",
+    "family": "Berrett",
+    "sequence": "first",
+    "affiliation": [
+     {
+      "name": "University of Cambridge   UK"
+     }
+    ],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Yi",
+    "family": "Wang",
+    "sequence": "additional",
+    "affiliation": [
+     {
+      "name": "University of Chicago   USA"
+     }
+    ],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Rina Foygel",
+    "family": "Barber",
+    "sequence": "additional",
+    "affiliation": [
+     {
+      "name": "University of Chicago   USA"
+     }
+    ],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Richard J.",
+    "family": "Samworth",
+    "sequence": "additional",
+    "affiliation": [
+     {
+      "name": "University of Cambridge   UK"
+     }
+    ],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2019,
+     10,
+     21
+    ]
+   ]
+  },
+  "container-title": "Journal of the Royal Statistical Society Series B: Statistical Methodology",
+  "volume": "82",
+  "issue": "1",
+  "page": "175-197",
+  "DOI": "10.1111/rssb.12340",
+  "publisher": "Oxford University Press (OUP)",
+  "URL": "http://dx.doi.org/10.1111/rssb.12340",
+  "id": "berrett2020",
+  "note": "arXiv:1807.05405"
+ },
+ {
+  "type": "journal-article",
+  "title": "Panning for Gold: ‘Model-X’ Knockoffs for High Dimensional Controlled Variable Selection",
+  "author": [
+   {
+    "given": "Emmanuel",
+    "family": "Candès",
+    "sequence": "first",
+    "affiliation": [
+     {
+      "name": "Stanford University , USA"
+     }
+    ],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Yingying",
+    "family": "Fan",
+    "sequence": "additional",
+    "affiliation": [
+     {
+      "name": "University of Southern California , Los Angeles , USA"
+     }
+    ],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Lucas",
+    "family": "Janson",
+    "sequence": "additional",
+    "affiliation": [
+     {
+      "name": "Stanford University , USA"
+     }
+    ],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Jinchi",
+    "family": "Lv",
+    "sequence": "additional",
+    "affiliation": [
+     {
+      "name": "University of Southern California , Los Angeles , USA"
+     }
+    ],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2018,
+     1,
+     8
+    ]
+   ]
+  },
+  "container-title": "Journal of the Royal Statistical Society Series B: Statistical Methodology",
+  "volume": "80",
+  "issue": "3",
+  "page": "551-577",
+  "DOI": "10.1111/rssb.12265",
+  "publisher": "Oxford University Press (OUP)",
+  "URL": "http://dx.doi.org/10.1111/rssb.12265",
+  "id": "candes2018",
+  "note": "arXiv:1610.02351"
+ },
+ {
+  "type": "journal-article",
+  "title": "Double/debiased machine learning for treatment and structural parameters",
+  "author": [
+   {
+    "given": "Victor",
+    "family": "Chernozhukov",
+    "sequence": "first",
+    "affiliation": [
+     {
+      "name": "Massachusetts Institute of Technology, 50 Memorial Drive, Cambridge, MA 02139, USA"
+     }
+    ],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Denis",
+    "family": "Chetverikov",
+    "sequence": "additional",
+    "affiliation": [
+     {
+      "name": "University of California Los Angeles, 315 Portola Plaza, Los Angeles, CA 90095, USA"
+     }
+    ],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Mert",
+    "family": "Demirer",
+    "sequence": "additional",
+    "affiliation": [
+     {
+      "name": "Massachusetts Institute of Technology, 50 Memorial Drive, Cambridge, MA 02139, USA"
+     }
+    ],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Esther",
+    "family": "Duflo",
+    "sequence": "additional",
+    "affiliation": [
+     {
+      "name": "Massachusetts Institute of Technology, 50 Memorial Drive, Cambridge, MA 02139, USA"
+     }
+    ],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Christian",
+    "family": "Hansen",
+    "sequence": "additional",
+    "affiliation": [
+     {
+      "name": "University of Chicago, 5807 S. Woodlawn Ave., Chicago, IL 60637, USA"
+     }
+    ],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Whitney",
+    "family": "Newey",
+    "sequence": "additional",
+    "affiliation": [
+     {
+      "name": "Massachusetts Institute of Technology, 50 Memorial Drive, Cambridge, MA 02139, USA"
+     }
+    ],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "James",
+    "family": "Robins",
+    "sequence": "additional",
+    "affiliation": [
+     {
+      "name": "Harvard University, 677 Huntington Avenue, Boston, MA 02115, USA"
+     }
+    ],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2018,
+     1,
+     16
+    ]
+   ]
+  },
+  "container-title": "The Econometrics Journal",
+  "volume": "21",
+  "issue": "1",
+  "page": "C1-C68",
+  "DOI": "10.1111/ectj.12097",
+  "publisher": "Oxford University Press (OUP)",
+  "URL": "http://dx.doi.org/10.1111/ectj.12097",
+  "id": "chernozhukov2018",
+  "note": "arXiv:1608.00060"
+ },
+ {
+  "type": "journal-article",
+  "title": "Goodness of fit tests for the multiple logistic regression model",
+  "author": [
+   {
+    "given": "David W.",
+    "family": "Hosmer",
+    "sequence": "first",
+    "affiliation": [
+     {
+      "name": "University of Massachusetts"
+     }
+    ],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Stanley",
+    "family": "Lemesbow",
+    "sequence": "additional",
+    "affiliation": [
+     {
+      "name": "University of Massachusetts"
+     }
+    ],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     1980,
+     1
+    ]
+   ]
+  },
+  "container-title": "Communications in Statistics - Theory and Methods",
+  "volume": "9",
+  "issue": "10",
+  "page": "1043-1069",
+  "DOI": "10.1080/03610928008827941",
+  "publisher": "Informa UK Limited",
+  "URL": "http://dx.doi.org/10.1080/03610928008827941",
+  "id": "hosmer1980"
+ },
+ {
+  "type": "journal-article",
+  "title": "Semiparametric least squares (SLS) and weighted SLS estimation of single-index models",
+  "author": [
+   {
+    "given": "Hidehiko",
+    "family": "Ichimura",
+    "sequence": "first",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     1993,
+     7
+    ]
+   ]
+  },
+  "container-title": "Journal of Econometrics",
+  "volume": "58",
+  "issue": "1-2",
+  "page": "71-120",
+  "DOI": "10.1016/0304-4076(93)90114-k",
+  "publisher": "Elsevier BV",
+  "URL": "http://dx.doi.org/10.1016/0304-4076(93)90114-K",
+  "id": "ichimura1993"
  }
 ]

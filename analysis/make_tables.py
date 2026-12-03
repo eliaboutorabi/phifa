@@ -53,15 +53,15 @@ def markets() -> None:
     lines = [r"\begin{tabular}{@{}lcccc@{}}", r"\toprule",
              r"& \multicolumn{2}{c}{5\% drawdown in 20 days} & \multicolumn{2}{c}{10\% drawdown in 60 days} \\",
              r"\cmidrule(l){2-3}\cmidrule(l){4-5}",
-             r"Features & AUC & $\Delta$AUC [95\% CI] & AUC & $\Delta$AUC [95\% CI] \\", r"\midrule"]
-    names = {"RV": "log RV", "RV+VIX": "+ log VIX", "RV+VIX+corr": r"+ log VIX + $\bar\rho$ (base)",
-             "L1 only": r"$H_1$ norm alone", "RV+VIX+corr+L1": r"base + $H_1$ norm",
-             "RV+VIX+corr+excess": "base + excess over twins", "RV+VIX+corr+shape": "base + scale-free norm"}
+             r"Features & AUC (yearly) & $\Delta$AUC [95\% CI] & AUC (yearly) & $\Delta$AUC [95\% CI] \\", r"\midrule"]
+    names = {"RV": "log RV", "RV+VIX": "+ log VIX", "base": r"+ $\bar\rho$ + eigenvalue share (base)",
+             "norm alone": r"$H_1$ norm alone", "base+norm": r"base + $H_1$ norm",
+             "base+excess": "base + excess over twins", "base+scalefree": "base + scale-free norm"}
     for k, lab in names.items():
         c = []
         for h in ("dd5_h20", "dd10_h60"):
             e = dd[h][k]
-            c.append(f(e["auc"]))
+            c.append(f"{f(e['auc'])} ({f(e['auc_within_year_mean'], 2)})")
             c.append(f"{f(e['delta_vs_base'], 3, True)} [{f(e['ci95'][0])}, {f(e['ci95'][1])}]" if "delta_vs_base" in e else "")
         lines.append(lab + " & " + " & ".join(c) + r" \\")
     lines.append(r"\midrule")
@@ -70,14 +70,17 @@ def markets() -> None:
     v = R["oos_volatility"]
     lines += [r"\midrule", r"Volatility, 22 days ahead & MSE & \multicolumn{3}{l}{out-of-sample $R^2$ vs benchmark (DM $p$)} \\", r"\midrule"]
     vn = {"HAR": ("HAR", None), "HAR+L1": (r"HAR + $H_1$ norm", "HAR"), "HAR+VIX": ("HAR + VIX", "HAR"),
-          "HAR+VIX+L1": (r"HAR + VIX + $H_1$ norm", "HAR+VIX"), "HAR+VIX+excess": ("HAR + VIX + excess", "HAR+VIX")}
+          "HAR+VIX+L1": (r"HAR + VIX + $H_1$ norm", "HAR+VIX"), "HAR+VIX+excess": ("HAR + VIX + excess", "HAR+VIX"),
+          "HAR+VIX+corr+eig": (r"HAR + VIX + $\bar\rho$ + eig.\ share", "HAR"),
+          "HAR+VIX+corr+eig+L1": (r"\quad + $H_1$ norm", "HAR+VIX+corr+eig")}
     for k, (lab, bk) in vn.items():
         e = v[k]
         extra = ""
         if bk:
             p = e[f"dm_vs_{bk}"][1]
             ptxt = "$<0.001$" if p < 0.001 else f"{p:.2f}"
-            extra = rf"{100 * e[f'oos_r2_vs_{bk}']:+.1f}\% vs {bk.replace('+', ' + ')} ({ptxt})".replace("-", "$-$").replace("+", "$+$", 1)
+            bkl = {"HAR+VIX+corr+eig": "previous row"}.get(bk, bk.replace('+', ' + '))
+            extra = rf"{100 * e[f'oos_r2_vs_{bk}']:+.2f}\% vs {bkl} ({ptxt})".replace("-", "$-$").replace("+", "$+$", 1)
         lines.append(f"{lab} & {f(e['mse'])} & \\multicolumn{{3}}{{l}}{{{extra}}} \\\\")
     lines += [r"\bottomrule", r"\end{tabular}"]
     (TAB / "markets_oos.tex").write_text("\n".join(lines) + "\n")
@@ -106,13 +109,22 @@ def fraud() -> None:
         m, rest = c.split(": ")
         a, b = rest.split(" vs ")
         return ("RUSBoost" if m == "rusboost" else "HGB"), LAB[a], LAB[b]
-    lines = [r"\begin{tabular}{@{}llllc@{}}", r"\toprule",
-             r"Recode & Model & Features & vs & $\Delta$AUC [95\% CI] \\", r"\midrule"]
+    CB = R.get("cluster_bootstrap", {}).get("differences", {})
+
+    def ci_(v):
+        return f"{f(v['mean'], 3, True)} [{f(v['lo'])}, {f(v['hi'])}]" if v else "--"
+    lines = [r"\begin{tabular}{@{}lllccc@{}}", r"\toprule",
+             r"& & & \multicolumn{2}{c}{$\Delta$AUC [95\% CI]} & $\Delta$NDCG@1\% [95\% CI] \\",
+             r"\cmidrule(l){4-5}\cmidrule(l){6-6}",
+             r"Model & Features & vs & stratified & firm-clustered & firm-clustered \\", r"\midrule"]
     for name, block in (("AAER case", R["paired_bootstrap_delta_auc"]),
                         ("Firm", R["firm_recode"]["paired_bootstrap_delta_auc"])):
+        title = "Serial-fraud recode by AAER case" if name == "AAER case" else "Firm-level recode"
+        lines.append(rf"\multicolumn{{6}}{{@{{}}l}}{{\emph{{{title}}}}} \\")
         for c, v in block.items():
             m, a, b = lab(c)
-            lines.append(f"{name} & {m} & {a} & {b} & {f(v['mean'], 3, True)} [{f(v['lo'])}, {f(v['hi'])}] \\\\")
+            cb = CB.get(c, {}) if name == "AAER case" else {}
+            lines.append(f"{m} & {a} & {b} & {ci_(v)} & {ci_(cb.get('auc'))} & {ci_(cb.get('ndcg1'))} \\\\")
         if name == "AAER case":
             lines.append(r"\midrule")
     lines += [r"\bottomrule", r"\end{tabular}"]
@@ -126,15 +138,25 @@ def fraud() -> None:
             ("Moran's $I$ of AAER rate", lambda b: f(b["morans_I"])),
             ("\\quad null mean; 95th percentile", lambda b: f"{f(b['morans_I_null_mean'])}; {f(b['morans_I_null_q95'])}"),
             ("\\quad permutation $p$ (200 draws)", lambda b: "$<0.005$" if b["morans_I_p"] == 0 else f(b["morans_I_p"])),
-            ("top balls: share of firm-years", lambda b: f"{100 * b['top_balls_firm_share']:.1f}\\%"),
+            ("top balls (a tenth of memberships): distinct firm-years", lambda b: f"{100 * b['top_balls_firm_share']:.1f}\\%"),
             ("top balls: share of misstatements", lambda b: f"{100 * b['top_balls_fraud_capture']:.1f}\\%"),
             ("\\quad null 95th percentile", lambda b: f"{100 * b['top_capture_null_q95']:.1f}\\%")]
     if (RES / "linear_null.json").exists():
         L = json.loads((RES / "linear_null.json").read_text())["aaer"]["moran_score_null"]
-        B = {k: {**v, "score": L[k]["score_null"]} for k, v in B.items()}
+        B = {k: {**v, "score": L[k]["score_null"], "bern": L[k]["bern_null_cf"]} for k, v in B.items()}
         rows += [("Moran's $I$, labels shuffled within score bins:", lambda b: ""),
                  ("\\quad null mean; 95th percentile", lambda b: f"{f(b['score']['mean'])}; {f(b['score']['q95'])}"),
-                 ("\\quad permutation $p$ (200 draws)", lambda b: f(b["score"]["p"], 2))]
+                 ("\\quad permutation $p$ (200 draws)", lambda b: f(b["score"]["p"], 2)),
+                 ("\\quad Bernoulli, cross-fitted: mean ($p$)",
+                  lambda b: f"{f(b['bern']['mean'])} ({f(b['bern']['p'], 2)})")]
+        TB = json.loads((RES / "linear_null.json").read_text())["aaer"].get("top_balls_score_null")
+        if TB:
+            B = {k: {**v, "tb": TB[k]} for k, v in B.items()}
+            rows += [("Top balls' share of misstatements, labels shuffled within score bins:", lambda b: ""),
+                     ("\\quad null mean; 95th percentile",
+                      lambda b: f"{100 * b['tb']['score_null']['mean']:.1f}\\%; {100 * b['tb']['score_null']['q95']:.1f}\\%"),
+                     ("\\quad permutation $p$; with cross-fitted bins",
+                      lambda b: f"{f(b['tb']['score_null']['p'], 2)}; {f(b['tb']['score_null_cf']['p'], 2)}")]
     for name, fn in rows:
         lines.append(f"{name} & {fn(B['0.45'])} & {fn(B['0.55'])} \\\\")
     lines += [r"\bottomrule", r"\end{tabular}"]
@@ -157,7 +179,7 @@ def bankruptcy() -> None:
     lines.append("\\quad labels shuffled: 95th percentile & " + " & ".join(
         f"{100 * nb[k]['null_q95']:.1f}\\%" for k in K) + r" \\")
     sn = L["neighbours_score_null"]
-    lines.append(f"\\quad shuffled within score bins: mean ($p$) & & {100 * sn['null_mean']:.1f}\\% ({f(sn['p'], 2)}) & \\\\")
+    lines.append(f"\\quad shuffled within score bins ($k=10$ only): mean ($p$) & -- & {100 * sn['null_mean']:.1f}\\% ({f(sn['p'], 2)}) & -- \\\\")
     lines.append("lift over the base rate & " + " & ".join(f"{nb[k]['lift']:.1f}" for k in K) + r" \\")
     lines.append("failed firms with no failed neighbour & " + " & ".join(
         f"{100 * nb[k]['share_bankrupt_with_no_bankrupt_neighbour']:.1f}\\%" for k in K) + r" \\")
@@ -171,8 +193,10 @@ def bankruptcy() -> None:
             ("Moran's $I$ of failed share", lambda e: f(bm[e]["morans_I"])),
             ("\\quad labels shuffled: 95th percentile ($p$)",
              lambda e: f"{f(ms[e]['label_null']['q95'])} ({pval(ms[e]['label_null']['p'], 1000)})"),
-            ("\\quad shuffled within score bins: mean ($p$)",
-             lambda e: f"{f(ms[e]['score_null']['mean'])} ({f(ms[e]['score_null']['p'], 2)})")]
+            ("\\quad shuffled within score bins: mean ($p$; lower-tail $p$)",
+             lambda e: f"{f(ms[e]['score_null']['mean'])} ({f(ms[e]['score_null']['p'], 2)}; {f(ms[e]['score_null']['p_lower'], 2)})"),
+            ("\\quad Bernoulli bootstrap, cross-fitted score: mean ($p$; lower-tail $p$)",
+             lambda e: f"{f(ms[e]['bern_null_cf']['mean'])} ({f(ms[e]['bern_null_cf']['p'], 2)}; {f(ms[e]['bern_null_cf']['p_lower'], 2)})")]
     for name, fn in rows:
         lines.append(f"{name} & " + " & ".join(fn(e) for e in E) + r" \\")
     lines += [r"\bottomrule", r"\end{tabular}"]
@@ -201,6 +225,83 @@ def bankruptcy() -> None:
     (TAB / "bankruptcy_cv.tex").write_text("\n".join(lines) + "\n")
 
 
+def score_null_sim() -> None:
+    """Methods note: rejection rates of the linear-score null and its variants (alpha = 0.05)."""
+    p = RES / "score_null_sim.json"
+    if not p.exists():
+        return
+    R = json.loads(p.read_text())
+    res, reps = R["results"], R["design"]["reps"]
+    nulls = ["label", "bin_in", "bin_cf", "bin_cf_fine", "bern_in", "bern_cf"]
+    head = ["labels", "bins", "bins, CF", "fine bins, CF", "Bernoulli", "Bernoulli, CF"]
+    lab = {"H0 logit": "$H_0$: logistic", "H0 step": "$H_0$: step link", "H0 curved": "$H_0$: curved link",
+           "H1 additive": "$H_1$: additive", "H1 pocket": "$H_1$: pocket", "H1 interact": "$H_1$: interaction",
+           "H1 off-index": "$H_1$: off-index"}
+    lab = {k: v for k, v in lab.items() if k in res}
+    lines = [r"\begin{tabular}{@{}ll" + "c" * len(nulls) + "@{}}", r"\toprule",
+             "Design & $n$ & " + " & ".join(head) + r" \\", r"\midrule"]
+    for stat, title, key in (("moran", "(a) Moran's $I$ on the Ball Mapper graph, two-sided", "reject_05_twosided"),
+                             ("knn", "(b) share of cases among the 10 nearest neighbours of cases, upper tail", "reject_05")):
+        lines.append(rf"\multicolumn{{{2 + len(nulls)}}}{{@{{}}l}}{{\emph{{{title}}}}} \\")
+        for k in lab:
+            for n in ("2000", "7000"):
+                e = res[k][n]
+                cells = [f"{100 * e[f'{stat}_{nl}'][key]:.0f}" for nl in nulls]
+                lines.append(f"{lab[k] if n == '2000' else ''} & {int(n):,} & " + " & ".join(cells) + r" \\")
+        if stat == "moran":
+            lines.append(r"\midrule")
+    lines += [r"\bottomrule", r"\end{tabular}"]
+    (TAB / "score_null_sim.tex").write_text("\n".join(lines) + "\n")
+
+
+def score_null_apps() -> None:
+    """Methods note: the two applications under the label null and the variants of the score null."""
+    L = json.loads((RES / "linear_null.json").read_text())
+    Bk = json.loads((RES / "bankruptcy.json").read_text())
+    tw, aa = L["taiwan"], L["aaer"]
+    two = lambda e: min(1.0, 2 * min(e["p"], e["p_lower"]))
+
+    def m_cells(r, keys):
+        out = []
+        for k in keys:
+            e = r.get(k) if k else None
+            out.append("--" if e is None else f"{e['mean']:.2f} ({two(e):.2f})")
+        return out
+
+    rows = []
+    for eps, r in tw["moran_score_null"].items():
+        rows.append(("Taiwan", f"Moran's $I$, $\\varepsilon={float(eps):.2f}$", f"{r['morans_I']:.2f}",
+                     f"{r['label_null']['q95']:.2f}",
+                     *m_cells(r, ["score_null", "score_null_cf20", "score_null_cf", "bern_null_cf"])))
+    nb = [tw["neighbours_score_null"], None, tw["neighbours_score_null_cf"], tw["neighbours_bern_null_cf"]]
+    rows.append(("Taiwan", "neighbour share$^\\dagger$", f"{nb[0]['obs_share']:.3f}",
+                 f"{Bk['neighbours']['10']['null_q95']:.3f}",
+                 *["--" if e is None else f"{e['null_mean']:.3f} ({e['p']:.2f})" for e in nb]))
+    for eps, r in aa["moran_score_null"].items():
+        rows.append(("AAER", f"Moran's $I$, $\\varepsilon={float(eps):.2f}$", f"{r['morans_I']:.2f}",
+                     f"{r['label_null']['q95']:.2f}",
+                     *m_cells(r, ["score_null", "score_null_cf", None, "bern_null_cf"])))
+    a = aa["neighbours"]
+    rows.append(("AAER", "neighbour share$^\\dagger$", f"{a['obs_share']:.4f}", f"{a['label_null']['q95']:.4f}",
+                 f"{a['score_null']['mean']:.4f} ({a['score_null']['p']:.2f})", "--",
+                 f"{a['score_null_cf_fine']['mean']:.4f} ({a['score_null_cf_fine']['p']:.2f})", "--"))
+    lines = [r"\begin{tabular}{@{}llcccccc@{}}", r"\toprule",
+             r"& & & labels & \multicolumn{4}{c}{linear-score null: mean ($p$)} \\", r"\cmidrule(l){5-8}",
+             r"Data & Statistic & observed & 95th pct. & bins & bins, CF & fine bins, CF & Bernoulli, CF \\",
+             r"\midrule"]
+    prev = None
+    for row in rows:
+        lines.append(" & ".join([row[0] if row[0] != prev else ""] + list(row[1:])) + r" \\")
+        if prev == "Taiwan" and row[0] == "AAER":
+            pass
+        prev = row[0]
+    # rule between the two data sets
+    k = next(i for i, l in enumerate(lines) if l.startswith("AAER"))
+    lines.insert(k, r"\midrule")
+    lines += [r"\bottomrule", r"\end{tabular}"]
+    (TAB / "score_null_apps.tex").write_text("\n".join(lines) + "\n")
+
+
 def engine() -> None:
     E = json.loads((RES / "engine_validation.json").read_text())
     txt = (f"{E['n_clouds']} random clouds ({E['sizes'].replace('t(3)', '$t_3$').replace('n in [10, 89], d in [2, 6]', '$n\\in[10,89]$ points in $\\R^d$, $d\\in[2,6]$')}) matched every finite $H_0$ and $H_1$ pair "
@@ -214,6 +315,8 @@ def engine() -> None:
 if __name__ == "__main__":
     engine()
     markets()
+    score_null_sim()
+    score_null_apps()
     for p in ("fraud", "bankruptcy"):
         if (RES / f"{p}.json").exists():
             globals()[p]() if p in globals() else None

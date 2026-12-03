@@ -98,3 +98,14 @@ carriere2018mapper		1706.00204	Statistical analysis parameter selection Mapper
 jiang2011hodge	10.1007/s10107-010-0419-x		Statistical ranking Hodge
 perea2015	10.1007/s10208-014-9206-z		Sliding windows persistence
 moran1950	10.2307/2332142		Notes on continuous stochastic phenomena (Moran I)
+kipf2017		1609.02907	GCN (Kipf and Welling), ICLR 2017 per arXiv comment
+wu2019sgc		1902.07153	Simplifying graph convolutional networks (SGC), ICML 2019
+hamilton2017		1706.02216	GraphSAGE, NIPS 2017
+breiman2001	10.1023/A:1010933404324		Random forests
+mardia1970	10.1093/biomet/57.3.519		Multivariate skewness and kurtosis
+fang1990	10.1007/978-1-4899-2937-2		Symmetric multivariate (elliptical) distributions
+berrett2020	10.1111/rssb.12340	1807.05405	Conditional permutation test (Berrett, Wang, Barber, Samworth)
+candes2018	10.1111/rssb.12265	1610.02351	Model-X knockoffs, conditional randomization test
+chernozhukov2018	10.1111/ectj.12097	1608.00060	Double/debiased machine learning, cross-fitting
+hosmer1980	10.1080/03610928008827941		Hosmer-Lemeshow goodness-of-fit test for logistic regression
+ichimura1993	10.1016/0304-4076(93)90114-K		Semiparametric least squares for single-index models

@@ -1,14 +1,16 @@
 # phifa: what does topology add to finance and accounting?
 
-A critical review of topological data analysis (TDA) in finance and accounting, three
-null-calibrated case studies, an in-browser persistent-homology engine, and an interactive
-companion site.
+A critical review of topological data analysis (TDA) in finance and accounting, four
+null-calibrated case studies, a short methods note on testing Mapper-type outcome maps, an
+in-browser persistent-homology engine, and an interactive companion site.
 
 - **Site:** https://eliaboutorabi.github.io/phifa/ (built from `main` by GitHub Actions)
 - **Paper:** `static/paper/phifa-paper.pdf`, also on the site at `/paper` (source in `paper/`)
+- **Methods note:** `static/paper/phifa-methods-note.pdf` ("Is it the shape or the score?",
+  source in `paper/methods-note/`)
 - **Review:** `docs/review.md`, also rendered at `/review` on the site
 
-## The three studies
+## The four studies
 
 | Study | Data | Question | Short answer |
 |---|---|---|---|
@@ -23,16 +25,23 @@ npm ci && npm run dev                       # the site
 npx vitest run --project server             # engine tests against ripser.py fixtures
 
 cd analysis && pip install -r requirements.txt
-python3 download_data.py                    # index prices, AAER panel, Taiwan data
+python3 download_data.py                    # index prices, AAER panel, Taiwan data, Elliptic graph
 python3 markets_compute.py 50 40            # also 30 and 100 for robustness
 python3 markets_analysis.py
+python3 markets_panel.py download && python3 markets_panel.py   # ten universes, three twins
+python3 markets_panel_analysis.py
 python3 fraud_features.py && python3 fraud_analysis.py
+python3 fraud_cluster_ci.py                 # firm-clustered bootstrap intervals (AUC, NDCG)
 python3 bankruptcy.py
 python3 linear_null.py                      # Ball Mapper maps against a linear-score null
+python3 fraud_topballs_null.py              # top-ball concentration against the same null
+python3 -c "import score_null_sim as s; s.main(200)"   # methods-note simulation
+python3 elliptic_features.py && python3 elliptic_analysis.py && python3 elliptic_web.py
 python3 gaussian_phi.py
 python3 ballmapper_figures.py
 python3 make_tables.py
 cd ../paper && latexmk -pdf main.tex && cp main.pdf ../static/paper/phifa-paper.pdf
+cd methods-note && latexmk -pdf main.tex && cp main.pdf ../../static/paper/phifa-methods-note.pdf
 ```
 
 Every reference in the paper and the review was checked against its Crossref or arXiv record
@@ -43,5 +52,6 @@ See `AGENTS.md` for the code layout, conventions and design system.
 ## Data licences
 
 Index prices come from Yahoo Finance and are not redistributed (the scripts download them).
-The AAER panel is the public release accompanying Bao et al. (2020). The Taiwanese bankruptcy
+The AAER panel is the public release accompanying Bao et al. (2020). The Elliptic transaction graph
+is the public release of Weber et al. (2019); it is not redistributed (the script downloads it). The Taiwanese bankruptcy
 data are from the UCI Machine Learning Repository under CC BY 4.0.

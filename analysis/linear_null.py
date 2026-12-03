@@ -10,6 +10,10 @@ Taiwan only: the Ball Mapper balls lying mostly inside the linear danger zone (t
 score); we compare the size-weighted SD of their failure rates with (a) labels shuffled inside and
 outside the zone separately and (b) labels shuffled within score bins.
 
+Round 2 (prompted by an external review): cross-fitted (out-of-fold) score bins, a parametric
+bootstrap Y* ~ Bernoulli(p-hat) with no bins (in-sample and cross-fitted), both tails, the
+numerator and denominator of Moran's I, and stability across greedy-order seeds.
+
 Writes results/linear_null.json.
 """
 from __future__ import annotations
@@ -18,8 +22,11 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+import scipy.sparse as sp
+from scipy.spatial import cKDTree
 from scipy.stats import spearmanr
 from sklearn.linear_model import LogisticRegression
+from sklearn.model_selection import GroupKFold, StratifiedKFold
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
@@ -52,19 +59,52 @@ def shuffle_within(y, groups, rng):
     return lab
 
 
-def moran_test(X, y, groups, plain, eps, B, seed):
+def moran_parts(values: np.ndarray, E: np.ndarray) -> tuple[float, float]:
+    """Numerator sum over edges of z_j z_k and denominator sum of z_j^2 (z = v - mean v)."""
+    z = values - values.mean()
+    return float(np.sum(z[E[:, 0]] * z[E[:, 1]])), float(np.sum(z ** 2))
+
+
+def score_cf(X, y, folds):
+    """Cross-fitted (out-of-fold) logistic score."""
+    p = np.empty(len(y))
+    for tr, te in folds:
+        lr = make_pipeline(StandardScaler(), LogisticRegression(max_iter=5000)).fit(X[tr], y[tr])
+        p[te] = lr.predict_proba(X[te])[:, 1]
+    return p
+
+
+def moran_test(X, y, groups, plain, eps, B, seed, extra=None, bm_seed=0):
     """Moran's I of outcome rates on the Ball Mapper graph against two nulls: labels shuffled
-    within `plain` groups (all points, or fiscal years) and within `groups` (score bins)."""
-    _, members, edges = ball_mapper_fast(X, eps, seed=0)
+    within `plain` groups (all points, or fiscal years) and within `groups` (score bins).
+    `extra` adds nulls: ("bins", groups) for another set of bins, ("bern", p) for a parametric
+    bootstrap with Y* ~ Bernoulli(p). Every null reports both tails."""
+    _, members, edges = ball_mapper_fast(X, eps, seed=bm_seed)
     E = np.array(list(edges.keys()))
-    rate = lambda lab: np.array([lab[m].mean() for m in members])
+    rows = np.concatenate([np.full(len(m), j) for j, m in enumerate(members)])
+    M = sp.csr_matrix((np.ones(len(rows)), (rows, np.concatenate(members))), shape=(len(members), len(y)))
+    size = np.asarray(M.sum(1)).ravel()
+    rate = lambda lab: (M @ lab) / size
     obs = morans_i(rate(y), E)
+    num, den = moran_parts(rate(y), E)
     rng = np.random.default_rng(seed)
-    out = {"eps": eps, "morans_I": obs, "permutations": B}
-    for name, g in (("label_null", plain), ("score_null", groups)):
-        null = np.array([morans_i(rate(shuffle_within(y, g, rng)), E) for _ in range(B)])
+    out = {"eps": eps, "morans_I": obs, "permutations": B, "balls": len(members), "edges": len(E),
+           "isolated_balls": int(len(members) - len(np.unique(E))), "numerator": num, "denominator": den}
+    nulls = [("label_null", "bins", plain), ("score_null", "bins", groups)]
+    nulls += [(k, *v) for k, v in (extra or {}).items()]
+    for name, kind, g in nulls:
+        draws, parts = [], []
+        for _ in range(B):
+            lab = shuffle_within(y, g, rng) if kind == "bins" else (rng.random(len(y)) < g).astype(float)
+            r = rate(lab)
+            draws.append(morans_i(r, E))
+            parts.append(moran_parts(r, E))
+        null = np.array(draws)
+        parts = np.array(parts)
         out[name] = {"mean": float(null.mean()), "q05": float(np.quantile(null, 0.05)),
-                     "q95": float(np.quantile(null, 0.95)), "p": float((1 + (null >= obs).sum()) / (B + 1))}
+                     "q95": float(np.quantile(null, 0.95)), "p": float((1 + (null >= obs).sum()) / (B + 1)),
+                     "p_lower": float((1 + (null <= obs).sum()) / (B + 1)),
+                     "numerator_mean": float(parts[:, 0].mean()), "denominator_mean": float(parts[:, 1].mean())}
     return out, members
 
 
@@ -79,12 +119,17 @@ def taiwan() -> dict:
     A = df[list(ALTMAN.values())].rank(pct=True).values
     score = score_of(A, y)
     groups = bins_of(score, 100)
+    folds = list(StratifiedKFold(5, shuffle=True, random_state=0).split(A, y))
+    pcf = score_cf(A, y, folds)
+    extra = {"score_null_cf": ("bins", bins_of(pcf, 100)), "score_null_cf20": ("bins", bins_of(pcf, 20)),
+             "bern_null": ("bern", score), "bern_null_cf": ("bern", pcf)}
     out = {"moran_score_null": {}}
     for eps in (0.10, 0.15, 0.20):
-        r, members = moran_test(A, y, groups, [np.arange(len(y))], eps, 1000, 5)
+        r, members = moran_test(A, y, groups, [np.arange(len(y))], eps, 1000, 5, extra=extra)
         out["moran_score_null"][str(eps)] = r
         if eps == 0.15:
             keep = members
+    out["seed_stability"] = seed_stability(A, y, groups, [np.arange(len(y))], 0.15)
     # neighbour statistic of bankruptcy.py (k = 10) under the score-bin null
     from scipy.spatial import cKDTree
     nn = cKDTree(A).query(A, k=11)[1][:, 1:]
@@ -95,6 +140,13 @@ def taiwan() -> dict:
     out["neighbours_score_null"] = {"k": 10, "obs_share": float(obs_nb), "null_mean": float(null_nb.mean()),
                                     "null_q95": float(np.quantile(null_nb, 0.95)),
                                     "p": float((1 + (null_nb >= obs_nb).sum()) / 1001), "permutations": 1000}
+    for name, g in (("neighbours_score_null_cf", bins_of(pcf, 100)),):
+        nl = np.array([nb_stat(shuffle_within(y, g, rng)) for _ in range(1000)])
+        out[name] = {"k": 10, "obs_share": float(obs_nb), "null_mean": float(nl.mean()),
+                     "null_q95": float(np.quantile(nl, 0.95)), "p": float((1 + (nl >= obs_nb).sum()) / 1001)}
+    nl = np.array([nb_stat((rng.random(len(y)) < pcf).astype(float)) for _ in range(1000)])
+    out["neighbours_bern_null_cf"] = {"k": 10, "obs_share": float(obs_nb), "null_mean": float(nl.mean()),
+                                      "null_q95": float(np.quantile(nl, 0.95)), "p": float((1 + (nl >= obs_nb).sum()) / 1001)}
     dz = score >= np.quantile(score, 0.9)
     zb = [m for m in keep if dz[m].mean() > 0.5 and len(m) >= 5]
     w = np.array([len(m) for m in zb], float)
@@ -127,11 +179,44 @@ def aaer() -> dict:
     y = sub.misstate.values.astype(float)
     score = score_of(X, y)
     groups = bins_of(score, 20, strata=sub.fyear.values)
-    out = {"moran_score_null": {}}
+    # cross-fitting by firm, so that no firm's other years enter its own score
+    folds = list(GroupKFold(5).split(X, y, groups=sub.gvkey.values))
+    pcf = score_cf(X, y, folds)
+    extra = {"score_null_cf": ("bins", bins_of(pcf, 20, strata=sub.fyear.values)),
+             "bern_null": ("bern", score), "bern_null_cf": ("bern", pcf)}
+    years = [np.where(sub.fyear.values == t)[0] for t in np.unique(sub.fyear.values)]
+    out = {"n": int(len(y)), "cases": int(y.sum()), "firms": int(sub.gvkey.nunique()), "moran_score_null": {}}
     for eps in (0.45, 0.55):
-        years = [np.where(sub.fyear.values == t)[0] for t in np.unique(sub.fyear.values)]
-        out["moran_score_null"][str(eps)] = moran_test(X, y, groups, years, eps, 200, 6)[0]
+        out["moran_score_null"][str(eps)] = moran_test(X, y, groups, years, eps, 200, 6, extra=extra)[0]
+    out["seed_stability"] = seed_stability(X, y, groups, years, 0.55, B=100)
+    # neighbour statistic: share of misstating firm-years among the 10 nearest neighbours (same
+    # fiscal year) of misstating firm-years; nulls within year, within 20 score bins per year, and
+    # within fine cross-fitted bins (about 70 firm-years) per year
+    nn = np.full((len(y), 10), -1)
+    for t in np.unique(sub.fyear.values):
+        idx = np.where(sub.fyear.values == t)[0]
+        nn[idx] = idx[cKDTree(X[idx]).query(X[idx], k=11)[1][:, 1:]]
+    stat = lambda lab: lab[nn[lab == 1]].mean()
+    obs = stat(y)
+    rng = np.random.default_rng(8)
+    fine = bins_of(pcf, 85, strata=sub.fyear.values)
+    out["neighbours"] = {"k": 10, "obs_share": float(obs), "base_rate": float(y.mean())}
+    for name, g in (("label_null", years), ("score_null", groups), ("score_null_cf_fine", fine)):
+        nl = np.array([stat(shuffle_within(y, g, rng)) for _ in range(200)])
+        out["neighbours"][name] = {"mean": float(nl.mean()), "q95": float(np.quantile(nl, 0.95)),
+                                   "p": float((1 + (nl >= obs).sum()) / 201)}
     return out
+
+
+def seed_stability(X, y, groups, plain, eps, B=200, seeds=range(1, 6)):
+    """Ball Mapper's greedy cover depends on the order in which points are visited; repeat the
+    observed Moran's I and the score-null p-value for other seeded orders."""
+    rows = []
+    for sd in seeds:
+        r, _ = moran_test(X, y, groups, plain, eps, B, 100 + sd, bm_seed=sd)
+        rows.append({"seed": sd, "balls": r["balls"], "morans_I": r["morans_I"], "label_null_q95": r["label_null"]["q95"],
+                     "score_null_mean": r["score_null"]["mean"], "score_null_p": r["score_null"]["p"]})
+    return rows
 
 
 def figure(res: dict) -> None:

@@ -43,3 +43,12 @@ data/cache/
 __pycache__/
 paper/main.pdf
 paper/*.toc
+data/*.npz
+paper/methods-note/*.aux
+paper/methods-note/*.log
+paper/methods-note/*.bbl
+paper/methods-note/*.blg
+paper/methods-note/*.out
+paper/methods-note/*.fls
+paper/methods-note/*.fdb_latexmk
+paper/methods-note/main.pdf

@@ -142,6 +142,20 @@ def block_bootstrap_auc_diff(y, p1, p0, block=60, B=1000, seed=0):
     return float(np.quantile(diffs, 0.025)), float(np.quantile(diffs, 0.975)), float((diffs <= 0).mean())
 
 
+def block_mean_ci(x: np.ndarray, block: int, B: int = 2000, seed: int = 0) -> list[float]:
+    rng = np.random.default_rng(seed)
+    n = len(x)
+    nb = int(np.ceil(n / block))
+    m = [x[(rng.integers(0, n, nb)[:, None] + np.arange(block)[None, :]).ravel()[:n] % n].mean() for _ in range(B)]
+    return [float(np.quantile(m, 0.025)), float(np.quantile(m, 0.975))]
+
+
+def within_year_auc(y: np.ndarray, p: np.ndarray, years: np.ndarray) -> float:
+    a = [roc_auc_score(y[years == t], p[years == t]) for t in np.unique(years)
+         if 0 < y[years == t].sum() < (years == t).sum()]
+    return float(np.mean(a))
+
+
 def expanding_ols(X: pd.DataFrame, y: pd.Series, start_year: int, gap: int) -> pd.Series:
     pred = pd.Series(np.nan, index=X.index)
     pos = {d: i for i, d in enumerate(X.index)}
@@ -202,8 +216,11 @@ def main() -> None:
         expl[f"smooth_{s}"] = {
             "r2_on_log_rv": float(np.corrcoef(a[m], rv[m])[0, 1] ** 2),
             "r2_on_log_gauss_expected": float(np.corrcoef(a[m], g[m])[0, 1] ** 2),
-            "null_ceiling_r2": float(np.corrcoef(dr[m], g[m])[0, 1] ** 2),
         }
+        # The ceiling uses one independent draw per window, so it is only comparable without
+        # smoothing: averaging independent draws over overlapping windows would overstate it.
+        if s == 1:
+            expl[f"smooth_{s}"]["null_ceiling_r2"] = float(np.corrcoef(dr[m], g[m])[0, 1] ** 2)
     Xr = sm.add_constant(pd.DataFrame({"log_rv": np.log(d.rv), "mean_corr": d.mean_corr}))
     fit = sm.OLS(L, Xr).fit(cov_type="HAC", cov_kwds={"maxlags": 50})
     expl["ols_logL1_on_logrv_corr"] = {"r2": float(fit.rsquared), "coef": fit.params.round(4).to_dict(),
@@ -215,12 +232,15 @@ def main() -> None:
     res["scaling_exponent_logL1_on_logscale"] = float(b)
 
     # ---------------- 2. Null-model calibration ---------------------------------
+    # gauss_pctl = share of the 40 twins below the observation; "above the 95th" is 39 or 40
+    # twins below (strictly > 0.95) and "below the 5th" is 0 or 1, each 2/41 = 4.9% under
+    # exchangeability. Intervals: moving-block bootstrap over windows (blocks of 250 days).
     pct = d["gauss_pctl"].values
+    hi, lo = (pct > 0.95).astype(float), (pct < 0.05).astype(float)
     res["gaussian_null"] = {
-        "share_above_95": float((pct > 0.95).mean()),
-        "share_below_05": float((pct < 0.05).mean()),
-        "mean_percentile": float(pct.mean()),
-        "ks_uniform_p": float(stats.kstest(pct, "uniform").pvalue),
+        "share_above_95": float(hi.mean()), "share_above_95_ci": block_mean_ci(hi, 250),
+        "share_below_05": float(lo.mean()), "share_below_05_ci": block_mean_ci(lo, 250),
+        "nominal_each": 2 / 41, "mean_percentile": float(pct.mean()),
     }
     res["permutation_null"] = {
         "share_above_95": float((d["perm_pctl"] > 0.95).mean()),
@@ -231,7 +251,7 @@ def main() -> None:
     # ---------------- 3. Events and Gidea-Katz trend statistics ------------------
     eps = drawdown_episodes(spx.dropna(), 0.15)
     events = {f"S&P peak {e['peak'].date()} ({e['depth']:.0%})": str(e["peak"].date()) for e in eps
-              if e["peak"] >= d.index[0] + pd.Timedelta(days=760)}
+              if e["peak"] >= d.index[749]}   # 500 windows for the rolling variance + 250 for the trend
     events.update(GK_EVENTS)
     res["events"] = events
 
@@ -269,20 +289,22 @@ def main() -> None:
         "log_rv": np.log(d["rv"]),
         "log_vix": np.log(d["vix"]),
         "mean_corr": d["mean_corr"],
+        "eig": d["top_eig_share"],
         "log_L1": np.log(d["raw_h1_L1"].rolling(20).mean()),
         "log_L2": np.log(d["raw_h1_L2"].rolling(20).mean()),
         "excess_z": ((d["raw_h1_L1"] - d["gauss_mean"]) / d["gauss_sd"]).rolling(20).mean(),
         "log_normL1": np.log(d["norm_h1_L1"].rolling(20).mean()),
     }).dropna()
     oos = {}
+    B0 = ["log_rv", "log_vix", "mean_corr", "eig"]
     specs = {
         "RV": ["log_rv"],
         "RV+VIX": ["log_rv", "log_vix"],
-        "RV+VIX+corr": ["log_rv", "log_vix", "mean_corr"],
-        "L1 only": ["log_L1"],
-        "RV+VIX+corr+L1": ["log_rv", "log_vix", "mean_corr", "log_L1"],
-        "RV+VIX+corr+excess": ["log_rv", "log_vix", "mean_corr", "excess_z"],
-        "RV+VIX+corr+shape": ["log_rv", "log_vix", "mean_corr", "log_normL1"],
+        "base": B0,
+        "norm alone": ["log_L1"],
+        "base+norm": B0 + ["log_L1"],
+        "base+excess": B0 + ["excess_z"],
+        "base+scalefree": B0 + ["log_normL1"],
     }
     for h, thr in ((20, 0.05), (60, 0.10)):
         y = forward_drawdown(spx, h, thr).reindex(feats.index)
@@ -292,11 +314,12 @@ def main() -> None:
             mask &= ~p.isna()
         yy = y[mask].values.astype(int)
         block = {}
-        base = preds["RV+VIX+corr"][mask].values
+        base = preds["base"][mask].values
+        yrs = y[mask].index.year.values
         for k, p in preds.items():
             pv = p[mask].values
-            entry = {"auc": float(roc_auc_score(yy, pv))}
-            if k not in ("RV", "RV+VIX", "RV+VIX+corr", "L1 only"):
+            entry = {"auc": float(roc_auc_score(yy, pv)), "auc_within_year_mean": within_year_auc(yy, pv, yrs)}
+            if k not in ("RV", "RV+VIX", "base", "norm alone"):
                 lo, hi, pneg = block_bootstrap_auc_diff(yy, pv, base, block=h)
                 entry.update({"delta_vs_base": entry["auc"] - float(roc_auc_score(yy, base)),
                               "ci95": [lo, hi], "p_delta_le_0": pneg})
@@ -317,7 +340,7 @@ def main() -> None:
         "rv_w": np.log(r2.rolling(5).mean() + 1e-10),
         "rv_m": np.log(r2.rolling(22).mean() + 1e-10),
     })
-    har = har.join(feats[["log_L1", "excess_z", "log_vix", "log_normL1"]], how="inner").dropna()
+    har = har.join(feats[["log_L1", "excess_z", "log_vix", "log_normL1", "mean_corr", "eig"]], how="inner").dropna()
     tgt = tgt.reindex(har.index)
     vf = {}
     hspecs = {
@@ -326,6 +349,8 @@ def main() -> None:
         "HAR+VIX": ["rv_d", "rv_w", "rv_m", "log_vix"],
         "HAR+VIX+L1": ["rv_d", "rv_w", "rv_m", "log_vix", "log_L1"],
         "HAR+VIX+excess": ["rv_d", "rv_w", "rv_m", "log_vix", "excess_z"],
+        "HAR+VIX+corr+eig": ["rv_d", "rv_w", "rv_m", "log_vix", "mean_corr", "eig"],
+        "HAR+VIX+corr+eig+L1": ["rv_d", "rv_w", "rv_m", "log_vix", "mean_corr", "eig", "log_L1"],
     }
     hp = {k: expanding_ols(har[v], tgt, 2000, 22) for k, v in hspecs.items()}
     m = ~tgt.isna()
@@ -335,8 +360,8 @@ def main() -> None:
     for k, p in hp.items():
         e = yv - p[m].values
         ent = {"mse": float(np.mean(e ** 2))}
-        for bk in ("HAR", "HAR+VIX"):
-            if k != bk and k.startswith(bk):
+        for bk in ("HAR", "HAR+VIX", "HAR+VIX+corr+eig"):
+            if k != bk and k.startswith(bk) and not (bk == "HAR+VIX" and "eig" in k):
                 e0 = yv - hp[bk][m].values
                 ent[f"oos_r2_vs_{bk}"] = float(1 - np.mean(e ** 2) / np.mean(e0 ** 2))
                 ent[f"dm_vs_{bk}"] = diebold_mariano(e, e0)
@@ -360,6 +385,40 @@ def main() -> None:
                 rob[w][f"tau_var_{col}_{date}"] = kendall_before(v, pd.Timestamp(date))
                 rob[w][f"tau_psd_{col}_{date}"] = kendall_before(ps, pd.Timestamp(date))
     res["robustness_window"] = rob
+
+    # ---------------- 7. Robustness of the main conclusions: w = 30, 100 and the L2 norm -------
+    y20 = forward_drawdown(spx, 20, 0.05)
+    rob2 = {}
+    for w, col in ((30, "raw_h1_L1"), (50, "raw_h1_L1"), (100, "raw_h1_L1"), (50, "raw_h1_L2")):
+        dw = load(w)
+        pos = dw[col] > 0   # with w = 30 about 2% of windows have no H1 class at all
+        ent = {"windows": int(len(dw)), "share_zero_norm": float(1 - pos.mean()),
+               "r2_log_norm_on_log_rv": float(np.corrcoef(np.log(dw[col][pos]), np.log(dw["rv"][pos]))[0, 1] ** 2)}
+        if "gauss_pctl" in dw and col == "raw_h1_L1":   # Gaussian twins were drawn for w = 50 only
+            pc = dw["gauss_pctl"].values
+            ent.update({"share_above_95": float((pc > 0.95).mean()), "share_below_05": float((pc < 0.05).mean()),
+                        "r2_log_norm_on_log_gauss_mean": float(np.corrcoef(np.log(dw[col] + 1e-12),
+                                                                           np.log(dw["gauss_mean"] + 1e-12))[0, 1] ** 2)})
+        fw = pd.DataFrame({"log_rv": np.log(dw["rv"]), "log_vix": np.log(dw["vix"]), "mean_corr": dw["mean_corr"],
+                           "eig": dw["top_eig_share"], "norm": np.log(dw[col].rolling(20).mean() + 1e-12)}).dropna()
+        yy_ = y20.reindex(fw.index)
+        p0 = expanding_logit(fw[["log_rv", "log_vix", "mean_corr", "eig"]], yy_, 2000, 20)
+        p1 = expanding_logit(fw[["log_rv", "log_vix", "mean_corr", "eig", "norm"]], yy_, 2000, 20)
+        mk = yy_.notna() & p0.notna() & p1.notna()
+        yb = yy_[mk].values.astype(int)
+        lo_, hi_, _ = block_bootstrap_auc_diff(yb, p1[mk].values, p0[mk].values, block=20)
+        ent["dd5_h20_delta_auc"] = float(roc_auc_score(yb, p1[mk].values) - roc_auc_score(yb, p0[mk].values))
+        ent["dd5_h20_ci95"] = [lo_, hi_]
+        hw = har[["rv_d", "rv_w", "rv_m", "log_vix"]].join(fw[["norm"]], how="inner").dropna()
+        tw = tgt.reindex(hw.index)
+        q0 = expanding_ols(hw[["rv_d", "rv_w", "rv_m", "log_vix"]], tw, 2000, 22)
+        q1 = expanding_ols(hw[["rv_d", "rv_w", "rv_m", "log_vix", "norm"]], tw, 2000, 22)
+        mv = tw.notna() & q0.notna() & q1.notna()
+        e0, e1 = (tw - q0)[mv].values, (tw - q1)[mv].values
+        ent["vol_oos_r2_vs_HAR_VIX"] = float(1 - np.mean(e1 ** 2) / np.mean(e0 ** 2))
+        ent["vol_dm"] = diebold_mariano(e1, e0)
+        rob2[f"w{w}_{'L1' if col.endswith('L1') else 'L2'}"] = ent
+    res["robustness"] = rob2
 
     dump_json(RES / "markets.json", res)
     figures(d, spx, events, T, placebo, preds_60, y_60, mask_60)
@@ -407,19 +466,26 @@ def figures(d, spx, events, T, placebo, preds, y, mask) -> None:
     fig.savefig(FIG / "markets_timeseries.pdf")
     plt.close(fig)
 
-    # Fig 2: null calibration
+    # Fig 2: null calibration, from the 100-twin ensembles of markets_panel.py (every fifth window).
+    # Counts of twins below the observation run over 0..100; the bins hold 5 counts in each tail
+    # and 7 in between, and the bars are densities per count, flat at 1/101 under the null.
+    pu = pd.read_csv(ROOT / "data" / "panel_us.csv", index_col=0, parse_dates=True).dropna(subset=["gauss_count"])
+    edges = np.concatenate([[-0.5], np.arange(4.5, 96, 7), [100.5]])
     fig, ax = plt.subplots(1, 3, figsize=(7.0, 2.3))
-    ax[0].hist(d["gauss_pctl"], bins=20, range=(0, 1), color=style.BLUE, alpha=0.85, density=True)
-    ax[0].axhline(1, color=style.GOLD, ls="--", lw=0.8)
-    ax[0].set_xlabel("percentile of observed $\\|\\lambda\\|_1$\nin covariance-matched Gaussian null")
-    ax[0].set_ylabel("density")
-    ax[1].hist(d["perm_pctl"], bins=20, range=(0, 1), color=style.ROSE, alpha=0.85, density=True)
-    ax[1].set_xlabel("percentile in independent-\npermutation null")
-    lx, ly = np.log10(d["gauss_mean"]), np.log10(d["raw_h1_L1"])
-    ax[2].scatter(lx, ly, s=1, alpha=0.15, color=style.INK, rasterized=True)
+    for a, (col, colr, name) in zip(ax[:2], (("gauss_count", style.BLUE, "Gaussian twins"),
+                                              ("ellip_count", style.GOLD, "elliptical twins"))):
+        h, _ = np.histogram(pu[col], bins=edges)
+        a.bar(edges[:-1], h / np.diff(edges) / len(pu) * 101, width=np.diff(edges), align="edge",
+              color=colr, alpha=0.85, edgecolor="white", lw=0.4)
+        a.axhline(1, color=style.INK, ls="--", lw=0.7)
+        a.set_xlim(-0.5, 100.5)
+        a.set_xlabel(f"twins (of 100) below the observed norm\n{name}")
+    ax[0].set_ylabel("density relative to uniform")
+    lx, ly = np.log10(pu["ellip_mean"]), np.log10(pu["L1"])
+    ax[2].scatter(lx, ly, s=1.5, alpha=0.25, color=style.INK, rasterized=True)
     lims = [min(lx.min(), ly.min()), max(lx.max(), ly.max())]
     ax[2].plot(lims, lims, color=style.GOLD, lw=0.8)
-    ax[2].set_xlabel("$\\log_{10}$ Gaussian-expected $\\|\\lambda\\|_1$")
+    ax[2].set_xlabel("$\\log_{10}$ elliptical-twin mean $\\|\\lambda\\|_1$")
     ax[2].set_ylabel("$\\log_{10}$ observed $\\|\\lambda\\|_1$")
     fig.tight_layout()
     fig.savefig(FIG / "markets_null.pdf")
@@ -452,10 +518,12 @@ def figures(d, spx, events, T, placebo, preds, y, mask) -> None:
     from sklearn.metrics import roc_curve
     fig, ax = plt.subplots(figsize=(3.4, 3.0))
     yy = y[mask].values.astype(int)
-    for k, c in (("RV+VIX+corr", style.INK), ("L1 only", style.GOLD), ("RV+VIX+corr+L1", style.BLUE),
-                 ("RV+VIX+corr+excess", style.TEAL)):
+    names = {"base": "base (RV, VIX, corr., eig. share)", "norm alone": "$H_1$ norm alone",
+             "base+norm": "base + $H_1$ norm", "base+excess": "base + excess over twins"}
+    for k, c in (("base", style.INK), ("norm alone", style.GOLD), ("base+norm", style.BLUE),
+                 ("base+excess", style.TEAL)):
         fpr, tpr, _ = roc_curve(yy, preds[k][mask].values)
-        ax.plot(fpr, tpr, color=c, lw=1, label=f"{k} (AUC {roc_auc_score(yy, preds[k][mask].values):.3f})")
+        ax.plot(fpr, tpr, color=c, lw=1, label=f"{names[k]} (AUC {roc_auc_score(yy, preds[k][mask].values):.3f})")
     ax.plot([0, 1], [0, 1], color=style.GREY, lw=0.5, ls=":")
     ax.set_xlabel("false positive rate")
     ax.set_ylabel("true positive rate")
