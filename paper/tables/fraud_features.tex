@@ -1,12 +1,12 @@
-\begin{table}[h]
-\centering\small
+\begin{table}[t]
 \caption{Local features of Studies 2 and 3. The neighbourhood of an observation is the observation and its $k$ nearest neighbours ($k=40$ in Study~2, among firm-years of the same fiscal year in the 15-dimensional rank space; $k=30$ in Study~3, in the five-dimensional rank space). ``Scale-free'' versions are computed after dividing the neighbourhood by its mean pairwise distance.}\label{tab:features}
-\begin{tabularx}{\linewidth}{@{}l X@{}}
+\tabsetup
+\begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}p{1.55cm} L@{}}
 \toprule
 Block & Features \\
 \midrule
-Topology (raw) & $H_0$ total and maximal persistence; $H_1$ total and maximal persistence; $H_1$ landscape $L^2$ norm; number of $H_1$ pairs; $H_1$ persistent entropy \\
-Topology (scale-free) & $H_0$ total persistence; $H_1$ total and maximal persistence; $H_1$ persistent entropy; in Study~2 also the $H_1$ landscape $L^2$ norm \\
+Topology, raw & $H_0$ total and maximal persistence; $H_1$ total and maximal persistence; $H_1$ landscape $L^2$ norm; number of $H_1$ pairs; $H_1$ persistent entropy \\
+Topology, scale-free & $H_0$ total persistence; $H_1$ total and maximal persistence; $H_1$ persistent entropy; in Study~2 also the $H_1$ landscape $L^2$ norm \\
 Geometry & mean and maximal distance to the $k$ neighbours; distance to the coordinate-wise median of the cross-section (centrality); share of the first principal component of the neighbourhood; participation-ratio dimension $(\sum_j\ell_j)^2/\sum_j\ell_j^2$ of its covariance eigenvalues $\ell_j$; offset of the observation from the neighbourhood centroid, relative to the mean pairwise distance; in Study~2 also the mean pairwise distance \\
 \bottomrule
 \end{tabularx}

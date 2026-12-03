@@ -9,18 +9,18 @@ The useful question is different: \emph{does the map show anything that a linear
 \section{The linear-score null}\label{sec:null}
 
 Let $(x_i,y_i)$, $i=1,\dots,n$, be feature vectors in $\R^d$ and binary outcomes, and let $G$ be a graph built from the $x_i$ alone (a Ball Mapper graph, a Mapper graph or a $k$-nearest-neighbour graph). A statistic $T(G,y)$ measures how outcomes are arranged on $G$. We consider three null hypotheses:
-\[
-H_{\mathrm{label}}:\ y\perp x,\qquad
-H_{\mathrm{lin}}:\ y\perp x \mid w^\top x\ \text{ for some } w,\qquad
-H_{\mathrm{logit}}:\ \Pr(y=1\mid x)=\sigma(a+w^\top x).
-\]
+\begin{align*}
+H_{\mathrm{label}}&:\ y\perp x,\\
+H_{\mathrm{lin}}&:\ y\perp x \mid w^\top x\ \text{ for some } w,\\
+H_{\mathrm{logit}}&:\ \Pr(y=1\mid x)=\sigma(a+w^\top x).
+\end{align*}
 $H_{\mathrm{lin}}$ is a single-index hypothesis \citep{ichimura1993}: the outcome depends on the features only through one linear combination, with any monotone or non-monotone link. The tests below estimate the index by a linear logistic score, so they can test $H_{\mathrm{lin}}$ only when that score orders the observations as the index does, as it does for any monotone link; for a link that is not monotone they fail (\cref{sec:sim}). $H_{\mathrm{logit}}$ adds a logistic link. Under $H_{\mathrm{lin}}$ with a known index, outcomes are exchangeable among points with the same value of $w^\top x$, so permuting $y$ within narrow bins of $w^\top x$ gives an approximately exact test of $H_{\mathrm{lin}}$: approximately, because the outcome probability still varies a little inside a bin. In practice $w$ is estimated. We compare five versions.
-\begin{description}[leftmargin=1.2em,font=\normalfont\itshape]
-\item[Bins, in sample.] Fit a logistic regression of $y$ on $x$, form $K$ equal-count bins of the fitted score ($K=20$ in the simulation; within strata such as fiscal years, when the data are a panel), and permute labels within bins.
-\item[Bins, cross-fitted.] The same, with each point's score from a model fitted on the other folds (five folds; in a panel the folds are formed by entity, so that no firm's other years enter its own score).
-\item[Fine bins, cross-fitted.] The same with bins of about 70 points, the choice of the Taiwanese application in \cref{sec:apps}.
-\item[Bernoulli, in sample.] A parametric bootstrap: redraw $y_i^*\sim\mathrm{Bernoulli}(\hat p_i)$ from the fitted probabilities, with no bins. This tests $H_{\mathrm{logit}}$.
-\item[Bernoulli, cross-fitted.] The same with cross-fitted $\hat p_i$.
+\begin{description}[leftmargin=1.2em,font=\normalfont\itshape,itemsep=1pt]
+\item[Bins, in sample] Fit a logistic regression of $y$ on $x$, form $K$ equal-count bins of the fitted score ($K=20$ in the simulation; within strata such as fiscal years, when the data are a panel), and permute labels within bins.
+\item[Bins, cross-fitted] The same, with each point's score from a model fitted on the other folds (five folds; in a panel the folds are formed by entity, so that no firm's other years enter its own score).
+\item[Fine bins, cross-fitted] The same with bins of about 70 points, the choice of the Taiwanese application in \cref{sec:apps}.
+\item[Bernoulli, in sample] A parametric bootstrap: redraw $y_i^*\sim\mathrm{Bernoulli}(\hat p_i)$ from the fitted probabilities, with no bins. This tests $H_{\mathrm{logit}}$.
+\item[Bernoulli, cross-fitted] The same with cross-fitted $\hat p_i$.
 \end{description}
 Binning uses only the ranking of the score, so it is valid for any link under which the fitted score ranks the observations as the index does, in particular any monotone link; the Bernoulli versions use the fitted probabilities themselves and are tests of the logistic model. In-sample fitting uses the labels being permuted, which could make the null too close to the data (the bins absorb noise in the labels); cross-fitting removes that, as in double machine learning \citep{chernozhukov2018}. Permuting the outcome within groups of observations with similar values of a conditioning variable is a coarse form of the conditional permutation test of \citet{berrett2020}, the permutation counterpart of the conditional randomisation test of \citet{candes2018}, with the estimated index in the role of the conditioning variable: under $H_{\mathrm{lin}}$ outcomes are exchangeable among observations with the same index, and the bins approximate that exchangeability. Grouping observations by their fitted score is also the device of the \citet{hosmer1980} goodness-of-fit test for logistic regression; the difference is that we do not compare observed and expected counts within a group, but ask whether the labels inside a group are arranged on the map as if at random. A structure that is rougher than a linear gradient (for instance an interaction, or failures arranged in a checkerboard) can make $T$ \emph{smaller} than under the null, so we read both tails.
 
@@ -46,17 +46,17 @@ and a graph-free neighbour statistic, the share of outcome cases among the $k=10
 
 \paragraph{The Bernoulli bootstrap tests the link.} Without bins, the parametric bootstrap is conservative under the logistic design (at most 0.5\% rejections with the neighbour statistic) and rejects the step link in 88--90\% and the curved link in 70--77\% of samples of 7,000. It tests $H_{\mathrm{logit}}$, so its high power against the off-index design (90--100\%) cannot be told apart from a rejection of the logistic link.
 
-\begin{table}[t]
-\centering\small
+\begin{table*}[t]
 \caption{Rejection rates (\%) at the 5\% level, 200 samples per cell, 200 null draws per test. ``Bins'': 20 equal-count bins of an in-sample logistic score; ``CF'': cross-fitted score (five folds); ``fine bins'': about 70 points per bin; ``Bernoulli'': labels redrawn from the fitted probabilities. The first four designs satisfy $H_{\mathrm{lin}}$, so their rows are sizes (the fourth with a link that is not monotone); the last four violate it, so their rows are powers. Monte Carlo standard error: 1.5 points at 5\%, 3.5 points at 50\%.}\label{tab:sim}
-{\setlength{\tabcolsep}{5pt}\input{../tables/score_null_sim}}
-\end{table}
+\tabsetup
+\input{../tables/score_null_sim}
+\end{table*}
 
-\begin{figure}[t]
+\begin{figure*}[t]
 \centering
-\includegraphics[width=\linewidth]{score_null_power.pdf}
-\caption{Rejection rates at the 5\% level (dashed line) of label permutations and of three versions of the linear-score null, for Moran's $I$ (left) and the neighbour statistic (right). Shaded rows satisfy $H_{\mathrm{lin}}$; there a rate above 5\% is a false rejection.}\label{fig:power}
-\end{figure}
+\includegraphics[width=\textwidth]{score_null_power.pdf}
+\caption{Rejection rates at the 5\% level (dashed line) of label permutations and of three versions of the linear-score null, for (a)~Moran's $I$ and (b)~the neighbour statistic, all with cross-fitted scores. Shaded rows satisfy $H_{\mathrm{lin}}$, so there a rate above 5\% is a false rejection; the U-shaped link satisfies it too, but no linear score can order its observations.}\label{fig:power}
+\end{figure*}
 
 
 \section{Two applications}\label{sec:apps}
@@ -72,16 +72,16 @@ Against the linear-score null, neither map shows anything. No two-sided $p$-valu
 \paragraph{How much the Taiwanese test could detect.} The simulation's configuration is not that of the data, so we also simulate on the companies' own coordinates: failures drawn from the logistic model fitted to the five ranks, recalibrated to 3.2\%, with a planted pocket of 68 companies (1\%), in 200 samples per design (\cref{tab:taiwan-power}). The neighbour statistic finds a pocket with a failure rate of 40\% in 84--88\% of samples, but one with a rate of 20\% in only 22--34\%; Moran's $I$ finds even the strong pocket in fewer than a quarter. A pocket of 1\% of companies inside the danger zone in which none fails, the opportunity that \citet{qiu2020} describe, is found in at most 40\% of samples by a scan for the ball with the smallest standardised excess of failures, and one of 2\% in about half. With cross-fitted bins the neighbour statistic rejects a correct linear model in 10\% of samples here, so fine cross-fitted bins can be anti-conservative when cases are few. On the observed failures no test rejects; the smallest $p$-value is 0.07, for the safe-pocket scan with in-sample bins. The Taiwanese map therefore rules out a strong pocket of risk, not a moderate one or a small safe region.
 
 \begin{table}[t]
-\centering\small
-\caption{Power at the configuration of the Taiwanese data: percentage of 200 simulated samples in which each test rejects at the 5\% level, with in-sample / cross-fitted bins (100 bins; the danger-zone test, the size-weighted standard deviation of failure rates over the balls inside the top score decile, uses the in-sample score only). Pocket of 68 companies (1\%), or 136 (2\%) in the last design. Moran's $I$ at $\varepsilon=0.15$, two-sided; ``largest'' and ``smallest excess'': the extreme standardised excess of failures over balls of at least ten companies, expected counts from the bin rates. Last row: $p$-values on the observed failures (1,000 null draws).}\label{tab:taiwan-power}
-{\footnotesize\input{../tables/taiwan_power}}
+\caption{Power at the configuration of the Taiwanese data: percentage of 200 simulated samples in which each test rejects at the 5\% level, with in-sample / cross-fitted bins in each cell (100 bins; the danger-zone test, the size-weighted standard deviation of failure rates over the balls inside the top score decile, uses the in-sample score only). Pocket of 68 companies (1\%), or 136 (2\%) in the last design. Moran's $I$ at $\varepsilon=0.15$, two-sided; ``largest'' and ``smallest excess'': the extreme standardised excess of failures over balls of at least ten companies, expected counts from the bin rates. Last rows: $p$-values on the observed failures (1,000 null draws).}\label{tab:taiwan-power}
+\tabsetup
+\input{../tables/taiwan_power}
 \end{table}
 
-\begin{table}[t]
-\centering\small
+\begin{table*}[t]
 \caption{The two applications. ``Labels'': 95th percentile of the statistic under label permutations (within fiscal year for AAER). Linear-score null: null mean and $p$-value, two-sided for Moran's $I$ and upper-tail for the neighbour share ($^\dagger$: share of cases among the 10 nearest neighbours of cases, within fiscal year for AAER). ``Bins'': in-sample score, 100 bins (Taiwan, about 68 firms each) or 20 bins per fiscal year (AAER); ``bins, CF'': 20 bins of a cross-fitted score (per fiscal year, folds by firm, for AAER); ``fine bins, CF'': bins of about 70 observations of a cross-fitted score; ``Bernoulli, CF'': labels drawn from the cross-fitted probabilities. Taiwan: 6,819 companies, 220 failures, 1,000 draws. AAER: 141,463 firm-years, 949 misstatements, 200 draws.}\label{tab:apps}
-{\footnotesize\setlength{\tabcolsep}{3.6pt}\input{../tables/score_null_apps}}
-\end{table}
+\tabsetup
+\input{../tables/score_null_apps}
+\end{table*}
 
 
 \section{Recommendations}\label{sec:recs}

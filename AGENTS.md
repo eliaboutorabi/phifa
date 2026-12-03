@@ -18,7 +18,7 @@ Mapper-type outcome maps, an in-browser persistence engine, and a LaTeX paper. R
 | `analysis/` | Python pipeline (audit of Studies 1–4 in `docs/audit.md`). `download_data.py` → `markets_compute.py 50 40` (and 30, 100) → `markets_analysis.py`; `markets_panel.py` (ten universes, Gaussian/exact/elliptical twins; run before `markets_analysis.py`, whose figures read its files) → `markets_panel_analysis.py` → `markets_twin_calibration.py` (parametric-bootstrap calibration of the elliptical-twin test; `--compare` after the panel analysis); `fraud_features.py` → `fraud_analysis.py` → `fraud_cluster_ci.py`, `fraud_protocol_check.py` (learner sizes, recode counts); `bankruptcy.py` (and `--inductive`: features from training folds only); `taiwan_power.py` (power of the score null at the Taiwanese configuration); `linear_null.py` (Ball Mapper maps against a linear-score null, both studies) and `fraud_topballs_null.py`; `score_null_sim.py` (methods-note simulation; run as `python3 -c "import score_null_sim as s; s.main(200)"`, since joblib cannot pickle from `__main__`); `elliptic_features.py` → `elliptic_analysis.py` → `elliptic_web.py` (Study 4); `aml_download.py` → `aml_features.py <dataset>` (also `--variant rewire`, `--variant split`, `--mode centered`) → `aml_verify.py` (unit tests, brute-force recount, planted rings) → `aml_models.py <dataset>` (`AML_SEEDS=3`; `--only ens` is the headline bagged-ensemble comparison) → `aml_report.py` (Study 5, TransXion and AMLworld; features cached in `data/cache/aml/`); `gaussian_phi.py`; `ballmapper_figures.py`; `make_tables.py` (LaTeX tables from `results/*.json`). |
 | `results/` | Machine-readable results (committed). Pages import these JSON files at build time; the paper's tables are generated from them. Never type a number into the paper or a page by hand. |
 | `static/data/` | Compact JSON for the browser demos (fetched at runtime with `asset()`). |
-| `paper/` | `main.tex`, `sections/*.tex`, generated `tables/`, `figures/` (PDF, from the Python scripts), `refs/` (citation verification), `methods-note/` (the short methods paper; shares tables, figures and bibliography). |
+| `paper/` | `main.tex`, `sections/*.tex`, generated `tables/`, `figures/` (PDF, from the Python scripts), `refs/` (citation verification), `methods-note/` (the short methods paper; shares tables, figures and bibliography). Both are set in REVTeX 4.2 (`reprint`, two columns, Times via newtx) and share `preamble.tex` (citations, headings, float parameters, `\tabsetup` for tables, theorem styles). |
 | `paper/refs/` | `candidates.tsv` → `verify.py` → `verified.json`/`verified.bib`/`refs.csl.json`; hand-checked items in `manual.*` and `MANUAL_VERIFICATION.md`. Every reference must be verified here before it is cited. |
 | `docs/review.md` | The literature review (pandoc citation syntax `[@key]`). |
 | `data/` | Raw downloads and intermediate CSVs (git-ignored; re-created by the scripts). |
@@ -45,6 +45,14 @@ cd paper/methods-note && latexmk -pdf main.tex  # methods note -> static/paper/p
   The site is prerendered with `trailingSlash: 'always'` and deployed under `BASE_PATH`.
 - Heavy computation stays in Python; anything shown live in the browser must run in well under
   100 ms per interaction (throttle with `requestAnimationFrame` or apply on slider release).
+- Paper figures are drawn at their printed size with `analysis/style.py`: `style.COL_W` (one column,
+  3.40 in) or `style.TEXT_W` (full width, 7.06 in), included at `\columnwidth` / `\textwidth` with
+  no scaling, so 8 pt in a figure is 8 pt on the page. Panels are titled with `style.label(ax, "a", ...)`.
+  Every plotting script takes `--figure` to redraw from `results/` (or a cached input) without
+  recomputing: `markets_analysis.py`, `markets_panel_analysis.py`, `gaussian_phi.py`, `fraud_analysis.py`,
+  `ballmapper_figures.py`, `bankruptcy.py`, `linear_null.py`, `elliptic_analysis.py`, `aml_report.py`,
+  `score_null_sim.py`. Tables are written by `make_tables.py` to fit a column (`table`) or the text
+  width (`table*`) at `\footnotesize` without `\resizebox`; check the build log for overfull boxes.
 - Results are honest: report nulls, intervals and negative findings. Do not add a claim to the
   site or paper that is not backed by a file in `results/` or a verified reference.
 

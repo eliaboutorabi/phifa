@@ -1,48 +1,41 @@
-\documentclass[11pt,a4paper]{article}
+% Is It the Shape or the Score?  Methods note, set like the main paper in REVTeX 4.2 (reprint mode).
+% Build:  latexmk -pdf main.tex   (shares tables, figures and bibliography with ../main.tex)
+\documentclass[reprint,aps,prx,nobibnotes,longbibliography,floatfix,10pt]{revtex4-2}
 
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
-\usepackage{mathpazo}
-\usepackage[scaled=0.86]{helvet}
-\usepackage[final]{microtype}
-\usepackage[margin=2.6cm]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
+\usepackage{newtxtext,newtxmath}
+\usepackage[final]{microtype}
 \usepackage{graphicx}
-\usepackage{booktabs}
+\usepackage{booktabs,tabularx}
 \usepackage{xcolor}
 \usepackage{enumitem}
-\usepackage{caption}
-\usepackage[round]{natbib}
-\usepackage[colorlinks=true,linkcolor={blue!45!black},citecolor={blue!45!black},urlcolor={blue!45!black}]{hyperref}
+\usepackage{hyperref}
 \usepackage[nameinlink,capitalise]{cleveref}
 
-\setcitestyle{authoryear,round,aysep={},yysep={,}}
-\setlist{itemsep=2pt,topsep=4pt}
-\captionsetup{font=small,labelfont=bf}
-\renewcommand{\paragraph}[1]{\par\smallskip\noindent\textbf{#1}\ }
+\input{../preamble}
 \graphicspath{{../figures/}}
-\newcommand{\R}{\mathbb{R}}
-
-\title{\textbf{Is It the Shape or the Score?}\\[4pt]
-\large A Linear-Score Null for Outcome Maps Built with Mapper and Ball Mapper}
-\author{Elham Aboutorabi}
-\date{December 2026}
 
 \begin{document}
-\maketitle
+
+\title{Is It the Shape or the Score?\texorpdfstring{\\[3pt]}{ }
+\normalsize\mdseries A Linear-Score Null for Outcome Maps Built with Mapper and Ball Mapper}
+\author{Elham Aboutorabi}
+\noaffiliation
+\date{December 2026}
 
 \input{abstract}
-
-\medskip
-\noindent\textbf{Keywords:} Ball Mapper; Mapper; topological data analysis; permutation test; Moran's $I$; single-index model; fraud; bankruptcy.
+\maketitle
 
 \input{body}
 
 \section*{Data and code availability}
-Code, simulation results and an in-browser implementation (TypeScript; the companion site of the main paper lets readers switch a Ball Mapper map between observed labels, label permutations, the linear-score null and the score itself) are at \url{https://github.com/eliaboutorabi/phifa}: \texttt{analysis/score\_null\_sim.py}, \texttt{analysis/linear\_null.py} and \texttt{src/lib/stats.ts}.
+Code, simulation results and an in-browser implementation are in the repository \url{https://github.com/eliaboutorabi/phifa}. The simulation is \texttt{analysis/score\_null\_sim.py}, the applications are \texttt{analysis/linear\_null.py}, and the browser version of the null is \texttt{src/lib/stats.ts}. The companion site of the main paper lets readers switch a Ball Mapper map between observed labels, label permutations, the linear-score null and the score itself.
 
-\section*{Acknowledgements}
-The analysis and drafting were assisted by an AI coding assistant; every reference was checked against its Crossref or arXiv record and every number in the text is produced by the scripts in the repository.
+\begin{acknowledgments}
+The analysis and drafting were assisted by an AI coding assistant. Every reference was checked against its Crossref or arXiv record, and every number in the text is produced by the scripts in the repository.
+\end{acknowledgments}
 
 \bibliographystyle{plainnat}
 \bibliography{../refs/paper}

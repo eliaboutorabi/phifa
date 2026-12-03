@@ -21,6 +21,8 @@ LABELS = {"ch_rsst": "accruals", "dch_rec": "Δ receivables", "dch_inv": "Δ inv
 
 
 def draw(nodes, links, dims, vmax, label, out, title, panels=("ch_rsst", "soft_assets", "log_at")):
+    from matplotlib.collections import LineCollection
+    from matplotlib.ticker import PercentFormatter
     G = nx.Graph()
     for n in nodes:
         G.add_node(n["id"])
@@ -30,32 +32,41 @@ def draw(nodes, links, dims, vmax, label, out, title, panels=("ch_rsst", "soft_a
     xy = np.array([pos[n["id"]] for n in nodes])
     size = np.array([n["size"] for n in nodes], float)
     rate = np.array([n["rate"] for n in nodes])
-    s = 4 + 90 * np.sqrt(size / size.max())
+    s = 3 + 60 * np.sqrt(size / size.max())
+    segs = [(pos[l["source"]], pos[l["target"]]) for l in links]
     k = 1 + len(panels)
-    fig, ax = plt.subplots(1, k, figsize=(7.0, 2.55), gridspec_kw={"width_ratios": [1.6] + [1] * len(panels)})
+    fig, ax = plt.subplots(1, k, figsize=(style.TEXT_W, 2.05),
+                           gridspec_kw={"width_ratios": [1.3] + [1] * len(panels)})
+    pad = 0.06 * (xy.max(0) - xy.min(0))
     for a in ax:
-        for l in links:
-            p, q = pos[l["source"]], pos[l["target"]]
-            a.plot([p[0], q[0]], [p[1], q[1]], color=style.LIGHT, lw=0.15, zorder=1, alpha=0.6)
+        a.add_collection(LineCollection(segs, colors=style.LIGHT, linewidths=0.15, alpha=0.7, zorder=1,
+                                        rasterized=True))
+        a.set_xlim(xy[:, 0].min() - pad[0], xy[:, 0].max() + pad[0])
+        a.set_ylim(xy[:, 1].min() - pad[1], xy[:, 1].max() + pad[1])
         a.set_xticks([])
         a.set_yticks([])
         a.set_aspect("equal")
         for sp in a.spines.values():
             sp.set_visible(False)
     o = np.argsort(rate)
-    sc = ax[0].scatter(xy[o, 0], xy[o, 1], s=s[o], c=rate[o], cmap="magma_r", vmin=0, vmax=vmax,
-                       edgecolor=style.INK, linewidth=0.2, zorder=2)
-    cb = fig.colorbar(sc, ax=ax[0], shrink=0.75, pad=0.02)
+    sc = ax[0].scatter(xy[o, 0], xy[o, 1], s=s[o], c=rate[o] * 100, cmap="magma_r", vmin=0, vmax=vmax * 100,
+                       edgecolor=style.INK, linewidth=0.15, zorder=2)
+    cb = fig.colorbar(sc, ax=ax[0], shrink=0.8, pad=0.01, aspect=18, extend="max")
     cb.set_label(label, fontsize=7)
-    cb.ax.tick_params(labelsize=6)
-    ax[0].set_title(title, fontsize=8)
-    for a, d in zip(ax[1:], panels):
+    cb.ax.yaxis.set_major_formatter(PercentFormatter(decimals=1))
+    cb.ax.tick_params(labelsize=6.5, width=0.4, length=2)
+    cb.outline.set_linewidth(0.4)
+    style.label(ax[0], "a", title)
+    for m, (a, d) in enumerate(zip(ax[1:], panels)):
         j = dims.index(d)
-        c = np.array([n["centre"][j] for n in nodes])
-        a.scatter(xy[:, 0], xy[:, 1], s=s * 0.5, c=c, cmap="viridis", vmin=0, vmax=1, linewidth=0, zorder=2)
-        a.set_title(f"centre percentile: {LABELS.get(d, d)}", fontsize=7)
-    fig.tight_layout()
-    fig.savefig(out, dpi=300)
+        c = np.array([n["centre"][j] for n in nodes]) * 100
+        sc2 = a.scatter(xy[:, 0], xy[:, 1], s=s * 0.55, c=c, cmap="viridis", vmin=0, vmax=100, linewidth=0, zorder=2)
+        style.label(a, "bcd"[m], LABELS.get(d, d))
+    cb2 = fig.colorbar(sc2, ax=list(ax[1:]), shrink=0.8, pad=0.01, aspect=18)
+    cb2.set_label("percentile of the ball's centre", fontsize=7)
+    cb2.ax.tick_params(labelsize=6.5, width=0.4, length=2)
+    cb2.outline.set_linewidth(0.4)
+    fig.savefig(out)
     plt.close(fig)
 
 
@@ -74,7 +85,7 @@ def profile(F: dict) -> dict:
 def main() -> None:
     F = json.loads((WEB / "fraud_ballmapper.json").read_text())
     (ROOT / "results" / "fraud_bm_profile.json").write_text(json.dumps(profile(F), indent=1))
-    draw(F["nodes"], F["links"], F["dims"], 0.025, "AAER rate in ball", FIG / "fraud_ballmapper.pdf",
+    draw(F["nodes"], F["links"], F["dims"], 0.025, "share of firm-years in an AAER", FIG / "fraud_ballmapper.pdf",
          f"AAER rate, $\\varepsilon={F['eps']}$")
 
 

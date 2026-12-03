@@ -1,26 +1,30 @@
-\begin{tabular}{@{}llcc@{}}
+\begin{tabular}{@{}lcc@{}}
 \toprule
-Features & Model & AUC (s.d.) & AP (s.d.) \\
+Features & AUC (s.d.) & AP (s.d.) \\
 \midrule
-5 Altman-style ranks & logit & 0.928 (0.013) & 0.347 (0.045) \\
-5 Altman-style ranks + geometry & logit & 0.929 (0.013) & 0.354 (0.056) \\
-5 Altman-style ranks + topology & logit & 0.928 (0.013) & 0.328 (0.057) \\
-5 Altman-style ranks + geometry + topology & logit & 0.928 (0.013) & 0.343 (0.057) \\
+\multicolumn{3}{@{}l}{\emph{Logistic regression}} \\
+5 ranks & 0.928 (0.013) & 0.347 (0.045) \\
+\quad + geometry & 0.929 (0.013) & 0.354 (0.056) \\
+\quad + topology & 0.928 (0.013) & 0.328 (0.057) \\
+\quad + geometry + topology & 0.928 (0.013) & 0.343 (0.057) \\
 \addlinespace
-5 Altman-style ranks & boosting & 0.915 (0.015) & 0.329 (0.051) \\
-5 Altman-style ranks + geometry + topology & boosting & 0.911 (0.013) & 0.305 (0.051) \\
-\addlinespace
-all 95 ratios & boosting & 0.940 (0.013) & 0.486 (0.053) \\
-all 95 ratios + geometry & boosting & 0.941 (0.012) & 0.479 (0.055) \\
-all 95 ratios + topology & boosting & 0.942 (0.012) & 0.482 (0.055) \\
-all 95 ratios + geometry + topology & boosting & 0.942 (0.012) & 0.475 (0.055) \\
+\multicolumn{3}{@{}l}{\emph{Gradient boosting}} \\
+5 ranks & 0.915 (0.015) & 0.329 (0.051) \\
+\quad + geometry + topology & 0.911 (0.013) & 0.305 (0.051) \\
+\addlinespace[2pt]
+all 95 ratios & 0.940 (0.013) & 0.486 (0.053) \\
+\quad + geometry & 0.941 (0.012) & 0.479 (0.055) \\
+\quad + topology & 0.942 (0.012) & 0.482 (0.055) \\
+\quad + geometry + topology & 0.942 (0.012) & 0.475 (0.055) \\
 \midrule
-Comparison & & $\Delta$AUC (folds $>0$) & $\Delta$AP (folds $>0$) \\
+Paired difference & $\Delta$AUC (folds $>0$) & $\Delta$AP (folds $>0$) \\
 \midrule
-5 Altman-style ranks: $+$ geometry & logit & $+$0.0017 (68\%) & $+$0.007 (60\%) \\
-5 Altman-style ranks: $+$ topology & logit & $+$0.0006 (60\%) & $-$0.019 (36\%) \\
-5 Altman-style ranks + geometry: $+$ topology & logit & $-$0.0011 (42\%) & $-$0.012 (32\%) \\
-all 95 ratios: $+$ topology & boosting & $+$0.0017 (54\%) & $-$0.005 (44\%) \\
-all 95 ratios + geometry: $+$ topology & boosting & $+$0.0013 (58\%) & $-$0.004 (42\%) \\
+\multicolumn{3}{@{}l}{\emph{Logistic regression, 5 ranks}} \\
+\quad $+$ geometry & $+$0.0017 (68\%) & $+$0.007 (60\%) \\
+\quad $+$ topology & $+$0.0006 (60\%) & $-$0.019 (36\%) \\
+\quad $+$ topology, given geometry & $-$0.0011 (42\%) & $-$0.012 (32\%) \\
+\multicolumn{3}{@{}l}{\emph{Gradient boosting, all 95 ratios}} \\
+\quad $+$ topology & $+$0.0017 (54\%) & $-$0.005 (44\%) \\
+\quad $+$ topology, given geometry & $+$0.0013 (58\%) & $-$0.004 (42\%) \\
 \bottomrule
 \end{tabular}

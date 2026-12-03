@@ -1,7 +1,7 @@
-\begin{table}[p]
-\centering\footnotesize
-\caption{Representative empirical studies, how they were evaluated, and what their abstracts report.}\label{tab:studies}
-\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{2.3cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{2.9cm} >{\raggedright\arraybackslash}p{2.4cm} >{\raggedright\arraybackslash}X@{}}
+\begin{table*}[tp]
+\caption{Representative empirical studies, how they were evaluated, and what their abstracts report; the last five rows summarise this paper.}\label{tab:studies}
+\tabsetup\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.25cm} L >{\raggedright\arraybackslash}p{3.1cm} >{\raggedright\arraybackslash}p{3.1cm} L@{}}
 \toprule
 Study & Data & Topological object & Evaluation & Reported finding \\
 \midrule
@@ -21,9 +21,11 @@ Study & Data & Topological object & Evaluation & Reported finding \\
 \citet{chen2021zgcnets} & Traffic and Ethereum token networks & Zigzag persistence images in GCNs & Benchmark against 13 methods & Outperforms on four datasets \\
 \citet{fujiwara2021} & All transfers in a Japanese regional bank & Hodge decomposition & Descriptive & Hodge potential tracks upstream--downstream position \\
 \midrule
-This paper, Study 1 & Four US indices, 1992--2026 & $H_1$ landscapes of 4-D windows & Gaussian-twin null; causal out-of-sample & Inside the Gaussian null; no out-of-sample gain \\
-This paper, Study 2 & AAER panel, 146,045 firm-years & Ball Mapper; local PH & Permutation and linear-score nulls; out-of-time & Spatial concentration explained by a linear score; no predictive gain \\
-This paper, Study 3 & 6,819 Taiwanese firms & Ball Mapper; local PH & Permutation and linear-score nulls; repeated CV & Localised failure and a heterogeneous danger zone, both explained by a linear score; no predictive gain \\
+This paper, Study~1 & Ten return universes (index blocks, sector ETFs, large caps, cross-asset ETFs, cryptocurrencies, delay embeddings), 1992--2026 & $H_1$ landscapes of sliding windows & Gaussian, exact-covariance and calibrated elliptical twins; placebo trend test; causal out-of-sample & Within its elliptical twins in six universes, short of them in four; trend tests fire about as often as chance; nothing added to VIX \\
+This paper, Study~2 & AAER panel, 146,045 firm-years & Ball Mapper; local PH & Permutation and linear-score nulls; out-of-time & Spatial concentration explained by a linear score; no predictive gain \\
+This paper, Study~3 & 6,819 Taiwanese firms & Ball Mapper; local PH & Permutation and linear-score nulls, with their power; repeated CV & Localised failure and a heterogeneous danger zone, both explained by a linear score; no predictive gain \\
+This paper, Study~4 & Elliptic Bitcoin graph, 203,769 transactions & Cycle ranks and flag-complex PH of ego networks & Temporal split; nested models; bootstrap over time steps & Informative alone through edge lengths; nothing added to the transaction features; illicit transactions near fewer cycles \\
+This paper, Study~5 & TransXion and AMLworld, synthetic payments & Exact cycles; Hodge decomposition, strongly connected components & Rewiring null; planted rings; pass-through attack; bagged ensembles & Large gain on laundering that goes round, small on average; length-free features survive an intermediary on AMLworld \\
 \bottomrule
 \end{tabularx}
-\end{table}
+\end{table*}

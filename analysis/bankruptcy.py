@@ -265,35 +265,81 @@ def main() -> None:
                           "links": [{"source": int(a), "target": int(b), "w": int(w)} for (a, b), w in edges.items()]},
            "cv": cvres}
     dump_json(WEB / "bankruptcy.json", web, compact=True)
-    figure(A, y, keep, folds)
+    figure(A, keep, cvres)
 
 
-def figure(A, y, keep, folds) -> None:
-    centres, members, edges, rate, sizes = keep
+def figure(A=None, keep=None, cv=None) -> None:
+    """(a) Ball Mapper graph at eps = 0.15, placed at the PCA of the ball centres, coloured by the
+    failure rate; (b, c) cross-validated AUC and AP by feature set. With no arguments the graph is
+    rebuilt from the data (it is deterministic) and the scores are read from results/bankruptcy.json."""
+    from matplotlib.collections import LineCollection
+    from matplotlib.ticker import PercentFormatter
     from sklearn.decomposition import PCA
-    P = PCA(2).fit(A)
-    C2 = P.transform(A[centres])
-    fig, ax = plt.subplots(1, 2, figsize=(7.0, 3.0), gridspec_kw={"width_ratios": [1.25, 1]})
-    for (a, b), w in edges.items():
-        ax[0].plot(C2[[a, b], 0], C2[[a, b], 1], color=style.LIGHT, lw=0.3, zorder=1)
-    sc = ax[0].scatter(C2[:, 0], C2[:, 1], s=6 + 0.6 * sizes, c=rate, cmap="magma_r", vmin=0, vmax=0.3,
-                       edgecolor=style.INK, linewidth=0.2, zorder=2)
-    cb = fig.colorbar(sc, ax=ax[0], shrink=0.8)
-    cb.set_label("bankrupt share in ball")
-    ax[0].set_xlabel("PC 1 of Altman-style rank space")
-    ax[0].set_ylabel("PC 2")
-    ax[0].set_title("Ball Mapper, $\\varepsilon=0.15$ (balls placed at PCA of centres)")
-    names = list(folds.keys())
-    means = [folds[n].auc.mean() for n in names]
-    sds = [folds[n].auc.std() for n in names]
-    cols = [style.BLUE if "TDA" in n else (style.TEAL if "geo" in n else style.GOLD) for n in names]
-    ax[1].barh(range(len(names)), means, xerr=sds, color=cols, alpha=0.85, error_kw={"lw": 0.6})
-    ax[1].set_yticks(range(len(names)))
-    ax[1].set_yticklabels(names, fontsize=6.5)
-    ax[1].set_xlim(0.8, 1.0)
-    ax[1].set_xlabel("AUC (5-fold CV, 10 repeats)")
-    ax[1].invert_yaxis()
-    fig.tight_layout()
+    if A is None:
+        df = pd.read_csv(ROOT / "data" / "raw" / "taiwan" / "data.csv")
+        y = df["Bankrupt?"].values.astype(int)
+        A = df[list(ALTMAN.values())].rank(pct=True).values
+        centres, members, edges = ball_mapper_fast(A, 0.15, seed=0)
+        keep = (centres, members, edges, np.array([y[m].mean() for m in members]),
+                np.array([len(m) for m in members]))
+    if cv is None:
+        cv = json.loads((RES / "bankruptcy.json").read_text())["cv"]
+    centres, members, edges, rate, sizes = keep
+    C2 = PCA(2).fit(A).transform(A[centres])
+    fig, ax = plt.subplots(1, 3, figsize=(style.TEXT_W, 2.45), gridspec_kw={"width_ratios": [1.32, 1, 0.62]})
+    a = ax[0]
+    a.add_collection(LineCollection([C2[[p, q]] for (p, q) in edges], colors=style.LIGHT, linewidths=0.3,
+                                    zorder=1, rasterized=True))
+    o = np.argsort(rate)
+    s = 2 + 34 * np.sqrt(sizes / sizes.max())
+    sc = a.scatter(C2[o, 0], C2[o, 1], s=s[o], c=rate[o] * 100, cmap="magma_r", vmin=0, vmax=30,
+                   edgecolor=style.INK, linewidth=0.15, zorder=2)
+    cb = fig.colorbar(sc, ax=a, shrink=0.85, pad=0.01, aspect=20, extend="max")
+    cb.set_label("share of failed firms in the ball", fontsize=7)
+    cb.ax.yaxis.set_major_formatter(PercentFormatter(decimals=0))
+    cb.ax.tick_params(labelsize=6.5, width=0.4, length=2)
+    cb.outline.set_linewidth(0.4)
+    a.set_xticks([])
+    a.set_yticks([])
+    a.set_xlabel("first principal component of the ranks")
+    a.set_ylabel("second principal component")
+    a.set_aspect("equal", adjustable="datalim")
+    style.label(a, "a", "Ball Mapper, $\\varepsilon=0.15$")
+    rows = [("Altman-5 logit", "5 ranks, logit"), ("Altman-5 + geo logit", "+ geometry"),
+            ("Altman-5 + TDA logit", "+ topology"), ("Altman-5 + geo + TDA logit", "+ geometry + topology"), None,
+            ("Altman-5 GBM", "5 ranks, boosting"), ("Altman-5 + geo + TDA GBM", "+ geometry + topology"), None,
+            ("All-95 GBM", "95 ratios, boosting"), ("All-95 + geo GBM", "+ geometry"),
+            ("All-95 + TDA GBM", "+ topology"), ("All-95 + geo + TDA GBM", "+ geometry + topology")]
+    ys, labs, keys = [], [], []
+    yv = 0.0
+    for r in rows:
+        if r is None:
+            yv += 0.6
+            continue
+        ys.append(-yv)
+        keys.append(r[0])
+        labs.append(r[1])
+        yv += 1
+    cols = [style.BLUE if "TDA" in k else (style.TEAL if "geo" in k else style.GOLD) for k in keys]
+    for p, (m, sd, lim, lab) in zip(ax[1:], (("auc_mean", "auc_sd", (0.885, 0.965), "AUC, mean $\\pm$ s.d. over 50 folds"),
+                                            ("ap_mean", "ap_sd", (0.22, 0.57), "AP, mean $\\pm$ s.d."))):
+        for yy, k, c in zip(ys, keys, cols):
+            mu, e = cv[k][m], cv[k][sd]
+            p.plot([mu - e, mu + e], [yy, yy], color=c, lw=0.9, solid_capstyle="butt")
+            p.plot(mu, yy, "o", ms=3.4, color=c, mec="white", mew=0.3)
+        p.set_yticks(ys)
+        p.set_ylim(min(ys) - 0.6, 0.6)
+        p.set_xlim(*lim)
+        p.grid(axis="x")
+        p.set_xlabel(lab)
+    ax[1].set_yticklabels(labs)
+    for t, k in zip(ax[1].get_yticklabels(), keys):
+        if not t.get_text().startswith("+"):
+            t.set_fontweight("bold")
+    ax[2].set_yticklabels([])
+    ax[2].tick_params(axis="y", length=0)
+    style.label(ax[1], "b", "cross-validated AUC")
+    style.label(ax[2], "c", "average precision")
     fig.savefig(FIG / "bankruptcy.pdf")
     plt.close(fig)
 
@@ -366,5 +412,7 @@ if __name__ == "__main__":
     import sys
     if "--inductive" in sys.argv:
         main_inductive()
+    elif "--figure" in sys.argv:        # redraw paper/figures/bankruptcy.pdf from results/bankruptcy.json
+        figure()
     else:
         main()

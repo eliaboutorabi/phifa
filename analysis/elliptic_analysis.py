@@ -320,36 +320,69 @@ def main() -> None:
     figure(bystep, summary)
 
 
-def figure(bystep: pd.DataFrame, summary: dict) -> None:
-    fig, ax = plt.subplots(1, 2, figsize=(7.0, 2.7), gridspec_kw={"width_ratios": [1.25, 1]})
-    show = [("rf", "AF", style.GOLD, "RF, all features"), ("rf", "AF+graph+agg", style.TEAL, "+ graph stats + aggregation"),
-            ("rf", "AF+graph+agg+topo", style.BLUE, "+ ego-network topology"), ("graph", "GCN", style.ROSE, "GCN")]
-    for m, k, c, lab in show:
+def figure(bystep: pd.DataFrame | None = None, summary: dict | None = None) -> None:
+    """Redraw alone with python3 elliptic_analysis.py --figure (reads the result files)."""
+    if bystep is None:
+        bystep = pd.read_csv(RES / "elliptic_by_step.csv")
+    if summary is None:
+        summary = json.loads((RES / "elliptic.json").read_text())["summary"]
+    fig, ax = plt.subplots(1, 2, figsize=(style.TEXT_W, 2.55), gridspec_kw={"width_ratios": [1.0, 1.05]})
+    show = [("rf", "AF", style.GOLD, "o", "forest: AF"),
+            ("rf", "AF+graph+agg", style.TEAL, "s", "forest: + graph, agg."),
+            ("rf", "AF+graph+agg+topo", style.BLUE, "^", "forest: + topology"),
+            ("graph", "GCN", style.ROSE, "D", "GCN")]
+    a = ax[0]
+    a.axvspan(SHUTDOWN - 0.5, 49.5, color=style.LIGHT, alpha=0.45, lw=0, zorder=0)
+    for m, k, c, mk, lab in show:
         d = bystep[(bystep.model == m) & (bystep.features == k)]
-        ax[0].plot(d.step, d.f1, "-o", ms=2.5, lw=1.2, color=c, label=lab)
-    ax[0].axvline(SHUTDOWN - 0.5, color=style.GREY, lw=0.8, ls="--")
-    ax[0].text(SHUTDOWN - 0.3, 0.55, "dark market\nshutdown", fontsize=6, color=style.GREY)
-    ax[0].set_xlabel("test time step")
-    ax[0].set_ylabel("illicit F1")
-    ax[0].set_ylim(0, 1)
-    ax[0].legend(frameon=False, fontsize=6, loc="lower left")
-    ax[0].grid(alpha=0.3)
-    names = ["LF", "LF+graph", "LF+graph+topo", "AF", "AF+graph+agg", "AF+graph+agg+topo", "AF+graph+agg+cloud",
-             "graph", "topo", "graph+topo"]
-    aps = [summary["rf"][n]["ap"] for n in names]
-    cols = [style.BLUE if ("topo" in n or "cloud" in n) else style.GOLD for n in names]
-    ax[1].barh(range(len(names)), aps, color=cols, alpha=0.85)
-    for extra, c, ls in (("GCN", style.ROSE, "--"), ("SGC", style.VIOLET, ":")):
-        ax[1].axvline(summary["graph"][extra]["ap"], color=c, lw=1, ls=ls, label=extra)
-    ax[1].set_yticks(range(len(names)))
-    ax[1].set_yticklabels([n.replace("+", " + ") for n in names], fontsize=6.5)
-    ax[1].invert_yaxis()
-    ax[1].set_xlabel("average precision, test steps 35-49 (RF)")
-    ax[1].legend(frameon=False, fontsize=6, loc="lower right")
-    fig.tight_layout()
-    fig.savefig(FIG / "elliptic.pdf", dpi=300)
+        a.plot(d.step, d.f1, "-", marker=mk, ms=2.6, lw=0.9, color=c, label=lab, zorder=3)
+    a.text(SHUTDOWN, 0.97, "after the dark-market\nshutdown (step 43)", fontsize=7, color=style.INK, va="top")
+    a.set_xlabel("test time step")
+    a.set_ylabel("illicit F1")
+    a.set_ylim(-0.02, 1.02)
+    a.set_xlim(34.5, 49.5)
+    a.set_xticks(range(35, 50, 2))
+    style.label(a, "a", "illicit F1 by test time step")
+    a.legend(loc="center right", bbox_to_anchor=(1.0, 0.58), borderaxespad=0.3, handlelength=1.4)
+    a.grid(alpha=0.6)
+    a.set_axisbelow(True)
+    names = [("LF", "local features (LF)"), ("LF+graph", "LF + graph"), ("LF+graph+topo", "LF + graph + topology"),
+             ("AF", "all features (AF)"), ("AF+graph+agg", "AF + graph + aggregation"),
+             ("AF+graph+agg+topo", "AF + graph + agg. + topology"), ("AF+graph+agg+cloud", "AF + graph + agg. + cloud"),
+             ("graph", "graph only"), ("topo", "topology only"), ("geo", "edge lengths only"),
+             ("graph+topo", "graph + topology"), ("graph+geo", "graph + edge lengths")]
+    y, pos = [], 0.0
+    for n, _ in names:
+        if n == "graph":
+            pos += 0.8
+        y.append(pos)
+        pos += 1
+    y = -np.array(y)
+    a = ax[1]
+    for extra, ls, lab in (("GCN", "--", "GCN (AF, full graph)"), ("SGC", ":", "SGC (AF, full graph)")):
+        a.axvline(summary["graph"][extra]["ap"], color=style.ROSE, lw=0.8, ls=ls, label=lab, zorder=1)
+    for model, off, mk, lab in (("rf", 0.15, "o", "random forest"), ("hgb", -0.15, "D", "gradient boosting")):
+        for (n, _), yy in zip(names, y):
+            col = style.BLUE if ("topo" in n or "cloud" in n) else (style.TEAL if "geo" in n else style.GOLD)
+            a.scatter(summary[model][n]["ap"], yy + off, color=col, marker=mk, s=16 if mk == "o" else 11, lw=0,
+                      zorder=3)
+        a.scatter([], [], color=style.INK, marker=mk, s=16 if mk == "o" else 11, lw=0, label=lab)
+    a.set_yticks(y)
+    a.set_yticklabels([l for _, l in names])
+    a.tick_params(axis="y", length=0)
+    a.set_xlim(0, 0.85)
+    a.set_xlabel("average precision, test steps 35--49".replace("--", "\u2013"))
+    style.label(a, "b", "average precision by feature set")
+    a.legend(loc="lower right", borderaxespad=0.2)
+    a.grid(alpha=0.6, axis="x")
+    a.set_axisbelow(True)
+    fig.savefig(FIG / "elliptic.pdf")
     plt.close(fig)
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+    if "--figure" in sys.argv:
+        figure()
+    else:
+        main()

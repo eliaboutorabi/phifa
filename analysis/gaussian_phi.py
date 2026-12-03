@@ -81,28 +81,49 @@ def main() -> None:
     dump_json(RES / "gaussian_phi.json", out)
     print(out["scale_check_ratio_tv9_over_tv1"], out["observed"])
 
-    fig, ax = plt.subplots(1, 2, figsize=(7.0, 2.7))
+    figure(out, d)
+
+
+def figure(out: dict | None = None, d: pd.DataFrame | None = None) -> None:
+    """(a) the Gaussian factor with its 5-95% band of single draws; (b) the observed windows."""
+    import json
+    if out is None:
+        out = json.loads((RES / "gaussian_phi.json").read_text())
+    if d is None:
+        d = pd.read_csv(ROOT / "data" / "markets_windows_w50.csv", index_col=0, parse_dates=True)
+    phi = out["phi"]
+    ratio = d["raw_h1_L1"] / d["scale"] ** 2
+    fig, ax = plt.subplots(1, 2, figsize=(style.COL_W, 1.95))
     r = np.array(RHOS)
     mu = np.array([phi[str(x)]["mean"] for x in RHOS])
     lo = np.array([phi[str(x)]["q05"] for x in RHOS])
     hi = np.array([phi[str(x)]["q95"] for x in RHOS])
-    ax[0].fill_between(r, lo, hi, color=style.GOLD, alpha=0.25, lw=0)
-    ax[0].plot(r, mu, color=style.GOLD, lw=1.6)
+    ax[0].fill_between(r, lo, hi, color=style.GOLD, alpha=0.22, lw=0)
+    ax[0].plot(r, mu, color=style.GOLD, lw=1.1)
     ax[0].set_xlabel(r"equicorrelation $\rho$")
-    ax[0].set_ylabel(r"$\varphi_{50}(\rho)=\mathbb{E}\,\|\lambda\|_1/\mathrm{tr}\,\Sigma$")
-    ax[0].set_title("Gaussian factor")
-    ax[0].grid(alpha=0.3)
-    ax[1].scatter(d["mean_corr"], ratio, s=1.2, color=style.BLUE, alpha=0.18, rasterized=True)
-    ax[1].plot(r, mu, color=style.GOLD, lw=1.6, label=r"$\varphi_{50}(\rho)$")
+    ax[0].set_ylabel(r"$\varphi_{50}(\rho)$")
+    ax[0].set_ylim(0, None)
+    ax[0].set_xticks([0, 0.5, 1])
+    style.label(ax[0], "a", "Gaussian factor")
+    ax[1].scatter(d["mean_corr"], ratio, s=0.8, color=style.BLUE, alpha=0.15, lw=0, rasterized=True)
+    ax[1].plot(r, mu, color=style.GOLD, lw=1.1, label=r"$\varphi_{50}(\rho)$")
     ax[1].set_yscale("log")
-    ax[1].set_xlabel("mean pairwise correlation in window")
-    ax[1].set_ylabel(r"observed $\|\lambda\|_1/\mathrm{tr}\,\hat\Sigma$")
-    ax[1].set_title("Observed windows, 1992-2026")
-    ax[1].legend(frameon=False, loc="lower left")
-    ax[1].grid(alpha=0.3)
-    fig.tight_layout()
-    fig.savefig(FIG / "markets_phi.pdf", dpi=300)
+    ax[1].set_xlabel("mean correlation")
+    ax[1].set_ylabel(r"$\|\lambda\|_1/\mathrm{tr}\,\hat\Sigma$", labelpad=1)
+    ax[1].set_xlim(-0.25, 1.0)
+    floor = 1e-4
+    ax[1].set_ylim(floor, 0.1)
+    n_out = int((ratio < floor).sum())
+    if n_out:
+        ax[1].text(0.03, 0.03, f"{n_out} of {len(ratio):,} windows\nlie below the axis", transform=ax[1].transAxes,
+                   ha="left", va="bottom", fontsize=6, color=style.GREY)
+    ax[1].set_xticks([0, 0.5, 1])
+    style.label(ax[1], "b", "observed windows")
+    ax[1].legend(loc="upper right", handlelength=1.2, borderaxespad=0.2)
+    fig.savefig(FIG / "markets_phi.pdf")
+    plt.close(fig)
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+    figure() if "--figure" in sys.argv else main()
