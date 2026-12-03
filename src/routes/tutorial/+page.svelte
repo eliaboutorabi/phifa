@@ -10,6 +10,7 @@
 		FraudIcon,
 		FailureIcon,
 		NetworkIcon,
+		LaunderingIcon,
 		TestIcon,
 		DoneIcon,
 		CpuIcon,
@@ -61,6 +62,12 @@
 			href: resolve('/network'),
 			icon: NetworkIcon,
 			ch: [1, 2, 3, 4, 9, 10]
+		},
+		{
+			label: 'Study 5 · Laundering rings',
+			href: resolve('/laundering'),
+			icon: LaunderingIcon,
+			ch: [3, 9, 10]
 		},
 		{ label: 'Methods note', href: resolve('/paper'), icon: TestIcon, ch: [7, 8, 9] }
 	];

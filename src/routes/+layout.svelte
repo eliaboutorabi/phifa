@@ -19,6 +19,7 @@
 		FraudIcon,
 		FailureIcon,
 		NetworkIcon,
+		LaunderingIcon,
 		ReviewIcon,
 		PaperIcon,
 		StudiesIcon
@@ -55,6 +56,13 @@
 			n: 'Study 4',
 			icon: NetworkIcon,
 			d: 'Topology of a transaction graph'
+		},
+		{
+			href: '/laundering',
+			label: 'Laundering rings',
+			n: 'Study 5',
+			icon: LaunderingIcon,
+			d: 'Money that comes back'
 		}
 	] as const;
 
@@ -200,7 +208,7 @@
 				<span class="brand-name">phifa</span>
 			</a>
 			<p class="ui faint">
-				A critical review of topological data analysis in finance and accounting, four
+				A critical review of topological data analysis in finance and accounting, five
 				null-calibrated studies, and a persistence engine that runs in your browser. Every number on
 				these pages is produced by the scripts in the repository.
 			</p>
@@ -222,6 +230,8 @@
 			<span class="faint">AAER panel of Bao et al. (2020)</span>
 			<span class="faint">UCI Taiwanese bankruptcy (CC BY 4.0)</span>
 			<span class="faint">Elliptic transactions (Weber et al. 2019)</span>
+			<span class="faint">TransXion (Chen et al. 2026)</span>
+			<span class="faint">IBM AMLworld (Altman et al. 2023)</span>
 		</div>
 	</div>
 	<div class="wide foot-base ui faint">

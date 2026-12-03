@@ -616,7 +616,15 @@ def aml() -> None:
         (TAB / "aml_typology.tex").write_text("\n".join(lines) + "\n")
 
     # 5. numbers quoted in the text
-    M = {}
+    class Once(dict):
+        """A macro may be defined only once: a second definition would silently replace the first."""
+
+        def __setitem__(self, k, v):
+            if k in self:
+                raise KeyError(f"macro \\aml{k} defined twice")
+            super().__setitem__(k, v)
+
+    M = Once()
     pct = lambda v: f"{100 * v:.0f}"
     for d in ds:
         tag = {"transxion": "Tx", "amlworld": "Aml"}[d]
@@ -653,10 +661,11 @@ def aml() -> None:
         for st, sn in (("cyclic", "Cyc"), ("acyclic", "Acyc")):
             M[f"{tag}{sn}N"] = f"{E['strata'][st]['n_pos']:,}"
             M[f"{tag}{sn}BaseAP"] = f(E["strata"][st]["+FLOW"]["ap"])
-            M[f"{tag}{sn}CycAP"] = f(E["strata"][st]["+CYC"]["ap"])
-            M[f"{tag}{sn}TopoAP"] = f(E["strata"][st]["+TOPO"]["ap"])
+            # "With": {tag}CycTopoAP is the whole test period's +CYC+TOPO
+            M[f"{tag}{sn}WithCycAP"] = f(E["strata"][st]["+CYC"]["ap"])
+            M[f"{tag}{sn}WithTopoAP"] = f(E["strata"][st]["+TOPO"]["ap"])
             M[f"{tag}{sn}BaseRec"] = f(E["strata"][st]["+FLOW"]["recall"])
-            M[f"{tag}{sn}CycRec"] = f(E["strata"][st]["+CYC"]["recall"])
+            M[f"{tag}{sn}WithCycRec"] = f(E["strata"][st]["+CYC"]["recall"])
         Cr = Dd.get("cyclic_return_distance")
         if Cr:
             M[f"{tag}RetN"], M[f"{tag}RetTwo"] = f"{Cr['n']:,}", f"{Cr['two']:,}"

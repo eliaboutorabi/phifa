@@ -313,7 +313,8 @@
 		'en-US'
 	)} flows, and {E.graph.strong_components_larger_than_one} strongly connected components with more than
 	one transaction. Every loop Study 4 counts is a split followed by a merge, the only kind of cycle a
-	payment graph can have.
+	transaction graph like Bitcoin’s can have. Between bank accounts money can come back to where it started,
+	and <a href={resolve('/laundering')}>Study 5</a> follows it round.
 </p>
 
 <Callout kind="paper" title="In the paper">

@@ -20,6 +20,7 @@ export {
 	Invoice01Icon as FraudIcon,
 	AnalyticsDownIcon as FailureIcon,
 	Share08Icon as NetworkIcon,
+	CoinsSwapIcon as LaunderingIcon,
 	BookOpen01Icon as ReviewIcon,
 	QuillWrite01Icon as PaperIcon,
 	Layers01Icon as StudiesIcon,

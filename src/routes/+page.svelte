@@ -14,6 +14,7 @@
 		FraudIcon,
 		FailureIcon,
 		NetworkIcon,
+		LaunderingIcon,
 		CpuIcon,
 		SourceCodeIcon,
 		CheckListIcon,
@@ -24,6 +25,9 @@
 	import BK from '../../results/bankruptcy.json';
 	import MP from '../../results/markets_panel.json';
 	import EL from '../../results/elliptic.json';
+	import type { PageProps } from './$types';
+
+	let { data }: PageProps = $props();
 
 	const cloud = twoLoops(5);
 	let eps = $state(0.32);
@@ -56,8 +60,10 @@
 		EL.paired_block_bootstrap as unknown as Record<string, Record<string, { mean: number }>>
 	)['hgb: AF+graph+agg+topo vs AF+graph+agg'].ap;
 	const pct = (v: number, d = 0) => (100 * v).toFixed(d) + '%';
+	const sgn = (v: number) => `${v >= 0 ? '+' : '−'}${Math.abs(v).toFixed(3)}`;
+	const S5 = $derived(data.aml);
 
-	const studies = [
+	const studies = $derived([
 		{
 			href: '/markets' as const,
 			icon: MarketsIcon,
@@ -93,15 +99,25 @@
 			stat: `${elDelta.mean >= 0 ? '+' : '−'}${Math.abs(elDelta.mean).toFixed(3)}`,
 			statLabel: 'change in average precision from adding ego-network topology to the best model',
 			text: `${EL.n_labelled.toLocaleString()} labelled Bitcoin transactions, with each neighbourhood’s cycles and persistent homology computed live. On its own, neighbourhood topology predicts illicit payments mostly through the distances it is built from, and the transaction’s own features already know it.`
+		},
+		{
+			href: '/laundering' as const,
+			icon: LaunderingIcon,
+			tag: 'Study 5 · Laundering rings',
+			title: 'Money that comes back',
+			wide: true,
+			stat: sgn(S5.cyclicAml.d),
+			statLabel: `average precision topology adds on laundering that goes round, AMLworld (${sgn(S5.cyclicTx.d)} on TransXion)`,
+			text: `${(S5.transfers / 1e6).toFixed(1)} million labelled account-to-account transfers on two anti-money-laundering benchmarks. Plant a ring in a payment graph and watch exact cycle counts lose it at length six while Hodge flow and strongly connected components see it at any length. The one place where topology adds to strong baselines, on synthetic data: a tenth to a fifth of average precision on laundering that goes round, a few points overall (${sgn(S5.allAml.d)} on AMLworld, ${sgn(S5.allTx.d)} on TransXion).`
 		}
-	];
+	]);
 </script>
 
 <svelte:head>
 	<title>phifa · What does topology add to finance and accounting?</title>
 	<meta
 		name="description"
-		content="A critical review of topological data analysis in finance and accounting, with four null-calibrated case studies and interactive demos computed in the browser."
+		content="A critical review of topological data analysis in finance and accounting, with five null-calibrated case studies and interactive demos computed in the browser."
 	/>
 </svelte:head>
 
@@ -144,7 +160,7 @@
 
 <section class="wide studies">
 	{#each studies as s (s.href)}
-		<a class="study panel" href={resolve(s.href)}>
+		<a class="study panel" class:wide-card={'wide' in s} href={resolve(s.href)}>
 			<p class="eyebrow"><span class="study-ico"><Icon icon={s.icon} size={16} /></span>{s.tag}</p>
 			<h2>{s.title}</h2>
 			<div class="stat-row">
@@ -201,11 +217,13 @@
 			geometry or a transaction’s own features.
 		</p>
 		<p>
-			Relational data were the best hope, so we tested a payment network too. The topology of a
+			Relational data were the best hope, so we tested payment networks too. The topology of a
 			Bitcoin transaction’s neighbourhood does carry signal, and illicit payments sit near fewer
-			cycles than licit ones, but nothing that the transaction’s features do not already know. What
-			stays open is narrower: ledgers and account-based payments, where money can come back to where
-			it started.
+			cycles than licit ones, but nothing that the transaction’s features do not already know.
+			Between bank accounts, where money can come back to where it started, topology finally adds
+			something: on two synthetic laundering benchmarks it lifts average precision by a tenth to a
+			fifth on laundering that goes round, and by a few points overall. Whether real ledgers and
+			payment data behave the same way is the question that stays open.
 		</p>
 	</div>
 	<div class="principles panel">
@@ -432,6 +450,35 @@
 	}
 	.engine h2 {
 		margin-top: 0.2rem;
+	}
+	/* the fifth study spans the row: text on the left, its number on the right */
+	.study.wide-card {
+		grid-column: 1 / -1;
+		grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+		column-gap: 2.5rem;
+	}
+	.study.wide-card > :global(*) {
+		grid-column: 1;
+	}
+	.study.wide-card .stat-row {
+		grid-column: 2;
+		grid-row: 1 / span 4;
+		align-self: center;
+		margin: 0;
+		padding-left: 2rem;
+		border-left: 1px solid var(--line-faint);
+	}
+	@media (max-width: 900px) {
+		.study.wide-card {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		.study.wide-card .stat-row {
+			grid-column: 1;
+			grid-row: auto;
+			margin: 0.3rem 0 0.6rem;
+			padding-left: 0;
+			border-left: 0;
+		}
 	}
 	@media (max-width: 900px) {
 		.hero,
