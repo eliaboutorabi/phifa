@@ -20,6 +20,7 @@ export const REF = {
 	kipf2017: 'Kipf & Welling (2017)',
 	wu2019sgc: 'Wu et al. (2019)',
 	weber2019: 'Weber et al. (2019)',
+	pareja2020: 'Pareja et al. (2020)',
 	altman2023: 'Altman et al. (2023)',
 	chen2026: 'Chen et al. (2026)'
 } as const;

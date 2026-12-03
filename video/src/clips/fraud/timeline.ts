@@ -2,10 +2,10 @@
  * Clip 4, "Fraud and failure" (Studies 2 and 3): the narration take, where its sentences sit on the
  * timeline, and the times every scene keys on.
  */
-import take from '../../../public/audio/04-fraud-eli.json';
+import take from '../../../public/audio/04-fraud-eli2.json';
 import { place } from '../../lib/narration';
 
-export const TAKE = 'audio/04-fraud-eli.wav';
+export const TAKE = 'audio/04-fraud-eli2.wav';
 /** the score from narration/04-fraud.music.json, levelled to -20 LUFS by scripts/master.py */
 export const MUSIC = 'audio/04-fraud-music.wav';
 export const FPS = 60;
@@ -13,7 +13,7 @@ export const FPS = 60;
 /** the chapter card holds alone for a few seconds before the voice */
 const OFFSET = 3.2;
 /** extra pause after each sentence (s): longer where the scene changes */
-const PAUSES = [0.6, 0.3, 0.9, 0.2, 0.6, 0.5, 0.8, 0.2, 0.9, 0.2, 0.4, 0.8, 0.3, 0.2, 0.8, 0.7, 0.9, 0.2, 0.9, 0.2, 0.3, 0.9, 0.3, 0.8];
+const PAUSES = [0.6, 0.3, 0.9, 0.2, 0.6, 0.5, 0.8, 0.2, 0.9, 0.2, 0.4, 0.8, 0.3, 0.2, 0.8, 0.7, 0.9, 0.2, 0.3, 0.9, 0.2, 0.3, 0.9, 0.3, 0.8];
 const TAIL = 3.4;
 
 export const N = place(take, OFFSET, PAUSES);
@@ -76,19 +76,20 @@ export const T = {
 	moderate: w('moderate'),
 	safe: w('safe'),
 	hide: we('hide.'),
+	rarer: s(19),
 	// prediction
-	predict: s(19),
-	persistence: s(20),
+	predict: s(20),
+	persistence: s(21),
 	accounting: w('accounting'),
-	adding: s(21),
+	adding: s(22),
 	hundredth: w('hundredth'),
 	thousandths: w('thousandths'),
 	// verdict and next
-	so: s(22),
+	so: s(23),
 	faithfully: w('faithfully.'),
-	picture: s(23),
+	picture: s(24),
 	discovery: w('discovery.'),
-	next: s(24),
+	next: s(25),
 	payment: w('payment'),
 	end: N.last + TAIL
 };

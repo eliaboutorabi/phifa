@@ -148,6 +148,9 @@ out = {
     "blocks": blocks,
     "geoVsTopo": geoVsTopo,
     "models": models,
+    # illicit F1 on the same temporal split, as Weber et al. (2019) report them (quoted in sec_network.tex;
+    # EvolveGCN is Pareja et al. 2020): published numbers, not ours
+    "weber": [["random forest", 0.788], ["EvolveGCN", 0.720], ["Skip-GCN", 0.705], ["GCN", 0.628]],
     "shutdown": shutdown,
     "cycles": cycleTest,
 }

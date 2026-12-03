@@ -1,6 +1,7 @@
 /**
- * "This is not proof that nothing else is there. At the scale of these data, the tests would usually
- * catch a strong pocket of risk, but a moderate one, or a small safe region, could still hide."
+ * "This is not proof that nothing else is there. At the scale of the Taiwanese data, the tests would
+ * usually catch a strong pocket of risk, but a moderate one, or a small safe region, could still hide.
+ * On the rarer misstatements, their power is likely lower, and unmeasured."
  *
  * The power of the linear-score null at the configuration of the Taiwanese data
  * (results/taiwan_power.json, the paper's Table 8): the share of 200 simulated samples in which each
@@ -78,6 +79,9 @@ export const Power: React.FC<{ t: number }> = ({ t }) => {
 				<span style={{ ...enter(t, T.hide - 0.6, 0.8, 0, 3) }}>
 					On the real failures, no test rejects: smallest <span style={{ fontStyle: 'italic' }}>p</span> = {minP.toFixed(2)}
 				</span>
+			</div>
+			<div style={{ position: 'absolute', left: X0, top: Y0 + 5 * RH + 60, width: W, textAlign: 'center', fontFamily: F.body, fontStyle: 'italic', fontSize: 24, color: C.inkDim, ...enter(t, T.rarer - 0.1, 0.8, 8, 3) }}>
+				On the rarer misstatements, with runs of dependent firm-years, the power is likely lower, and unmeasured.
 			</div>
 		</AbsoluteFill>
 	);

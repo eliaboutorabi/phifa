@@ -2,10 +2,10 @@
  * Clip 5, "Payment networks" (Study 4): the narration take, where its sentences sit on the
  * timeline, and the times every scene keys on.
  */
-import take from '../../../public/audio/05-network-eli.json';
+import take from '../../../public/audio/05-network-eli2.json';
 import { place } from '../../lib/narration';
 
-export const TAKE = 'audio/05-network-eli.wav';
+export const TAKE = 'audio/05-network-eli2.wav';
 /** the score from narration/05-network.music.json, levelled to -20 LUFS by scripts/master.py */
 export const MUSIC = 'audio/05-network-music.wav';
 export const FPS = 60;

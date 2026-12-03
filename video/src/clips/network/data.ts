@@ -23,6 +23,7 @@ export const D = raw as unknown as {
 	blocks: { key: string; label: string; rf: number; hgb: number }[];
 	geoVsTopo: { rf: CI; hgb: CI };
 	models: { label: string; ap: number; seeds?: number[] }[];
+	weber: [string, number][];
 	shutdown: {
 		steps: number[];
 		n: number[];

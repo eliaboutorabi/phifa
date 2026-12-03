@@ -2,10 +2,10 @@
  * Clip 3, "Markets" (Study 1): the narration take, where its sentences sit on the timeline, and
  * the times every scene keys on.
  */
-import take from '../../../public/audio/03-markets-eli.json';
+import take from '../../../public/audio/03-markets-eli2.json';
 import { place } from '../../lib/narration';
 
-export const TAKE = 'audio/03-markets-eli.wav';
+export const TAKE = 'audio/03-markets-eli2.wav';
 /** the score from narration/03-markets.music.json, levelled to -20 LUFS by scripts/master.py */
 export const MUSIC = 'audio/03-markets-music.wav';
 export const FPS = 60;

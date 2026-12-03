@@ -2,10 +2,10 @@
  * Clip 6, "Laundering rings" (Study 5): the narration take, where its sentences sit on the
  * timeline, and the times every scene keys on.
  */
-import take from '../../../public/audio/06-laundering-eli2.json';
+import take from '../../../public/audio/06-laundering-eli3.json';
 import { place } from '../../lib/narration';
 
-export const TAKE = 'audio/06-laundering-eli2.wav';
+export const TAKE = 'audio/06-laundering-eli3.wav';
 /** the score from narration/06-laundering.music.json, levelled to -20 LUFS by scripts/master.py */
 export const MUSIC = 'audio/06-laundering-music.wav';
 export const FPS = 60;
@@ -13,7 +13,7 @@ export const FPS = 60;
 /** the chapter card holds alone for a few seconds before the voice */
 const OFFSET = 3.2;
 /** extra pause after each sentence (s): longer where the scene changes */
-const PAUSES = [0.3, 0.9, 0.3, 0.9, 0.2, 0.4, 0.9, 0.2, 0.3, 0.3, 0.3, 0.9, 0.2, 0.6, 0.4, 0.3, 0.9, 0.2, 0.3, 0.4, 0.9, 0.3, 0.3, 0.9, 0.4, 0.4, 0.9, 0.3, 0.8];
+const PAUSES = [0.3, 0.9, 0.3, 0.9, 0.2, 0.4, 0.9, 0.2, 0.3, 0.3, 0.3, 0.9, 0.2, 0.6, 0.4, 0.3, 0.9, 0.2, 0.3, 0.4, 0.9, 0.3, 0.3, 0.9, 0.4, 0.3, 0.4, 0.3, 0.9, 0.3, 0.8];
 const TAIL = 3.4;
 
 export const N = place(take, OFFSET, PAUSES);
@@ -77,15 +77,20 @@ export const T = {
 	// checks
 	real: s(24),
 	rewired: w('rewired'),
-	stress: s(25),
-	loss: w('loss'),
-	keep: s(26),
-	though: w('though'),
+	move: s(25),
+	stress: s(26),
+	intermediary: w('intermediary,'),
+	loss: w('loss.'),
+	noCap: s(27),
+	cancel: w('cancel'),
+	keeps: s(28),
+	notRound: w('not'),
 	// verdict and next
-	so: s(27),
-	clearest: s(28),
+	so: s(29),
+	step: w('step.'),
+	clearest: s(30),
 	small: w('small.'),
-	next: s(29),
+	next: s(31),
 	means: w('means.'),
 	end: N.last + TAIL
 };

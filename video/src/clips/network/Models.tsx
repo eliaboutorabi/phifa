@@ -1,10 +1,11 @@
 /**
- * "A graph neural network does no better either: it falls well below a random forest on the same
- * features."
+ * "A graph convolutional network does no better either: it falls well below a random forest on the
+ * same features."
  *
  * Average precision on test steps 35–49 with all 165 features (results/elliptic.json): the forest
  * and boosting see each transaction alone; the GCN (three seeds, scores averaged; each seed's own
- * value marked) and SGC see the whole graph.
+ * value marked) and SGC see the whole graph. Below, the illicit F1 that Weber et al. (2019) report on
+ * the same split, where the temporal EvolveGCN also stays below the forest.
  */
 import React from 'react';
 import { AbsoluteFill } from 'remotion';
@@ -42,7 +43,7 @@ export const Models: React.FC<{ t: number }> = ({ t }) => {
 		<AbsoluteFill style={{ opacity: 1 - out, filter: out > 0 ? `blur(${5 * out}px)` : undefined }}>
 			<div style={{ position: 'absolute', top: 120, width: '100%', display: 'grid', justifyItems: 'center', ...enter(t, a, 0.7) }}>
 				<Eyebrow size={17} style={{ letterSpacing: '0.3em' }}>
-					Graph neural networks
+					Graph convolutional networks
 				</Eyebrow>
 			</div>
 			<div style={{ position: 'absolute', left: 260, top: 210, width: 1400, ...enter(t, a + 0.1, 0.8, 10, 4) }}>
@@ -89,9 +90,19 @@ export const Models: React.FC<{ t: number }> = ({ t }) => {
 					</text>
 				</g>
 			</svg>
-			<div style={{ position: 'absolute', left: 260, top: bottom + 70, display: 'flex', gap: 34, opacity: on[3] }}>
-				<Cite size={15}>{[REF.breiman2001, REF.kipf2017, REF.wu2019sgc].join(' · ')}</Cite>
-				<span style={{ fontFamily: F.ui, fontSize: 15, color: C.inkDim }}>As in {REF.weber2019}, forests beat graph convolutions on these data.</span>
+			<div style={{ position: 'absolute', left: 260, top: bottom + 62, width: 1400, opacity: on[3] }}>
+				<div style={{ fontFamily: F.ui, fontSize: 16, color: C.inkDim }}>
+					{REF.weber2019}, same split, illicit F1:{' '}
+					{D.weber.map(([l, v], i) => (
+						<span key={l} style={{ color: i === 0 ? C.gold : C.ink }}>
+							{i > 0 && <span style={{ color: C.inkFaint }}> · </span>}
+							{l} {v.toFixed(3)}
+						</span>
+					))}
+				</div>
+				<Cite size={14} style={{ marginTop: 10 }}>
+					{[REF.breiman2001, REF.kipf2017, REF.wu2019sgc, REF.pareja2020].join(' · ')}
+				</Cite>
 			</div>
 		</AbsoluteFill>
 	);

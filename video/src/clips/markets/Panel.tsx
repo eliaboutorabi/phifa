@@ -1,6 +1,6 @@
 /**
- * "Across all ten markets, the norm is never above its twins more often than a truly elliptical
- * cloud would be. Where it departs, it has fewer loops, not more."
+ * "In none of the ten markets is the norm above its twins significantly more often than a truly
+ * elliptical cloud would be. Where it departs, it has fewer loops, not more."
  *
  * For each universe, how much more often the norm lies above the 95th (more loops) or below the 5th
  * percentile (fewer loops) of its elliptical twins than a truly elliptical window does (parametric
