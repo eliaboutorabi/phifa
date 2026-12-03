@@ -30,6 +30,7 @@ from sklearn.metrics import roc_auc_score
 from sklearn.tree import DecisionTreeClassifier
 
 import style
+from util import dump_json
 
 warnings.filterwarnings("ignore")
 ROOT = Path(__file__).resolve().parents[1]
@@ -283,10 +284,10 @@ def main() -> None:
     for eps in (0.45, 0.55):
         bm, centres, members, edges, rate, sizes = bm_analysis(sub, rk, eps=eps)
         res["ball_mapper"][str(eps)] = bm
-    (RES / "fraud.json").write_text(json.dumps(res, indent=1))
+    dump_json(RES / "fraud.json", res)
     print(agg.round(4).to_string())
-    print(json.dumps(comps, indent=1))
-    print(json.dumps(bm, indent=1))
+    print(json.dumps(comps, indent=1, default=str))
+    print(json.dumps(bm, indent=1, default=str))
 
     # web export of the Ball Mapper graph
     nodes = []
@@ -295,10 +296,10 @@ def main() -> None:
                       "rate": round(float(rate[i]), 4),
                       "centre": [round(float(v), 3) for v in sub.loc[centres[i], rk].values]})
     links = [{"source": int(a), "target": int(b), "w": int(w)} for (a, b), w in edges.items()]
-    (WEB / "fraud_ballmapper.json").write_text(json.dumps({"dims": [c[3:] for c in rk], "eps": bm["eps"], "stats": bm,
+    dump_json(WEB / "fraud_ballmapper.json", {"dims": [c[3:] for c in rk], "eps": bm["eps"], "stats": bm,
                                                              "nodes": nodes, "links": links,
                                                              "summary": agg.round(4).to_dict(orient="records")},
-                                                            separators=(",", ":")))
+                                                            compact=True)
     fig_fraud(T)
 
 

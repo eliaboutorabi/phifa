@@ -1,0 +1,9 @@
+{
+ "max_abs_diff": 4.675052487357334e-07,
+ "count_mismatches": 0,
+ "pairs_compared": 11608,
+ "median_ms": 2.5546059999999216,
+ "max_ms": 28.081417999999985,
+ "n_clouds": 200,
+ "sizes": "n in [10, 89], d in [2, 6]; Gaussian, noisy circle, Student t(3), correlated Gaussian"
+}

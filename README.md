@@ -1,54 +1,47 @@
-# sv
+# phifa: what does topology add to finance and accounting?
 
-Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
+A critical review of topological data analysis (TDA) in finance and accounting, three
+null-calibrated case studies, an in-browser persistent-homology engine, and an interactive
+companion site.
 
-## Creating a project
+- **Site:** https://eliaboutorabi.github.io/phifa/ (built from `main` by GitHub Actions)
+- **Paper:** `static/paper/phifa-paper.pdf`, also on the site at `/paper` (source in `paper/`)
+- **Review:** `docs/review.md`, also rendered at `/review` on the site
 
-If you're seeing this, you've probably already done this step. Congrats!
+## The three studies
 
-```sh
-# create a new project
-npx sv create my-app
-```
+| Study | Data | Question | Short answer |
+|---|---|---|---|
+| 1. Markets | Daily S&P 500, DJIA, NASDAQ, Russell 2000, VIX, 1992–2026 | Do persistence landscapes of return windows (Gidea & Katz 2018) carry information beyond volatility and correlation? | Rarely: the norm sits inside the range of covariance-matched Gaussian clouds and adds nothing out of sample. |
+| 2. Accounting fraud | AAER benchmark of Bao et al. (2020), 146,045 firm-years | Does local topology of a firm-year's neighbourhood in ratio space predict misstatement out of time? Where do misstatements sit? | Misstatement is spatially clustered on the Ball Mapper graph, but a linear score on the same ratios explains the clustering; local topology does not add to raw accounting items. |
+| 3. Corporate failure | UCI Taiwanese bankruptcy data, 6,819 company records | Can Ball Mapper's picture of failure be tested, and does local topology predict failure? | Failure is strongly localised and a linear danger zone is heterogeneous, but a linear score explains both; local topology adds nothing. |
 
-To recreate this project with the same configuration:
-
-```sh
-# recreate this project
-npx sv@1.7.1 create --template minimal --types ts --add prettier eslint vitest="usages:unit,component" playwright="demo:yes" tailwindcss="plugins:none" sveltekit-adapter="adapter:static" mdsvex="plugins:anchors,code-blocks,external-links,figures,page-data,toc,callouts,citations,diagram,elements,embeds,emoji,link-check,numbering,references,steps,tabs" ai-tools="ide:claude-code,other+delivery:plugin+agentsMd:yes+optInSkills:none" --install npm .
-```
-
-## Adding features
-
-Add features to your project with `sv add`:
+## Reproduce
 
 ```sh
-npx sv add
+npm ci && npm run dev                       # the site
+npx vitest run --project server             # engine tests against ripser.py fixtures
+
+cd analysis && pip install -r requirements.txt
+python3 download_data.py                    # index prices, AAER panel, Taiwan data
+python3 markets_compute.py 50 40            # also 30 and 100 for robustness
+python3 markets_analysis.py
+python3 fraud_features.py && python3 fraud_analysis.py
+python3 bankruptcy.py
+python3 linear_null.py                      # Ball Mapper maps against a linear-score null
+python3 gaussian_phi.py
+python3 ballmapper_figures.py
+python3 make_tables.py
+cd ../paper && latexmk -pdf main.tex && cp main.pdf ../static/paper/phifa-paper.pdf
 ```
 
-For example, to add Tailwind CSS:
+Every reference in the paper and the review was checked against its Crossref or arXiv record
+(`paper/refs/`), and every number in the paper and on the site is read from `results/`.
 
-```sh
-npx sv add tailwindcss
-```
+See `AGENTS.md` for the code layout, conventions and design system.
 
-## Developing
+## Data licences
 
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
-
-```sh
-npm run dev
-
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
-```
-
-## Building
-
-To create a production version of your app:
-
-```sh
-npm run build
-```
-
-You can preview the production build with `npm run preview`.
+Index prices come from Yahoo Finance and are not redistributed (the scripts download them).
+The AAER panel is the public release accompanying Bao et al. (2020). The Taiwanese bankruptcy
+data are from the UCI Machine Learning Repository under CC BY 4.0.

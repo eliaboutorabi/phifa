@@ -1995,5 +1995,22 @@
    "abstract": ""
   },
   "verified": true
+ },
+ "moran1950": {
+  "note": "Notes on continuous stochastic phenomena (Moran I)",
+  "crossref": {
+   "title": "Notes on Continuous Stochastic Phenomena",
+   "authors": [
+    "P. A. P. Moran"
+   ],
+   "venue": "Biometrika",
+   "year": 1950,
+   "volume": "37",
+   "issue": "1/2",
+   "pages": "17",
+   "type": "journal-article",
+   "abstract": ""
+  },
+  "verified": true
  }
 }

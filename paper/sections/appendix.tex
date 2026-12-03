@@ -1,0 +1,17 @@
+\section{The in-browser engine}\label{app:engine}
+
+The companion site computes every persistence diagram it shows in the reader's browser, with a dependency-free TypeScript module of under 500 lines.
+
+\paragraph{$H_0$.} Edges of the Rips filtration are sorted by length (ties broken by index); Kruskal's algorithm with a union--find structure yields the $H_0$ deaths and marks the edges that merge components (\emph{negative} edges).
+
+\paragraph{$H_1$.} As in Ripser \citep{bauer2021}, we reduce the coboundary matrix rather than the boundary matrix. Columns are the edges in decreasing filtration order and rows are triangles, each keyed by the ranks of its three edges (largest, middle, smallest), a total order that refines the filtration. Negative edges are skipped (\emph{clearing}), since they cannot create a 1-cycle. Each remaining column is reduced by adding previously reduced columns with the same pivot, the pivot being the earliest triangle in the column; a column that reduces to a pivot $t$ yields the pair (length of the edge, diameter of $t$), and a column that reduces to zero yields an essential class. Persistent homology and cohomology have the same pairs, so this gives the $H_1$ diagram.
+
+\paragraph{Enclosing radius.} Without a user threshold the filtration is truncated at the enclosing radius $r=\min_i\max_j d(x_i,x_j)$. At that scale the complex is a cone with apex the minimising point, so no class of positive degree survives and every later edge creates a class that dies at once. The truncation removes a large share of the edges and triangles for typical clouds.
+
+\paragraph{Validation.} The engine's unit tests compare it with ripser.py \citep{tralie2018} on fixed clouds, check the closed form of \cref{prop:identity} against numerical integration, and test the Ball Mapper cover. A further comparison on \input{tables/engine_validation}
+
+\paragraph{Ball Mapper.} The browser implementation follows \cref{sec:ballmapper}: a greedy pass over a (seeded) random order of the points selects centres; every point is assigned to all balls that contain it; edges are weighted by the number of shared points. On the 6,819 firms of Study~3 the graph at $\varepsilon=0.15$ is computed in well under a second on a laptop.
+
+\section{Local features of Studies 2 and 3}\label{app:fraud}
+
+\input{tables/fraud_features}

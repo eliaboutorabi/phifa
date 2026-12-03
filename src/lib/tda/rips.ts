@@ -3,11 +3,10 @@
  *
  * H0: Kruskal's algorithm with union–find on edges sorted by length; every
  * merge kills the younger component (all vertices are born at 0).
- * H1: column reduction of the boundary matrix of triangles (columns) over the
- * edges (rows), with the clearing optimisation: edges that kill an H0 class
- * cannot create an H1 class, and edges that are pivots of reduced columns are
- * paired. An unpaired, non-H0 edge gives an essential class (death = ∞ or the
- * threshold).
+ * H1: reduction of the coboundary matrix (persistent cohomology, as in Ripser),
+ * with clearing: edges that kill an H0 class are skipped. Without a threshold
+ * the filtration stops at the enclosing radius, past which nothing changes.
+ * A column that reduces to zero is an essential class (death = ∞).
  *
  * The total order on simplices refines the filtration order, so the finite
  * (birth, death) values agree with any other correct implementation such as
@@ -24,7 +23,7 @@ export interface Pair {
 export interface Diagram {
 	h0: Pair[];
 	h1: Pair[];
-	/** number of edges and triangles used */
+	/** edges in the filtration, triangle cofaces visited, run time */
 	stats: { edges: number; triangles: number; ms: number };
 }
 
@@ -57,6 +56,18 @@ export function rips(points: Point[], threshold = Infinity, maxDim: 0 | 1 = 1): 
 	const t0 = typeof performance !== 'undefined' ? performance.now() : Date.now();
 	const n = points.length;
 	const D = distanceMatrix(points);
+
+	// Without a threshold, stop at the enclosing radius min_i max_j d(i, j): beyond it the complex
+	// is a cone, so no class is born or dies later (except the one essential component).
+	if (!Number.isFinite(threshold) && n > 1) {
+		let enc = Infinity;
+		for (let i = 0; i < n; i++) {
+			let mx = 0;
+			for (let j = 0; j < n; j++) mx = Math.max(mx, D[i * n + j]);
+			enc = Math.min(enc, mx);
+		}
+		threshold = enc;
+	}
 
 	// ---- edges, sorted by (length, i, j) ----
 	const ei: number[] = [];
@@ -111,73 +122,56 @@ export function rips(points: Point[], threshold = Infinity, maxDim: 0 | 1 = 1): 
 	for (let i = 0; i < n; i++) roots.add(find(i));
 	for (let k = 0; k < roots.size; k++) h0.push({ birth: 0, death: Infinity });
 
+	// ---- H1 by persistent cohomology (as in Ripser) ----
+	// Columns are edges in decreasing filtration order, rows are triangles; a triangle is keyed by
+	// the ranks of its edges (max, mid, min), a total order that refines the filtration. Edges that
+	// kill an H0 class are cleared. A column reduces to its earliest triangle (the pivot), which
+	// is the triangle that kills the class the edge creates. Pairs are the same as for homology.
 	const h1: Pair[] = [];
 	let nTri = 0;
 	if (maxDim >= 1 && n >= 3) {
-		// ---- triangles: value = max edge rank; order by (diameter rank, then the other two) ----
-		// A triangle's "key" is its maximal edge rank r_max; columns are processed by increasing key.
-		// Ties among triangles with the same max edge are broken by the second-largest edge rank.
-		const triMax: number[] = [];
-		const triMid: number[] = [];
-		const triMin: number[] = [];
-		for (let i = 0; i < n; i++)
-			for (let j = i + 1; j < n; j++) {
-				const eij = edgeIndex[i * n + j];
-				if (eij < 0) continue;
-				for (let k = j + 1; k < n; k++) {
-					const eik = edgeIndex[i * n + k];
-					const ejk = edgeIndex[j * n + k];
-					if (eik < 0 || ejk < 0) continue;
-					let a = eij,
-						b = eik,
-						c = ejk;
-					if (a < b) [a, b] = [b, a];
-					if (b < c) [b, c] = [c, b];
-					if (a < b) [a, b] = [b, a];
-					triMax.push(a);
-					triMid.push(b);
-					triMin.push(c);
-				}
+		const m2 = m * m;
+		const owner = new Map<number, Float64Array>();
+		const buf = new Float64Array(n);
+		for (let r = m - 1; r >= 0; r--) {
+			if (negativeEdge[r]) continue;
+			const i = E_i[r],
+				j = E_j[r];
+			let len = 0;
+			for (let k = 0; k < n; k++) {
+				if (k === i || k === j) continue;
+				let a = edgeIndex[i * n + k];
+				let b = edgeIndex[j * n + k];
+				if (a < 0 || b < 0) continue;
+				if (a < b) [a, b] = [b, a];
+				// r may not be the largest edge of the triangle
+				buf[len++] = r > a ? r * m2 + a * m + b : r > b ? a * m2 + r * m + b : a * m2 + b * m + r;
 			}
-		nTri = triMax.length;
-		const tOrder = Array.from({ length: nTri }, (_, k) => k).sort(
-			(x, y) => triMax[x] - triMax[y] || triMid[x] - triMid[y] || triMin[x] - triMin[y]
-		);
-		// pivot (lowest = largest edge rank) -> reduced column
-		const pivotOwner = new Map<number, Int32Array>();
-		const paired = new Uint8Array(m);
-		for (const t of tOrder) {
-			// column as a sorted (descending) list of edge ranks
-			let col: Int32Array = Int32Array.of(triMax[t], triMid[t], triMin[t]);
-			// apparent-pair shortcut: if the max edge is unpaired and not negative, and no column owns it
+			nTri += len;
+			let col: Float64Array<ArrayBufferLike> = buf.slice(0, len).sort();
 			while (col.length > 0) {
-				const low = col[0];
-				const other = pivotOwner.get(low);
+				const other = owner.get(col[0]);
 				if (!other) break;
-				col = xorSortedDesc(col, other);
+				col = xorSortedAsc(col, other);
 			}
-			if (col.length === 0) continue;
-			const low = col[0];
-			pivotOwner.set(low, col);
-			paired[low] = 1;
-			const birth = E_w[low];
-			const death = E_w[triMax[t]];
-			if (death > birth) h1.push({ birth, death, edge: [E_i[low], E_j[low]] });
-		}
-		// essential H1 classes: positive edges never paired
-		for (let r = 0; r < m; r++) {
-			if (!negativeEdge[r] && !paired[r]) {
-				h1.push({ birth: E_w[r], death: Infinity, edge: [E_i[r], E_j[r]] });
+			if (col.length === 0) {
+				h1.push({ birth: E_w[r], death: Infinity, edge: [i, j] });
+				continue;
 			}
+			const piv = col[0];
+			owner.set(piv, col);
+			const death = E_w[Math.floor(piv / m2)];
+			if (death > E_w[r]) h1.push({ birth: E_w[r], death, edge: [i, j] });
 		}
+		h1.sort((a, b) => a.birth - b.birth || a.death - b.death);
 	}
 	const t1 = typeof performance !== 'undefined' ? performance.now() : Date.now();
 	return { h0, h1, stats: { edges: m, triangles: nTri, ms: t1 - t0 } };
 }
 
-/** Symmetric difference of two strictly descending integer arrays. */
-function xorSortedDesc(a: Int32Array, b: Int32Array): Int32Array {
-	const out = new Int32Array(a.length + b.length);
+/** Symmetric difference of two strictly ascending arrays. */
+function xorSortedAsc(a: Float64Array, b: Float64Array): Float64Array {
+	const out = new Float64Array(a.length + b.length);
 	let i = 0,
 		j = 0,
 		k = 0;
@@ -185,7 +179,7 @@ function xorSortedDesc(a: Int32Array, b: Int32Array): Int32Array {
 		if (a[i] === b[j]) {
 			i++;
 			j++;
-		} else if (a[i] > b[j]) out[k++] = a[i++];
+		} else if (a[i] < b[j]) out[k++] = a[i++];
 		else out[k++] = b[j++];
 	}
 	while (i < a.length) out[k++] = a[i++];

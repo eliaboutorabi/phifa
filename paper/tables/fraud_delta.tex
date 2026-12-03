@@ -1,0 +1,21 @@
+\begin{tabular}{@{}llllc@{}}
+\toprule
+Recode & Model & Features & vs & $\Delta$AUC [95\% CI] \\
+\midrule
+AAER case & RUSBoost & raw + geometry & 28 raw items & $-$0.005 [$-$0.014, 0.004] \\
+AAER case & RUSBoost & raw + topology & 28 raw items & $-$0.007 [$-$0.015, 0.003] \\
+AAER case & RUSBoost & raw + geometry + topology & raw + geometry & $-$0.006 [$-$0.014, 0.002] \\
+AAER case & RUSBoost & ratios + geometry + topology & ratios + geometry & $+$0.003 [$-$0.008, 0.014] \\
+AAER case & RUSBoost & topology only & geometry only & $+$0.033 [$-$0.012, 0.082] \\
+AAER case & HGB & raw + geometry & 28 raw items & $+$0.000 [$-$0.008, 0.009] \\
+AAER case & HGB & raw + topology & 28 raw items & $-$0.003 [$-$0.013, 0.006] \\
+AAER case & HGB & raw + geometry + topology & raw + geometry & $-$0.005 [$-$0.013, 0.002] \\
+AAER case & HGB & ratios + geometry + topology & ratios + geometry & $-$0.003 [$-$0.013, 0.005] \\
+AAER case & HGB & topology only & geometry only & $+$0.017 [$-$0.019, 0.052] \\
+\midrule
+Firm & RUSBoost & raw + geometry & 28 raw items & $-$0.002 [$-$0.013, 0.009] \\
+Firm & RUSBoost & raw + geometry + topology & raw + geometry & $-$0.009 [$-$0.018, 0.000] \\
+Firm & HGB & raw + geometry & 28 raw items & $-$0.007 [$-$0.015, 0.002] \\
+Firm & HGB & raw + geometry + topology & raw + geometry & $-$0.002 [$-$0.010, 0.006] \\
+\bottomrule
+\end{tabular}

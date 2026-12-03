@@ -59,9 +59,20 @@
 		if (!Number.isFinite(a)) return [0, 1];
 		return log ? [a * 0.9, b * 1.1] : [a - 0.05 * (b - a), b + 0.05 * (b - a)];
 	});
-	const xs = $derived(scaleUtc().domain([t[lo], t[hiI]]).range([m.l, width - m.r]));
+	const xs = $derived(
+		scaleUtc()
+			.domain([t[lo], t[hiI]])
+			.range([m.l, width - m.r])
+	);
 	const ys = $derived(
-		(log ? scaleLog() : scaleLinear()).domain(yDomain).range([height - m.b, m.t]).nice()
+		log
+			? scaleLog()
+					.domain(yDomain)
+					.range([height - m.b, m.t])
+			: scaleLinear()
+					.domain(yDomain)
+					.range([height - m.b, m.t])
+					.nice()
 	);
 
 	function pathFor(vals: (number | null)[]) {
@@ -88,10 +99,26 @@
 				.y1((i) => ys(band.hi[i]))(idx) ?? ''
 		);
 	});
-	const yTicks = $derived(ys.ticks(log ? 4 : 5));
+	// d3 log scales return every 1..9 x 10^k tick; keep 1, 2, 5 (or only powers of ten if crowded)
+	const yTicks = $derived.by(() => {
+		if (!log) return ys.ticks(5);
+		const lead = (v: number) => v / 10 ** Math.floor(Math.log10(v) + 1e-9);
+		const all = ys.ticks();
+		let t = all.filter((v) => [1, 2, 5].some((x) => Math.abs(lead(v) - x) < 1e-6));
+		if (t.length > 6) t = t.filter((v) => Math.abs(lead(v) - 1) < 1e-6);
+		if (t.length < 3) {
+			const k = Math.ceil(all.length / 4);
+			t = all.filter((_, i) => i % k === 0);
+		}
+		return t;
+	});
 	const xTicks = $derived(xs.ticks(8));
 	const fmtY = (v: number) =>
-		Math.abs(v) >= 1000 ? v.toExponential(0) : Math.abs(v) < 0.01 && v !== 0 ? v.toExponential(0) : String(+v.toPrecision(3));
+		Math.abs(v) >= 1000
+			? Math.round(v).toLocaleString('en-US')
+			: Math.abs(v) < 0.01 && v !== 0
+				? v.toExponential(0)
+				: String(+v.toPrecision(3));
 
 	let svg: SVGSVGElement;
 	let dragging = false;
@@ -129,7 +156,14 @@
 	onpointerleave={() => (dragging = false)}
 >
 	{#each yTicks as v (v)}
-		<line x1={m.l} x2={width - m.r} y1={ys(v)} y2={ys(v)} stroke="var(--line-faint)" stroke-width="0.6" />
+		<line
+			x1={m.l}
+			x2={width - m.r}
+			y1={ys(v)}
+			y2={ys(v)}
+			stroke="var(--line-faint)"
+			stroke-width="0.6"
+		/>
 		<text x={m.l - 6} y={ys(v) + 3} class="tick" text-anchor="end">{fmtY(v)}</text>
 	{/each}
 	{#each xTicks as d (+d)}
@@ -138,7 +172,14 @@
 	{#each Object.entries(events) as [name, d] (name)}
 		{@const dt = new Date(d + 'T00:00:00Z')}
 		{#if dt >= t[lo] && dt <= t[hiI]}
-			<line x1={xs(dt)} x2={xs(dt)} y1={m.t} y2={height - m.b} stroke="var(--ink-ghost)" stroke-dasharray="2 3">
+			<line
+				x1={xs(dt)}
+				x2={xs(dt)}
+				y1={m.t}
+				y2={height - m.b}
+				stroke="var(--ink-ghost)"
+				stroke-dasharray="2 3"
+			>
 				<title>{name}</title>
 			</line>
 		{/if}
@@ -157,12 +198,25 @@
 		/>
 	{/each}
 	{#if cursor >= lo && cursor <= hiI}
-		<line x1={xs(t[cursor])} x2={xs(t[cursor])} y1={m.t} y2={height - m.b} stroke="var(--gold-bright)" stroke-width="1.2" />
+		<line
+			x1={xs(t[cursor])}
+			x2={xs(t[cursor])}
+			y1={m.t}
+			y2={height - m.b}
+			stroke="var(--gold-bright)"
+			stroke-width="1.2"
+		/>
 	{/if}
 	{#if ylabel}
-		<text x="12" y={(height - m.b + m.t) / 2} class="lab" text-anchor="middle" transform="rotate(-90 12 {(height - m.b + m.t) / 2})"
-			>{ylabel}</text
+		<text
+			x="12"
+			y={(height - m.b + m.t) / 2}
+			class="lab"
+			text-anchor="middle"
+			transform="rotate(-90 12 {(height - m.b + m.t) / 2})"
 		>
+			{ylabel}
+		</text>
 	{/if}
 </svg>
 <div class="legend ui">
@@ -170,7 +224,9 @@
 		<span><i class="legend-swatch" style:background={s.color}></i>{s.label}</span>
 	{/each}
 	{#if band}
-		<span><i class="legend-swatch" style:background={band.color} style:height="8px"></i>{band.label}</span>
+		<span>
+			<i class="legend-swatch" style:background={band.color} style:height="8px"></i>{band.label}
+		</span>
 	{/if}
 </div>
 

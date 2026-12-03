@@ -37,7 +37,7 @@
 
 	let canvas: HTMLCanvasElement;
 	let dragging = -1;
-	let dpr = 1;
+	let dpr = $state(1);
 
 	const bounds = $derived.by(() => {
 		if (domain) return domain;
@@ -182,6 +182,7 @@
 	}
 </script>
 
+<!-- svelte-ignore a11y_no_interactive_element_to_noninteractive_role -->
 <canvas
 	bind:this={canvas}
 	width={width * dpr}

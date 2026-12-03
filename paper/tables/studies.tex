@@ -1,0 +1,29 @@
+\begin{table}[p]
+\centering\footnotesize
+\caption{Representative empirical studies, how they were evaluated, and what their abstracts report.}\label{tab:studies}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{2.3cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{2.9cm} >{\raggedright\arraybackslash}p{2.4cm} >{\raggedright\arraybackslash}X@{}}
+\toprule
+Study & Data & Topological object & Evaluation & Reported finding \\
+\midrule
+\citet{gidea2018} & Four US indices, daily, around 2000 and 2007--09 & $H_1$ landscapes of 4-D sliding windows & In-sample event study & Landscape norms grow before both crashes; their low-frequency power trends up for 250 days before each \\
+\citet{gidea2017} & Correlation network of a stock portfolio before 2007--08 & PH of correlation networks & In-sample case study & Early signs of the critical transition \\
+\citet{valdivia2023} & Individual stock prices & Landscape norms and simple persistence measures & Historical incidents & Variation of the norm rises, then falls, before incidents \\
+\citet{rudkin2023uncertainty} & Equity market returns and uncertainty indices & Persistence norms & Regression & Norms explain financial uncertainty; volatility insignificant once uncertainty is included \\
+\citet{akingbade2026} & Bitcoin and S\&P 500, daily & Landscapes of delay embeddings & Shuffle and phase-randomised surrogates & Norm co-moves with stochastic volatility in stress; both surrogate nulls rejected \\
+\citet{guritanu2025} & Four US indices, 1999--2021 & Landscape $L^2$ norm with a causal alarm rule & Strictly causal & F1 $\approx0.50$, mean lead about 34 days; two of four crises anticipated \\
+\citet{yao2025} & 26 stocks over 12 years & Delay embeddings, landscape norms & Threshold rule; change-point benchmarks & Detected change points match four major events; higher F1 than standard change-point methods \\
+\citet{goel2026omega} & S\&P 500 and constituents, 23 years & Rips-based asset risk in sparse index tracking & Out-of-sample backtest & Beats Elastic-Net and SLOPE on risk, risk-adjusted return and trading cost \\
+\citet{dlotko2023datasaurus} & Datasaurus point clouds & $L^1$, $L^2$ norms in $H_0$, $H_1$ & Constructed examples & Identical covariance, very different norms \\
+\citet{qiu2020} & US firms, Altman Z-score inputs & Ball Mapper & Visual & Failing firms are not often neighbours \\
+\citet{goel2026insider} & Investor-level trades and insider networks & Mapper, validated by PH & Synthetic ground truth and empirical & Outperforms alternatives on synthetic data; identifies opportunistic insiders \\
+\citet{abay2019} & Bitcoin transaction graph & Betti-number features & Price prediction vs degree features & Topological features more useful than degree distribution \\
+\citet{akcora2020heist} & Bitcoin ransomware payments & Topological (Mapper-based) detection & Detection of known and new families & Predicts new ransomware transactions, including new families \\
+\citet{chen2021zgcnets} & Traffic and Ethereum token networks & Zigzag persistence images in GCNs & Benchmark against 13 methods & Outperforms on four datasets \\
+\citet{fujiwara2021} & All transfers in a Japanese regional bank & Hodge decomposition & Descriptive & Hodge potential tracks upstream--downstream position \\
+\midrule
+This paper, Study 1 & Four US indices, 1992--2026 & $H_1$ landscapes of 4-D windows & Gaussian-twin null; causal out-of-sample & Inside the Gaussian null; no out-of-sample gain \\
+This paper, Study 2 & AAER panel, 146,045 firm-years & Ball Mapper; local PH & Permutation and linear-score nulls; out-of-time & Spatial concentration explained by a linear score; no predictive gain \\
+This paper, Study 3 & 6,819 Taiwanese firms & Ball Mapper; local PH & Permutation and linear-score nulls; repeated CV & Localised failure and a heterogeneous danger zone, both explained by a linear score; no predictive gain \\
+\bottomrule
+\end{tabularx}
+\end{table}

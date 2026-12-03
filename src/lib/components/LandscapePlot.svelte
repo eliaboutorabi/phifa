@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { landscapeLayers, type Pair } from '#lib/tda';
+	import { landscapeLayers, type Pair } from '#lib/tda/index.js';
 
 	interface Props {
 		pairs: Pair[];

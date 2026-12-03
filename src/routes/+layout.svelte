@@ -8,12 +8,12 @@
 	let { children }: LayoutProps = $props();
 
 	const nav = [
-		{ href: '/primer/', label: 'Primer' },
-		{ href: '/markets/', label: 'Markets' },
-		{ href: '/fraud/', label: 'Fraud' },
-		{ href: '/bankruptcy/', label: 'Failure' },
-		{ href: '/review/', label: 'Review' },
-		{ href: '/paper/', label: 'Paper' }
+		{ href: '/primer', label: 'Primer' },
+		{ href: '/markets', label: 'Markets' },
+		{ href: '/fraud', label: 'Fraud' },
+		{ href: '/bankruptcy', label: 'Failure' },
+		{ href: '/review', label: 'Review' },
+		{ href: '/paper', label: 'Paper' }
 	] as const;
 
 	let open = $state(false);
@@ -41,7 +41,7 @@
 			{#each nav as item (item.href)}
 				<a
 					href={resolve(item.href)}
-					aria-current={current.endsWith(item.href) ? 'page' : undefined}
+					aria-current={current.replace(/\/$/, '').endsWith(item.href) ? 'page' : undefined}
 					onclick={() => (open = false)}>{item.label}</a
 				>
 			{/each}

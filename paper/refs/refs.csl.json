@@ -5385,5 +5385,39 @@
   "publisher": "Springer Science and Business Media LLC",
   "URL": "http://dx.doi.org/10.1007/s10208-014-9206-z",
   "id": "perea2015"
+ },
+ {
+  "type": "journal-article",
+  "title": "Notes on Continuous Stochastic Phenomena",
+  "author": [
+   {
+    "given": "P. A. P.",
+    "family": "Moran",
+    "sequence": "first",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     1950,
+     6
+    ]
+   ]
+  },
+  "container-title": "Biometrika",
+  "volume": "37",
+  "issue": "1/2",
+  "page": "17",
+  "DOI": "10.2307/2332142",
+  "publisher": "JSTOR",
+  "URL": "http://dx.doi.org/10.2307/2332142",
+  "id": "moran1950"
  }
 ]

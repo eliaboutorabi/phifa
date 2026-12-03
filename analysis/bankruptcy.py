@@ -32,6 +32,7 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
 import style
+from util import dump_json
 import tda
 from fraud_analysis import ball_mapper_fast, morans_i
 
@@ -194,8 +195,8 @@ def main() -> None:
         cvres[f"{a} minus {b}"] = {"d_auc_mean": float(d.mean()), "d_auc_share_positive": float((d > 0).mean()),
                                     "d_ap_mean": float(dap.mean()), "d_ap_share_positive": float((dap > 0).mean())}
     res["cv"] = cvres
-    (RES / "bankruptcy.json").write_text(json.dumps(res, indent=1))
-    print(json.dumps(res, indent=1))
+    dump_json(RES / "bankruptcy.json", res)
+    print(json.dumps(res, indent=1, default=str))
 
     # Web export: firms in Altman rank space (CC BY 4.0 data) + Ball Mapper at eps=0.15
     web = {"dims": list(ALTMAN.keys()),
@@ -206,7 +207,7 @@ def main() -> None:
                                                   for i in range(len(centres))],
                           "links": [{"source": int(a), "target": int(b), "w": int(w)} for (a, b), w in edges.items()]},
            "cv": cvres}
-    (WEB / "bankruptcy.json").write_text(json.dumps(web, separators=(",", ":")))
+    dump_json(WEB / "bankruptcy.json", web, compact=True)
     figure(A, y, keep, folds)
 
 

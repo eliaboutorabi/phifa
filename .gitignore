@@ -39,3 +39,7 @@ paper/*.out
 paper/*.fls
 paper/*.fdb_latexmk
 data/cache/
+
+__pycache__/
+paper/main.pdf
+paper/*.toc

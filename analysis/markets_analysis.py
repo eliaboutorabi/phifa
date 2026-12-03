@@ -19,6 +19,7 @@ from sklearn.metrics import roc_auc_score
 from sklearn.preprocessing import StandardScaler
 
 import style
+from util import dump_json
 import tda
 from markets_compute import load_returns
 
@@ -360,7 +361,7 @@ def main() -> None:
                 rob[w][f"tau_psd_{col}_{date}"] = kendall_before(ps, pd.Timestamp(date))
     res["robustness_window"] = rob
 
-    (RES / "markets.json").write_text(json.dumps(res, indent=1, default=str))
+    dump_json(RES / "markets.json", res)
     figures(d, spx, events, T, placebo, preds_60, y_60, mask_60)
     web_export(d, R, spx, events)
     print(json.dumps({k: res[k] for k in ("explained_variance", "gaussian_null", "oos_drawdown", "oos_volatility")},
@@ -488,7 +489,7 @@ def web_export(d, R, spx, events) -> None:
         },
         "events": events,
     }
-    (WEB / "markets.json").write_text(json.dumps(out, separators=(",", ":")))
+    dump_json(WEB / "markets.json", out, compact=True)
 
 
 if __name__ == "__main__":

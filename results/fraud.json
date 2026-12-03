@@ -1,0 +1,258 @@
+{
+ "protocol": "Bao et al. (2020): train 1991..t-2, test t in 2003-2008, serial-fraud recode",
+ "n_test_frauds": 261,
+ "summary": [
+  {
+   "model": "hgb",
+   "features": "geo",
+   "auc": 0.5919,
+   "ndcg1": 0.0302
+  },
+  {
+   "model": "hgb",
+   "features": "ratios",
+   "auc": 0.6664,
+   "ndcg1": 0.0233
+  },
+  {
+   "model": "hgb",
+   "features": "ratios+geo",
+   "auc": 0.667,
+   "ndcg1": 0.0256
+  },
+  {
+   "model": "hgb",
+   "features": "ratios+geo+tda",
+   "auc": 0.6637,
+   "ndcg1": 0.0223
+  },
+  {
+   "model": "hgb",
+   "features": "raw28",
+   "auc": 0.7087,
+   "ndcg1": 0.0224
+  },
+  {
+   "model": "hgb",
+   "features": "raw28+geo",
+   "auc": 0.7088,
+   "ndcg1": 0.0269
+  },
+  {
+   "model": "hgb",
+   "features": "raw28+geo+tda",
+   "auc": 0.7039,
+   "ndcg1": 0.0255
+  },
+  {
+   "model": "hgb",
+   "features": "raw28+tda",
+   "auc": 0.7052,
+   "ndcg1": 0.0273
+  },
+  {
+   "model": "hgb",
+   "features": "tda",
+   "auc": 0.6089,
+   "ndcg1": 0.0082
+  },
+  {
+   "model": "rusboost",
+   "features": "geo",
+   "auc": 0.5595,
+   "ndcg1": 0.0134
+  },
+  {
+   "model": "rusboost",
+   "features": "ratios",
+   "auc": 0.6677,
+   "ndcg1": 0.0473
+  },
+  {
+   "model": "rusboost",
+   "features": "ratios+geo",
+   "auc": 0.6666,
+   "ndcg1": 0.0276
+  },
+  {
+   "model": "rusboost",
+   "features": "ratios+geo+tda",
+   "auc": 0.669,
+   "ndcg1": 0.0309
+  },
+  {
+   "model": "rusboost",
+   "features": "raw28",
+   "auc": 0.7216,
+   "ndcg1": 0.0136
+  },
+  {
+   "model": "rusboost",
+   "features": "raw28+geo",
+   "auc": 0.7167,
+   "ndcg1": 0.0153
+  },
+  {
+   "model": "rusboost",
+   "features": "raw28+geo+tda",
+   "auc": 0.7108,
+   "ndcg1": 0.0159
+  },
+  {
+   "model": "rusboost",
+   "features": "raw28+tda",
+   "auc": 0.715,
+   "ndcg1": 0.0149
+  },
+  {
+   "model": "rusboost",
+   "features": "tda",
+   "auc": 0.5923,
+   "ndcg1": 0.0067
+  }
+ ],
+ "paired_bootstrap_delta_auc": {
+  "rusboost: raw28+geo vs raw28": {
+   "mean": -0.004734609600203104,
+   "lo": -0.013796205032543522,
+   "hi": 0.004034320367492445
+  },
+  "rusboost: raw28+tda vs raw28": {
+   "mean": -0.006546376140197771,
+   "lo": -0.01493094297368286,
+   "hi": 0.0033597635523833092
+  },
+  "rusboost: raw28+geo+tda vs raw28+geo": {
+   "mean": -0.005876620777103365,
+   "lo": -0.013990673463220468,
+   "hi": 0.0016328047619617466
+  },
+  "rusboost: ratios+geo+tda vs ratios+geo": {
+   "mean": 0.002578168578900697,
+   "lo": -0.007949959505399264,
+   "hi": 0.013650110509170891
+  },
+  "rusboost: tda vs geo": {
+   "mean": 0.032894833769885015,
+   "lo": -0.0124042259811385,
+   "hi": 0.08205482920234058
+  },
+  "hgb: raw28+geo vs raw28": {
+   "mean": 0.00022929999782027332,
+   "lo": -0.008367204866572477,
+   "hi": 0.008906679791562651
+  },
+  "hgb: raw28+tda vs raw28": {
+   "mean": -0.0034743731567442476,
+   "lo": -0.013487292725531905,
+   "hi": 0.006388001528416508
+  },
+  "hgb: raw28+geo+tda vs raw28+geo": {
+   "mean": -0.004965312531754602,
+   "lo": -0.012714019477071258,
+   "hi": 0.0022815395191984017
+  },
+  "hgb: ratios+geo+tda vs ratios+geo": {
+   "mean": -0.003401492069142952,
+   "lo": -0.01253172336650842,
+   "hi": 0.005089639048592276
+  },
+  "hgb: tda vs geo": {
+   "mean": 0.016543092447710635,
+   "lo": -0.018639218788921587,
+   "hi": 0.05229094619746219
+  }
+ },
+ "firm_recode": {
+  "summary": [
+   {
+    "model": "hgb",
+    "features": "raw28",
+    "auc": 0.7098,
+    "ndcg1": 0.0164
+   },
+   {
+    "model": "hgb",
+    "features": "raw28+geo",
+    "auc": 0.7021,
+    "ndcg1": 0.019
+   },
+   {
+    "model": "hgb",
+    "features": "raw28+geo+tda",
+    "auc": 0.7004,
+    "ndcg1": 0.0164
+   },
+   {
+    "model": "rusboost",
+    "features": "raw28",
+    "auc": 0.7184,
+    "ndcg1": 0.0162
+   },
+   {
+    "model": "rusboost",
+    "features": "raw28+geo",
+    "auc": 0.7161,
+    "ndcg1": 0.0189
+   },
+   {
+    "model": "rusboost",
+    "features": "raw28+geo+tda",
+    "auc": 0.7071,
+    "ndcg1": 0.0181
+   }
+  ],
+  "paired_bootstrap_delta_auc": {
+   "rusboost: raw28+geo vs raw28": {
+    "mean": -0.0019129111224345918,
+    "lo": -0.013012042199992777,
+    "hi": 0.00920426709179511
+   },
+   "rusboost: raw28+geo+tda vs raw28+geo": {
+    "mean": -0.009425948507572286,
+    "lo": -0.018387150350992056,
+    "hi": 0.0001950351102651914
+   },
+   "hgb: raw28+geo vs raw28": {
+    "mean": -0.007223209132243241,
+    "lo": -0.015432821664691702,
+    "hi": 0.0019913592412453235
+   },
+   "hgb: raw28+geo+tda vs raw28+geo": {
+    "mean": -0.0017889685633287404,
+    "lo": -0.009726062723713081,
+    "hi": 0.006422679318859319
+   }
+  }
+ },
+ "ball_mapper": {
+  "0.45": {
+   "eps": 0.45,
+   "n_balls": 768,
+   "n_edges": 26303,
+   "median_ball_size": 457.0,
+   "morans_I": 0.31827261173610627,
+   "morans_I_null_mean": 0.027436378874572145,
+   "morans_I_null_q95": 0.04203916716832191,
+   "morans_I_p": 0.0,
+   "top_balls_fraud_capture": 0.58377239199157,
+   "top_balls_firm_share": 0.246629860811661,
+   "top_capture_null_q95": 0.5427291886195996,
+   "top_capture_p": 0.0
+  },
+  "0.55": {
+   "eps": 0.55,
+   "n_balls": 313,
+   "n_edges": 10997,
+   "median_ball_size": 1348.0,
+   "morans_I": 0.3000938043741552,
+   "morans_I_null_mean": 0.02395894057595548,
+   "morans_I_null_q95": 0.049357017405251905,
+   "morans_I_p": 0.0,
+   "top_balls_fraud_capture": 0.5542676501580611,
+   "top_balls_firm_share": 0.26184231919300455,
+   "top_capture_null_q95": 0.5090621707060062,
+   "top_capture_p": 0.0
+  }
+ }
+}

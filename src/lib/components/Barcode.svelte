@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { Pair } from '#lib/tda';
+	import type { Pair } from '#lib/tda/index.js';
 
 	interface Props {
 		h0?: Pair[];

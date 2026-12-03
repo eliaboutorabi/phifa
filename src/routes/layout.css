@@ -115,6 +115,8 @@ h4 {
 h1 {
 	font-family: var(--font-display);
 	letter-spacing: 0.04em;
+	font-size: clamp(1.9rem, 3.6vw, 2.7rem);
+	margin: 0.4rem 0 1rem;
 }
 h2 {
 	font-family: var(--font-elegant);

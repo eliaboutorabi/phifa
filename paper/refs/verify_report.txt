@@ -96,3 +96,4 @@ OK  bubenik2017toolbox       | Persistence landscape toolbox                 | 2
 OK  carriere2018mapper       | Statistical analysis parameter selection Mapp | 2017 | Statistical Analysis and Parameter Selection for Mapper | Mathieu Carrière, Bertrand Michel, Steve Oudot | None
 OK  jiang2011hodge           | Statistical ranking Hodge                     | 2011 | Statistical ranking and combinatorial Hodge theory | Xiaoye Jiang, Lek-Heng Lim, Yuan Yao, Yinyu Ye | Mathematical Programming
 OK  perea2015                | Sliding windows persistence                   | 2015 | Sliding Windows and Persistence: An Application of Topological Methods to Signal Analysis | Jose A. Perea, John Harer | Foundations of Computational Mathematics
+OK  moran1950                | Notes on continuous stochastic phenomena (Mor | 1950 | Notes on Continuous Stochastic Phenomena | P. A. P. Moran | Biometrika

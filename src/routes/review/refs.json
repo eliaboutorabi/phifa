@@ -1,0 +1,5458 @@
+[
+ {
+  "type": "journal-article",
+  "title": "Topological Persistence and Simplification",
+  "author": [
+   {
+    "family": "Edelsbrunner",
+    "sequence": "first",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "family": "Letscher",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "family": "Zomorodian",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2002
+    ]
+   ]
+  },
+  "container-title": "Discrete &amp; Computational Geometry",
+  "volume": "28",
+  "issue": "4",
+  "page": "511-533",
+  "DOI": "10.1007/s00454-002-2885-2",
+  "publisher": "Springer Science and Business Media LLC",
+  "URL": "http://dx.doi.org/10.1007/s00454-002-2885-2",
+  "id": "edelsbrunner2002"
+ },
+ {
+  "type": "journal-article",
+  "title": "Computing Persistent Homology",
+  "author": [
+   {
+    "given": "Afra",
+    "family": "Zomorodian",
+    "sequence": "first",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Gunnar",
+    "family": "Carlsson",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2005
+    ]
+   ]
+  },
+  "container-title": "Discrete &amp; Computational Geometry",
+  "volume": "33",
+  "issue": "2",
+  "page": "249-274",
+  "DOI": "10.1007/s00454-004-1146-y",
+  "publisher": "Springer Science and Business Media LLC",
+  "URL": "http://dx.doi.org/10.1007/s00454-004-1146-y",
+  "id": "zomorodian2005"
+ },
+ {
+  "type": "journal-article",
+  "title": "Stability of Persistence Diagrams",
+  "author": [
+   {
+    "given": "David",
+    "family": "Cohen-Steiner",
+    "sequence": "first",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Herbert",
+    "family": "Edelsbrunner",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "John",
+    "family": "Harer",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2007
+    ]
+   ]
+  },
+  "container-title": "Discrete &amp; Computational Geometry",
+  "volume": "37",
+  "issue": "1",
+  "page": "103-120",
+  "DOI": "10.1007/s00454-006-1276-5",
+  "publisher": "Springer Science and Business Media LLC",
+  "URL": "http://dx.doi.org/10.1007/s00454-006-1276-5",
+  "id": "cohensteiner2007"
+ },
+ {
+  "type": "journal-article",
+  "title": "Topology and data",
+  "author": [
+   {
+    "given": "Gunnar",
+    "family": "Carlsson",
+    "sequence": "first",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2009
+    ]
+   ]
+  },
+  "container-title": "Bulletin of the American Mathematical Society",
+  "volume": "46",
+  "issue": "2",
+  "page": "255-308",
+  "DOI": "10.1090/s0273-0979-09-01249-x",
+  "publisher": "American Mathematical Society (AMS)",
+  "URL": "http://dx.doi.org/10.1090/S0273-0979-09-01249-X",
+  "id": "carlsson2009"
+ },
+ {
+  "type": "monograph",
+  "title": "Computational Topology",
+  "author": [
+   {
+    "given": "Herbert",
+    "family": "Edelsbrunner",
+    "sequence": "first",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "John",
+    "family": "Harer",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2009
+    ]
+   ]
+  },
+  "container-title": [],
+  "DOI": "10.1090/mbk/069",
+  "publisher": "American Mathematical Society",
+  "URL": "http://dx.doi.org/10.1090/mbk/069",
+  "id": "edelsbrunner2010"
+ },
+ {
+  "type": "journal-article",
+  "title": "Persistence stability for geometric complexes",
+  "author": [
+   {
+    "given": "Frédéric",
+    "family": "Chazal",
+    "sequence": "first",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Vin",
+    "family": "de Silva",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Steve",
+    "family": "Oudot",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2014
+    ]
+   ]
+  },
+  "container-title": "Geometriae Dedicata",
+  "volume": "173",
+  "issue": "1",
+  "page": "193-214",
+  "DOI": "10.1007/s10711-013-9937-z",
+  "publisher": "Springer Science and Business Media LLC",
+  "URL": "http://dx.doi.org/10.1007/s10711-013-9937-z",
+  "id": "chazal2014"
+ },
+ {
+  "id": "bubenik2015",
+  "type": "article-journal",
+  "title": "Statistical topological data analysis using persistence landscapes",
+  "author": [
+   {
+    "family": "Bubenik",
+    "given": "Peter"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2015
+    ]
+   ]
+  },
+  "container-title": "Journal of Machine Learning Research",
+  "number": "arXiv:1207.6437",
+  "URL": "https://arxiv.org/abs/1207.6437",
+  "volume": "16",
+  "page": "77–102"
+ },
+ {
+  "id": "adams2017",
+  "type": "article-journal",
+  "title": "Persistence Images: A Stable Vector Representation of Persistent Homology",
+  "author": [
+   {
+    "family": "Adams",
+    "given": "Henry"
+   },
+   {
+    "family": "Chepushtanova",
+    "given": "Sofya"
+   },
+   {
+    "family": "Emerson",
+    "given": "Tegan"
+   },
+   {
+    "family": "Hanson",
+    "given": "Eric"
+   },
+   {
+    "family": "Kirby",
+    "given": "Michael"
+   },
+   {
+    "family": "Motta",
+    "given": "Francis"
+   },
+   {
+    "family": "Neville",
+    "given": "Rachel"
+   },
+   {
+    "family": "Peterson",
+    "given": "Chris"
+   },
+   {
+    "family": "Shipman",
+    "given": "Patrick"
+   },
+   {
+    "family": "Ziegelmeier",
+    "given": "Lori"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2017
+    ]
+   ]
+  },
+  "container-title": "Journal of Machine Learning Research",
+  "number": "arXiv:1507.06217",
+  "URL": "https://arxiv.org/abs/1507.06217",
+  "volume": "18",
+  "issue": "8",
+  "page": "1–35"
+ },
+ {
+  "id": "dlotko2019ballmapper",
+  "type": "article",
+  "title": "Ball mapper: a shape summary for topological data analysis",
+  "author": [
+   {
+    "family": "Dłotko",
+    "given": "Paweł"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2019
+    ]
+   ]
+  },
+  "container-title": "arXiv preprint",
+  "number": "arXiv:1901.07410",
+  "URL": "https://arxiv.org/abs/1901.07410"
+ },
+ {
+  "type": "journal-article",
+  "title": "Ripser: efficient computation of Vietoris–Rips persistence barcodes",
+  "author": [
+   {
+    "given": "Ulrich",
+    "family": "Bauer",
+    "sequence": "first",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2021
+    ]
+   ]
+  },
+  "container-title": "Journal of Applied and Computational Topology",
+  "volume": "5",
+  "issue": "3",
+  "page": "391-423",
+  "DOI": "10.1007/s41468-021-00071-5",
+  "publisher": "Springer Science and Business Media LLC",
+  "URL": "http://dx.doi.org/10.1007/s41468-021-00071-5",
+  "id": "bauer2021"
+ },
+ {
+  "type": "journal-article",
+  "title": "Ripser.py: A Lean Persistent Homology Library for Python",
+  "author": [
+   {
+    "ORCID": "https://orcid.org/0000-0003-4206-1963",
+    "authenticated-orcid": false,
+    "given": "Christopher",
+    "family": "Tralie",
+    "sequence": "first",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "ORCID": "https://orcid.org/0000-0002-8549-9810",
+    "authenticated-orcid": false,
+    "given": "Nathaniel",
+    "family": "Saul",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "ORCID": "https://orcid.org/0000-0002-4675-222X",
+    "authenticated-orcid": false,
+    "given": "Rann",
+    "family": "Bar-On",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2018
+    ]
+   ]
+  },
+  "container-title": "Journal of Open Source Software",
+  "volume": "3",
+  "issue": "29",
+  "page": "925",
+  "DOI": "10.21105/joss.00925",
+  "publisher": "The Open Journal",
+  "URL": "http://dx.doi.org/10.21105/joss.00925",
+  "id": "tralie2018"
+ },
+ {
+  "type": "book-chapter",
+  "title": "Detecting strange attractors in turbulence",
+  "author": [
+   {
+    "given": "Floris",
+    "family": "Takens",
+    "sequence": "first",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     1981
+    ]
+   ]
+  },
+  "container-title": "Lecture Notes in Mathematics",
+  "page": "366-381",
+  "DOI": "10.1007/bfb0091924",
+  "publisher": "Springer Berlin Heidelberg",
+  "URL": "http://dx.doi.org/10.1007/BFb0091924",
+  "id": "takens1981"
+ },
+ {
+  "type": "journal-article",
+  "title": "Barcodes: The persistent topology of data",
+  "author": [
+   {
+    "given": "Robert",
+    "family": "Ghrist",
+    "sequence": "first",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2008
+    ]
+   ]
+  },
+  "container-title": "Bulletin of the American Mathematical Society",
+  "volume": "45",
+  "issue": "1",
+  "page": "61-75",
+  "DOI": "10.1090/s0273-0979-07-01191-3",
+  "publisher": "American Mathematical Society (AMS)",
+  "URL": "http://dx.doi.org/10.1090/S0273-0979-07-01191-3",
+  "id": "ghrist2008"
+ },
+ {
+  "type": "journal-article",
+  "title": "A roadmap for the computation of persistent homology",
+  "author": [
+   {
+    "given": "Nina",
+    "family": "Otter",
+    "sequence": "first",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Mason A",
+    "family": "Porter",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Ulrike",
+    "family": "Tillmann",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Peter",
+    "family": "Grindrod",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Heather A",
+    "family": "Harrington",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2017
+    ]
+   ]
+  },
+  "container-title": "EPJ Data Science",
+  "volume": "6",
+  "issue": "1",
+  "DOI": "10.1140/epjds/s13688-017-0109-5",
+  "publisher": "Springer Science and Business Media LLC",
+  "URL": "http://dx.doi.org/10.1140/epjds/s13688-017-0109-5",
+  "id": "otter2017"
+ },
+ {
+  "type": "journal-article",
+  "title": "An Introduction to Topological Data Analysis: Fundamental and Practical Aspects for Data Scientists",
+  "author": [
+   {
+    "given": "Frédéric",
+    "family": "Chazal",
+    "sequence": "first",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Bertrand",
+    "family": "Michel",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2021
+    ]
+   ]
+  },
+  "container-title": "Frontiers in Artificial Intelligence",
+  "volume": "4",
+  "DOI": "10.3389/frai.2021.667963",
+  "publisher": "Frontiers Media SA",
+  "URL": "http://dx.doi.org/10.3389/frai.2021.667963",
+  "id": "chazal2021"
+ },
+ {
+  "id": "tauzin2021",
+  "type": "article-journal",
+  "title": "giotto-tda: A Topological Data Analysis Toolkit for Machine Learning and Data Exploration",
+  "author": [
+   {
+    "family": "Tauzin",
+    "given": "Guillaume"
+   },
+   {
+    "family": "Lupo",
+    "given": "Umberto"
+   },
+   {
+    "family": "Tunstall",
+    "given": "Lewis"
+   },
+   {
+    "family": "Pérez",
+    "given": "Julian Burella"
+   },
+   {
+    "family": "Caorsi",
+    "given": "Matteo"
+   },
+   {
+    "family": "Reise",
+    "given": "Wojciech"
+   },
+   {
+    "family": "Medina-Mardones",
+    "given": "Anibal"
+   },
+   {
+    "family": "Dassatti",
+    "given": "Alberto"
+   },
+   {
+    "family": "Hess",
+    "given": "Kathryn"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2021
+    ]
+   ]
+  },
+  "container-title": "Journal of Machine Learning Research",
+  "number": "arXiv:2004.02551",
+  "URL": "https://arxiv.org/abs/2004.02551",
+  "volume": "22"
+ },
+ {
+  "type": "book-chapter",
+  "title": "The Gudhi Library: Simplicial Complexes and Persistent Homology",
+  "author": [
+   {
+    "given": "Clément",
+    "family": "Maria",
+    "sequence": "first",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Jean-Daniel",
+    "family": "Boissonnat",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Marc",
+    "family": "Glisse",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Mariette",
+    "family": "Yvinec",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2014
+    ]
+   ]
+  },
+  "container-title": "Lecture Notes in Computer Science",
+  "page": "167-174",
+  "DOI": "10.1007/978-3-662-44199-2_28",
+  "publisher": "Springer Berlin Heidelberg",
+  "URL": "http://dx.doi.org/10.1007/978-3-662-44199-2_28",
+  "id": "maria2014"
+ },
+ {
+  "type": "journal-article",
+  "title": "Testing for nonlinearity in time series: the method of surrogate data",
+  "author": [
+   {
+    "given": "James",
+    "family": "Theiler",
+    "sequence": "first",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Stephen",
+    "family": "Eubank",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "André",
+    "family": "Longtin",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Bryan",
+    "family": "Galdrikian",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "J.",
+    "family": "Doyne Farmer",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     1992
+    ]
+   ]
+  },
+  "container-title": "Physica D: Nonlinear Phenomena",
+  "volume": "58",
+  "issue": "1-4",
+  "page": "77-94",
+  "DOI": "10.1016/0167-2789(92)90102-s",
+  "publisher": "Elsevier BV",
+  "URL": "http://dx.doi.org/10.1016/0167-2789(92)90102-S",
+  "id": "theiler1992"
+ },
+ {
+  "type": "journal-article",
+  "title": "Confidence sets for persistence diagrams",
+  "author": [
+   {
+    "given": "Brittany Terese",
+    "family": "Fasy",
+    "sequence": "first",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Fabrizio",
+    "family": "Lecci",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Alessandro",
+    "family": "Rinaldo",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Larry",
+    "family": "Wasserman",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Sivaraman",
+    "family": "Balakrishnan",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Aarti",
+    "family": "Singh",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2014
+    ]
+   ]
+  },
+  "container-title": "The Annals of Statistics",
+  "volume": "42",
+  "issue": "6",
+  "page": "2301-2339",
+  "DOI": "10.1214/14-aos1252",
+  "publisher": "Institute of Mathematical Statistics",
+  "URL": "http://dx.doi.org/10.1214/14-AOS1252",
+  "id": "fasy2014"
+ },
+ {
+  "type": "journal-article",
+  "title": "A Survey of Vectorization Methods in Topological Data Analysis",
+  "author": [
+   {
+    "ORCID": "https://orcid.org/0000-0003-2521-1552",
+    "authenticated-orcid": false,
+    "given": "Dashti",
+    "family": "Ali",
+    "sequence": "first",
+    "affiliation": [
+     {
+      "name": "Koya University, Koysinjaq, Kurdistan Region, Iraq"
+     }
+    ],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "ORCID": "https://orcid.org/0000-0001-9578-8838",
+    "authenticated-orcid": false,
+    "given": "Aras",
+    "family": "Asaad",
+    "sequence": "additional",
+    "affiliation": [
+     {
+      "name": "School of computing, University of Buckingham, Buckingham, U.K."
+     }
+    ],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "ORCID": "https://orcid.org/0000-0001-7316-117X",
+    "authenticated-orcid": false,
+    "given": "Maria-Jose",
+    "family": "Jimenez",
+    "sequence": "additional",
+    "affiliation": [
+     {
+      "name": "Mathematical Institute, University of Oxford, Oxford, U.K."
+     }
+    ],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "ORCID": "https://orcid.org/0000-0001-9243-6749",
+    "authenticated-orcid": false,
+    "given": "Vidit",
+    "family": "Nanda",
+    "sequence": "additional",
+    "affiliation": [
+     {
+      "name": "Mathematical Institute, University of Oxford, Oxford, U.K."
+     }
+    ],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "ORCID": "https://orcid.org/0000-0002-4280-5945",
+    "authenticated-orcid": false,
+    "given": "Eduardo",
+    "family": "Paluzo-Hidalgo",
+    "sequence": "additional",
+    "affiliation": [
+     {
+      "name": "Departamento de Matematica Aplicada I, Universidad de Sevilla, Sevilla, Spain"
+     }
+    ],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "ORCID": "https://orcid.org/0000-0003-2449-1433",
+    "authenticated-orcid": false,
+    "given": "Manuel",
+    "family": "Soriano-Trigueros",
+    "sequence": "additional",
+    "affiliation": [
+     {
+      "name": "Institute of Science and Technology Austria, Klosterneuburg, Austria"
+     }
+    ],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2023
+    ]
+   ]
+  },
+  "container-title": "IEEE Transactions on Pattern Analysis and Machine Intelligence",
+  "volume": "45",
+  "issue": "12",
+  "page": "14069-14080",
+  "DOI": "10.1109/tpami.2023.3308391",
+  "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+  "URL": "http://dx.doi.org/10.1109/TPAMI.2023.3308391",
+  "id": "ali2023"
+ },
+ {
+  "type": "journal-article",
+  "title": "Topological data analysis of financial time series: Landscapes of crashes",
+  "author": [
+   {
+    "given": "Marian",
+    "family": "Gidea",
+    "sequence": "first",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Yuri",
+    "family": "Katz",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2018
+    ]
+   ]
+  },
+  "container-title": "Physica A: Statistical Mechanics and its Applications",
+  "volume": "491",
+  "page": "820-834",
+  "DOI": "10.1016/j.physa.2017.09.028",
+  "publisher": "Elsevier BV",
+  "URL": "http://dx.doi.org/10.1016/j.physa.2017.09.028",
+  "id": "gidea2018",
+  "note": "arXiv:1703.04385"
+ },
+ {
+  "id": "gidea2017",
+  "type": "article",
+  "title": "Topology data analysis of critical transitions in financial networks",
+  "author": [
+   {
+    "family": "Gidea",
+    "given": "Marian"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2017
+    ]
+   ]
+  },
+  "container-title": "arXiv preprint",
+  "number": "arXiv:1701.06081",
+  "URL": "https://arxiv.org/abs/1701.06081"
+ },
+ {
+  "type": "journal-article",
+  "title": "Topological recognition of critical transitions in time series of cryptocurrencies",
+  "author": [
+   {
+    "given": "Marian",
+    "family": "Gidea",
+    "sequence": "first",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Daniel",
+    "family": "Goldsmith",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Yuri",
+    "family": "Katz",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Pablo",
+    "family": "Roldan",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Yonah",
+    "family": "Shmalo",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2020
+    ]
+   ]
+  },
+  "container-title": "Physica A: Statistical Mechanics and its Applications",
+  "volume": "548",
+  "page": "123843",
+  "DOI": "10.1016/j.physa.2019.123843",
+  "publisher": "Elsevier BV",
+  "URL": "http://dx.doi.org/10.1016/j.physa.2019.123843",
+  "id": "gidea2020"
+ },
+ {
+  "type": "journal-article",
+  "title": "Time-resolved topological data analysis of market instabilities",
+  "author": [
+   {
+    "given": "Yuri A.",
+    "family": "Katz",
+    "sequence": "first",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Alain",
+    "family": "Biem",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2021
+    ]
+   ]
+  },
+  "container-title": "Physica A: Statistical Mechanics and its Applications",
+  "volume": "571",
+  "page": "125816",
+  "DOI": "10.1016/j.physa.2021.125816",
+  "publisher": "Elsevier BV",
+  "URL": "http://dx.doi.org/10.1016/j.physa.2021.125816",
+  "id": "katz2021"
+ },
+ {
+  "type": "journal-article",
+  "title": "Why topological data analysis detects financial bubbles?",
+  "author": [
+   {
+    "given": "Samuel W.",
+    "family": "Akingbade",
+    "sequence": "first",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "ORCID": "https://orcid.org/0000-0002-4248-9890",
+    "authenticated-orcid": false,
+    "given": "Marian",
+    "family": "Gidea",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Matteo",
+    "family": "Manzi",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Vahid",
+    "family": "Nateghi",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2024
+    ]
+   ]
+  },
+  "container-title": "Communications in Nonlinear Science and Numerical Simulation",
+  "volume": "128",
+  "page": "107665",
+  "DOI": "10.1016/j.cnsns.2023.107665",
+  "publisher": "Elsevier BV",
+  "URL": "http://dx.doi.org/10.1016/j.cnsns.2023.107665",
+  "id": "akingbade2024",
+  "note": "arXiv:2304.06877"
+ },
+ {
+  "type": "journal-article",
+  "title": "Early warning signals of financial crises using persistent homology",
+  "author": [
+   {
+    "ORCID": "https://orcid.org/0000-0002-4204-2618",
+    "authenticated-orcid": false,
+    "given": "Mohd Sabri",
+    "family": "Ismail",
+    "sequence": "first",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Mohd Salmi Md",
+    "family": "Noorani",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Munira",
+    "family": "Ismail",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "ORCID": "https://orcid.org/0000-0002-3045-7963",
+    "authenticated-orcid": false,
+    "given": "Fatimah Abdul",
+    "family": "Razak",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "ORCID": "https://orcid.org/0000-0003-1358-4642",
+    "authenticated-orcid": false,
+    "given": "Mohd Almie",
+    "family": "Alias",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2022
+    ]
+   ]
+  },
+  "container-title": "Physica A: Statistical Mechanics and its Applications",
+  "volume": "586",
+  "page": "126459",
+  "DOI": "10.1016/j.physa.2021.126459",
+  "publisher": "Elsevier BV",
+  "URL": "http://dx.doi.org/10.1016/j.physa.2021.126459",
+  "id": "ismail2022"
+ },
+ {
+  "type": "journal-article",
+  "title": "Uncertainty, volatility and the persistence norms of financial time series",
+  "author": [
+   {
+    "ORCID": "https://orcid.org/0000-0001-8622-7318",
+    "authenticated-orcid": false,
+    "given": "Simon",
+    "family": "Rudkin",
+    "sequence": "first",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Wanling",
+    "family": "Qiu",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Paweł",
+    "family": "Dłotko",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2023
+    ]
+   ]
+  },
+  "container-title": "Expert Systems with Applications",
+  "volume": "223",
+  "page": "119894",
+  "DOI": "10.1016/j.eswa.2023.119894",
+  "publisher": "Elsevier BV",
+  "URL": "http://dx.doi.org/10.1016/j.eswa.2023.119894",
+  "id": "rudkin2023uncertainty",
+  "note": "arXiv:2110.00098"
+ },
+ {
+  "type": "journal-article",
+  "title": "Topological features of multivariate distributions: Dependency on the covariance matrix",
+  "author": [
+   {
+    "ORCID": "https://orcid.org/0000-0001-6816-5061",
+    "authenticated-orcid": false,
+    "given": "Lloyd L.",
+    "family": "Aromi",
+    "sequence": "first",
+    "affiliation": [],
+    "role": [
+     {
+      "role": "author",
+      "vocabulary": "crossref"
+     }
+    ]
+   },
+   {
+    "ORCID": "https://orcid.org/0000-0001-5735-8167",
+    "authenticated-orcid": false,
+    "given": "Yuri A.",
+    "family": "Katz",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "role": "author",
+      "vocabulary": "crossref"
+     }
+    ]
+   },
+   {
+    "ORCID": "https://orcid.org/0000-0002-6279-1085",
+    "authenticated-orcid": false,
+    "given": "Josep",
+    "family": "Vives",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "role": "author",
+      "vocabulary": "crossref"
+     }
+    ]
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2021
+    ]
+   ]
+  },
+  "container-title": "Communications in Nonlinear Science and Numerical Simulation",
+  "volume": "103",
+  "page": "105996",
+  "DOI": "10.1016/j.cnsns.2021.105996",
+  "publisher": "Elsevier BV",
+  "URL": "http://dx.doi.org/10.1016/j.cnsns.2021.105996",
+  "id": "aromi2021"
+ },
+ {
+  "type": "journal-article",
+  "title": "Null-validated topological signatures of financial market dynamics",
+  "author": [
+   {
+    "ORCID": "https://orcid.org/0000-0002-6515-4073",
+    "authenticated-orcid": false,
+    "given": "Samuel W.",
+    "family": "Akingbade",
+    "sequence": "first",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  },
+  "container-title": "Communications in Nonlinear Science and Numerical Simulation",
+  "volume": "163",
+  "page": "110630",
+  "DOI": "10.1016/j.cnsns.2026.110630",
+  "publisher": "Elsevier BV",
+  "URL": "http://dx.doi.org/10.1016/j.cnsns.2026.110630",
+  "id": "akingbade2026",
+  "note": "arXiv:2602.00383"
+ },
+ {
+  "type": "journal-article",
+  "title": "Topological variability in financial markets",
+  "author": [
+   {
+    "given": "Aaron D",
+    "family": "Valdivia",
+    "sequence": "first",
+    "affiliation": [],
+    "role": [
+     {
+      "role": "author",
+      "vocabulary": "crossref"
+     }
+    ]
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2023
+    ]
+   ]
+  },
+  "container-title": "Quantitative Finance and Economics",
+  "volume": "7",
+  "issue": "3",
+  "page": "391-402",
+  "DOI": "10.3934/qfe.2023019",
+  "publisher": "American Institute of Mathematical Sciences (AIMS)",
+  "URL": "http://dx.doi.org/10.3934/QFE.2023019",
+  "id": "valdivia2023"
+ },
+ {
+  "type": "journal-article",
+  "title": "Topological Machine Learning for Financial Crisis Detection: Early Warning Signals from Persistent Homology",
+  "author": [
+   {
+    "ORCID": "https://orcid.org/0009-0005-3953-1479",
+    "authenticated-orcid": false,
+    "given": "Ecaterina",
+    "family": "Guritanu",
+    "sequence": "first",
+    "affiliation": [
+     {
+      "name": "Dipartimento di Matematica e Fisica, Università Cattolica del Sacro Cuore, Via Garzetta 48, 25121 Brescia, Italy"
+     }
+    ],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "ORCID": "https://orcid.org/0000-0003-1466-0248",
+    "authenticated-orcid": false,
+    "given": "Enrico",
+    "family": "Barbierato",
+    "sequence": "additional",
+    "affiliation": [
+     {
+      "name": "Dipartimento di Matematica e Fisica, Università Cattolica del Sacro Cuore, Via Garzetta 48, 25121 Brescia, Italy"
+     }
+    ],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "ORCID": "https://orcid.org/0009-0008-8422-8024",
+    "authenticated-orcid": false,
+    "given": "Alice",
+    "family": "Gatti",
+    "sequence": "additional",
+    "affiliation": [
+     {
+      "name": "Dipartimento di Matematica e Fisica, Università Cattolica del Sacro Cuore, Via Garzetta 48, 25121 Brescia, Italy"
+     }
+    ],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2025
+    ]
+   ]
+  },
+  "container-title": "Computers",
+  "volume": "14",
+  "issue": "10",
+  "page": "408",
+  "DOI": "10.3390/computers14100408",
+  "publisher": "MDPI AG",
+  "URL": "http://dx.doi.org/10.3390/computers14100408",
+  "id": "guritanu2025"
+ },
+ {
+  "type": "journal-article",
+  "title": "The better turbulence index? Forecasting adverse financial markets regimes with persistent homology",
+  "author": [
+   {
+    "given": "Eduard",
+    "family": "Baitinger",
+    "sequence": "first",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Samuel",
+    "family": "Flegel",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2021
+    ]
+   ]
+  },
+  "container-title": "Financial Markets and Portfolio Management",
+  "volume": "35",
+  "issue": "3",
+  "page": "277-308",
+  "DOI": "10.1007/s11408-020-00377-x",
+  "publisher": "Springer Science and Business Media LLC",
+  "URL": "http://dx.doi.org/10.1007/s11408-020-00377-x",
+  "id": "baitinger2021"
+ },
+ {
+  "id": "ruizortiz2022",
+  "type": "article",
+  "title": "A persistent-homology-based turbulence index & some applications of TDA on financial markets",
+  "author": [
+   {
+    "family": "Ruiz-Ortiz",
+    "given": "Miguel A."
+   },
+   {
+    "family": "Gómez-Larrañaga",
+    "given": "José Carlos"
+   },
+   {
+    "family": "Rodríguez-Viorato",
+    "given": "Jesús"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2022
+    ]
+   ]
+  },
+  "container-title": "arXiv preprint",
+  "number": "arXiv:2203.05603",
+  "URL": "https://arxiv.org/abs/2203.05603"
+ },
+ {
+  "type": "journal-article",
+  "title": "Topological data analysis in investment decisions",
+  "author": [
+   {
+    "ORCID": "https://orcid.org/0000-0002-2211-4936",
+    "authenticated-orcid": false,
+    "given": "Anubha",
+    "family": "Goel",
+    "sequence": "first",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "ORCID": "https://orcid.org/0000-0001-8705-6338",
+    "authenticated-orcid": false,
+    "given": "Puneet",
+    "family": "Pasricha",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Aparna",
+    "family": "Mehra",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2020
+    ]
+   ]
+  },
+  "container-title": "Expert Systems with Applications",
+  "volume": "147",
+  "page": "113222",
+  "DOI": "10.1016/j.eswa.2020.113222",
+  "publisher": "Elsevier BV",
+  "URL": "http://dx.doi.org/10.1016/j.eswa.2020.113222",
+  "id": "goel2020"
+ },
+ {
+  "type": "journal-article",
+  "title": "Risk reduced sparse index tracking portfolio: A topological data analysis approach",
+  "author": [
+   {
+    "ORCID": "https://orcid.org/0000-0002-2211-4936",
+    "authenticated-orcid": false,
+    "given": "Anubha",
+    "family": "Goel",
+    "sequence": "first",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "ORCID": "https://orcid.org/0000-0001-8195-3329",
+    "authenticated-orcid": false,
+    "given": "Puneet",
+    "family": "Pasricha",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Juho",
+    "family": "Kanniainen",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  },
+  "container-title": "Omega",
+  "volume": "138",
+  "page": "103432",
+  "DOI": "10.1016/j.omega.2025.103432",
+  "publisher": "Elsevier BV",
+  "URL": "http://dx.doi.org/10.1016/j.omega.2025.103432",
+  "id": "goel2026omega",
+  "note": "arXiv:2310.09578"
+ },
+ {
+  "type": "journal-article",
+  "title": "Sparse portfolio selection via topological data analysis based clustering",
+  "author": [
+   {
+    "given": "Anubha",
+    "family": "Goel",
+    "sequence": "first",
+    "affiliation": [
+     {
+      "name": "École Polytechnique Fédérale de Lausanne",
+      "place": [
+       "Lausanne, Switzerland"
+      ]
+     }
+    ],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Damir",
+    "family": "Filipović",
+    "sequence": "additional",
+    "affiliation": [
+     {
+      "name": "École Polytechnique Fédérale de Lausanne and Swiss Finance Institute",
+      "place": [
+       "Lausanne, Switzerland"
+      ]
+     }
+    ],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Puneet",
+    "family": "Pasricha",
+    "sequence": "additional",
+    "affiliation": [
+     {
+      "name": "École Polytechnique Fédérale de Lausanne",
+      "place": [
+       "Lausanne, Switzerland"
+      ]
+     },
+     {
+      "name": "Indian Institute of Technology Ropar",
+      "place": [
+       "Rupnagar, India"
+      ]
+     }
+    ],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2025
+    ]
+   ]
+  },
+  "container-title": "Quantitative Finance",
+  "volume": "25",
+  "issue": "8",
+  "page": "1261-1291",
+  "DOI": "10.1080/14697688.2025.2544762",
+  "publisher": "Informa UK Limited",
+  "URL": "http://dx.doi.org/10.1080/14697688.2025.2544762",
+  "id": "goel2025qf",
+  "note": "arXiv:2401.16920"
+ },
+ {
+  "id": "goel2026ptr",
+  "type": "article",
+  "title": "Class of topological portfolios: Are they better than classical portfolios?",
+  "author": [
+   {
+    "family": "Goel",
+    "given": "Anubha"
+   },
+   {
+    "family": "Sharma",
+    "given": "Amita"
+   },
+   {
+    "family": "Kanniainen",
+    "given": "Juho"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  },
+  "container-title": "arXiv preprint",
+  "number": "arXiv:2601.03974",
+  "URL": "https://arxiv.org/abs/2601.03974"
+ },
+ {
+  "type": "journal-article",
+  "title": "Topological tail dependence: Evidence from forecasting realized volatility",
+  "author": [
+   {
+    "ORCID": "https://orcid.org/0000-0002-7039-0572",
+    "authenticated-orcid": false,
+    "given": "Hugo Gobato",
+    "family": "Souto",
+    "sequence": "first",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2023
+    ]
+   ]
+  },
+  "container-title": "The Journal of Finance and Data Science",
+  "volume": "9",
+  "page": "100107",
+  "DOI": "10.1016/j.jfds.2023.100107",
+  "publisher": "Elsevier BV",
+  "URL": "http://dx.doi.org/10.1016/j.jfds.2023.100107",
+  "id": "souto2023"
+ },
+ {
+  "type": "journal-article",
+  "title": "A generalization of the Topological Tail Dependence theory: From indices to individual stocks",
+  "author": [
+   {
+    "ORCID": "https://orcid.org/0000-0002-7039-0572",
+    "authenticated-orcid": false,
+    "given": "Hugo Gobato",
+    "family": "Souto",
+    "sequence": "first",
+    "affiliation": [],
+    "role": [
+     {
+      "role": "author",
+      "vocabulary": "crossref"
+     }
+    ]
+   },
+   {
+    "ORCID": "https://orcid.org/0000-0003-1169-7192",
+    "authenticated-orcid": false,
+    "given": "Amir",
+    "family": "Moradi",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "role": "author",
+      "vocabulary": "crossref"
+     }
+    ]
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2024
+    ]
+   ]
+  },
+  "container-title": "Decision Analytics Journal",
+  "volume": "12",
+  "page": "100512",
+  "DOI": "10.1016/j.dajour.2024.100512",
+  "publisher": "Elsevier BV",
+  "URL": "http://dx.doi.org/10.1016/j.dajour.2024.100512",
+  "id": "souto2024"
+ },
+ {
+  "type": "journal-article",
+  "title": "On the topology of cryptocurrency markets",
+  "author": [
+   {
+    "ORCID": "https://orcid.org/0000-0001-8622-7318",
+    "authenticated-orcid": false,
+    "given": "Simon",
+    "family": "Rudkin",
+    "sequence": "first",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Wanling",
+    "family": "Rudkin",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "ORCID": "https://orcid.org/0000-0001-5352-3102",
+    "authenticated-orcid": false,
+    "given": "Paweł",
+    "family": "Dłotko",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2023
+    ]
+   ]
+  },
+  "container-title": "International Review of Financial Analysis",
+  "volume": "89",
+  "page": "102759",
+  "DOI": "10.1016/j.irfa.2023.102759",
+  "publisher": "Elsevier BV",
+  "URL": "http://dx.doi.org/10.1016/j.irfa.2023.102759",
+  "id": "rudkin2023crypto"
+ },
+ {
+  "type": "journal-article",
+  "title": "Using Topological Data Analysis (TDA) and Persistent Homology to Analyze the Stock Markets in Singapore and Taiwan",
+  "author": [
+   {
+    "given": "Peter Tsung-Wen",
+    "family": "Yen",
+    "sequence": "first",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Siew Ann",
+    "family": "Cheong",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2021
+    ]
+   ]
+  },
+  "container-title": "Frontiers in Physics",
+  "volume": "9",
+  "DOI": "10.3389/fphy.2021.572216",
+  "publisher": "Frontiers Media SA",
+  "URL": "http://dx.doi.org/10.3389/fphy.2021.572216",
+  "id": "yen2021"
+ },
+ {
+  "type": "journal-article",
+  "title": "Investigation of flash crash via topological data analysis",
+  "author": [
+   {
+    "given": "Wonse",
+    "family": "Kim",
+    "sequence": "first",
+    "affiliation": [],
+    "role": [
+     {
+      "role": "author",
+      "vocabulary": "crossref"
+     }
+    ]
+   },
+   {
+    "given": "Younng-Jin",
+    "family": "Kim",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "role": "author",
+      "vocabulary": "crossref"
+     }
+    ]
+   },
+   {
+    "given": "Gihyun",
+    "family": "Lee",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "role": "author",
+      "vocabulary": "crossref"
+     }
+    ]
+   },
+   {
+    "given": "Woong",
+    "family": "Kook",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "role": "author",
+      "vocabulary": "crossref"
+     }
+    ]
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2021
+    ]
+   ]
+  },
+  "container-title": "Topology and its Applications",
+  "volume": "301",
+  "page": "107523",
+  "DOI": "10.1016/j.topol.2020.107523",
+  "publisher": "Elsevier BV",
+  "URL": "http://dx.doi.org/10.1016/j.topol.2020.107523",
+  "id": "kim2021flash",
+  "note": "arXiv:2008.11558"
+ },
+ {
+  "type": "journal-article",
+  "title": "Clustering and classification of time series using topological data analysis with applications to finance",
+  "author": [
+   {
+    "given": "Sourav",
+    "family": "Majumdar",
+    "sequence": "first",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Arnab Kumar",
+    "family": "Laha",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2020
+    ]
+   ]
+  },
+  "container-title": "Expert Systems with Applications",
+  "volume": "162",
+  "page": "113868",
+  "DOI": "10.1016/j.eswa.2020.113868",
+  "publisher": "Elsevier BV",
+  "URL": "http://dx.doi.org/10.1016/j.eswa.2020.113868",
+  "id": "majumdar2020"
+ },
+ {
+  "type": "journal-article",
+  "title": "Can topological transitions in cryptocurrency systems serve as early warning signals for extreme fluctuations in traditional markets?",
+  "author": [
+   {
+    "given": "Shijia",
+    "family": "Song",
+    "sequence": "first",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "ORCID": "https://orcid.org/0000-0003-3613-7327",
+    "authenticated-orcid": false,
+    "given": "Handong",
+    "family": "Li",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2025
+    ]
+   ]
+  },
+  "container-title": "Physica A: Statistical Mechanics and its Applications",
+  "volume": "657",
+  "page": "130194",
+  "DOI": "10.1016/j.physa.2024.130194",
+  "publisher": "Elsevier BV",
+  "URL": "http://dx.doi.org/10.1016/j.physa.2024.130194",
+  "id": "song2025"
+ },
+ {
+  "type": "journal-article",
+  "title": "Change Point Detection in Financial Market Using Topological Data Analysis",
+  "author": [
+   {
+    "ORCID": "https://orcid.org/0000-0001-7814-9700",
+    "authenticated-orcid": false,
+    "given": "Jian",
+    "family": "Yao",
+    "sequence": "first",
+    "affiliation": [
+     {
+      "name": "School of Economics and Management, University of Chinese Academy of Sciences, Beijing 100190, China"
+     },
+     {
+      "name": "Beijing Key Laboratory of Topological Statistics and Applications for Complex Systems, Beijing Institute of Mathematical Sciences and Applications (BIMSA), Beijing 101408, China"
+     }
+    ],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "ORCID": "https://orcid.org/0000-0002-5805-6520",
+    "authenticated-orcid": false,
+    "given": "Jingyan",
+    "family": "Li",
+    "sequence": "additional",
+    "affiliation": [
+     {
+      "name": "Beijing Key Laboratory of Topological Statistics and Applications for Complex Systems, Beijing Institute of Mathematical Sciences and Applications (BIMSA), Beijing 101408, China"
+     }
+    ],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "ORCID": "https://orcid.org/0000-0003-2445-6750",
+    "authenticated-orcid": false,
+    "given": "Jie",
+    "family": "Wu",
+    "sequence": "additional",
+    "affiliation": [
+     {
+      "name": "School of Mathematical Sciences, Hebei Normal University, Shijiazhuang 050024, China"
+     },
+     {
+      "name": "Beijing Key Laboratory of Topological Statistics and Applications for Complex Systems, Beijing Institute of Mathematical Sciences and Applications (BIMSA), Beijing 101408, China"
+     }
+    ],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "ORCID": "https://orcid.org/0000-0001-7082-2956",
+    "authenticated-orcid": false,
+    "given": "Mengxi",
+    "family": "Yang",
+    "sequence": "additional",
+    "affiliation": [
+     {
+      "name": "School of Economics and Management, University of Chinese Academy of Sciences, Beijing 100190, China"
+     },
+     {
+      "name": "MOE Social Sciences Innovative Group on Complex Systems Modeling in Economic Management in the Era of Digital Intelligence, MOE Social Science Laboratory of Digital Economic Forecasts and Policy Simulation, University of Chinese Academy of Sciences, Beijing 100190, China"
+     }
+    ],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Xiaoxi",
+    "family": "Wang",
+    "sequence": "additional",
+    "affiliation": [
+     {
+      "name": "School of Economics and Management, University of Chinese Academy of Sciences, Beijing 100190, China"
+     },
+     {
+      "name": "Beijing Key Laboratory of Topological Statistics and Applications for Complex Systems, Beijing Institute of Mathematical Sciences and Applications (BIMSA), Beijing 101408, China"
+     }
+    ],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2025
+    ]
+   ]
+  },
+  "container-title": "Systems",
+  "volume": "13",
+  "issue": "10",
+  "page": "875",
+  "DOI": "10.3390/systems13100875",
+  "publisher": "MDPI AG",
+  "URL": "http://dx.doi.org/10.3390/systems13100875",
+  "id": "yao2025"
+ },
+ {
+  "type": "journal-article",
+  "title": "Mild explocivity, persistent homology and cryptocurrencies' bubbles: An empirical exercise",
+  "author": [
+   {
+    "given": "Stelios",
+    "family": "Arvanitis",
+    "sequence": "first",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Michalis",
+    "family": "Detsis",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2024
+    ]
+   ]
+  },
+  "container-title": "AIMS Mathematics",
+  "volume": "9",
+  "issue": "1",
+  "page": "896-917",
+  "DOI": "10.3934/math.2024045",
+  "publisher": "American Institute of Mathematical Sciences (AIMS)",
+  "URL": "http://dx.doi.org/10.3934/math.2024045",
+  "id": "arvanitis2024"
+ },
+ {
+  "type": "journal-article",
+  "title": "FinTDA: Python package for estimating market change through persistent homology diagrams",
+  "author": [
+   {
+    "ORCID": "https://orcid.org/0000-0002-7039-0572",
+    "authenticated-orcid": false,
+    "given": "Hugo Gobato",
+    "family": "Souto",
+    "sequence": "first",
+    "affiliation": [],
+    "role": [
+     {
+      "role": "author",
+      "vocabulary": "crossref"
+     }
+    ]
+   },
+   {
+    "ORCID": "https://orcid.org/0000-0003-2626-6811",
+    "authenticated-orcid": false,
+    "given": "Ismail",
+    "family": "Baris",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "role": "author",
+      "vocabulary": "crossref"
+     }
+    ]
+   },
+   {
+    "ORCID": "https://orcid.org/0009-0000-2114-3316",
+    "authenticated-orcid": false,
+    "given": "Storm Koert",
+    "family": "Heuvel",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "role": "author",
+      "vocabulary": "crossref"
+     }
+    ]
+   },
+   {
+    "ORCID": "https://orcid.org/0000-0003-1169-7192",
+    "authenticated-orcid": false,
+    "given": "Amir",
+    "family": "Moradi",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "role": "author",
+      "vocabulary": "crossref"
+     }
+    ]
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2024
+    ]
+   ]
+  },
+  "container-title": "Software Impacts",
+  "volume": "20",
+  "page": "100637",
+  "DOI": "10.1016/j.simpa.2024.100637",
+  "publisher": "Elsevier BV",
+  "URL": "http://dx.doi.org/10.1016/j.simpa.2024.100637",
+  "id": "souto2024fintda"
+ },
+ {
+  "id": "dlotko2023datasaurus",
+  "type": "article",
+  "title": "Persistence Norms and the Datasaurus",
+  "author": [
+   {
+    "family": "Dlotko",
+    "given": "Pawel"
+   },
+   {
+    "family": "Rudkin",
+    "given": "Simon"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2023
+    ]
+   ]
+  },
+  "container-title": "arXiv preprint",
+  "number": "arXiv:2309.13479",
+  "URL": "https://arxiv.org/abs/2309.13479"
+ },
+ {
+  "type": "journal-article",
+  "title": "A Topological View of Financial Markets: Rethinking Markets as Shapes with Hidden Structure: Conceptual Framework and Portfolio Implications",
+  "author": [
+   {
+    "given": "Herbert",
+    "family": "Edelsbrunner",
+    "sequence": "first",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Frank J.",
+    "family": "Fabozzi",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Gueorgui S.",
+    "family": "Konstantinov",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  },
+  "container-title": "The Journal of Portfolio Management",
+  "volume": "52",
+  "issue": "10",
+  "page": "10-20",
+  "DOI": "10.3905/jpm.2026.038",
+  "publisher": "With Intelligence LLC",
+  "URL": "http://dx.doi.org/10.3905/jpm.2026.038",
+  "id": "edelsbrunner2026jpm"
+ },
+ {
+  "type": "journal-article",
+  "title": "Ricci curvature: An economic indicator for market fragility and systemic risk",
+  "author": [
+   {
+    "given": "Romeil S.",
+    "family": "Sandhu",
+    "sequence": "first",
+    "affiliation": [
+     {
+      "name": "Departments of Computer Science and Applied Mathematics and Statistics, Stony Brook University, Stony Brook, NY 11794, USA."
+     }
+    ],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Tryphon T.",
+    "family": "Georgiou",
+    "sequence": "additional",
+    "affiliation": [
+     {
+      "name": "Department of Electrical and Computer Engineering, University of Minnesota, Minneapolis, MN 55455, USA."
+     }
+    ],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Allen R.",
+    "family": "Tannenbaum",
+    "sequence": "additional",
+    "affiliation": [
+     {
+      "name": "Departments of Computer Science and Applied Mathematics and Statistics, Stony Brook University, Stony Brook, NY 11794, USA."
+     }
+    ],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2016
+    ]
+   ]
+  },
+  "container-title": "Science Advances",
+  "volume": "2",
+  "issue": "5",
+  "DOI": "10.1126/sciadv.1501495",
+  "publisher": "American Association for the Advancement of Science (AAAS)",
+  "URL": "http://dx.doi.org/10.1126/sciadv.1501495",
+  "id": "sandhu2016"
+ },
+ {
+  "id": "sharma2026mixup",
+  "type": "article",
+  "title": "Mixup Barcodes for Topology-Aware Financial Decision Making",
+  "author": [
+   {
+    "family": "Sharma",
+    "given": "Buddha Nath"
+   },
+   {
+    "family": "Opitz",
+    "given": "Joe"
+   },
+   {
+    "family": "Moser",
+    "given": "Adam"
+   },
+   {
+    "family": "Palrecha",
+    "given": "Sayam"
+   },
+   {
+    "family": "Majhi",
+    "given": "Sushovan"
+   },
+   {
+    "family": "Mitra",
+    "given": "Atish"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  },
+  "container-title": "arXiv preprint",
+  "number": "arXiv:2610.12396",
+  "URL": "https://arxiv.org/abs/2610.12396"
+ },
+ {
+  "type": "journal-article",
+  "title": "Refining understanding of corporate failure through a topological data analysis mapping of Altman’s Z-score model",
+  "author": [
+   {
+    "given": "Wanling",
+    "family": "Qiu",
+    "sequence": "first",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Simon",
+    "family": "Rudkin",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Paweł",
+    "family": "Dłotko",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2020
+    ]
+   ]
+  },
+  "container-title": "Expert Systems with Applications",
+  "volume": "156",
+  "page": "113475",
+  "DOI": "10.1016/j.eswa.2020.113475",
+  "publisher": "Elsevier BV",
+  "URL": "http://dx.doi.org/10.1016/j.eswa.2020.113475",
+  "id": "qiu2020",
+  "note": "arXiv:2004.10318"
+ },
+ {
+  "type": "journal-article",
+  "title": "Financial ratios and stock returns reappraised through a topological data analysis lens",
+  "author": [
+   {
+    "given": "P.",
+    "family": "Dłotko",
+    "sequence": "first",
+    "affiliation": [
+     {
+      "name": "College of Science, Swansea University, Swansea, UK"
+     }
+    ],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "W.",
+    "family": "Qiu",
+    "sequence": "additional",
+    "affiliation": [
+     {
+      "name": "Management School, University of Liverpool, Liverpool, UK"
+     }
+    ],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "ORCID": "https://orcid.org/0000-0001-8622-7318",
+    "authenticated-orcid": false,
+    "given": "S. T.",
+    "family": "Rudkin",
+    "sequence": "additional",
+    "affiliation": [
+     {
+      "name": "School of Management, Swansea University, Swansea, UK"
+     }
+    ],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2024
+    ]
+   ]
+  },
+  "container-title": "The European Journal of Finance",
+  "volume": "30",
+  "issue": "1",
+  "page": "53-77",
+  "DOI": "10.1080/1351847x.2021.2009892",
+  "publisher": "Informa UK Limited",
+  "URL": "http://dx.doi.org/10.1080/1351847X.2021.2009892",
+  "id": "dlotko2024ejf",
+  "note": "arXiv:1911.10297"
+ },
+ {
+  "id": "dlotko2022bmfinance",
+  "type": "article",
+  "title": "Topological Data Analysis Ball Mapper for Finance",
+  "author": [
+   {
+    "family": "Dlotko",
+    "given": "Pawel"
+   },
+   {
+    "family": "Qiu",
+    "given": "Wanling"
+   },
+   {
+    "family": "Rudkin",
+    "given": "Simon"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2022
+    ]
+   ]
+  },
+  "container-title": "arXiv preprint",
+  "number": "arXiv:2206.03622",
+  "URL": "https://arxiv.org/abs/2206.03622"
+ },
+ {
+  "id": "dlotko2019macro",
+  "type": "article",
+  "title": "Topologically Mapping the Macroeconomy",
+  "author": [
+   {
+    "family": "Dlotko",
+    "given": "Pawel"
+   },
+   {
+    "family": "Rudkin",
+    "given": "Simon"
+   },
+   {
+    "family": "Qiu",
+    "given": "Wanling"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2019
+    ]
+   ]
+  },
+  "container-title": "arXiv preprint",
+  "number": "arXiv:1911.10476",
+  "URL": "https://arxiv.org/abs/1911.10476"
+ },
+ {
+  "type": "journal-article",
+  "title": "Topological clustering of agents in information contagions: Application to financial markets",
+  "author": [
+   {
+    "ORCID": "https://orcid.org/0000-0002-2211-4936",
+    "authenticated-orcid": false,
+    "given": "Anubha",
+    "family": "Goel",
+    "sequence": "first",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "ORCID": "https://orcid.org/0000-0003-4052-6173",
+    "authenticated-orcid": false,
+    "given": "Henri",
+    "family": "Hansen",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "ORCID": "https://orcid.org/0000-0001-7737-659X",
+    "authenticated-orcid": false,
+    "given": "Juho",
+    "family": "Kanniainen",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  },
+  "container-title": "Expert Systems with Applications",
+  "volume": "305",
+  "page": "130789",
+  "DOI": "10.1016/j.eswa.2025.130789",
+  "publisher": "Elsevier BV",
+  "URL": "http://dx.doi.org/10.1016/j.eswa.2025.130789",
+  "id": "goel2026insider",
+  "note": "arXiv:2410.21104"
+ },
+ {
+  "type": "journal-article",
+  "title": "Mapping Borrowers’ Data: A Topological Approach to Credit Scoring",
+  "author": [
+   {
+    "given": "Myrto",
+    "family": "Charmpi",
+    "sequence": "first",
+    "affiliation": [],
+    "role": [
+     {
+      "role": "author",
+      "vocabulary": "crossref"
+     }
+    ]
+   },
+   {
+    "given": "Panagiota",
+    "family": "Giannouli",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "role": "author",
+      "vocabulary": "crossref"
+     }
+    ]
+   },
+   {
+    "given": "Stylianos",
+    "family": "Xanthopoulos",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "role": "author",
+      "vocabulary": "crossref"
+     }
+    ]
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2025
+    ]
+   ]
+  },
+  "container-title": "The Journal of Financial Data Science",
+  "volume": "7",
+  "issue": "1",
+  "page": "166-195",
+  "DOI": "10.3905/jfds.2024.1.178",
+  "publisher": "With Intelligence LLC",
+  "URL": "http://dx.doi.org/10.3905/jfds.2024.1.178",
+  "id": "charmpi2025"
+ },
+ {
+  "type": "book-chapter",
+  "title": "Topological Analysis of Credit Data: Preliminary Findings",
+  "author": [
+   {
+    "ORCID": "https://orcid.org/0000-0002-2962-2829",
+    "authenticated-orcid": false,
+    "given": "James",
+    "family": "Cooper",
+    "sequence": "first",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "ORCID": "https://orcid.org/0000-0002-9845-4435",
+    "authenticated-orcid": false,
+    "given": "Peter",
+    "family": "Mitic",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "ORCID": "https://orcid.org/0000-0002-0363-9470",
+    "authenticated-orcid": false,
+    "given": "Gesine",
+    "family": "Reinert",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "ORCID": "https://orcid.org/0000-0001-8618-0812",
+    "authenticated-orcid": false,
+    "given": "Tadas",
+    "family": "Temčinas",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2022
+    ]
+   ]
+  },
+  "container-title": "Lecture Notes in Computer Science",
+  "page": "432-442",
+  "DOI": "10.1007/978-3-031-21753-1_42",
+  "publisher": "Springer International Publishing",
+  "URL": "http://dx.doi.org/10.1007/978-3-031-21753-1_42",
+  "id": "cooper2022"
+ },
+ {
+  "id": "liu2025htgnn",
+  "type": "article",
+  "title": "Prediction of Bank Credit Ratings using Heterogeneous Topological Graph Neural Networks",
+  "author": [
+   {
+    "family": "Liu",
+    "given": "Junyi"
+   },
+   {
+    "family": "Kok",
+    "given": "Stanley"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2025
+    ]
+   ]
+  },
+  "container-title": "arXiv preprint",
+  "number": "arXiv:2506.06293",
+  "URL": "https://arxiv.org/abs/2506.06293"
+ },
+ {
+  "id": "barberi2025",
+  "type": "article",
+  "title": "Topological Data Analysis for Unsupervised Anomaly Detection and Customer Segmentation on Banking Data",
+  "author": [
+   {
+    "family": "Barberi",
+    "given": "Leonardo Aldo Alejandro"
+   },
+   {
+    "family": "Cave",
+    "given": "Linda Maria De"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2025
+    ]
+   ]
+  },
+  "container-title": "arXiv preprint",
+  "number": "arXiv:2508.14136",
+  "URL": "https://arxiv.org/abs/2508.14136"
+ },
+ {
+  "id": "ballmapperstata",
+  "type": "article",
+  "title": "ballmapper: Applying Topological Data Analysis Ball Mapper in Stata",
+  "author": [
+   {
+    "family": "Rudkin",
+    "given": "Simon"
+   },
+   {
+    "family": "Rudkin",
+    "given": "Wanling"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  },
+  "container-title": "arXiv preprint",
+  "number": "arXiv:2601.00508",
+  "URL": "https://arxiv.org/abs/2601.00508"
+ },
+ {
+  "id": "mapperreview2025",
+  "type": "article",
+  "title": "A Comprehensive Review of the Mapper Algorithm, a Topological Data Analysis Technique, and Its Applications Across Various Fields (2007-2025)",
+  "author": [
+   {
+    "family": "Madukpe",
+    "given": "Vine Nwabuisi"
+   },
+   {
+    "family": "Ugoala",
+    "given": "Bright Chukwuma"
+   },
+   {
+    "family": "Zulkepli",
+    "given": "Nur Fariha Syaqina"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2025
+    ]
+   ]
+  },
+  "container-title": "arXiv preprint",
+  "number": "arXiv:2504.09042",
+  "URL": "https://arxiv.org/abs/2504.09042"
+ },
+ {
+  "type": "book-chapter",
+  "title": "Forecasting Bitcoin Price with Graph Chainlets",
+  "author": [
+   {
+    "given": "Cuneyt G.",
+    "family": "Akcora",
+    "sequence": "first",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Asim Kumer",
+    "family": "Dey",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Yulia R.",
+    "family": "Gel",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Murat",
+    "family": "Kantarcioglu",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2018
+    ]
+   ]
+  },
+  "container-title": "Lecture Notes in Computer Science",
+  "page": "765-776",
+  "DOI": "10.1007/978-3-319-93040-4_60",
+  "publisher": "Springer International Publishing",
+  "URL": "http://dx.doi.org/10.1007/978-3-319-93040-4_60",
+  "id": "akcora2018"
+ },
+ {
+  "type": "proceedings-article",
+  "title": "ChainNet: Learning on Blockchain Graphs with Topological Features",
+  "author": [
+   {
+    "given": "Nazmiye Ceren",
+    "family": "Abay",
+    "sequence": "first",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Cuneyt Gurcan",
+    "family": "Akcora",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Yulia R",
+    "family": "Gel",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Murat",
+    "family": "Kantarcioglu",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Umar D.",
+    "family": "Islambekov",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Yahui",
+    "family": "Tian",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Bhavani",
+    "family": "Thuraisingham",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2019
+    ]
+   ]
+  },
+  "container-title": "2019 IEEE International Conference on Data Mining (ICDM)",
+  "page": "946-951",
+  "DOI": "10.1109/icdm.2019.00105",
+  "publisher": "IEEE",
+  "URL": "http://dx.doi.org/10.1109/ICDM.2019.00105",
+  "id": "abay2019",
+  "note": "arXiv:1908.06971"
+ },
+ {
+  "type": "book-chapter",
+  "title": "Dissecting Ethereum Blockchain Analytics: What We Learn from Topology and Geometry of the Ethereum Graph?",
+  "author": [
+   {
+    "given": "Yitao",
+    "family": "Li",
+    "sequence": "first",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Umar",
+    "family": "Islambekov",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Cuneyt",
+    "family": "Akcora",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Ekaterina",
+    "family": "Smirnova",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Yulia R.",
+    "family": "Gel",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Murat",
+    "family": "Kantarcioglu",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2020
+    ]
+   ]
+  },
+  "container-title": "Proceedings of the 2020 SIAM International Conference on Data Mining",
+  "page": "523-531",
+  "DOI": "10.1137/1.9781611976236.59",
+  "publisher": "Society for Industrial and Applied Mathematics",
+  "URL": "http://dx.doi.org/10.1137/1.9781611976236.59",
+  "id": "li2020eth",
+  "note": "arXiv:1912.10105"
+ },
+ {
+  "type": "proceedings-article",
+  "title": "BitcoinHeist: Topological Data Analysis for Ransomware Prediction on the Bitcoin Blockchain",
+  "author": [
+   {
+    "given": "Cuneyt G.",
+    "family": "Akcora",
+    "sequence": "first",
+    "affiliation": [
+     {
+      "name": "University of Manitoba"
+     }
+    ],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Yitao",
+    "family": "Li",
+    "sequence": "additional",
+    "affiliation": [
+     {
+      "name": "Purdue University"
+     }
+    ],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Yulia R.",
+    "family": "Gel",
+    "sequence": "additional",
+    "affiliation": [
+     {
+      "name": "The University of Texas at Dallas"
+     }
+    ],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Murat",
+    "family": "Kantarcioglu",
+    "sequence": "additional",
+    "affiliation": [
+     {
+      "name": "The University of Texas at Dallas"
+     }
+    ],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2020
+    ]
+   ]
+  },
+  "container-title": "Proceedings of the Twenty-Ninth International Joint Conference on Artificial Intelligence",
+  "page": "4439-4445",
+  "DOI": "10.24963/ijcai.2020/612",
+  "publisher": "International Joint Conferences on Artificial Intelligence Organization",
+  "URL": "http://dx.doi.org/10.24963/ijcai.2020/612",
+  "id": "akcora2020heist"
+ },
+ {
+  "type": "book-chapter",
+  "title": "Topological Anomaly Detection in Dynamic Multilayer Blockchain Networks",
+  "author": [
+   {
+    "given": "D.",
+    "family": "Ofori-Boateng",
+    "sequence": "first",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "I. Segovia",
+    "family": "Dominguez",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "C.",
+    "family": "Akcora",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "M.",
+    "family": "Kantarcioglu",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Y. R.",
+    "family": "Gel",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2021
+    ]
+   ]
+  },
+  "container-title": "Lecture Notes in Computer Science",
+  "page": "788-804",
+  "DOI": "10.1007/978-3-030-86486-6_48",
+  "publisher": "Springer International Publishing",
+  "URL": "http://dx.doi.org/10.1007/978-3-030-86486-6_48",
+  "id": "oforiboateng2021",
+  "note": "arXiv:2106.01806"
+ },
+ {
+  "id": "chen2021zgcnets",
+  "type": "article",
+  "title": "Z-GCNETs: Time Zigzags at Graph Convolutional Networks for Time Series Forecasting",
+  "author": [
+   {
+    "family": "Chen",
+    "given": "Yuzhou"
+   },
+   {
+    "family": "Segovia-Dominguez",
+    "given": "Ignacio"
+   },
+   {
+    "family": "Gel",
+    "given": "Yulia R."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2021
+    ]
+   ]
+  },
+  "container-title": "arXiv preprint",
+  "number": "arXiv:2105.04100",
+  "URL": "https://arxiv.org/abs/2105.04100"
+ },
+ {
+  "id": "weber2019",
+  "type": "article",
+  "title": "Anti-Money Laundering in Bitcoin: Experimenting with Graph Convolutional Networks for Financial Forensics",
+  "author": [
+   {
+    "family": "Weber",
+    "given": "Mark"
+   },
+   {
+    "family": "Domeniconi",
+    "given": "Giacomo"
+   },
+   {
+    "family": "Chen",
+    "given": "Jie"
+   },
+   {
+    "family": "Weidele",
+    "given": "Daniel Karl I."
+   },
+   {
+    "family": "Bellei",
+    "given": "Claudio"
+   },
+   {
+    "family": "Robinson",
+    "given": "Tom"
+   },
+   {
+    "family": "Leiserson",
+    "given": "Charles E."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2019
+    ]
+   ]
+  },
+  "container-title": "arXiv preprint",
+  "number": "arXiv:1908.02591",
+  "URL": "https://arxiv.org/abs/1908.02591"
+ },
+ {
+  "id": "bellei2024",
+  "type": "article",
+  "title": "The Shape of Money Laundering: Subgraph Representation Learning on the Blockchain with the Elliptic2 Dataset",
+  "author": [
+   {
+    "family": "Bellei",
+    "given": "Claudio"
+   },
+   {
+    "family": "Xu",
+    "given": "Muhua"
+   },
+   {
+    "family": "Phillips",
+    "given": "Ross"
+   },
+   {
+    "family": "Robinson",
+    "given": "Tom"
+   },
+   {
+    "family": "Weber",
+    "given": "Mark"
+   },
+   {
+    "family": "Kaler",
+    "given": "Tim"
+   },
+   {
+    "family": "Leiserson",
+    "given": "Charles E."
+   },
+   {
+    "family": "Arvind",
+    "given": ""
+   },
+   {
+    "family": "Chen",
+    "given": "Jie"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2024
+    ]
+   ]
+  },
+  "container-title": "arXiv preprint",
+  "number": "arXiv:2404.19109",
+  "URL": "https://arxiv.org/abs/2404.19109"
+ },
+ {
+  "type": "journal-article",
+  "title": "Detecting Accounting Fraud in Publicly Traded U.S. Firms Using a Machine Learning Approach",
+  "author": [
+   {
+    "given": "YANG",
+    "family": "BAO",
+    "sequence": "first",
+    "affiliation": [
+     {
+      "name": "Antai College of Economics and Management Shanghai Jiao Tong University"
+     }
+    ],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "BIN",
+    "family": "KE",
+    "sequence": "additional",
+    "affiliation": [
+     {
+      "name": "Department of Accounting, NUS Business School National University of Singapore"
+     }
+    ],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "BIN",
+    "family": "LI",
+    "sequence": "additional",
+    "affiliation": [
+     {
+      "name": "Department of Finance, Economics and Management School Wuhan University"
+     }
+    ],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "ORCID": "https://orcid.org/0000-0003-4260-565X",
+    "authenticated-orcid": false,
+    "given": "Y. JULIA",
+    "family": "YU",
+    "sequence": "additional",
+    "affiliation": [
+     {
+      "name": "McIntire School of Commerce University of Virginia"
+     }
+    ],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "JIE",
+    "family": "ZHANG",
+    "sequence": "additional",
+    "affiliation": [
+     {
+      "name": "School of Computer Engineering Nanyang Technological University"
+     }
+    ],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2020
+    ]
+   ]
+  },
+  "container-title": "Journal of Accounting Research",
+  "volume": "58",
+  "issue": "1",
+  "page": "199-235",
+  "DOI": "10.1111/1475-679x.12292",
+  "publisher": "Wiley",
+  "URL": "http://dx.doi.org/10.1111/1475-679X.12292",
+  "id": "bao2020"
+ },
+ {
+  "type": "journal-article",
+  "title": "Erratum",
+  "issued": {
+   "date-parts": [
+    [
+     2022
+    ]
+   ]
+  },
+  "container-title": "Journal of Accounting Research",
+  "volume": "60",
+  "issue": "4",
+  "page": "1635-1646",
+  "DOI": "10.1111/1475-679x.12454",
+  "publisher": "Wiley",
+  "URL": "http://dx.doi.org/10.1111/1475-679X.12454",
+  "id": "bao2022erratum"
+ },
+ {
+  "type": "journal-article",
+  "title": "Predicting Material Accounting Misstatements*",
+  "author": [
+   {
+    "given": "PATRICIA M.",
+    "family": "DECHOW",
+    "sequence": "first",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "WEILI",
+    "family": "GE",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "CHAD R.",
+    "family": "LARSON",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "RICHARD G.",
+    "family": "SLOAN",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2011
+    ]
+   ]
+  },
+  "container-title": "Contemporary Accounting Research",
+  "volume": "28",
+  "issue": "1",
+  "page": "17-82",
+  "DOI": "10.1111/j.1911-3846.2010.01041.x",
+  "publisher": "Wiley",
+  "URL": "http://dx.doi.org/10.1111/j.1911-3846.2010.01041.x",
+  "id": "dechow2011"
+ },
+ {
+  "type": "journal-article",
+  "title": "FINANCIAL RATIOS, DISCRIMINANT ANALYSIS AND THE PREDICTION OF CORPORATE BANKRUPTCY",
+  "author": [
+   {
+    "given": "Edward I.",
+    "family": "Altman",
+    "sequence": "first",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     1968
+    ]
+   ]
+  },
+  "container-title": "The Journal of Finance",
+  "volume": "23",
+  "issue": "4",
+  "page": "589-609",
+  "DOI": "10.1111/j.1540-6261.1968.tb00843.x",
+  "publisher": "Wiley",
+  "URL": "http://dx.doi.org/10.1111/j.1540-6261.1968.tb00843.x",
+  "id": "altman1968"
+ },
+ {
+  "type": "journal-article",
+  "title": "Bookkeeping Graphs: Computational Theory and Applications",
+  "author": [
+   {
+    "given": "Pierre Jinghong",
+    "family": "Liang",
+    "sequence": "first",
+    "affiliation": [
+     {
+      "name": "Carnegie Mellon University ,",
+      "place": [
+       "USA"
+      ]
+     },
+     {
+      "name": "University of Hong Kong ,",
+      "place": [
+       "Hong Kong"
+      ]
+     }
+    ],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2023
+    ]
+   ]
+  },
+  "container-title": "Foundations and Trends® in Accounting",
+  "volume": "17",
+  "issue": "2",
+  "page": "77-172",
+  "DOI": "10.1561/1400000070",
+  "publisher": "Emerald",
+  "URL": "http://dx.doi.org/10.1561/1400000070",
+  "id": "liang2023"
+ },
+ {
+  "type": "journal-article",
+  "title": "Money flow network among firms’ accounts in a regional bank of Japan",
+  "author": [
+   {
+    "ORCID": "https://orcid.org/0000-0002-5099-8169",
+    "authenticated-orcid": false,
+    "given": "Yoshi",
+    "family": "Fujiwara",
+    "sequence": "first",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Hiroyasu",
+    "family": "Inoue",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Takayuki",
+    "family": "Yamaguchi",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Hideaki",
+    "family": "Aoyama",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Takuma",
+    "family": "Tanaka",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Kentaro",
+    "family": "Kikuchi",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2021
+    ]
+   ]
+  },
+  "container-title": "EPJ Data Science",
+  "volume": "10",
+  "issue": "1",
+  "DOI": "10.1140/epjds/s13688-021-00274-x",
+  "publisher": "Springer Science and Business Media LLC",
+  "URL": "http://dx.doi.org/10.1140/epjds/s13688-021-00274-x",
+  "id": "fujiwara2021"
+ },
+ {
+  "type": "journal-article",
+  "title": "Topological pattern discovery and feature extraction for fraudulent financial reporting",
+  "author": [
+   {
+    "given": "Shin-Ying",
+    "family": "Huang",
+    "sequence": "first",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Rua-Huan",
+    "family": "Tsaih",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "ORCID": "https://orcid.org/0000-0002-2776-9624",
+    "authenticated-orcid": false,
+    "given": "Fang",
+    "family": "Yu",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2014
+    ]
+   ]
+  },
+  "container-title": "Expert Systems with Applications",
+  "volume": "41",
+  "issue": "9",
+  "page": "4360-4372",
+  "DOI": "10.1016/j.eswa.2014.01.012",
+  "publisher": "Elsevier BV",
+  "URL": "http://dx.doi.org/10.1016/j.eswa.2014.01.012",
+  "id": "huang2014"
+ },
+ {
+  "id": "schreyer2017",
+  "type": "article",
+  "title": "Detection of Anomalies in Large Scale Accounting Data using Deep Autoencoder Networks",
+  "author": [
+   {
+    "family": "Schreyer",
+    "given": "Marco"
+   },
+   {
+    "family": "Sattarov",
+    "given": "Timur"
+   },
+   {
+    "family": "Borth",
+    "given": "Damian"
+   },
+   {
+    "family": "Dengel",
+    "given": "Andreas"
+   },
+   {
+    "family": "Reimer",
+    "given": "Bernd"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2017
+    ]
+   ]
+  },
+  "container-title": "arXiv preprint",
+  "number": "arXiv:1709.05254",
+  "URL": "https://arxiv.org/abs/1709.05254"
+ },
+ {
+  "type": "journal-article",
+  "title": "Financial ratios and corporate governance indicators in bankruptcy prediction: A comprehensive study",
+  "author": [
+   {
+    "given": "Deron",
+    "family": "Liang",
+    "sequence": "first",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Chia-Chi",
+    "family": "Lu",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Chih-Fong",
+    "family": "Tsai",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Guan-An",
+    "family": "Shih",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2016
+    ]
+   ]
+  },
+  "container-title": "European Journal of Operational Research",
+  "volume": "252",
+  "issue": "2",
+  "page": "561-572",
+  "DOI": "10.1016/j.ejor.2016.01.012",
+  "publisher": "Elsevier BV",
+  "URL": "http://dx.doi.org/10.1016/j.ejor.2016.01.012",
+  "id": "liang2016"
+ },
+ {
+  "type": "journal-article",
+  "title": "RUSBoost: A Hybrid Approach to Alleviating Class Imbalance",
+  "author": [
+   {
+    "given": "Chris",
+    "family": "Seiffert",
+    "sequence": "first",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Taghi M.",
+    "family": "Khoshgoftaar",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Jason",
+    "family": "Van Hulse",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Amri",
+    "family": "Napolitano",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2010
+    ]
+   ]
+  },
+  "container-title": "IEEE Transactions on Systems, Man, and Cybernetics - Part A: Systems and Humans",
+  "volume": "40",
+  "issue": "1",
+  "page": "185-197",
+  "DOI": "10.1109/tsmca.2009.2029559",
+  "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+  "URL": "http://dx.doi.org/10.1109/TSMCA.2009.2029559",
+  "id": "seiffert2010"
+ },
+ {
+  "type": "proceedings-article",
+  "title": "Hodge Decomposition of the Remittance Network on the XRP Ledger in the Price Hike of January 2018",
+  "author": [
+   {
+    "given": "Yuichi",
+    "family": "Ikeda",
+    "sequence": "first",
+    "affiliation": [
+     {
+      "name": "Graduate School of Advanced Integrated Studies in Human Survivability, Kyoto University, Kyoto 606-8306, Japan"
+     }
+    ],
+    "role": [
+     {
+      "role": "author",
+      "vocabulary": "crossref"
+     }
+    ]
+   },
+   {
+    "given": "Abhijit",
+    "family": "Chakraborty",
+    "sequence": "additional",
+    "affiliation": [
+     {
+      "name": "Graduate School of Advanced Integrated Studies in Human Survivability, Kyoto University, Kyoto 606-8306, Japan"
+     },
+     {
+      "name": "RIKEN Interdisciplinary Theoretical and Mathematical Sciences Program, Wako, Saitama 351-0198, Japan"
+     }
+    ],
+    "role": [
+     {
+      "role": "author",
+      "vocabulary": "crossref"
+     }
+    ]
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2023
+    ]
+   ]
+  },
+  "container-title": "Proceedings of Blockchain Kaigi 2022 (BCK22)",
+  "DOI": "10.7566/jpscp.40.011004",
+  "publisher": "Journal of the Physical Society of Japan",
+  "URL": "http://dx.doi.org/10.7566/JPSCP.40.011004",
+  "id": "ikeda2023"
+ },
+ {
+  "id": "horn2022togl",
+  "type": "paper-conference",
+  "title": "Topological Graph Neural Networks",
+  "author": [
+   {
+    "family": "Horn",
+    "given": "Max"
+   },
+   {
+    "family": "Brouwer",
+    "given": "Edward De"
+   },
+   {
+    "family": "Moor",
+    "given": "Michael"
+   },
+   {
+    "family": "Moreau",
+    "given": "Yves"
+   },
+   {
+    "family": "Rieck",
+    "given": "Bastian"
+   },
+   {
+    "family": "Borgwardt",
+    "given": "Karsten"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2022
+    ]
+   ]
+  },
+  "container-title": "Tenth International Conference on Learning Representations (ICLR)",
+  "number": "arXiv:2102.07835",
+  "URL": "https://arxiv.org/abs/2102.07835"
+ },
+ {
+  "id": "carriere2020perslay",
+  "type": "article",
+  "title": "PersLay: A Neural Network Layer for Persistence Diagrams and New Graph Topological Signatures",
+  "author": [
+   {
+    "family": "Carrière",
+    "given": "Mathieu"
+   },
+   {
+    "family": "Chazal",
+    "given": "Frédéric"
+   },
+   {
+    "family": "Ike",
+    "given": "Yuichi"
+   },
+   {
+    "family": "Lacombe",
+    "given": "Théo"
+   },
+   {
+    "family": "Royer",
+    "given": "Martin"
+   },
+   {
+    "family": "Umeda",
+    "given": "Yuhei"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2019
+    ]
+   ]
+  },
+  "container-title": "arXiv preprint",
+  "number": "arXiv:1904.09378",
+  "URL": "https://arxiv.org/abs/1904.09378"
+ },
+ {
+  "type": "journal-article",
+  "title": "A Survey of Topological Machine Learning Methods",
+  "author": [
+   {
+    "given": "Felix",
+    "family": "Hensel",
+    "sequence": "first",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Michael",
+    "family": "Moor",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Bastian",
+    "family": "Rieck",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2021
+    ]
+   ]
+  },
+  "container-title": "Frontiers in Artificial Intelligence",
+  "volume": "4",
+  "DOI": "10.3389/frai.2021.681108",
+  "publisher": "Frontiers Media SA",
+  "URL": "http://dx.doi.org/10.3389/frai.2021.681108",
+  "id": "hensel2021"
+ },
+ {
+  "type": "journal-article",
+  "title": "Comparing Predictive Accuracy",
+  "author": [
+   {
+    "given": "Francis X.",
+    "family": "Diebold",
+    "sequence": "first",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Roberto S.",
+    "family": "Mariano",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     1995
+    ]
+   ]
+  },
+  "container-title": "Journal of Business &amp; Economic Statistics",
+  "volume": "13",
+  "issue": "3",
+  "page": "253-263",
+  "DOI": "10.1080/07350015.1995.10524599",
+  "publisher": "Informa UK Limited",
+  "URL": "http://dx.doi.org/10.1080/07350015.1995.10524599",
+  "id": "diebold1995"
+ },
+ {
+  "type": "journal-article",
+  "title": "A Simple Approximate Long-Memory Model of Realized Volatility",
+  "author": [
+   {
+    "given": "F.",
+    "family": "Corsi",
+    "sequence": "first",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2009
+    ]
+   ]
+  },
+  "container-title": "Journal of Financial Econometrics",
+  "volume": "7",
+  "issue": "2",
+  "page": "174-196",
+  "DOI": "10.1093/jjfinec/nbp001",
+  "publisher": "Oxford University Press (OUP)",
+  "URL": "http://dx.doi.org/10.1093/jjfinec/nbp001",
+  "id": "corsi2009"
+ },
+ {
+  "type": "journal-article",
+  "title": "Hierarchical structure in financial markets",
+  "author": [
+   {
+    "given": "R.N.",
+    "family": "Mantegna",
+    "sequence": "first",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     1999
+    ]
+   ]
+  },
+  "container-title": "The European Physical Journal B",
+  "volume": "11",
+  "issue": "1",
+  "page": "193-197",
+  "DOI": "10.1007/s100510050929",
+  "publisher": "Springer Science and Business Media LLC",
+  "URL": "http://dx.doi.org/10.1007/s100510050929",
+  "id": "mantegna1999"
+ },
+ {
+  "type": "journal-article",
+  "title": "Early-warning signals for critical transitions",
+  "author": [
+   {
+    "given": "Marten",
+    "family": "Scheffer",
+    "sequence": "first",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Jordi",
+    "family": "Bascompte",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "William A.",
+    "family": "Brock",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Victor",
+    "family": "Brovkin",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Stephen R.",
+    "family": "Carpenter",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Vasilis",
+    "family": "Dakos",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Hermann",
+    "family": "Held",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Egbert H.",
+    "family": "van Nes",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Max",
+    "family": "Rietkerk",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "George",
+    "family": "Sugihara",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2009
+    ]
+   ]
+  },
+  "container-title": "Nature",
+  "volume": "461",
+  "issue": "7260",
+  "page": "53-59",
+  "DOI": "10.1038/nature08227",
+  "publisher": "Springer Science and Business Media LLC",
+  "URL": "http://dx.doi.org/10.1038/nature08227",
+  "id": "scheffer2009"
+ },
+ {
+  "type": "journal-article",
+  "title": "Comparing the Areas under Two or More Correlated Receiver Operating Characteristic Curves: A Nonparametric Approach",
+  "author": [
+   {
+    "given": "Elizabeth R.",
+    "family": "DeLong",
+    "sequence": "first",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "David M.",
+    "family": "DeLong",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Daniel L.",
+    "family": "Clarke-Pearson",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     1988
+    ]
+   ]
+  },
+  "container-title": "Biometrics",
+  "volume": "44",
+  "issue": "3",
+  "page": "837",
+  "DOI": "10.2307/2531595",
+  "publisher": "JSTOR",
+  "URL": "http://dx.doi.org/10.2307/2531595",
+  "id": "delong1988"
+ },
+ {
+  "type": "journal-article",
+  "title": "The Stationary Bootstrap",
+  "author": [
+   {
+    "given": "Dimitris N.",
+    "family": "Politis",
+    "sequence": "first",
+    "affiliation": [
+     {
+      "name": "a   Department of Statistics , Purdue University ,  West Lafayette ,  IN ,  47907"
+     }
+    ],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Joseph P.",
+    "family": "Romano",
+    "sequence": "additional",
+    "affiliation": [
+     {
+      "name": "b   Department of Statistics , Stanford University ,  Stanford ,  CA ,  94305"
+     }
+    ],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     1994
+    ]
+   ]
+  },
+  "container-title": "Journal of the American Statistical Association",
+  "volume": "89",
+  "issue": "428",
+  "page": "1303-1313",
+  "DOI": "10.1080/01621459.1994.10476870",
+  "publisher": "Informa UK Limited",
+  "URL": "http://dx.doi.org/10.1080/01621459.1994.10476870",
+  "id": "politis1994"
+ },
+ {
+  "type": "journal-article",
+  "title": "Skulls, Financial Turbulence, and Risk Management",
+  "author": [
+   {
+    "given": "Mark",
+    "family": "Kritzman",
+    "sequence": "first",
+    "affiliation": [
+     {
+      "name": "Mark Kritzman, CFA, is at Windham Capital Management, LLC, Cambridge,\r          Massachusetts."
+     }
+    ],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Yuanzhen",
+    "family": "Li",
+    "sequence": "additional",
+    "affiliation": [
+     {
+      "name": "Yuanzhen Li is at Windham Capital Management, LLC, Cambridge,\r          Massachusetts."
+     }
+    ],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2010
+    ]
+   ]
+  },
+  "container-title": "Financial Analysts Journal",
+  "volume": "66",
+  "issue": "5",
+  "page": "30-41",
+  "DOI": "10.2469/faj.v66.n5.3",
+  "publisher": "Informa UK Limited",
+  "URL": "http://dx.doi.org/10.2469/faj.v66.n5.3",
+  "id": "kritzman2010"
+ },
+ {
+  "type": "journal-article",
+  "title": "Principal Components as a Measure of Systemic Risk",
+  "author": [
+   {
+    "given": "Mark",
+    "family": "Kritzman",
+    "sequence": "first",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Yuanzhen",
+    "family": "Li",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Sébastien",
+    "family": "Page",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Roberto",
+    "family": "Rigobon",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2011
+    ]
+   ]
+  },
+  "container-title": "The Journal of Portfolio Management",
+  "volume": "37",
+  "issue": "4",
+  "page": "112-126",
+  "DOI": "10.3905/jpm.2011.37.4.112",
+  "publisher": "With Intelligence LLC",
+  "URL": "http://dx.doi.org/10.3905/jpm.2011.37.4.112",
+  "id": "kritzman2011"
+ },
+ {
+  "type": "journal-article",
+  "title": "A persistence landscapes toolbox for topological statistics",
+  "author": [
+   {
+    "given": "Peter",
+    "family": "Bubenik",
+    "sequence": "first",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Paweł",
+    "family": "Dłotko",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2017
+    ]
+   ]
+  },
+  "container-title": "Journal of Symbolic Computation",
+  "volume": "78",
+  "page": "91-114",
+  "DOI": "10.1016/j.jsc.2016.03.009",
+  "publisher": "Elsevier BV",
+  "URL": "http://dx.doi.org/10.1016/j.jsc.2016.03.009",
+  "id": "bubenik2017toolbox"
+ },
+ {
+  "id": "carriere2018mapper",
+  "type": "article",
+  "title": "Statistical Analysis and Parameter Selection for Mapper",
+  "author": [
+   {
+    "family": "Carrière",
+    "given": "Mathieu"
+   },
+   {
+    "family": "Michel",
+    "given": "Bertrand"
+   },
+   {
+    "family": "Oudot",
+    "given": "Steve"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2017
+    ]
+   ]
+  },
+  "container-title": "arXiv preprint",
+  "number": "arXiv:1706.00204",
+  "URL": "https://arxiv.org/abs/1706.00204"
+ },
+ {
+  "type": "journal-article",
+  "title": "Statistical ranking and combinatorial Hodge theory",
+  "author": [
+   {
+    "given": "Xiaoye",
+    "family": "Jiang",
+    "sequence": "first",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Lek-Heng",
+    "family": "Lim",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Yuan",
+    "family": "Yao",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Yinyu",
+    "family": "Ye",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2011
+    ]
+   ]
+  },
+  "container-title": "Mathematical Programming",
+  "volume": "127",
+  "issue": "1",
+  "page": "203-244",
+  "DOI": "10.1007/s10107-010-0419-x",
+  "publisher": "Springer Science and Business Media LLC",
+  "URL": "http://dx.doi.org/10.1007/s10107-010-0419-x",
+  "id": "jiang2011hodge"
+ },
+ {
+  "type": "journal-article",
+  "title": "Sliding Windows and Persistence: An Application of Topological Methods to Signal Analysis",
+  "author": [
+   {
+    "given": "Jose A.",
+    "family": "Perea",
+    "sequence": "first",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "John",
+    "family": "Harer",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2015
+    ]
+   ]
+  },
+  "container-title": "Foundations of Computational Mathematics",
+  "volume": "15",
+  "issue": "3",
+  "page": "799-838",
+  "DOI": "10.1007/s10208-014-9206-z",
+  "publisher": "Springer Science and Business Media LLC",
+  "URL": "http://dx.doi.org/10.1007/s10208-014-9206-z",
+  "id": "perea2015"
+ },
+ {
+  "type": "journal-article",
+  "title": "Notes on Continuous Stochastic Phenomena",
+  "author": [
+   {
+    "given": "P. A. P.",
+    "family": "Moran",
+    "sequence": "first",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     1950
+    ]
+   ]
+  },
+  "container-title": "Biometrika",
+  "volume": "37",
+  "issue": "1/2",
+  "page": "17",
+  "DOI": "10.2307/2332142",
+  "publisher": "JSTOR",
+  "URL": "http://dx.doi.org/10.2307/2332142",
+  "id": "moran1950"
+ },
+ {
+  "id": "singh2007",
+  "type": "paper-conference",
+  "title": "Topological Methods for the Analysis of High Dimensional Data Sets and 3D Object Recognition",
+  "author": [
+   {
+    "family": "Singh",
+    "given": "Gurjeet"
+   },
+   {
+    "family": "Mémoli",
+    "given": "Facundo"
+   },
+   {
+    "family": "Carlsson",
+    "given": "Gunnar"
+   }
+  ],
+  "container-title": "Eurographics Symposium on Point-Based Graphics",
+  "page": "91-100",
+  "issued": {
+   "date-parts": [
+    [
+     2007
+    ]
+   ]
+  },
+  "DOI": "10.2312/SPBG/SPBG07/091-100",
+  "publisher": "The Eurographics Association"
+ },
+ {
+  "id": "ucitaiwan",
+  "type": "dataset",
+  "title": "Taiwanese Bankruptcy Prediction",
+  "author": [
+   {
+    "literal": "UCI Machine Learning Repository"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2020
+    ]
+   ]
+  },
+  "DOI": "10.24432/C5004D"
+ },
+ {
+  "id": "jarfraudrepo",
+  "type": "software",
+  "title": "FraudDetection: data and code for “Detecting Accounting Fraud in Publicly Traded U.S. Firms Using a Machine Learning Approach”",
+  "author": [
+   {
+    "family": "Bao",
+    "given": "Yang"
+   },
+   {
+    "family": "Ke",
+    "given": "Bin"
+   },
+   {
+    "family": "Li",
+    "given": "Bin"
+   },
+   {
+    "family": "Yu",
+    "given": "Y. Julia"
+   },
+   {
+    "family": "Zhang",
+    "given": "Jie"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2020
+    ]
+   ]
+  },
+  "URL": "https://github.com/JarFraud/FraudDetection"
+ },
+ {
+  "id": "walker2021",
+  "type": "article-journal",
+  "title": "Critique of an Article on Machine Learning in the Detection of Accounting Fraud",
+  "author": [
+   {
+    "family": "Walker",
+    "given": "Stephen"
+   }
+  ],
+  "container-title": "Econ Journal Watch",
+  "volume": "18",
+  "issue": "1",
+  "page": "61-70",
+  "issued": {
+   "date-parts": [
+    [
+     2021
+    ]
+   ]
+  },
+  "URL": "https://econjwatch.org/file_download/1185/WalkerMar2021.pdf"
+ },
+ {
+  "id": "walker2022",
+  "type": "article-journal",
+  "title": "Erroneous Erratum to Accounting Fraud Article",
+  "author": [
+   {
+    "family": "Walker",
+    "given": "Stephen"
+   }
+  ],
+  "container-title": "Econ Journal Watch",
+  "volume": "19",
+  "issue": "2",
+  "page": "190-203",
+  "issued": {
+   "date-parts": [
+    [
+     2022
+    ]
+   ]
+  },
+  "URL": "https://econjwatch.org/articles/erroneous-erratum-to-accounting-fraud-article"
+ }
+]

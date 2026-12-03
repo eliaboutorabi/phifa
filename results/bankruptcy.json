@@ -1,0 +1,172 @@
+{
+ "n": 6819,
+ "n_bankrupt": 220,
+ "k_local": 30,
+ "neighbours": {
+  "5": {
+   "k": 5,
+   "obs_share_bankrupt_neighbours": 0.22818181818181818,
+   "null_mean": 0.032063636363636364,
+   "null_q95": 0.04363636363636364,
+   "p": 0.0,
+   "lift": 7.072599173553719,
+   "share_bankrupt_with_no_bankrupt_neighbour": 0.34545454545454546
+  },
+  "10": {
+   "k": 10,
+   "obs_share_bankrupt_neighbours": 0.22227272727272726,
+   "null_mean": 0.032247727272727275,
+   "null_q95": 0.04,
+   "p": 0.0,
+   "lift": 6.889444214876033,
+   "share_bankrupt_with_no_bankrupt_neighbour": 0.24545454545454545
+  },
+  "20": {
+   "k": 20,
+   "obs_share_bankrupt_neighbours": 0.21886363636363637,
+   "null_mean": 0.03218568181818182,
+   "null_q95": 0.037954545454545456,
+   "p": 0.0,
+   "lift": 6.783777892561984,
+   "share_bankrupt_with_no_bankrupt_neighbour": 0.15454545454545454
+  }
+ },
+ "ball_mapper": {
+  "0.1": {
+   "n_balls": 3916,
+   "n_edges": 1808,
+   "morans_I": 0.7476701572154841,
+   "morans_I_null_q95": 0.16703375269292442,
+   "morans_I_p": 0.0,
+   "balls_with_any_bankrupt": 192,
+   "firm_share_to_cover_half_of_bankrupt": 0.024050447279659774,
+   "max_ball_rate": 0.5833333333333334
+  },
+  "0.15": {
+   "n_balls": 1764,
+   "n_edges": 4282,
+   "morans_I": 0.5326351823316815,
+   "morans_I_null_q95": 0.09670751595400992,
+   "morans_I_p": 0.0,
+   "balls_with_any_bankrupt": 175,
+   "firm_share_to_cover_half_of_bankrupt": 0.03768881067605221,
+   "max_ball_rate": 0.5714285714285714
+  },
+  "0.2": {
+   "n_balls": 823,
+   "n_edges": 4086,
+   "morans_I": 0.5031419813626602,
+   "morans_I_null_q95": 0.08421992141464806,
+   "morans_I_p": 0.0,
+   "balls_with_any_bankrupt": 136,
+   "firm_share_to_cover_half_of_bankrupt": 0.04252822994573984,
+   "max_ball_rate": 0.6153846153846154
+  }
+ },
+ "danger_zone": {
+  "share_firms": 0.10001466490687784,
+  "bankrupt_rate_in_zone": 0.23900293255131966,
+  "share_of_bankrupt_in_zone": 0.740909090909091,
+  "n_zone_balls": 82,
+  "zone_ball_rate_quantiles": [
+   0.0,
+   0.08,
+   0.2,
+   0.333,
+   0.6
+  ],
+  "zone_balls_with_zero_bankrupt": 16
+ },
+ "cv": {
+  "Altman-5 logit": {
+   "auc_mean": 0.9276975897405373,
+   "auc_sd": 0.013146706663349711,
+   "ap_mean": 0.34712215558007165,
+   "ap_sd": 0.045490185827891334
+  },
+  "Altman-5 + geo logit": {
+   "auc_mean": 0.9293756135167931,
+   "auc_sd": 0.012823404161172237,
+   "ap_mean": 0.35437919961199765,
+   "ap_sd": 0.05637584337137398
+  },
+  "Altman-5 + TDA logit": {
+   "auc_mean": 0.928257454098501,
+   "auc_sd": 0.012897764295267941,
+   "ap_mean": 0.3282463438411202,
+   "ap_sd": 0.05676282819224907
+  },
+  "Altman-5 + geo + TDA logit": {
+   "auc_mean": 0.9283034289584102,
+   "auc_sd": 0.012937929111411589,
+   "ap_mean": 0.3426314539786874,
+   "ap_sd": 0.05670172771077487
+  },
+  "Altman-5 GBM": {
+   "auc_mean": 0.9151046382913846,
+   "auc_sd": 0.01496160014597795,
+   "ap_mean": 0.32903921013894005,
+   "ap_sd": 0.05090372020918863
+  },
+  "Altman-5 + geo + TDA GBM": {
+   "auc_mean": 0.9108885809121613,
+   "auc_sd": 0.013410066348054724,
+   "ap_mean": 0.3050667270922675,
+   "ap_sd": 0.050508553422959915
+  },
+  "All-95 GBM": {
+   "auc_mean": 0.9401336017665106,
+   "auc_sd": 0.012659539084306412,
+   "ap_mean": 0.4863964797978634,
+   "ap_sd": 0.052799716891685104
+  },
+  "All-95 + geo GBM": {
+   "auc_mean": 0.9409853009208495,
+   "auc_sd": 0.012419708709998601,
+   "ap_mean": 0.47934705638243236,
+   "ap_sd": 0.055128565034522986
+  },
+  "All-95 + TDA GBM": {
+   "auc_mean": 0.941868872925269,
+   "auc_sd": 0.011989443594171274,
+   "ap_mean": 0.4816421989180623,
+   "ap_sd": 0.05454298366794615
+  },
+  "All-95 + geo + TDA GBM": {
+   "auc_mean": 0.9422769279047281,
+   "auc_sd": 0.012249069193516609,
+   "ap_mean": 0.4753870155701482,
+   "ap_sd": 0.05471438217518452
+  },
+  "Altman-5 + geo logit minus Altman-5 logit": {
+   "d_auc_mean": 0.0016780237762559214,
+   "d_auc_share_positive": 0.68,
+   "d_ap_mean": 0.007257044031926035,
+   "d_ap_share_positive": 0.6
+  },
+  "Altman-5 + TDA logit minus Altman-5 logit": {
+   "d_auc_mean": 0.0005598643579638041,
+   "d_auc_share_positive": 0.6,
+   "d_ap_mean": -0.0188758117389514,
+   "d_ap_share_positive": 0.36
+  },
+  "Altman-5 + geo + TDA logit minus Altman-5 + geo logit": {
+   "d_auc_mean": -0.0010721845583827826,
+   "d_auc_share_positive": 0.42,
+   "d_ap_mean": -0.011747745633310302,
+   "d_ap_share_positive": 0.32
+  },
+  "All-95 + TDA GBM minus All-95 GBM": {
+   "d_auc_mean": 0.001735271158758278,
+   "d_auc_share_positive": 0.54,
+   "d_ap_mean": -0.004754280879801049,
+   "d_ap_share_positive": 0.44
+  },
+  "All-95 + geo + TDA GBM minus All-95 + geo GBM": {
+   "d_auc_mean": 0.0012916269838783535,
+   "d_auc_share_positive": 0.58,
+   "d_ap_mean": -0.003960040812284143,
+   "d_ap_share_positive": 0.42
+  }
+ }
+}
