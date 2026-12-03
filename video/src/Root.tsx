@@ -7,6 +7,8 @@ import { Tools } from './clips/tools/Tools';
 import { DURATION as TOOLS_DURATION } from './clips/tools/timeline';
 import { Markets } from './clips/markets/Markets';
 import { DURATION as MARKETS_DURATION } from './clips/markets/timeline';
+import { Fraud } from './clips/fraud/Fraud';
+import { DURATION as FRAUD_DURATION } from './clips/fraud/timeline';
 
 /** Compositions are laid out at 1920×1080 and rendered at scale 2 for 3840×2160. */
 export const Root: React.FC = () => (
@@ -18,5 +20,7 @@ export const Root: React.FC = () => (
 		<Composition id="ToolsDraft" component={Tools} durationInFrames={Math.ceil((TOOLS_DURATION / FPS) * 30)} fps={30} width={1920} height={1080} />
 		<Composition id="Markets" component={Markets} durationInFrames={MARKETS_DURATION} fps={FPS} width={1920} height={1080} />
 		<Composition id="MarketsDraft" component={Markets} durationInFrames={Math.ceil((MARKETS_DURATION / FPS) * 30)} fps={30} width={1920} height={1080} />
+		<Composition id="Fraud" component={Fraud} durationInFrames={FRAUD_DURATION} fps={FPS} width={1920} height={1080} />
+		<Composition id="FraudDraft" component={Fraud} durationInFrames={Math.ceil((FRAUD_DURATION / FPS) * 30)} fps={30} width={1920} height={1080} />
 	</>
 );

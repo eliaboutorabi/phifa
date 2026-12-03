@@ -12,10 +12,13 @@ and results, and other people's work cited on screen from the paper's verified b
 | 1. Hello, and what to expect | `Intro` (60 fps), `IntroDraft` (30 fps) | `narration/01-intro.txt` | about 41 s |
 | 2. The tools | `Tools` (60 fps), `ToolsDraft` (30 fps) | `narration/02-tools.txt` | about 2 min 25 s |
 | 3. Markets (Study 1) | `Markets` (60 fps), `MarketsDraft` (30 fps) | `narration/03-markets.txt` | about 2 min 52 s |
+| 4. Fraud and failure (Studies 2 and 3) | `Fraud` (60 fps), `FraudDraft` (30 fps) | `narration/04-fraud.txt` | about 3 min 19 s |
 
 Every clip sits in `ClipShell` (`src/components/ClipShell.tsx`): backdrop, plate and footer, the
 narration as one segment per sentence with short fades, and the score ducked under the voice.
 Chapters open on `ChapterCard` and close on `RoadAhead`, the series' six stops with the next one lit.
+Marks too many for SVG (thousands of firms or edges) go on `CanvasLayer`, which redraws each frame
+at the device pixel ratio, so 4K stays sharp.
 
 ## Pipeline
 
@@ -30,6 +33,7 @@ python3 scripts/images.py concept-balance concept-ring                    # slid
 npx tsx scripts/prepare.ts                                                # data from src/lib, static/data, results/
 npx tsx scripts/prepare-tools.ts                                          # clip 2's figures (engine + results/)
 python3 scripts/prepare-markets.py                                        # clip 3's figures (results/, checked)
+python3 scripts/prepare-fraud.py                                          # clip 4's (data/raw/ and results/, checked)
 node scripts/stills.mjs Intro 2.0 19.6 34.6                               # check chosen moments
 npx remotion studio src/index.ts                                          # preview in the browser
 npx remotion render src/index.ts Intro out/intro-4k.mp4 --scale=2         # 3840×2160, 60 fps
@@ -43,7 +47,9 @@ To fix the intonation of one sentence, record it again in context and splice it 
 settings, `scripts/pitch.py` prints each word's pitch against the take's median, and
 `scripts/splice.py 01-intro 2 <pieces…> --out 01-intro-eli2` cuts the chosen pieces in at the
 silences, gain-matched, with the later word timings shifted. Splice from the raw take (`.flac` or
-`.mp3`), never from a mastered `.wav`; then run `master.py take` on the result.
+`.mp3`), never from a mastered `.wav`; then run `master.py take` on the result. To check how a
+name or an acronym came out, `scripts/hear.py public/audio/<take>.mp3 <start> <end>` prints what
+ElevenLabs speech-to-text hears in that stretch.
 
 The score's sections (`narration/<clip>.music.json`) follow the clip's scenes; when a take or the
 pauses change, move the section lengths with them and generate the score again.

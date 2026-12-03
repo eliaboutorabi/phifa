@@ -1,0 +1,200 @@
+{
+  "about": "Score for clip 4, sections fitted to src/clips/fraud/timeline.ts: chapter card, the two datasets, the maps that look like discoveries, the danger zone, the smooth linear score, the findings under the score null, power, prediction, verdict, next.",
+  "chunks": [
+    {
+      "text": "[Opening]",
+      "duration_ms": 6217,
+      "positive_styles": [
+        "cinematic documentary underscore",
+        "warm felt piano",
+        "soft sustained string pad",
+        "intimate and minimal",
+        "72 BPM",
+        "E minor",
+        "begins immediately on a soft held chord",
+        "polished modern production",
+        "instrumental"
+      ],
+      "negative_styles": [
+        "drums",
+        "percussion",
+        "vocals",
+        "choir",
+        "loud",
+        "busy melody",
+        "silence",
+        "fade in from nothing"
+      ]
+    },
+    {
+      "text": "[Two datasets]",
+      "duration_ms": 30462,
+      "positive_styles": [
+        "calm and curious",
+        "light piano figure in the middle register",
+        "soft strings underneath",
+        "steady and patient",
+        "plenty of space for a narrator"
+      ],
+      "negative_styles": [
+        "drums",
+        "percussion",
+        "vocals",
+        "choir",
+        "loud",
+        "busy melody",
+        "silence"
+      ]
+    },
+    {
+      "text": "[Discoveries]",
+      "duration_ms": 27898,
+      "positive_styles": [
+        "a sense of discovery",
+        "piano arpeggios opening upward",
+        "warm strings rising gently",
+        "quietly intrigued"
+      ],
+      "negative_styles": [
+        "drums",
+        "percussion",
+        "vocals",
+        "choir",
+        "loud",
+        "busy melody",
+        "silence"
+      ]
+    },
+    {
+      "text": "[Danger zone]",
+      "duration_ms": 17011,
+      "positive_styles": [
+        "a touch of mystery",
+        "low cello line",
+        "sparse piano chords",
+        "held tension, quiet"
+      ],
+      "negative_styles": [
+        "drums",
+        "percussion",
+        "vocals",
+        "choir",
+        "loud",
+        "busy melody",
+        "silence"
+      ]
+    },
+    {
+      "text": "[Smooth score]",
+      "duration_ms": 19145,
+      "positive_styles": [
+        "the mood turns thoughtful",
+        "simple repeating piano pattern",
+        "strings thin out",
+        "clear and analytical"
+      ],
+      "negative_styles": [
+        "drums",
+        "percussion",
+        "vocals",
+        "choir",
+        "loud",
+        "busy melody",
+        "silence"
+      ]
+    },
+    {
+      "text": "[Findings disappear]",
+      "duration_ms": 38155,
+      "positive_styles": [
+        "sober and steady",
+        "slow piano chords",
+        "soft sustained strings",
+        "the tension gently dissolves",
+        "quiet"
+      ],
+      "negative_styles": [
+        "drums",
+        "percussion",
+        "vocals",
+        "choir",
+        "loud",
+        "busy melody",
+        "silence"
+      ]
+    },
+    {
+      "text": "[Power]",
+      "duration_ms": 15194,
+      "positive_styles": [
+        "reflective and cautious",
+        "single piano notes",
+        "a quiet held string chord"
+      ],
+      "negative_styles": [
+        "drums",
+        "percussion",
+        "vocals",
+        "choir",
+        "loud",
+        "busy melody",
+        "silence"
+      ]
+    },
+    {
+      "text": "[Prediction]",
+      "duration_ms": 21224,
+      "positive_styles": [
+        "calm and matter-of-fact",
+        "light piano figure returns",
+        "quiet cello pulse"
+      ],
+      "negative_styles": [
+        "drums",
+        "percussion",
+        "vocals",
+        "choir",
+        "loud",
+        "busy melody",
+        "silence"
+      ]
+    },
+    {
+      "text": "[Verdict]",
+      "duration_ms": 15062,
+      "positive_styles": [
+        "a gentle lift",
+        "strings swell softly and settle",
+        "warm G major",
+        "clarity"
+      ],
+      "negative_styles": [
+        "drums",
+        "percussion",
+        "vocals",
+        "choir",
+        "loud",
+        "busy melody",
+        "silence"
+      ]
+    },
+    {
+      "text": "[Next]",
+      "duration_ms": 8223,
+      "positive_styles": [
+        "warm and forward-looking",
+        "calm resolution",
+        "final G major chord on piano and strings held and ringing out to the very end"
+      ],
+      "negative_styles": [
+        "drums",
+        "percussion",
+        "vocals",
+        "choir",
+        "loud",
+        "busy melody",
+        "silence"
+      ]
+    }
+  ]
+}
