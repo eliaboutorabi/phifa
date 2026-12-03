@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Slider from '#lib/components/Slider.svelte';
 	import { onDestroy } from 'svelte';
 	import { resolve } from '$app/paths';
 	import M from '#lib/components/M.svelte';
@@ -9,7 +10,6 @@
 	import Thm from '#lib/components/doc/Thm.svelte';
 	import Icon from '#lib/components/Icon.svelte';
 	import { PlayIcon, ShuffleIcon } from '#lib/icons.js';
-	import { rips, landscapeNorm } from '#lib/tda/index.js';
 	import {
 		equicorr,
 		studentCloud,
@@ -18,10 +18,11 @@
 		permutationTwin,
 		rankBelow
 	} from '#lib/tutorial/sim.js';
+	import type { Twin } from '#lib/tutorial/twins.js';
+	import { TwinsClient } from '#lib/twinsClient.js';
 	import P from '../../../../results/markets_panel.json';
 	import TC from '../../../../results/markets_twin_calibration.json';
 
-	type Twin = 'perm' | 'gauss' | 'ellip';
 	const twins: { key: Twin; label: string; keeps: string; colour: string }[] = [
 		{
 			key: 'perm',
@@ -37,20 +38,14 @@
 			colour: 'var(--teal)'
 		}
 	];
-	const draw = (k: Twin, X: number[][], s: number) =>
-		k === 'perm'
-			? permutationTwin(X, s)
-			: k === 'gauss'
-				? gaussianTwin(X, s)
-				: ellipticalTwin(X, s);
-	const norm = (X: number[][]) => landscapeNorm(rips(X).h1, 1);
-	const frame = () => new Promise<void>((r) => requestAnimationFrame(() => r()));
+	// the norms of the twins are computed in a worker, so the sliders and the page never wait
+	let client: TwinsClient | null = null;
+	const twinsClient = () => (client ??= new TwinsClient());
 
 	// ---- the model: Student-t windows of 50 points in four dimensions ------------------------
 	const nus = [3, 4, 6, 10, Infinity];
 	let nuIdx = $state(1);
 	let rho = $state(0.4);
-	let rhoPending = $state(0.4);
 	let seed = $state(1);
 	const nu = $derived(nus[nuIdx]);
 	const nuLabel = (v: number) => (Number.isFinite(v) ? String(v) : '∞ (Gaussian)');
@@ -69,26 +64,16 @@
 		gauss: [],
 		ellip: []
 	});
-	let job = 0;
-	async function runOne(Xw: number[][]) {
-		const my = ++job;
-		const out = {
-			obs: norm(Xw),
-			perm: [] as number[],
-			gauss: [] as number[],
-			ellip: [] as number[]
-		};
-		for (let b = 0; b < B; b++) {
-			for (const t of twins) out[t.key].push(norm(draw(t.key, Xw, 31 * b + 5)));
-			if (b % 3 === 2 || b === B - 1) {
-				if (my !== job) return;
-				one = { ...out, perm: [...out.perm], gauss: [...out.gauss], ellip: [...out.ellip] };
-				await frame();
-			}
-		}
-	}
+	// The window and its three shown twins redraw at once; the norms of the 3 × B twins then
+	// arrive a round at a time from the worker.
+	let oneBusy = $state(false);
 	$effect(() => {
-		runOne(X);
+		const Xw = X;
+		oneBusy = true;
+		twinsClient().one(Xw, B, (p) => {
+			one = p;
+			oneBusy = !p.done;
+		});
 	});
 	const proj = (Y: number[][]) => Y.map((p) => [p[0], p[1]]);
 	const dom = $derived.by((): [number, number, number, number] => {
@@ -103,35 +88,17 @@
 	let ranks = $state<Record<Twin, number[]>>({ perm: [], gauss: [], ellip: [] });
 	let progress = $state(0);
 	let running = $state(false);
-	let batch = 0;
-	async function runMany() {
-		const my = ++batch;
+	function runMany() {
 		running = true;
 		progress = 0;
-		const out: Record<Twin, number[]> = { perm: [], gauss: [], ellip: [] };
 		ranks = { perm: [], gauss: [], ellip: [] };
-		const nuNow = nu;
-		const rhoNow = rho;
-		for (let w = 0; w < NW; w++) {
-			const Xw = studentCloud(50, equicorr(4, rhoNow), nuNow, 5000 + w);
-			const obs = norm(Xw);
-			for (const t of twins) {
-				const nulls = Array.from({ length: B }, (_, b) =>
-					norm(draw(t.key, Xw, 97 * w + 13 * b + 1))
-				);
-				out[t.key].push(rankBelow(obs, nulls));
-				await frame();
-				if (my !== batch) return;
-			}
-			ranks = { perm: [...out.perm], gauss: [...out.gauss], ellip: [...out.ellip] };
-			progress = (w + 1) / NW;
-		}
-		running = false;
+		twinsClient().many(nu, rho, NW, B, (p) => {
+			ranks = p.ranks;
+			progress = p.progress;
+			running = !p.done;
+		});
 	}
-	onDestroy(() => {
-		job++;
-		batch++;
-	});
+	onDestroy(() => client?.destroy());
 	const share = (r: number[], k: number) =>
 		r.length ? r.filter((v) => v === k).length / r.length : 0;
 	const pct = (x: number) => `${Math.round(100 * x)}%`;
@@ -143,8 +110,7 @@
 	const ellipOk = U.filter((u) => u.calibration.norm_ellip.below_ci[0] <= 5 / 101).length;
 	// after calibrating the elliptical-twin test itself against truly elliptical windows
 	const ellipCal =
-		Object.keys(TC.universes).length -
-		new Set([...TC.departs_below, ...TC.departs_above]).size;
+		Object.keys(TC.universes).length - new Set([...TC.departs_below, ...TC.departs_above]).size;
 </script>
 
 <svelte:head>
@@ -174,7 +140,7 @@
 	</p>
 	<M display tex={String.raw`\Pr(k = B) = \Pr(k = 0) = \frac{1}{B+1}.`} />
 	<p>
-		With <M tex="B = 19" />, "above every twin" has probability exactly 5% under the null, whatever
+		With <M tex="B = 19" />, “above every twin” has probability exactly 5% under the null, whatever
 		the statistic. The paper uses <M tex="B = 100" /> and counts of at least 96 or at most 4, each of
 		probability <M tex="5/101" />.
 	</p>
@@ -188,7 +154,7 @@
 <ul>
 	<li>
 		<strong>Permutation twins</strong> shuffle the values of each coordinate separately. They keep each
-		asset's own returns and destroy every dependence between assets, including plain correlation.
+		asset’s own returns and destroy every dependence between assets, including plain correlation.
 	</li>
 	<li>
 		<strong>Gaussian twins</strong> draw from <M tex={String.raw`N(\hat\mu, \hat\Sigma)`} />. They
@@ -199,7 +165,7 @@
 			tex={String.raw`y_i = L^{-1}(x_i - \hat\mu)`}
 		/> with <M tex={String.raw`\hat\Sigma = LL^\top`} />, keep its length and give it a uniformly
 		random direction: <M tex={String.raw`x^*_i = \hat\mu + \|y_i\|\, L\, u_i`} />. They keep the
-		covariance and every point's radius, the tails included, and destroy every other kind of
+		covariance and every point’s radius, the tails included, and destroy every other kind of
 		structure.
 	</li>
 </ul>
@@ -242,18 +208,11 @@
 	<div class="controls">
 		<label class="control">
 			Tail weight: Student-t degrees of freedom ν <span class="val">{nuLabel(nu)}</span>
-			<input type="range" min="0" max="4" step="1" bind:value={nuIdx} />
+			<Slider min={0} max={4} step={1} bind:value={nuIdx} />
 		</label>
 		<label class="control">
-			Correlation ρ <span class="val">{rhoPending.toFixed(2)}</span>
-			<input
-				type="range"
-				min="0"
-				max="0.9"
-				step="0.05"
-				bind:value={rhoPending}
-				onchange={() => (rho = rhoPending)}
-			/>
+			Correlation ρ <span class="val">{rho.toFixed(2)}</span>
+			<Slider min={0} max={0.9} step={0.05} bind:value={rho} />
 		</label>
 		<button class="btn" onclick={() => (seed += 1)}>
 			<Icon icon={ShuffleIcon} size={15} />New window
@@ -289,7 +248,7 @@
 			</div>
 		{/each}
 	</div>
-	<div class="strips">
+	<div class="strips" class:stale={oneBusy}>
 		{#each twins as t (t.key)}
 			{@const vals = one[t.key]}
 			{@const lo = Math.min(one.obs, ...vals)}
@@ -387,7 +346,7 @@
 	</div>
 	{#snippet caption()}
 		Ranks of {NW} windows among {B} twins of each kind. Dashed: the count every bin would have if the
-		test were calibrated. Under exchangeability "below all" and "above all" each happen 5% of the time.
+		test were calibrated. Under exchangeability “below all” and “above all” each happen 5% of the time.
 		With ν = 4, Gaussian twins put far too many windows at the bottom, an artefact of the tails; elliptical
 		twins do not. Set ν = ∞ and the Gaussian twins are calibrated too, while permutation twins still are
 		not, because they destroy the correlation.
@@ -400,7 +359,7 @@
 		Gaussian twins, the norm falls below the 5th percentile in {pct1(Math.min(...gBelow))} to {pct1(
 			Math.max(...gBelow)
 		)} of windows, where 5% is expected; elliptical twins remove that excess in {ellipOk} of the ten.
-		The elliptical test is itself slightly biased towards "below" in nine or ten dimensions; calibrated
+		The elliptical test is itself slightly biased towards “below” in nine or ten dimensions; calibrated
 		against simulated windows that really are elliptical, the norm matches them in {ellipCal} of the ten.
 		The departures that remain are shortfalls, fewer loops than the twins, never a surplus that a crash
 		signal would need. See <a href={resolve('/markets')}>Study 1</a>.
@@ -409,7 +368,7 @@
 
 <Callout kind="key" title="What to take away">
 	<p>
-		A test of "topology beyond X" needs twins that keep X and only X. Permutation twins report a
+		A test of “topology beyond X” needs twins that keep X and only X. Permutation twins report a
 		difference whenever assets are correlated; Gaussian twins report one whenever returns are
 		heavy-tailed. Neither is a topological finding.
 	</p>
@@ -425,7 +384,7 @@
 </details>
 <details class="check">
 	<summary>
-		Why would time-shuffling the days of a window be no null at all for Study 1's clouds?
+		Why would time-shuffling the days of a window be no null at all for Study 1’s clouds?
 	</summary>
 	<p>
 		The cloud is the set of days; shuffling their order gives the same set of points and the same
@@ -435,7 +394,7 @@
 </details>
 <details class="check">
 	<summary>
-		A window's norm is above 99 of its 100 Gaussian twins. Is that evidence of loops beyond the
+		A window’s norm is above 99 of its 100 Gaussian twins. Is that evidence of loops beyond the
 		covariance?
 	</summary>
 	<p>
@@ -453,6 +412,10 @@
 	.strips {
 		display: grid;
 		gap: 0.35rem;
+		transition: opacity 0.25s var(--ease);
+	}
+	.strips.stale {
+		opacity: 0.6;
 	}
 	.strip {
 		display: grid;

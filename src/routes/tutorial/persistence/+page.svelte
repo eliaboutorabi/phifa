@@ -1,4 +1,6 @@
 <script lang="ts">
+	import Segmented from '#lib/components/Segmented.svelte';
+	import Slider from '#lib/components/Slider.svelte';
 	import M from '#lib/components/M.svelte';
 	import PointCloud from '#lib/components/PointCloud.svelte';
 	import Barcode from '#lib/components/Barcode.svelte';
@@ -98,16 +100,16 @@
 
 <Figure n={1} wide>
 	<div class="controls">
-		<div class="btns">
-			{#each names as name (name)}
-				<button class="btn" aria-pressed={preset === name} onclick={() => load(name)}>
-					{name}
-				</button>
-			{/each}
-		</div>
+		<Segmented
+			size="sm"
+			options={names}
+			value={preset || null}
+			onchange={load}
+			label="Point cloud"
+		/>
 		<label class="control">
 			Scale ε <span class="val">{eps.toFixed(2)}</span>
-			<input type="range" min="0" max={top} step="0.005" bind:value={eps} />
+			<Slider min={0} max={top} step={0.005} bind:value={eps} />
 		</label>
 	</div>
 	<div class="demo three">
@@ -239,7 +241,7 @@
 	<div class="controls">
 		<label class="control">
 			Largest move δ <span class="val">{delta.toFixed(3)}</span>
-			<input type="range" min="0" max="0.3" step="0.005" bind:value={delta} />
+			<Slider min={0} max={0.3} step={0.005} bind:value={delta} />
 		</label>
 		<button class="btn" onclick={() => (seed += 1)}>
 			<Icon icon={ShuffleIcon} size={15} />New directions

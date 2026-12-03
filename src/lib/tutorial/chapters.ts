@@ -136,13 +136,13 @@ export const chapters: Chapter[] = [
 	{
 		slug: 'testing-maps',
 		title: 'Testing a map',
-		short: "Moran's I, label permutations, and the linear-score null.",
+		short: 'Moran’s I, label permutations, and the linear-score null.',
 		minutes: 14,
 		part: 'Inference',
 		icon: TestIcon,
 		usedIn: 'Studies 2 and 3; the methods note',
 		goals: [
-			"Measure spatial structure on a graph with Moran's I",
+			'Measure spatial structure on a graph with Moran’s I',
 			'See why label permutations reject almost always for a useful score',
 			'Shuffle labels within bins of a linear score, and compare statistics by power'
 		]

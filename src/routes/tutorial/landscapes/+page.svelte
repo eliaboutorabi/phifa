@@ -1,4 +1,6 @@
 <script lang="ts">
+	import Segmented from '#lib/components/Segmented.svelte';
+	import Slider from '#lib/components/Slider.svelte';
 	import M from '#lib/components/M.svelte';
 	import PointCloud from '#lib/components/PointCloud.svelte';
 	import LinePlot from '#lib/components/tutorial/LinePlot.svelte';
@@ -26,9 +28,11 @@
 	const grid = $derived(Array.from({ length: 240 }, (_, i) => (i / 239) * hi));
 	const layers = $derived(landscapeLayers(h1, grid, K));
 	const peak = $derived(Math.max(0.05, ...h1.map((p) => (p.death - p.birth) / 2)) * 1.12);
-	const W = 640;
-	const H = 230;
-	const m = { l: 40, r: 12, t: 10, b: 30 };
+	// drawn at the measured width, so the tick labels keep their size on a phone
+	let tw = $state(0);
+	const W = $derived(tw > 0 ? tw : 640);
+	const H = $derived(Math.round(Math.min(230, Math.max(180, W * 0.5))));
+	const m = $derived({ l: W < 480 ? 14 : 40, r: 12, t: 10, b: 30 });
 	const sx = (v: number) => m.l + (v / hi) * (W - m.l - m.r);
 	const sy = (v: number) => H - m.b - (v / peak) * (H - m.t - m.b);
 	const layerColours = [
@@ -116,16 +120,16 @@
 
 <Figure n={1} wide>
 	<div class="controls">
-		<div class="btns">
-			{#each names as name (name)}
-				<button class="btn" aria-pressed={preset === name} onclick={() => load(name)}>
-					{name}
-				</button>
-			{/each}
-		</div>
+		<Segmented
+			size="sm"
+			options={names}
+			value={preset || null}
+			onchange={load}
+			label="Point cloud"
+		/>
 		<label class="control">
 			Layers drawn <span class="val">{K}</span>
-			<input type="range" min="1" max="5" step="1" bind:value={K} />
+			<Slider min={1} max={5} step={1} bind:value={K} />
 		</label>
 	</div>
 	<div class="demo land">
@@ -142,36 +146,45 @@
 				label="Point cloud"
 			/>
 		</div>
-		<svg viewBox="0 0 {W} {H}" class="tents" role="img" aria-label="Tents and landscape layers">
-			<rect x={m.l} y={m.t} width={W - m.l - m.r} height={H - m.t - m.b} fill="var(--plot-bg)" />
-			<line x1={m.l} x2={W - m.r} y1={H - m.b} y2={H - m.b} stroke="var(--line-strong)" />
-			{#each h1 as p, i (i)}
-				<polyline
-					points="{sx(p.birth)},{sy(0)} {sx((p.birth + p.death) / 2)},{sy(
-						(p.death - p.birth) / 2
-					)} {sx(p.death)},{sy(0)}"
-					fill="none"
-					stroke="var(--ink-ghost)"
-					stroke-width="1"
-				/>
-			{/each}
-			{#each layers as L, k (k)}
-				<path
-					d={L.map((v, i) => `${i ? 'L' : 'M'}${sx(grid[i]).toFixed(1)},${sy(v).toFixed(1)}`).join(
-						''
-					)}
-					fill={k === 0 ? 'var(--gold-soft)' : 'none'}
-					stroke={layerColours[k]}
-					stroke-width={k === 0 ? 2 : 1.5}
-				/>
-			{/each}
-			{#each [0, 0.25, 0.5, 0.75, 1] as f (f)}
-				<text x={sx(f * hi)} y={H - m.b + 14} text-anchor="middle" class="tick">
-					{(f * hi).toFixed(2)}
-				</text>
-			{/each}
-			<text x={(m.l + W - m.r) / 2} y={H - 2} text-anchor="middle" class="axis">t (scale)</text>
-		</svg>
+		<div class="tents-wrap" bind:clientWidth={tw}>
+			<svg
+				viewBox="0 0 {W} {H}"
+				width={W}
+				height={H}
+				class="tents"
+				role="img"
+				aria-label="Tents and landscape layers"
+			>
+				<rect x={m.l} y={m.t} width={W - m.l - m.r} height={H - m.t - m.b} fill="var(--plot-bg)" />
+				<line x1={m.l} x2={W - m.r} y1={H - m.b} y2={H - m.b} stroke="var(--line-strong)" />
+				{#each h1 as p, i (i)}
+					<polyline
+						points="{sx(p.birth)},{sy(0)} {sx((p.birth + p.death) / 2)},{sy(
+							(p.death - p.birth) / 2
+						)} {sx(p.death)},{sy(0)}"
+						fill="none"
+						stroke="var(--ink-ghost)"
+						stroke-width="1"
+					/>
+				{/each}
+				{#each layers as L, k (k)}
+					<path
+						d={L.map(
+							(v, i) => `${i ? 'L' : 'M'}${sx(grid[i]).toFixed(1)},${sy(v).toFixed(1)}`
+						).join('')}
+						fill={k === 0 ? 'var(--gold-soft)' : 'none'}
+						stroke={layerColours[k]}
+						stroke-width={k === 0 ? 2 : 1.5}
+					/>
+				{/each}
+				{#each [0, 0.25, 0.5, 0.75, 1] as f (f)}
+					<text x={sx(f * hi)} y={H - m.b + 14} text-anchor="middle" class="tick">
+						{(f * hi).toFixed(2)}
+					</text>
+				{/each}
+				<text x={(m.l + W - m.r) / 2} y={H - 2} text-anchor="middle" class="axis">t (scale)</text>
+			</svg>
+		</div>
 	</div>
 	<div class="readouts">
 		<div><span>H₁ pairs</span><b>{h1.length}</b></div>
@@ -181,7 +194,7 @@
 	</div>
 	{#snippet caption()}
 		Grey: one tent for each H₁ pair of the cloud. Coloured: the first {K} landscape layers (gold λ₁, then
-		rose, violet, blue, teal), which at every t are the tents' values sorted from the top. The two gold
+		rose, violet, blue, teal), which at every t are the tents’ values sorted from the top. The two gold
 		readouts compute the L¹ norm two ways, by the closed form and by integrating the landscape on a grid;
 		they agree to the precision of the grid.
 	{/snippet}
@@ -253,7 +266,7 @@
 	<div class="controls">
 		<label class="control">
 			Scale factor c <span class="val">{c.toFixed(2)}</span>
-			<input type="range" min="0.25" max="2" step="0.01" bind:value={c} />
+			<Slider min={0.25} max={2} step={0.01} bind:value={c} />
 		</label>
 	</div>
 	{#snippet caption()}
@@ -302,7 +315,7 @@
 	</summary>
 	<p>
 		By a factor of 9, the square of 3, if nothing else about the shape of the window changes. A
-		"rising norm" before a crisis can be nothing more than rising volatility.
+		“rising norm” before a crisis can be nothing more than rising volatility.
 	</p>
 </details>
 
@@ -310,6 +323,9 @@
 	.demo.land {
 		grid-template-columns: 220px minmax(0, 1fr);
 		align-items: center;
+	}
+	.tents-wrap {
+		min-width: 0;
 	}
 	.tents {
 		width: 100%;

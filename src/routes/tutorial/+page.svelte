@@ -74,7 +74,7 @@
 	/>
 </svelte:head>
 
-<section class="plate head">
+<section class="plate page-head head">
 	<p class="eyebrow"><Icon icon={TutorialIcon} size={15} />Tutorial</p>
 	<h1>Everything the paper assumes</h1>
 	<p class="lede">
@@ -173,7 +173,6 @@
 
 <style>
 	.head {
-		padding-top: 3.2rem;
 		padding-bottom: 1rem;
 	}
 	.head h1 {
@@ -216,8 +215,9 @@
 	.part-head h2 {
 		margin: 0.2rem 0 0.4rem;
 	}
-	.part-head p {
+	.part-head p.muted {
 		font-size: 0.95rem;
+		text-wrap: pretty;
 	}
 	.cards {
 		list-style: none;
@@ -259,7 +259,8 @@
 		color: var(--gold);
 	}
 	.card-n {
-		letter-spacing: 0.1em;
+		font-size: 0.66rem;
+		letter-spacing: 0.12em;
 		text-transform: uppercase;
 		font-weight: 600;
 		color: var(--ink-dim);

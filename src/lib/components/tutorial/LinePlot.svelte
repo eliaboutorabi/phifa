@@ -49,6 +49,11 @@
 		label = 'Line chart'
 	}: Props = $props();
 
+	// drawn at the container's width (type keeps its size); the height follows, within limits
+	let cw = $state(0);
+	const W = $derived(cw > 0 ? cw : width);
+	const H = $derived(Math.round(height * Math.min(1.2, Math.max(0.78, W / width))));
+
 	const m = { l: 42, r: 12, t: 10, b: 36 };
 	const uid = $props.id();
 	const clip = `lp-clip-${uid}`;
@@ -67,20 +72,23 @@
 	const x = $derived(
 		scaleLinear()
 			.domain(xd)
-			.range([m.l, width - m.r])
+			.range([m.l, W - m.r])
 	);
 	const y = $derived(
 		scaleLinear()
 			.domain(yd)
-			.range([height - m.b, m.t])
+			.range([H - m.b, m.t])
 	);
 	const fmt = (v: number) => {
 		const a = Math.abs(v);
 		if (a === 0) return '0';
-		if (a >= 1000) return v.toFixed(0);
-		if (a >= 10) return v.toFixed(0);
-		if (a >= 1) return Number(v.toFixed(1)).toString();
-		return Number(v.toPrecision(2)).toString();
+		const s =
+			a >= 10
+				? v.toFixed(0)
+				: a >= 1
+					? Number(v.toFixed(1)).toString()
+					: Number(v.toPrecision(2)).toString();
+		return s.replace('-', '−');
 	};
 	function path(s: Series): string {
 		const p = s.pts;
@@ -99,34 +107,22 @@
 	}
 </script>
 
-<div class="lp">
-	<svg class="plot" viewBox="0 0 {width} {height}" role="img" aria-label={label}>
+<div class="lp" bind:clientWidth={cw}>
+	<svg class="plot" viewBox="0 0 {W} {H}" width={W} height={H} role="img" aria-label={label}>
 		<defs>
 			<clipPath id={clip}>
-				<rect x={m.l} y={m.t - 2} width={width - m.l - m.r} height={height - m.t - m.b + 2} />
+				<rect x={m.l} y={m.t - 2} width={W - m.l - m.r} height={H - m.t - m.b + 2} />
 			</clipPath>
 		</defs>
-		<rect
-			x={m.l}
-			y={m.t}
-			width={width - m.l - m.r}
-			height={height - m.t - m.b}
-			fill="var(--plot-bg)"
-		/>
+		<rect x={m.l} y={m.t} width={W - m.l - m.r} height={H - m.t - m.b} fill="var(--plot-bg)" />
 		{#each y.ticks(yTicks) as t (t)}
-			<line x1={m.l} x2={width - m.r} y1={y(t)} y2={y(t)} stroke="var(--line-faint)" />
+			<line x1={m.l} x2={W - m.r} y1={y(t)} y2={y(t)} stroke="var(--line-faint)" />
 			<text x={m.l - 6} y={y(t) + 3.5} text-anchor="end" class="tick">{fmt(t)}</text>
 		{/each}
-		{#each x.ticks(xTicks) as t (t)}
-			<text x={x(t)} y={height - m.b + 14} text-anchor="middle" class="tick">{fmt(t)}</text>
+		{#each x.ticks(Math.min(xTicks, Math.max(2, Math.floor((W - m.l - m.r) / 55)))) as t (t)}
+			<text x={x(t)} y={H - m.b + 14} text-anchor="middle" class="tick">{fmt(t)}</text>
 		{/each}
-		<line
-			x1={m.l}
-			x2={width - m.r}
-			y1={height - m.b}
-			y2={height - m.b}
-			stroke="var(--line-strong)"
-		/>
+		<line x1={m.l} x2={W - m.r} y1={H - m.b} y2={H - m.b} stroke="var(--line-strong)" />
 		{#if diag}
 			<line
 				x1={x(xd[0])}
@@ -140,7 +136,7 @@
 		{#if hline != null}
 			<line
 				x1={m.l}
-				x2={width - m.r}
+				x2={W - m.r}
 				y1={y(hline)}
 				y2={y(hline)}
 				stroke="var(--ink-faint)"
@@ -173,17 +169,17 @@
 				x1={x(cursor)}
 				x2={x(cursor)}
 				y1={m.t}
-				y2={height - m.b}
+				y2={H - m.b}
 				stroke="var(--gold)"
 				stroke-width="1.2"
 			/>
 		{/if}
-		{#if xLabel}<text x={(m.l + width - m.r) / 2} y={height - 4} text-anchor="middle" class="axis">
+		{#if xLabel}<text x={(m.l + W - m.r) / 2} y={H - 4} text-anchor="middle" class="axis">
 				{xLabel}
 			</text>{/if}
 		{#if yLabel}
 			<text
-				transform="translate(11 {(m.t + height - m.b) / 2}) rotate(-90)"
+				transform="translate(11 {(m.t + H - m.b) / 2}) rotate(-90)"
 				text-anchor="middle"
 				class="axis"
 			>

@@ -255,6 +255,29 @@ export function kendallTime(x: ArrayLike<number>, from = 0, to = x.length): numb
 	return s / ((n * (n - 1)) / 2);
 }
 
+/**
+ * Kendall's τ against time for every window of length `L` ending at L, L + step, … ≤ x.length,
+ * the same values as kendallTime, but updated as the window slides (O(L) per day, not O(L²)).
+ */
+export function kendallTimeRolling(x: ArrayLike<number>, L: number, step = 1): number[] {
+	const out: number[] = [];
+	const T = x.length;
+	if (L < 2 || T < L) return out;
+	const pairs = (L * (L - 1)) / 2;
+	let s = 0;
+	for (let i = 0; i < L; i++) for (let j = i + 1; j < L; j++) s += Math.sign(x[j] - x[i]);
+	// window [a, a + L) ends at a + L
+	for (let a = 0; ; a++) {
+		const end = a + L;
+		if ((end - L) % step === 0) out.push(s / pairs);
+		if (end >= T) break;
+		// drop x[a], then add x[end]
+		for (let j = a + 1; j < end; j++) s -= Math.sign(x[j] - x[a]);
+		for (let i = a + 1; i < end; i++) s += Math.sign(x[end] - x[i]);
+	}
+	return out;
+}
+
 // ---------------------------------------------------------------- maps
 
 /** Indices of the k nearest neighbours of every point (brute force, Euclidean). */

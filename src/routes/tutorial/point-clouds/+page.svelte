@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Slider from '#lib/components/Slider.svelte';
 	import M from '#lib/components/M.svelte';
 	import PointCloud from '#lib/components/PointCloud.svelte';
 	import Figure from '#lib/components/doc/Figure.svelte';
@@ -120,15 +121,17 @@
 	<div class="controls">
 		<label class="control">
 			Volatility σ (daily, %) <span class="val">{sigma.toFixed(2)}</span>
-			<input type="range" min="0.3" max="2.5" step="0.05" bind:value={sigma} />
+			<Slider min={0.3} max={2.5} step={0.05} bind:value={sigma} />
 		</label>
 		<label class="control">
 			Correlation ρ <span class="val">{rho.toFixed(2)}</span>
-			<input type="range" min="-0.9" max="0.98" step="0.01" bind:value={rho} />
+			<Slider min={-0.9} max={0.98} step={0.01} bind:value={rho} />
 		</label>
 	</div>
 	<div class="readouts">
-		<div><span>trace of Σ̂</span><b class="gold">{trace.toFixed(2)}</b></div>
+		<div>
+			<span>trace of <M tex={String.raw`\hat\Sigma`} /></span><b class="gold">{trace.toFixed(2)}</b>
+		</div>
 		<div><span>sample correlation</span><b class="teal">{corr.toFixed(2)}</b></div>
 		<div><span>mean ‖xᵢ − xⱼ‖² / trace</span><b>{(meanSq / trace).toFixed(2)}</b></div>
 		<div><span>H₁ norm / trace</span><b class="rose">{f3(L1 / trace)}</b></div>
@@ -186,7 +189,7 @@
 	decades, and they have heavy tails: a handful of firms with extreme accruals would dominate every
 	Euclidean distance. The paper therefore replaces each ratio by its <em>percentile rank</em> within
 	the fiscal year. Every coordinate then lies in <M tex="(0, 1)" />, is roughly uniform, and is
-	unaffected by how extreme the extremes are. Ranking within the year's cross-section also uses no
+	unaffected by how extreme the extremes are. Ranking within the year’s cross-section also uses no
 	information from the future.
 </p>
 
@@ -262,7 +265,7 @@
 	</summary>
 	<p>
 		Ratios drift over time and across the business cycle, so a pooled rank would partly encode the
-		year. Ranking within the year also means that a firm-year's coordinates use only data available
+		year. Ranking within the year also means that a firm-year’s coordinates use only data available
 		in that year, so nothing leaks from the future into a model that is evaluated on later years.
 	</p>
 </details>

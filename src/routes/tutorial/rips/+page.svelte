@@ -1,4 +1,6 @@
 <script lang="ts">
+	import Segmented from '#lib/components/Segmented.svelte';
+	import Slider from '#lib/components/Slider.svelte';
 	import M from '#lib/components/M.svelte';
 	import PointCloud from '#lib/components/PointCloud.svelte';
 	import Figure from '#lib/components/doc/Figure.svelte';
@@ -89,13 +91,13 @@
 
 <Figure n={1}>
 	<div class="controls">
-		<div class="btns">
-			{#each names as name (name)}
-				<button class="btn" aria-pressed={preset === name} onclick={() => load(name)}>
-					{name}
-				</button>
-			{/each}
-		</div>
+		<Segmented
+			size="sm"
+			options={names}
+			value={preset || null}
+			onchange={load}
+			label="Point cloud"
+		/>
 	</div>
 	<div class="demo">
 		<div>
@@ -112,7 +114,7 @@
 		<div class="side-panel">
 			<label class="control">
 				Scale ε <span class="val">{eps.toFixed(2)}</span>
-				<input type="range" min="0" max="2" step="0.01" bind:value={eps} />
+				<Slider min={0} max={2} step={0.01} bind:value={eps} />
 			</label>
 			<div class="readouts">
 				<div><span>vertices</span><b>{counts.V}</b></div>
@@ -195,7 +197,7 @@
 		</div>
 	</div>
 	{#snippet caption()}
-		A simulated window like Study 1's: 50 points in four dimensions, Student-t with five degrees of
+		A simulated window like Study 1’s: 50 points in four dimensions, Student-t with five degrees of
 		freedom and correlation 0.4. The engine stops at the enclosing radius, past which nothing
 		changes, and skips triangles it can prove are not needed, so it visits far fewer than {fmt(
 			choose(50, 3)
@@ -211,7 +213,7 @@
 			V.pairs_compared
 		)} persistence pairs, to within {V.max_abs_diff.toExponential(0)}, with a median run time of {V.median_ms.toFixed(
 			1
-		)} ms. The paper's results are computed with Ripser itself.
+		)} ms. The paper’s results are computed with Ripser itself.
 	</p>
 </Callout>
 

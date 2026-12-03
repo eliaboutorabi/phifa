@@ -9,7 +9,8 @@ Mapper-type outcome maps, an in-browser persistence engine, and a LaTeX paper. R
 | Path | What it is |
 |---|---|
 | `src/lib/tda/` | Dependency-free TypeScript TDA engine: Vietoris–Rips H0/H1 (`rips.ts`, cohomology with clearing and enclosing-radius cut-off, as in Ripser; `ripsDistances` also takes a weighted graph, `Infinity` = no edge, and reports essential H1 classes), landscapes and summaries (`summaries.ts`), linear algebra and samplers (`linalg.ts`), Ball Mapper and Moran's I (`ballmapper.ts`). Tests in `tda.spec.ts` compare with ripser.py fixtures. |
-| `src/lib/components/` | Visual components: `PointCloud` (canvas, Rips complex), `PersistenceDiagram`, `Barcode` (essential bars dashed), `EgoGraph` (transaction neighbourhood, d3-force), `LandscapePlot`, `TimeChart` (d3 scales, draggable cursor), `ForceGraph` (Ball Mapper graph), `M` (KaTeX), `DocHeader`, `Icon` (HugeIcons rendered as plain SVG, so icons are in the prerendered HTML). `doc/` holds `Callout`, `Figure`, `Thm`; `tutorial/` holds `LinePlot`, `Histogram`, `BallMap2D`. |
+| `src/lib/components/` | Visual components: `PointCloud` (canvas, Rips complex), `PersistenceDiagram`, `Barcode` (essential bars dashed), `EgoGraph` (transaction neighbourhood, d3-force), `LandscapePlot`, `TimeChart` (d3 scales, draggable cursor), `ForceGraph` (Ball Mapper graph), `M` (KaTeX; display maths split at top-level `\qquad` stacks on phones), `DocHeader`, `Icon` (HugeIcons rendered as plain SVG, so icons are in the prerendered HTML), `Slider` (the only range input on the site: own rail, fill and stops over a native input) and `Segmented` (gliding segmented control for presets and small choices; use it instead of `<select>` or rows of buttons). `doc/` holds `Callout`, `Figure`, `Thm`; `tutorial/` holds `LinePlot`, `Histogram`, `BallMap2D`. |
+| `src/lib/*.worker.ts` | Off-main-thread work. `graph.worker.ts` + `graphClient.ts` (Ball Mapper graph and force layout, `graphLayout.ts`; one-slot queue per chart) and `twins.worker.ts` + `twinsClient.ts` (rank tests of tutorial chapter 6, steps in `tutorial/twins.ts`). Both clients fall back to the main thread without workers. `ticks.ts` gives nice axis ticks with true minus signs. |
 | `src/lib/icons.ts` | The HugeIcons (free Stroke Rounded set, `@hugeicons/core-free-icons`) used on the site, under the names the pages use. Import icons from here, one icon per idea. |
 | `src/lib/theme.svelte.ts` | Day/night theme state. `theme.palette` holds resolved colours for canvas drawing and d3 colour ramps; SVG should use `var(--token)` directly. |
 | `src/lib/tutorial/` | `chapters.ts` (chapter list, goals, where the paper uses each) and `sim.ts` (twins, Betti counts, bottleneck distance, ROC/PR, Kendall's τ, kNN shares) with tests in `sim.spec.ts`. |
@@ -44,7 +45,11 @@ cd paper/methods-note && latexmk -pdf main.tex  # methods note -> static/paper/p
 - Links use `resolve('/route')` from `$app/paths`; static files use `asset('data/x.json')`.
   The site is prerendered with `trailingSlash: 'always'` and deployed under `BASE_PATH`.
 - Heavy computation stays in Python; anything shown live in the browser must run in well under
-  100 ms per interaction (throttle with `requestAnimationFrame` or apply on slider release).
+  100 ms per interaction. The slider itself must move in the same frame: put anything slower than
+  a frame in a worker (see `src/lib/*.worker.ts`) and let results stream in.
+- Charts are drawn at their measured width (`bind:clientWidth`), not scaled from a fixed viewBox, so
+  8–10 px labels stay 8–10 px on a phone; where a diagram keeps a fixed viewBox, divide mark sizes
+  and font sizes by the display scale. Check new figures at 390 px wide.
 - Paper figures are drawn at their printed size with `analysis/style.py`: `style.COL_W` (one column,
   3.40 in) or `style.TEXT_W` (full width, 7.06 in), included at `\columnwidth` / `\textwidth` with
   no scaling, so 8 pt in a figure is 8 pt on the page. Panels are titled with `style.label(ax, "a", ...)`.
@@ -79,6 +84,8 @@ once per theme under `:root[data-theme='night']` and `:root[data-theme='day']`; 
 - Academic furniture: `.callout` (with `.teal`, `.rose`, `.violet`), `.thm`/`.thm-label`, `details.check`,
   `.chip`, `.icon-btn`, `.fig-label`; in the tutorial, `.demo`, `.controls`, `.readouts`, `.pane-title`.
   Do not upper-case labels that contain Greek letters (β becomes Β); use `.nocaps` inside one.
+- Typography: true minus signs (−) in numbers, curly quotes and apostrophes in prose, en dashes in
+  ranges. Run prettier only on the files you changed (formatting all of `src` rewrites generated files).
 
 ---
 

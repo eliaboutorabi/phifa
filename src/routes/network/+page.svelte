@@ -4,6 +4,7 @@
 	import { onMount } from 'svelte';
 	import { asset, resolve } from '$app/paths';
 	import EgoGraph from '#lib/components/EgoGraph.svelte';
+	import Slider from '#lib/components/Slider.svelte';
 	import Barcode from '#lib/components/Barcode.svelte';
 	import { ripsDistances, type Pair } from '#lib/tda/index.js';
 	import E from '../../../results/elliptic.json';
@@ -106,11 +107,22 @@
 		{ m: 'hgb', f: 'AF+graph+agg+topo', c: 'var(--blue)', t: '… + ego topology' },
 		{ m: 'graph', f: 'GCN', c: 'var(--rose)', t: 'GCN' }
 	];
-	const W = 620,
-		H = 230,
-		mg = { l: 36, r: 12, t: 10, b: 26 };
+	// both figures are drawn at the width of the text column, so their type never shrinks
+	let lw = $state(0);
+	const W = $derived(lw > 0 ? lw : 620);
+	const H = $derived(Math.round(Math.min(240, Math.max(190, W * 0.36))));
+	const mg = { l: 34, r: 10, t: 12, b: 24 };
 	const sx = (s: number) => mg.l + ((s - 35) / 14) * (W - mg.l - mg.r);
 	const sy = (v: number) => mg.t + (1 - v) * (H - mg.t - mg.b);
+
+	let bw = $state(0);
+	const BW = $derived(bw > 0 ? bw : 640);
+	const stacked = $derived(BW < 560); // narrow: each label sits above its pair of bars
+	const bx0 = $derived(stacked ? 0 : 250);
+	const bLen = $derived(BW - bx0 - 46);
+	const rowH = $derived(stacked ? 34 : 22);
+	const barY = (i: number) => 8 + i * rowH + (stacked ? 14 : 0);
+	const bH = $derived(8 + SETS.length * rowH + 30);
 	const path = (m: string, f: string) =>
 		rows
 			.filter((r) => r.model === m && r.features === f && Number.isFinite(r.f1))
@@ -128,7 +140,7 @@
 	/>
 </svelte:head>
 
-<section class="plate head">
+<section class="plate page-head">
 	<p class="eyebrow"><Icon icon={NetworkIcon} size={15} />Study 4 · Payment networks</p>
 	<h1>The topology of a payment network</h1>
 	<p class="lede">
@@ -178,12 +190,38 @@
 				width={640}
 				height={470}
 			/>
+			<div class="g-key ui">
+				<span><i class="nd" style:background="var(--rose)"></i>illicit</span>
+				<span><i class="nd" style:background="var(--teal)"></i>licit</span>
+				<span><i class="nd" style:background="var(--ink-ghost)"></i>unlabelled</span>
+				<span><i class="ln"></i>edge whose loop is open at this scale</span>
+			</div>
+			<div class="scale ui">
+				<label class="control">
+					<span>Filtration scale <span class="faint">(feature distance)</span></span>
+					<span class="val">≤ {t.toFixed(2)}</span>
+					<!-- the slider spans the barcode's axis from 0 to the largest edge, so the thumb
+					     sits right above the gold line it moves -->
+					<span class="on-axis">
+						<Slider min={0} max={1} step={0.005} bind:value={frac} label="Filtration scale" />
+					</span>
+				</label>
+				<Barcode
+					h0={ph.h0}
+					h1={ph.h1}
+					eps={t}
+					max={wmax * 1.05}
+					width={600}
+					essential
+					title="Barcode of the neighbourhood"
+				/>
+			</div>
 		</div>
 		<aside class="side ui">
-			<fieldset class="colour">
-				<legend>Show a test-period transaction</legend>
+			<fieldset class="group">
+				<legend class="side-label">Show a test-period transaction</legend>
 				{#each GROUPS as g (g.k)}
-					<label class:on={group === g.k}>
+					<label class="opt" class:on={group === g.k}>
 						<input
 							type="radio"
 							name="group"
@@ -194,41 +232,34 @@
 								frac = 1;
 							}}
 						/>
-						{g.t}
+						<span>{g.t}</span>
 					</label>
 				{/each}
-				<button class="btn tiny-btn" onclick={() => ((idx += 1), (frac = 1))}>
-					Next example<Icon icon={ChevronRightIcon} size={13} />
-				</button>
+				<p class="note">
+					<button class="btn btn-sm" onclick={() => ((idx += 1), (frac = 1))}>
+						Next example<Icon icon={ChevronRightIcon} size={13} />
+					</button>
+					<span class="faint tiny">
+						{(idx % Math.max(1, members.length)) + 1} of {members.length}
+					</span>
+				</p>
 			</fieldset>
-			<label class="control">
-				<span>filtration: edges with feature distance ≤ {t.toFixed(2)}</span>
-				<input type="range" min="0" max="1" step="0.005" bind:value={frac} />
-			</label>
-			<Barcode
-				h0={ph.h0}
-				h1={ph.h1}
-				eps={t}
-				max={wmax * 1.05}
-				width={300}
-				essential
-				title="Barcode"
-			/>
-			<div class="kv"><span>transaction</span><b>#{ego.tx}, step {ego.step}</b></div>
-			<div class="kv"><span>nodes, edges</span><b>{ego.cls.length}, {ego.edges.length}</b></div>
-			<div class="kv"><span>edges present at this scale</span><b>{edgesOn}</b></div>
-			<div class="kv"><span>cycle rank of the neighbourhood</span><b>{ego.cycle_rank}</b></div>
-			<div class="kv"><span>H₁ classes alive at this scale</span><b>{alive.length}</b></div>
-			<div class="kv"><span>cycles no triangle fills</span><b>{essential}</b></div>
-			<div class="kv">
-				<span>persistence computed in your browser</span><b>{ph.stats.ms.toFixed(1)} ms</b>
+			<div class="group readout">
+				<div class="kv"><span>transaction</span><b>#{ego.tx} · step {ego.step}</b></div>
+				<div class="kv"><span>nodes · edges</span><b>{ego.cls.length} · {ego.edges.length}</b></div>
+				<div class="kv"><span>edges present at this scale</span><b>{edgesOn}</b></div>
+				<div class="kv"><span>cycle rank of the neighbourhood</span><b>{ego.cycle_rank}</b></div>
+				<div class="kv"><span>H₁ classes alive at this scale</span><b>{alive.length}</b></div>
+				<div class="kv"><span>cycles no triangle fills</span><b>{essential}</b></div>
+				<div class="kv">
+					<span>computed in your browser</span><b>{ph.stats.ms.toFixed(1)} ms</b>
+				</div>
 			</div>
-			<p class="faint tiny">
-				Centre (gold ring): the transaction. <span class="rose">Rose</span>: illicit,
-				<span class="teal">teal</span>: licit, grey: unlabelled. Arrows are payment flows. Each edge
-				enters the filtration at the distance between the two transactions' features; gold edges
-				create a loop that is still open at the current scale. Dashed bars in the barcode never
-				close.
+			<p class="faint tiny hint">
+				The gold ring is the transaction itself; arrows are payment flows. Each edge enters the
+				filtration at the distance between the two transactions’ features, and gold edges close a
+				loop that is still open at the current scale. In the barcode, H₁ is rose and H₀ teal; dashed
+				bars never close.
 			</p>
 		</aside>
 	</section>
@@ -254,42 +285,52 @@
 		For every labelled transaction we built its two-hop neighbourhood and described it in four ways,
 		without looking at any label: ordinary graph statistics (degrees, neighbourhood size and
 		density, triangles, clustering); its <em>topology</em> (the number of independent cycles, and the
-		persistent homology of the neighbourhood's flag complex when each payment edge enters at the distance
-		between the two transactions' features, which is what the panel above draws); the point-cloud persistence
-		that Studies 2 and 3 used; and plain averages of the neighbours' features. Then we trained random
+		persistent homology of the neighbourhood’s flag complex when each payment edge enters at the distance
+		between the two transactions’ features, which is what the panel above draws); the point-cloud persistence
+		that Studies 2 and 3 used; and plain averages of the neighbours’ features. Then we trained random
 		forests and gradient boosting on nested combinations, and compared them with two graph neural networks
 		trained on the whole graph.
 	</p>
 
 	<h2>Does topology help?</h2>
-	<figure>
+	<figure class="chart" bind:clientWidth={bw}>
 		<svg
-			viewBox="0 0 640 {SETS.length * 22 + 34}"
-			width="100%"
+			viewBox="0 0 {BW} {bH}"
+			width={BW}
+			height={bH}
 			role="img"
 			aria-label="Average precision by feature set"
 		>
 			{#each SETS as s, i (s.k)}
-				{@const y = 8 + i * 22}
-				<text x="250" y={y + 12} text-anchor="end" class="lab">{s.t}</text>
+				{@const y = barY(i)}
+				<text
+					x={stacked ? 0 : bx0 - 8}
+					y={stacked ? y - 4 : y + 12}
+					text-anchor={stacked ? 'start' : 'end'}
+					class="bar-label"
+				>
+					{s.t}
+				</text>
 				<rect
-					x="258"
+					x={bx0}
 					{y}
-					width={(S.rf[s.k].ap / apMax) * 360}
-					height="8"
+					width={(S.rf[s.k].ap / apMax) * bLen}
+					height="7.5"
+					rx="1"
 					fill="var(--gold)"
 					opacity="0.8"
 				/>
 				<rect
-					x="258"
+					x={bx0}
 					y={y + 9}
-					width={(S.hgb[s.k].ap / apMax) * 360}
-					height="8"
+					width={(S.hgb[s.k].ap / apMax) * bLen}
+					height="7.5"
+					rx="1"
 					fill="var(--blue)"
 					opacity="0.85"
 				/>
 				<text
-					x={262 + (Math.max(S.rf[s.k].ap, S.hgb[s.k].ap) / apMax) * 360}
+					x={bx0 + 5 + (Math.max(S.rf[s.k].ap, S.hgb[s.k].ap) / apMax) * bLen}
 					y={y + 13}
 					class="num"
 				>
@@ -297,21 +338,30 @@
 				</text>
 			{/each}
 			{#each [['GCN', 'var(--rose)'], ['SGC', 'var(--violet)']] as [k, c] (k)}
-				<line
-					x1={258 + (S.graph[k].ap / apMax) * 360}
-					x2={258 + (S.graph[k].ap / apMax) * 360}
-					y1="4"
-					y2={SETS.length * 22 + 8}
-					stroke={c}
-					stroke-dasharray="3 3"
-				/>
-				<text
-					x={258 + (S.graph[k].ap / apMax) * 360}
-					y={SETS.length * 22 + 22}
-					text-anchor="middle"
-					class="num"
-					fill={c}
-				>
+				{@const gx = bx0 + (S.graph[k].ap / apMax) * bLen}
+				{#if stacked}
+					<!-- across the bars only, so the labels above them stay clear -->
+					{#each SETS as s, i (s.k)}
+						<line
+							x1={gx}
+							x2={gx}
+							y1={barY(i) - 2}
+							y2={barY(i) + 19}
+							stroke={c}
+							stroke-dasharray="3 3"
+						/>
+					{/each}
+				{:else}
+					<line
+						x1={gx}
+						x2={gx}
+						y1="4"
+						y2={8 + SETS.length * rowH}
+						stroke={c}
+						stroke-dasharray="3 3"
+					/>
+				{/if}
+				<text x={gx} y={8 + SETS.length * rowH + 15} text-anchor="middle" class="num" fill={c}>
 					{k}
 					{S.graph[k].ap.toFixed(3)}
 				</text>
@@ -324,14 +374,14 @@
 	</figure>
 	<p>
 		The pattern is the one Studies 2 and 3 found on tables. Neighbourhood information helps when it
-		is the neighbours' <em>features</em>: averaging them over in-, out- and two-hop neighbours
-		raises the boosting model's average precision by {sgn(dAgg.mean)} (interval {sgn(dAgg.lo)} to {sgn(
+		is the neighbours’ <em>features</em>: averaging them over in-, out- and two-hop neighbours
+		raises the boosting model’s average precision by {sgn(dAgg.mean)} (interval {sgn(dAgg.lo)} to {sgn(
 			dAgg.hi
-		)}). The neighbourhood's <em>shape</em> does not: adding cycle ranks and flag-complex
+		)}). The neighbourhood’s <em>shape</em> does not: adding cycle ranks and flag-complex
 		persistence on top changes it by {sgn(dTopo.mean)} ({sgn(dTopo.lo)} to {sgn(dTopo.hi)}), and
 		topology alone reaches an average precision of {S.hgb.topo.ap.toFixed(3)}, against {S.hgb.graph.ap.toFixed(
 			3
-		)} for ordinary graph statistics. That signal is real, but the transaction's own features already
+		)} for ordinary graph statistics. That signal is real, but the transaction’s own features already
 		carry it. Cycles point the other way from the usual story: {pct(cyc.share_labelled_in_cycle)} of labelled
 		transactions have one within two hops, and their illicit rate is {pct(cyc.illicit_rate_cyclic)} against
 		{pct(cyc.illicit_rate_acyclic)} for the rest. Part of that gap comes from the time step, degree and
@@ -341,10 +391,16 @@
 	</p>
 
 	<h2>And over time?</h2>
-	<figure>
-		<svg viewBox="0 0 {W} {H}" width="100%" role="img" aria-label="Illicit F1 by test time step">
+	<figure class="chart" bind:clientWidth={lw}>
+		<svg
+			viewBox="0 0 {W} {H}"
+			width={W}
+			height={H}
+			role="img"
+			aria-label="Illicit F1 by test time step"
+		>
 			{#each [0, 0.25, 0.5, 0.75, 1] as v (v)}
-				<line x1={mg.l} x2={W - mg.r} y1={sy(v)} y2={sy(v)} stroke="var(--line)" />
+				<line x1={mg.l} x2={W - mg.r} y1={sy(v)} y2={sy(v)} stroke="var(--line-faint)" />
 				<text x={mg.l - 6} y={sy(v) + 3} text-anchor="end" class="num">{v}</text>
 			{/each}
 			{#each [35, 39, 43, 47] as s (s)}
@@ -358,9 +414,16 @@
 				stroke="var(--ink-faint)"
 				stroke-dasharray="3 3"
 			/>
-			<text x={sx(42.6)} y={mg.t + 10} class="num">dark-market shutdown</text>
+			<text x={sx(42.5) + 5} y={mg.t + 9} class="num">dark-market shutdown</text>
 			{#each LINES as l (l.t)}
-				<path d={path(l.m, l.f)} fill="none" stroke={l.c} stroke-width="1.6" />
+				<path
+					d={path(l.m, l.f)}
+					fill="none"
+					stroke={l.c}
+					stroke-width="1.5"
+					stroke-linejoin="round"
+					stroke-linecap="round"
+				/>
 			{/each}
 		</svg>
 		<figcaption class="figure-caption">
@@ -375,97 +438,82 @@
 	<h2>Reading</h2>
 	<p>
 		Relational data were supposed to be where topology wins. On the standard public benchmark of
-		labelled transactions, the cycles and persistent homology of a transaction's neighbourhood add
-		nothing that its own features and its neighbours' averages do not already carry (on their own
-		they mostly measure the distances along the neighbourhood's edges), a tree ensemble
-		beats a graph convolutional network, and topology does not rescue detection after the dark
-		market closes. This does not close the question everywhere. Bitcoin's transaction graph cannot
-		contain money that returns to its origin, so account-based payment networks and ledgers, where
+		labelled transactions, the cycles and persistent homology of a transaction’s neighbourhood add
+		nothing that its own features and its neighbours’ averages do not already carry (on their own
+		they mostly measure the distances along the neighbourhood’s edges), a tree ensemble beats a
+		graph convolutional network, and topology does not rescue detection after the dark market
+		closes. This does not close the question everywhere. Bitcoin’s transaction graph cannot contain
+		money that returns to its origin, so account-based payment networks and ledgers, where
 		round-tripping is a directed cycle, remain the natural next test, as does persistence across
-		time steps. But "the data are relational" is not, by itself, a reason to expect topology to
+		time steps. But “the data are relational” is not, by itself, a reason to expect topology to
 		help. See the <a href={resolve('/paper')}>paper</a> for the full design and the intervals.
 	</p>
 </section>
 
 <style>
-	.head h1 {
-		margin-bottom: 0.4rem;
-	}
-	.verdict {
+	.g {
 		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
-		gap: 1.2rem;
-		padding: 1.2rem 1.4rem;
-		margin-block: 1.4rem 2rem;
-	}
-	.verdict div {
-		display: flex;
-		flex-direction: column;
-		gap: 0.35rem;
-	}
-	.lab {
-		display: grid;
-		grid-template-columns: minmax(0, 1fr) 19rem;
-		gap: 1.2rem;
-		padding: 1rem;
-		margin-bottom: 2rem;
-	}
-	@media (max-width: 900px) {
-		.lab {
-			grid-template-columns: 1fr;
-		}
-	}
-	.side {
-		display: flex;
-		flex-direction: column;
-		gap: 0.55rem;
-		font-size: 0.82rem;
-	}
-	.colour {
-		border: 1px solid var(--line);
-		border-radius: 6px;
-		padding: 0.5rem 0.7rem;
-		display: flex;
-		flex-direction: column;
-		gap: 0.25rem;
-	}
-	.colour label {
-		cursor: pointer;
-		color: var(--ink-dim);
-	}
-	.colour label.on {
-		color: var(--gold-bright);
-	}
-	.colour input {
-		margin-right: 0.35rem;
-	}
-	.kv {
-		display: flex;
-		justify-content: space-between;
 		gap: 0.6rem;
-		border-bottom: 1px solid var(--line);
-		padding-bottom: 0.2rem;
+		align-content: center;
+		min-width: 0;
 	}
-	.kv span {
+	.g :global(svg) {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+	.g-key {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 0.35rem 1.1rem;
+		font-size: 0.72rem;
 		color: var(--ink-faint);
 	}
-	.tiny {
-		font-size: 0.74rem;
-		line-height: 1.45;
+	.g-key span {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.4rem;
 	}
-	.tiny-btn {
-		margin-top: 0.3rem;
-		align-self: flex-start;
-		font-size: 0.75rem;
-		padding: 0.2rem 0.6rem;
+	.g-key .nd {
+		width: 8px;
+		height: 8px;
+		border-radius: 50%;
 	}
-	.rose {
-		color: var(--rose);
+	.g-key .ln {
+		width: 16px;
+		height: 2px;
+		border-radius: 1px;
+		background: var(--gold-bright);
 	}
-	.teal {
-		color: var(--teal);
+	.note {
+		display: flex;
+		align-items: center;
+		gap: 0.75rem;
 	}
-	svg .lab {
+	.scale {
+		display: grid;
+		gap: 0.5rem;
+		margin-top: 0.6rem;
+		padding-top: 1rem;
+		border-top: 1px solid var(--line-faint);
+	}
+	/* Barcode margins are 26 px left and 8 px right, and its axis runs to 1.05 × the largest
+	   edge; the slider's thumb centre travels from 0 to that edge on the same axis. */
+	.on-axis {
+		grid-column: 1 / -1;
+		display: block;
+		margin-left: calc(26px - 7.5px);
+		width: calc((100% - 34px) / 1.05 + 15px);
+	}
+	.chart {
+		margin: 1.4rem 0 1.8rem;
+	}
+	.chart svg {
+		display: block;
+		overflow: visible;
+	}
+	svg .bar-label {
 		font-family: var(--font-ui);
 		font-size: 10.5px;
 		fill: var(--ink-dim);
@@ -474,8 +522,6 @@
 		font-family: var(--font-ui);
 		font-size: 9.5px;
 		fill: var(--ink-faint);
-	}
-	figure {
-		margin: 1.2rem 0 1.6rem;
+		font-variant-numeric: tabular-nums;
 	}
 </style>

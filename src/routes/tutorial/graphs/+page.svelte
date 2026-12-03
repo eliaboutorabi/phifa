@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Slider from '#lib/components/Slider.svelte';
 	import { resolve } from '$app/paths';
 	import M from '#lib/components/M.svelte';
 	import Barcode from '#lib/components/Barcode.svelte';
@@ -84,6 +85,13 @@
 	const key = (a: number, b: number) => `${Math.min(a, b)}-${Math.max(a, b)}`;
 
 	// ---- the transaction DAG -----------------------------------------------------------------
+	// both diagrams keep their geometry when shown smaller; marks and text keep their size
+	let gw = $state(0);
+	const gk = $derived(gw > 0 ? Math.min(1, gw / 680) : 1);
+	const gf = $derived(1 / Math.max(gk, 0.6));
+	let dw = $state(0);
+	const dk = $derived(dw > 0 ? Math.min(1, dw / 620) : 1);
+	const df = $derived(1 / Math.max(dk, 0.55));
 	const tx: { x: number; y: number; l: string }[] = [
 		{ x: 50, y: 110, l: 'A' },
 		{ x: 180, y: 50, l: 'B' },
@@ -137,55 +145,58 @@
 </Thm>
 
 <Figure n={1} wide>
-	<svg
-		viewBox="0 0 680 320"
-		class="graph"
-		role="img"
-		aria-label="A weighted graph filtered at level t"
-	>
-		{#each tris as [a, b, c] (`${a}-${b}-${c}`)}
-			<polygon
-				points="{pos[a].join(',')} {pos[b].join(',')} {pos[c].join(',')}"
-				fill="var(--teal-soft)"
-			/>
-		{/each}
-		{#each edges as [a, b, w] (key(a, b))}
-			{@const live = w <= t}
-			{@const hot = live && alive.has(key(a, b))}
-			<line
-				x1={pos[a][0]}
-				y1={pos[a][1]}
-				x2={pos[b][0]}
-				y2={pos[b][1]}
-				stroke={hot ? 'var(--rose)' : live ? 'var(--ink-dim)' : 'var(--ink-ghost)'}
-				stroke-width={hot ? 2.6 : live ? 1.6 : 1}
-				stroke-dasharray={live ? null : '3 4'}
-			/>
-			<text
-				x={(pos[a][0] + pos[b][0]) / 2 + 4}
-				y={(pos[a][1] + pos[b][1]) / 2 - 4}
-				class="w"
-				class:off={!live}
-			>
-				{w}
-			</text>
-		{/each}
-		{#each pos as [x, y], i (i)}
-			<circle
-				cx={x}
-				cy={y}
-				r="6.5"
-				fill="var(--cloud-point)"
-				stroke="var(--bg-0)"
-				stroke-width="1.5"
-			/>
-		{/each}
-	</svg>
+	<div bind:clientWidth={gw}>
+		<svg
+			viewBox="0 0 680 320"
+			class="graph"
+			role="img"
+			aria-label="A weighted graph filtered at level t"
+		>
+			{#each tris as [a, b, c] (`${a}-${b}-${c}`)}
+				<polygon
+					points="{pos[a].join(',')} {pos[b].join(',')} {pos[c].join(',')}"
+					fill="var(--teal-soft)"
+				/>
+			{/each}
+			{#each edges as [a, b, w] (key(a, b))}
+				{@const live = w <= t}
+				{@const hot = live && alive.has(key(a, b))}
+				<line
+					x1={pos[a][0]}
+					y1={pos[a][1]}
+					x2={pos[b][0]}
+					y2={pos[b][1]}
+					stroke={hot ? 'var(--rose)' : live ? 'var(--ink-dim)' : 'var(--ink-ghost)'}
+					stroke-width={(hot ? 2.6 : live ? 1.6 : 1) * gf}
+					stroke-dasharray={live ? null : `${3 * gf} ${4 * gf}`}
+				/>
+				<text
+					x={(pos[a][0] + pos[b][0]) / 2 + 4 / gk}
+					y={(pos[a][1] + pos[b][1]) / 2 - 4 / gk}
+					class="w"
+					class:off={!live}
+					style:font-size="{(gk < 1 ? 9 : 10) / gk}px"
+				>
+					{w}
+				</text>
+			{/each}
+			{#each pos as [x, y], i (i)}
+				<circle
+					cx={x}
+					cy={y}
+					r={6.5 * gf}
+					fill="var(--cloud-point)"
+					stroke="var(--bg-0)"
+					stroke-width={1.5 * gf}
+				/>
+			{/each}
+		</svg>
+	</div>
 	<div class="demo">
 		<div>
 			<label class="control">
 				Level t <span class="val">{t.toFixed(2)}</span>
-				<input type="range" min="0" max="1" step="0.01" bind:value={t} />
+				<Slider min={0} max={1} step={0.01} bind:value={t} />
 			</label>
 			<div class="readouts">
 				<div><span>edges · components</span><b>{on.length} · {comps}</b></div>
@@ -210,7 +221,7 @@
 </Figure>
 
 <p>
-	The readouts are chapter 3 again: the graph's cycle rank <M tex="|E| - |V| + c" /> counts every independent
+	The readouts are chapter 3 again: the graph’s cycle rank <M tex="|E| - |V| + c" /> counts every independent
 	loop, the flag complex discards the ones triangles fill, and what remains splits into classes that die
 	later and classes that never die. For each labelled transaction, Study 4 computes the cycle rank of
 	its one- and two-hop neighbourhoods and the persistence of the flag complex of the two-hop neighbourhood,
@@ -225,64 +236,74 @@
 </p>
 
 <Figure n={2}>
-	<svg
-		viewBox="0 0 620 220"
-		class="graph"
-		role="img"
-		aria-label="A directed acyclic transaction graph with a split-and-merge cycle"
-	>
-		<defs>
-			<marker
-				id="dag-arrow"
-				viewBox="0 0 8 8"
-				refX="15"
-				refY="4"
-				markerWidth="7"
-				markerHeight="7"
-				orient="auto"
-			>
-				<path d="M0,0 L8,4 L0,8 z" fill="var(--ink-dim)" />
-			</marker>
-			<marker
-				id="dag-arrow-hot"
-				viewBox="0 0 8 8"
-				refX="15"
-				refY="4"
-				markerWidth="7"
-				markerHeight="7"
-				orient="auto"
-			>
-				<path d="M0,0 L8,4 L0,8 z" fill="var(--rose)" />
-			</marker>
-		</defs>
-		<line x1="30" x2="590" y1="206" y2="206" stroke="var(--line)" />
-		<text x="590" y="200" text-anchor="end" class="w">time →</text>
-		{#each flows as [a, b, hot], k (k)}
-			<line
-				x1={tx[a].x}
-				y1={tx[a].y}
-				x2={tx[b].x}
-				y2={tx[b].y}
-				stroke={hot ? 'var(--rose)' : 'var(--ink-dim)'}
-				stroke-width={hot ? 2.2 : 1.4}
-				marker-end={hot ? 'url(#dag-arrow-hot)' : 'url(#dag-arrow)'}
-			/>
-		{/each}
-		{#each tx as v (v.l)}
-			<circle
-				cx={v.x}
-				cy={v.y}
-				r="11"
-				fill="var(--bg-1)"
-				stroke="var(--ink-dim)"
-				stroke-width="1.2"
-			/>
-			<text x={v.x} y={v.y + 4} text-anchor="middle" class="node">{v.l}</text>
-		{/each}
-	</svg>
+	<div bind:clientWidth={dw}>
+		<svg
+			viewBox="0 0 620 220"
+			class="graph"
+			role="img"
+			aria-label="A directed acyclic transaction graph with a split-and-merge cycle"
+		>
+			<defs>
+				<marker
+					id="dag-arrow"
+					viewBox="0 0 8 8"
+					refX="15"
+					refY="4"
+					markerWidth="7"
+					markerHeight="7"
+					orient="auto"
+				>
+					<path d="M0,0 L8,4 L0,8 z" fill="var(--ink-dim)" />
+				</marker>
+				<marker
+					id="dag-arrow-hot"
+					viewBox="0 0 8 8"
+					refX="15"
+					refY="4"
+					markerWidth="7"
+					markerHeight="7"
+					orient="auto"
+				>
+					<path d="M0,0 L8,4 L0,8 z" fill="var(--rose)" />
+				</marker>
+			</defs>
+			<line x1="30" x2="590" y1="206" y2="206" stroke="var(--line)" />
+			<text x="590" y="200" text-anchor="end" class="w" style:font-size="{10 / dk}px">time →</text>
+			{#each flows as [a, b, hot], k (k)}
+				<line
+					x1={tx[a].x}
+					y1={tx[a].y}
+					x2={tx[b].x}
+					y2={tx[b].y}
+					stroke={hot ? 'var(--rose)' : 'var(--ink-dim)'}
+					stroke-width={(hot ? 2.2 : 1.4) * df}
+					marker-end={hot ? 'url(#dag-arrow-hot)' : 'url(#dag-arrow)'}
+				/>
+			{/each}
+			{#each tx as v (v.l)}
+				<circle
+					cx={v.x}
+					cy={v.y}
+					r={11 * df}
+					fill="var(--bg-1)"
+					stroke="var(--ink-dim)"
+					stroke-width={1.2 * df}
+				/>
+				<text
+					x={v.x}
+					y={v.y + 4 / dk}
+					text-anchor="middle"
+					class="node"
+					style:font-size="{11 / dk}px"
+				>
+					{v.l}
+				</text>
+			{/each}
+		</svg>
+	</div>
 	{#snippet caption()}
 		Transactions ordered by time; arrows are payment flows. No path of arrows returns to its start.
-		The rose cycle A–B–D–C–A exists only in the undirected graph: A's outputs split between B and C
+		The rose cycle A–B–D–C–A exists only in the undirected graph: A’s outputs split between B and C
 		and merge again in D. Every cycle of a transaction graph is of this split-and-merge kind.
 	{/snippet}
 </Figure>
@@ -300,7 +321,7 @@
 		{pct(E.cycle_test.share_labelled_in_cycle)} of labelled transactions have a cycle in their two-hop
 		neighbourhood. Illicit transactions are <em>less</em> often among them than their time step,
 		degrees and neighbourhood size would predict ({E.cycle_test.ratio_obs_to_null.toFixed(2)}
-		times the expected count), and the topological features add nothing to a model on the transaction's
+		times the expected count), and the topological features add nothing to a model on the transaction’s
 		own features. See
 		<a href={resolve('/network')}>Study 4</a>.
 	</p>
@@ -330,7 +351,7 @@
 <details class="check">
 	<summary>
 		Could a transaction graph contain a directed cycle if transactions within the same block could
-		spend each other's outputs?
+		spend each other’s outputs?
 	</summary>
 	<p>
 		No: a transaction can spend an output only after the transaction that creates it, so spending

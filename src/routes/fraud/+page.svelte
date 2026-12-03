@@ -4,6 +4,7 @@
 	import { onMount } from 'svelte';
 	import { asset, resolve } from '$app/paths';
 	import ForceGraph from '#lib/components/ForceGraph.svelte';
+	import Slider from '#lib/components/Slider.svelte';
 	import R from '../../../results/fraud.json';
 	import P from '../../../results/fraud_bm_profile.json';
 	import LN from '../../../results/linear_null.json';
@@ -27,18 +28,19 @@
 		bm = await r.json();
 	});
 	let selected = $state<number | null>(null);
-	let minSize = $state(1);
-	let minApplied = $state(1);
+	// small balls fade out as the slider moves; the layout of the full graph stays put
+	let minSize = $state(0);
 	const graph = $derived.by(() => {
 		if (!bm) return null;
-		const keep = new Set(bm.nodes.filter((n) => n.size >= minApplied).map((n) => n.id));
 		return {
-			nodes: bm.nodes
-				.filter((n) => keep.has(n.id))
-				.map((n) => ({ id: n.id, size: n.size, value: n.rate })),
-			links: bm.links.filter((l) => keep.has(l.source) && keep.has(l.target))
+			nodes: bm.nodes.map((n) => ({ id: n.id, size: n.size, value: n.rate, coords: n.centre })),
+			links: bm.links
 		};
 	});
+	const hidden = $derived(
+		bm ? new Set(bm.nodes.filter((n) => n.size < minSize).map((n) => n.id)) : null
+	);
+	const shown = $derived(bm ? bm.nodes.length - (hidden?.size ?? 0) : 0);
 	const sel = $derived(bm && selected != null ? bm.nodes.find((n) => n.id === selected) : null);
 	const dimLabel: Record<string, string> = {
 		ch_rsst: 'Accruals (RSST)',
@@ -114,15 +116,15 @@
 	/>
 </svelte:head>
 
-<section class="plate head">
+<section class="plate page-head">
 	<p class="eyebrow"><Icon icon={FraudIcon} size={15} />Study 2 · Accounting fraud</p>
 	<h1>Where do misstatements live?</h1>
 	<p class="lede">
-		The SEC's Accounting and Auditing Enforcement Releases name firms that misstated their accounts.
+		The SEC’s Accounting and Auditing Enforcement Releases name firms that misstated their accounts.
 		Bao and co-authors turned them into a public benchmark of 146,045 US firm-years and showed that
 		a boosted ensemble on 28 raw accounting items beats ratio-based models. No one had looked at the
 		benchmark through topology. We map it with Ball Mapper and ask whether the local shape of a
-		firm's neighbourhood in ratio space predicts misstatement out of time.
+		firm’s neighbourhood in ratio space predicts misstatement out of time.
 	</p>
 </section>
 
@@ -130,16 +132,16 @@
 	<div>
 		<span class="stat">{b55.morans_I.toFixed(2)}</span>
 		<span class="stat-label">
-			Moran's I of the misstatement rate on the Ball Mapper graph; its 95th percentile under
+			Moran’s I of the misstatement rate on the Ball Mapper graph; its 95th percentile under
 			within-year label shuffling is {b55.morans_I_null_q95.toFixed(2)}
 		</span>
 	</div>
 	<div>
 		<span class="stat">{lnf.score_null.mean.toFixed(2)}</span>
 		<span class="stat-label">
-			Moran's I when labels are shuffled only among firm-years with the same linear score (p = {lnf.score_null.p.toFixed(
+			Moran’s I when labels are shuffled only among firm-years with the same linear score (p = {lnf.score_null.p.toFixed(
 				2
-			)}): the map's structure is the gradient of a straight line
+			)}): the map’s structure is the gradient of a straight line
 		</span>
 	</div>
 	<div>
@@ -152,7 +154,9 @@
 </section>
 
 {#if !bm || !graph}
-	<p class="plate faint ui">Loading the Ball Mapper atlas…</p>
+	<div class="wide lab panel loading ui">
+		<span class="dot"></span>Loading the Ball Mapper atlas…
+	</div>
 {:else}
 	<section class="wide lab panel">
 		<div>
@@ -164,31 +168,44 @@
 				valueLabel="AAER rate"
 				vmax={0.025}
 				{selected}
+				{hidden}
 				onselect={(id) => (selected = id)}
 			/>
 		</div>
 		<aside class="side ui">
-			<label class="control">
-				<span>hide balls with fewer than {minSize} firm-years</span>
-				<input
-					type="range"
-					min="1"
-					max="3000"
-					step="10"
-					bind:value={minSize}
-					onchange={() => {
-						minApplied = minSize;
-						selected = null;
-					}}
-				/>
-			</label>
-			<div class="kv"><span>radius ε</span><b>{bm.eps}</b></div>
-			<div class="kv"><span>balls shown</span><b>{graph.nodes.length} of {bm.nodes.length}</b></div>
+			<div class="group">
+				<label class="control">
+					<span>Hide balls smaller than</span>
+					<span class="val">
+						{minSize ? `${minSize.toLocaleString()} firm-years` : 'none hidden'}
+					</span>
+					<Slider
+						min={0}
+						max={3000}
+						step={10}
+						bind:value={minSize}
+						oninput={() => {
+							if (selected != null && hidden?.has(selected)) selected = null;
+						}}
+					/>
+				</label>
+			</div>
+			<div class="group readout">
+				<div class="kv"><span>radius ε</span><b>{bm.eps}</b></div>
+				<div class="kv"><span>balls shown</span><b>{shown} of {bm.nodes.length}</b></div>
+				<div class="kv"><span>edges</span><b>{bm.links.length.toLocaleString()}</b></div>
+			</div>
 			{#if sel}
 				<div class="selbox">
-					<p class="eyebrow small">Selected ball</p>
-					<p>{sel.size.toLocaleString()} firm-years, {sel.fraud} misstating ({pct(sel.rate, 2)})</p>
-					<p class="faint tiny">Centre firm-year's percentile within its fiscal year:</p>
+					<div class="sel-head">
+						<p class="side-label">Selected ball</p>
+						<button class="link-btn" onclick={() => (selected = null)}>Clear</button>
+					</div>
+					<p class="sel-main">
+						{sel.size.toLocaleString()} firm-years, {sel.fraud} misstating
+						<span class="faint">({pct(sel.rate, 2)})</span>
+					</p>
+					<p class="faint tiny">Centre firm-year’s percentile within its fiscal year</p>
 					{#each bm.dims as d, k (d)}
 						<div class="bar-row">
 							<span>{dimLabel[d] ?? d}</span>
@@ -198,7 +215,7 @@
 					{/each}
 				</div>
 			{:else}
-				<p class="faint tiny">
+				<p class="faint tiny hint">
 					Each node is a ball of firm-years within ε of a centre in a seven-dimensional space of
 					within-year percentile ranks (five Dechow et al. misstatement signals, the change in ROA
 					and size). Balls are joined when they share a firm-year. Colour is the share of firm-years
@@ -304,11 +321,11 @@
 	<h2>What the atlas shows</h2>
 	<p>
 		Misstatement is not spread evenly over ratio space. On the Ball Mapper graph ({b55.n_balls.toLocaleString()}
-		balls at ε = {b55.eps}), neighbouring regions have similar AAER rates: Moran's I is {b55.morans_I.toFixed(
+		balls at ε = {b55.eps}), neighbouring regions have similar AAER rates: Moran’s I is {b55.morans_I.toFixed(
 			2
 		)}, against a 95th percentile of {b55.morans_I_null_q95.toFixed(2)} when labels are shuffled within
 		each fiscal year (p &lt; 0.005, 200 draws). Ranking balls by their AAER rate and taking the top ones
-		until they hold a tenth of the balls' memberships gives {pct(b55.top_balls_firm_share)} of firm-years
+		until they hold a tenth of the balls’ memberships gives {pct(b55.top_balls_firm_share)} of firm-years
 		(balls overlap) and {pct(b55.top_balls_fraud_capture)} of misstatements; the same selection on shuffled
 		labels captures at most {pct(b55.top_capture_null_q95)} (95th percentile), because picking the highest-rate
 		balls also picks up noise. The balls with the highest rates are centred, on average, at the {Math.round(
@@ -326,7 +343,7 @@
 		Is the high-rate region something a linear model would miss? We fit a logistic regression of
 		misstatement on the same seven ranks and shuffle the labels again, but this time only among
 		firm-years of the same fiscal year with nearly the same score (20 bins per year). This null
-		keeps everything the linear score knows. Moran's I under it averages {lnf.score_null.mean.toFixed(
+		keeps everything the linear score knows. Moran’s I under it averages {lnf.score_null.mean.toFixed(
 			2
 		)}, against {lnf.morans_I.toFixed(2)} observed (p = {lnf.score_null.p.toFixed(2)}; at ε = 0.45, {LN.aaer.moran_score_null[
 			'0.45'
@@ -353,91 +370,6 @@
 </section>
 
 <style>
-	.head {
-		padding-top: 3.5rem;
-	}
-	.verdict {
-		display: grid;
-		grid-template-columns: repeat(3, 1fr);
-		gap: 1.5rem;
-		padding: 1.4rem 1.6rem;
-		margin: 1.5rem auto 2rem;
-	}
-	.verdict > div {
-		display: grid;
-		gap: 0.4rem;
-		align-content: start;
-	}
-	.verdict .stat-label {
-		text-transform: none;
-		letter-spacing: 0.01em;
-		font-size: 0.78rem;
-		line-height: 1.45;
-	}
-	.lab {
-		display: grid;
-		grid-template-columns: minmax(0, 1fr) 300px;
-		gap: 1.5rem;
-		padding: 1.2rem;
-		margin-bottom: 2rem;
-	}
-	.side {
-		display: grid;
-		gap: 0.5rem;
-		align-content: start;
-		font-size: 0.8rem;
-	}
-	.kv {
-		display: flex;
-		justify-content: space-between;
-		border-bottom: 1px solid var(--line-faint);
-		padding-bottom: 0.2rem;
-	}
-	.kv span {
-		color: var(--ink-dim);
-	}
-	.kv b {
-		font-weight: 500;
-	}
-	.selbox {
-		margin-top: 0.6rem;
-		border: 1px solid var(--line);
-		border-radius: var(--radius-sm);
-		padding: 0.7rem;
-		background: var(--gold-soft);
-	}
-	.selbox p {
-		margin: 0 0 0.3rem;
-	}
-	.bar-row {
-		display: grid;
-		grid-template-columns: 7.5rem 1fr 2rem;
-		gap: 0.4rem;
-		align-items: center;
-		font-size: 0.72rem;
-	}
-	.bar {
-		height: 6px;
-		background: var(--bg-3);
-		border-radius: 3px;
-		overflow: hidden;
-	}
-	.bar i {
-		display: block;
-		height: 100%;
-		background: var(--gold);
-	}
-	.num {
-		text-align: right;
-		font-variant-numeric: tabular-nums;
-	}
-	.small {
-		font-size: 0.66rem;
-	}
-	.tiny {
-		font-size: 0.74rem;
-		line-height: 1.5;
-	}
 	tr.tda td:first-child {
 		color: var(--blue);
 	}
@@ -449,11 +381,5 @@
 	}
 	.cold {
 		color: var(--rose) !important;
-	}
-	@media (max-width: 900px) {
-		.lab,
-		.verdict {
-			grid-template-columns: 1fr;
-		}
 	}
 </style>
