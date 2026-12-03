@@ -1,0 +1,215 @@
+{
+  "about": "Score for clip 6, sections fitted to src/clips/laundering/timeline.ts: chapter card and a ring of payments, the two benchmarks, the features, the planted-ring control, degrees, ensembles and the average gain, the split between laundering that goes round and the rest, round trips, the checks, verdict, next.",
+  "chunks": [
+    {
+      "text": "[Opening]",
+      "duration_ms": 17104,
+      "positive_styles": [
+        "cinematic documentary underscore",
+        "warm felt piano",
+        "soft sustained string pad",
+        "a slow circular piano figure that returns to its first note, like money coming back",
+        "74 BPM",
+        "D minor",
+        "begins immediately on a soft held chord",
+        "polished modern production",
+        "instrumental"
+      ],
+      "negative_styles": [
+        "drums",
+        "percussion",
+        "vocals",
+        "choir",
+        "loud",
+        "busy melody",
+        "silence",
+        "fade in from nothing"
+      ]
+    },
+    {
+      "text": "[The benchmarks]",
+      "duration_ms": 15886,
+      "positive_styles": [
+        "steady and attentive",
+        "light repeated piano figure",
+        "soft strings underneath",
+        "plenty of space for a narrator"
+      ],
+      "negative_styles": [
+        "drums",
+        "percussion",
+        "vocals",
+        "choir",
+        "loud",
+        "busy melody",
+        "silence"
+      ]
+    },
+    {
+      "text": "[The features]",
+      "duration_ms": 27686,
+      "positive_styles": [
+        "curious and intricate",
+        "piano arpeggios that circle and rise",
+        "warm strings",
+        "a quiet sense of method"
+      ],
+      "negative_styles": [
+        "drums",
+        "percussion",
+        "vocals",
+        "choir",
+        "loud",
+        "busy melody",
+        "silence"
+      ]
+    },
+    {
+      "text": "[The positive control]",
+      "duration_ms": 27078,
+      "positive_styles": [
+        "precise and clear",
+        "plucked strings and piano in a measured pattern",
+        "gentle forward motion"
+      ],
+      "negative_styles": [
+        "drums",
+        "percussion",
+        "vocals",
+        "choir",
+        "loud",
+        "busy melody",
+        "silence"
+      ]
+    },
+    {
+      "text": "[Degrees]",
+      "duration_ms": 14849,
+      "positive_styles": [
+        "sober and plain",
+        "slow piano chords",
+        "a held string note"
+      ],
+      "negative_styles": [
+        "drums",
+        "percussion",
+        "vocals",
+        "choir",
+        "loud",
+        "busy melody",
+        "silence"
+      ]
+    },
+    {
+      "text": "[The average]",
+      "duration_ms": 24686,
+      "positive_styles": [
+        "thoughtful and analytical",
+        "simple repeating piano pattern",
+        "quiet cello line"
+      ],
+      "negative_styles": [
+        "drums",
+        "percussion",
+        "vocals",
+        "choir",
+        "loud",
+        "busy melody",
+        "silence"
+      ]
+    },
+    {
+      "text": "[The split]",
+      "duration_ms": 29305,
+      "positive_styles": [
+        "a turn: the harmony opens",
+        "strings rise gently",
+        "piano figure gains warmth",
+        "hopeful but restrained"
+      ],
+      "negative_styles": [
+        "drums",
+        "percussion",
+        "vocals",
+        "choir",
+        "loud",
+        "busy melody",
+        "silence"
+      ]
+    },
+    {
+      "text": "[Round trips]",
+      "duration_ms": 22867,
+      "positive_styles": [
+        "reflective",
+        "two piano voices answering each other",
+        "soft strings"
+      ],
+      "negative_styles": [
+        "drums",
+        "percussion",
+        "vocals",
+        "choir",
+        "loud",
+        "busy melody",
+        "silence"
+      ]
+    },
+    {
+      "text": "[The checks]",
+      "duration_ms": 28966,
+      "positive_styles": [
+        "firm and steady",
+        "low strings with a patient pulse",
+        "quiet resolve",
+        "a brief shadow, then light"
+      ],
+      "negative_styles": [
+        "drums",
+        "percussion",
+        "vocals",
+        "choir",
+        "loud",
+        "busy melody",
+        "silence"
+      ]
+    },
+    {
+      "text": "[Verdict]",
+      "duration_ms": 9772,
+      "positive_styles": [
+        "a gentle lift",
+        "strings swell softly and settle",
+        "warm F major",
+        "clarity"
+      ],
+      "negative_styles": [
+        "drums",
+        "percussion",
+        "vocals",
+        "choir",
+        "loud",
+        "busy melody",
+        "silence"
+      ]
+    },
+    {
+      "text": "[Next]",
+      "duration_ms": 6202,
+      "positive_styles": [
+        "warm and forward-looking",
+        "calm resolution",
+        "final F major chord on piano and strings held and ringing out to the very end"
+      ],
+      "negative_styles": [
+        "drums",
+        "percussion",
+        "vocals",
+        "choir",
+        "loud",
+        "busy melody",
+        "silence"
+      ]
+    }
+  ]
+}

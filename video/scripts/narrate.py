@@ -23,6 +23,24 @@ from keys import key
 API = "https://api.elevenlabs.io"
 ROOT = Path(__file__).resolve().parents[1]
 
+# Names the voice misreads, written form -> what it is asked to say. One word each, so that the word
+# timings map back to the written words one to one (the take's JSON keeps the written form).
+SAY = {"TransXion": "Transexion"}
+
+
+def spoken(text: str) -> str:
+    for w, s in SAY.items():
+        text = re.sub(rf"\b{w}", s, text)
+    return text
+
+
+def written(words: list[dict], text: str) -> list[dict]:
+    ws = text.split()
+    if len(ws) == len(words):
+        for x, w in zip(words, ws):
+            x["w"] = w
+    return words
+
 
 def words_from_alignment(al: dict) -> list[dict]:
     chars = al["characters"]
@@ -67,7 +85,7 @@ def main() -> None:
         settings["style"] = a.style
     if a.speed is not None:
         settings["speed"] = a.speed
-    body = {"text": text, "model_id": a.model, "voice_settings": settings, "seed": a.seed}
+    body = {"text": spoken(text), "model_id": a.model, "voice_settings": settings, "seed": a.seed}
     r = requests.post(
         f"{API}/v1/text-to-speech/{a.voice}/with-timestamps",
         params={"output_format": a.format},
@@ -84,7 +102,7 @@ def main() -> None:
     ext = "mp3" if a.format.startswith("mp3") else "wav"
     (out / f"{stem}.{ext}").write_bytes(base64.b64decode(d["audio_base64"]))
     al = d.get("alignment") or d.get("normalized_alignment")
-    words = words_from_alignment(al)
+    words = written(words_from_alignment(al), text)
     meta = {
         "clip": a.clip,
         "voice_id": a.voice,

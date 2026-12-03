@@ -17,7 +17,7 @@ from pathlib import Path
 import requests
 
 from keys import key
-from narrate import API, words_from_alignment
+from narrate import API, spoken, words_from_alignment, written
 
 AUDIO = Path(__file__).resolve().parent.parent / "public" / "audio"
 
@@ -50,12 +50,12 @@ def main() -> None:
         for seed in a.seeds:
             n += 1
             body = {
-                "text": text,
+                "text": spoken(text),
                 "model_id": meta["model_id"],
                 "voice_settings": settings,
                 "seed": seed,
-                "previous_text": prev,
-                "next_text": next_,
+                "previous_text": spoken(prev) if prev else prev,
+                "next_text": spoken(next_) if next_ else next_,
             }
             r = requests.post(
                 f"{API}/v1/text-to-speech/{meta['voice_id']}/with-timestamps",
@@ -69,7 +69,7 @@ def main() -> None:
             d = r.json()
             stem = f"{a.take}-s{a.k}-{n}"
             (AUDIO / f"{stem}.mp3").write_bytes(base64.b64decode(d["audio_base64"]))
-            words = words_from_alignment(d.get("alignment") or d.get("normalized_alignment"))
+            words = written(words_from_alignment(d.get("alignment") or d.get("normalized_alignment")), text)
             out = {**meta, "text": text, "seed": seed, "voice_settings": settings, "words": words, "duration": words[-1]["t1"],
                    "retake_of": {"take": a.take, "sentence": a.k}}
             (AUDIO / f"{stem}.json").write_text(json.dumps(out, indent=1))
