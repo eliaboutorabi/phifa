@@ -33,7 +33,7 @@ export const BallMapperScene: React.FC<{ t: number }> = ({ t }) => {
 	const aside = prog(t, T.risk - 0.4, T.risk + 0.6, easeInOut);
 	const SC = lerp(340, 205, aside);
 	const CX = lerp(960, 470, aside),
-		CY = lerp(600, 600, aside);
+		CY = 640;
 	const px = ([x, y]: readonly [number, number]) => [CX + x * SC, CY - (y - 0.1) * SC] as const;
 	const P = PTS.map(px);
 	const pts = prog(t, T.ballMapper - 0.3, T.ballMapper + 0.6, easeOut);
@@ -113,12 +113,12 @@ export const BallMapperScene: React.FC<{ t: number }> = ({ t }) => {
 								y1={TWN[s].xy[1] * 230}
 								x2={TWN[d].xy[0] * 330}
 								y2={TWN[d].xy[1] * 230}
-								stroke={C.graphEdge}
-								strokeWidth={0.8}
+								stroke="rgba(216, 178, 110, 0.13)"
+								strokeWidth={0.6}
 							/>
 						))}
 						{TWN.map((n, i) => (
-							<circle key={`tn${i}`} cx={n.xy[0] * 330} cy={n.xy[1] * 230} r={2.2 + Math.sqrt(n.size) * 0.55} fill={ramp(n.rate / 0.3)} />
+							<circle key={`tn${i}`} cx={n.xy[0] * 330} cy={n.xy[1] * 230} r={2.8 + Math.sqrt(n.size) * 0.62} fill={ramp(n.rate / 0.3)} />
 						))}
 					</g>
 				)}
@@ -130,7 +130,7 @@ export const BallMapperScene: React.FC<{ t: number }> = ({ t }) => {
 				<span>high</span>
 			</div>
 			<div style={{ position: 'absolute', left: 300, top: 850, fontFamily: F.ui, fontSize: 16, letterSpacing: '0.14em', textTransform: 'uppercase', color: C.inkFaint, opacity: aside }}>
-				toy data, ε = {B.eps}
+				toy data, <span style={{ textTransform: 'none' }}>ε = {B.eps}</span>
 			</div>
 			<div style={{ position: 'absolute', left: 1040, top: 850, width: 680, display: 'grid', gap: 10, ...enter(t, T.risk + 0.3, 0.8, 10, 4) }}>
 				<div style={{ fontFamily: F.ui, fontSize: 19, color: C.ink, lineHeight: 1.4 }}>

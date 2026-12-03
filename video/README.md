@@ -10,6 +10,10 @@ and results, and other people's work cited on screen from the paper's verified b
 | Clip | Composition | Script | Length |
 |---|---|---|---|
 | 1. Hello, and what to expect | `Intro` (60 fps), `IntroDraft` (30 fps) | `narration/01-intro.txt` | about 41 s |
+| 2. The tools | `Tools` (60 fps), `ToolsDraft` (30 fps) | `narration/02-tools.txt` | about 2 min 25 s |
+
+Every clip sits in `ClipShell` (`src/components/ClipShell.tsx`): backdrop, plate and footer, the
+narration as one segment per sentence with short fades, and the score ducked under the voice.
 
 ## Pipeline
 
@@ -22,6 +26,7 @@ python3 scripts/music.py 01-intro --seed 5 --tag plan5b                   # scor
 python3 scripts/master.py music 01-intro-music-plan5b 01-intro-music      # level the score to -20 LUFS (.wav)
 python3 scripts/images.py concept-balance concept-ring                    # slides (prompts in images/prompts.json)
 npx tsx scripts/prepare.ts                                                # data from src/lib, static/data, results/
+npx tsx scripts/prepare-tools.ts                                          # clip 2's figures (engine + results/)
 node scripts/stills.mjs Intro 2.0 19.6 34.6                               # check chosen moments
 npx remotion studio src/index.ts                                          # preview in the browser
 npx remotion render src/index.ts Intro out/intro-4k.mp4 --scale=2         # 3840×2160, 60 fps
@@ -30,6 +35,13 @@ python3 scripts/master.py mix out/intro-4k.mp4 out/intro-4k-master.mp4    # -14 
 
 To change only the sound of a clip, `node scripts/audio.mjs IntroDraft out/a.wav` renders the mix
 without frames; mux it over an earlier render and run `master.py mix` (see the script's header).
+To fix the intonation of one sentence, record it again in context and splice it into the take:
+`scripts/retake.py 01-intro 2 --text "…" --seeds 1 2 3` writes candidates with the same voice
+settings, `scripts/pitch.py` prints each word's pitch against the take's median, and
+`scripts/splice.py 01-intro 2 <pieces…> --out 01-intro-eli2` cuts the chosen pieces in at the
+silences, gain-matched, with the later word timings shifted. Splice from the raw take (`.flac` or
+`.mp3`), never from a mastered `.wav`; then run `master.py take` on the result.
+
 The score's sections (`narration/<clip>.music.json`) follow the clip's scenes; when a take or the
 pauses change, move the section lengths with them and generate the score again.
 

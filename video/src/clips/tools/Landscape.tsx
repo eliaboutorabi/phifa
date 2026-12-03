@@ -102,7 +102,8 @@ export const Landscape: React.FC<{ t: number }> = ({ t }) => {
 					{(() => {
 						const i = l2.indexOf(Math.max(...l2));
 						return l2[i] > 0.02 ? (
-							<text x={X(xs[i]) - 8} y={BASE - l2[i] * U - 14} fill={C.teal} fontFamily={F.body} fontStyle="italic" fontSize={26} textAnchor="middle">
+							// right of λ2's peak, between its falling edge and λ1's rising one, clear of both lines
+							<text x={X(xs[i]) + 26} y={BASE - l2[i] * U + 8} fill={C.teal} fontFamily={F.body} fontStyle="italic" fontSize={24}>
 								λ₂
 							</text>
 						) : null;

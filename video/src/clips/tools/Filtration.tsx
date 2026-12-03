@@ -84,6 +84,8 @@ export const Filtration: React.FC<{ t: number }> = ({ t }) => {
 	const { edges, tris } = complex(eps);
 	const { b0, b1 } = betti(eps);
 	const r = (eps / 2) * SC;
+	// once the balls cover the plane they say nothing more: let them recede
+	const ballA = 1 - 0.8 * prog(eps, 0.95, 1.6);
 
 	// callouts in phase A
 	const edgeOn = Math.min(prog(t, T.edge - 0.1, T.edge + 0.4, easeOut), 1 - prog(t, T.three - 0.2, T.three + 0.2));
@@ -127,12 +129,12 @@ export const Filtration: React.FC<{ t: number }> = ({ t }) => {
 				</defs>
 				{/* the union of the balls and of the triangles, each drawn as one translucent layer, so
 				    overlaps do not pile up */}
-				<g opacity={0.085}>
+				<g opacity={0.085 * ballA}>
 					{PX.map(([x, y], i) => (
 						<circle key={`b${i}`} cx={x} cy={y} r={r} fill={C.gold} />
 					))}
 				</g>
-				<g opacity={0.22}>
+				<g opacity={0.22 * ballA}>
 					{PX.map(([x, y], i) => (
 						<circle key={`bo${i}`} cx={x} cy={y} r={r} fill="none" stroke={C.gold} strokeWidth={1} />
 					))}

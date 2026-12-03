@@ -138,7 +138,7 @@ const twin = W.map((x) => {
 });
 // show both on the window's first two principal axes, in units of the window's daily sd
 const { vectors } = eigSym(S);
-const ax = [vectors.map((row) => row[0]), vectors.map((row) => row[1])];
+const ax = [vectors[0], vectors[1]]; // eigSym returns eigenvectors as rows, largest first
 const proj = (x: number[]) => ax.map((a) => x.reduce((s, v, i) => s + (v - mu[i]) * a[i], 0));
 const sd = Math.sqrt(S.reduce((s, row, i) => s + row[i], 0));
 const window = {

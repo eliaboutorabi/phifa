@@ -19,7 +19,7 @@ export const Fair: React.FC<{ t: number }> = ({ t }) => {
 	return (
 		<AbsoluteFill>
 			<ConceptSlide t={t} src="images/concept-balance.png" a={a} b={leave} fade={0.7} origin="72% 45%" textSide="left" />
-			<div style={{ position: 'absolute', left: 150, top: 330, width: 820, opacity: 1 - out, transform: `translateY(${-16 * out}px)` }}>
+			<div style={{ position: 'absolute', left: 150, top: 330, width: 760, opacity: 1 - out, transform: `translateY(${-16 * out}px)` }}>
 				<Eyebrow size={18} style={{ letterSpacing: '0.32em', marginBottom: 30, ...enter(t, T.fair - 0.2, 0.7, 8, 4) }}>
 					A fair comparison
 				</Eyebrow>
@@ -27,8 +27,9 @@ export const Fair: React.FC<{ t: number }> = ({ t }) => {
 					style={{
 						fontFamily: F.elegant,
 						fontWeight: 600,
-						fontSize: 76,
+						fontSize: 68,
 						lineHeight: 1.08,
+						textWrap: 'balance',
 						color: C.inkBright,
 						textShadow: '0 2px 40px rgba(4, 6, 12, 0.6)',
 						...enter(t, T.nullModel - 0.15, 0.8, 18, 8)
@@ -40,7 +41,7 @@ export const Fair: React.FC<{ t: number }> = ({ t }) => {
 					style={{
 						fontFamily: F.elegant,
 						fontWeight: 600,
-						fontSize: 76,
+						fontSize: 68,
 						lineHeight: 1.08,
 						marginTop: 10,
 						...enter(t, T.nothingElse - 0.75, 0.8, 18, 8)
