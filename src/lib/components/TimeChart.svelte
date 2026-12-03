@@ -41,7 +41,12 @@
 		range = null
 	}: Props = $props();
 
-	const m = { l: 54, r: 14, t: 12, b: 24 };
+	// drawn at the container's width, so tick labels keep their size on a phone
+	let cw = $state(0);
+	const W = $derived(cw > 0 ? cw : width);
+	const H = $derived(Math.round(height * Math.min(1, Math.max(0.8, W / 700))));
+	// the same left margin on every chart of a stack, so their time axes line up
+	const m = $derived({ l: W < 520 ? 50 : 54, r: 10, t: 10, b: 22 });
 	const t = $derived(dates.map((d) => new Date(d + 'T00:00:00Z')));
 	const lo = $derived(range ? range[0] : 0);
 	const hiI = $derived(range ? range[1] : dates.length - 1);
@@ -62,16 +67,16 @@
 	const xs = $derived(
 		scaleUtc()
 			.domain([t[lo], t[hiI]])
-			.range([m.l, width - m.r])
+			.range([m.l, W - m.r])
 	);
 	const ys = $derived(
 		log
 			? scaleLog()
 					.domain(yDomain)
-					.range([height - m.b, m.t])
+					.range([H - m.b, m.t])
 			: scaleLinear()
 					.domain(yDomain)
-					.range([height - m.b, m.t])
+					.range([H - m.b, m.t])
 					.nice()
 	);
 
@@ -82,13 +87,13 @@
 			.y((i) => ys(vals[i]!));
 		const idx: number[] = [];
 		// thin long series to ~2 px per point
-		const step = Math.max(1, Math.floor((hiI - lo) / (width * 1.5)));
+		const step = Math.max(1, Math.floor((hiI - lo) / (W * 1.5)));
 		for (let i = lo; i <= hiI; i += step) idx.push(i);
 		return gen(idx) ?? '';
 	}
 	const bandPath = $derived.by(() => {
 		if (!band) return '';
-		const step = Math.max(1, Math.floor((hiI - lo) / (width * 1.5)));
+		const step = Math.max(1, Math.floor((hiI - lo) / (W * 1.5)));
 		const idx: number[] = [];
 		for (let i = lo; i <= hiI; i += step) idx.push(i);
 		return (
@@ -112,7 +117,7 @@
 		}
 		return t;
 	});
-	const xTicks = $derived(xs.ticks(8));
+	const xTicks = $derived(xs.ticks(W < 480 ? 4 : W < 760 ? 6 : 8));
 	const fmtY = (v: number) =>
 		Math.abs(v) >= 1000
 			? Math.round(v).toLocaleString('en-US')
@@ -125,8 +130,8 @@
 	function pick(e: PointerEvent) {
 		if (!oncursor) return;
 		const r = svg.getBoundingClientRect();
-		const px = ((e.clientX - r.left) / r.width) * width;
-		const d = xs.invert(Math.max(m.l, Math.min(width - m.r, px)));
+		const px = ((e.clientX - r.left) / r.width) * W;
+		const d = xs.invert(Math.max(m.l, Math.min(W - m.r, px)));
 		// binary search
 		let a = lo,
 			b = hiI;
@@ -139,87 +144,92 @@
 	}
 </script>
 
-<svg
-	bind:this={svg}
-	viewBox="0 0 {width} {height}"
-	width="100%"
-	role="img"
-	aria-label={ylabel || 'time series'}
-	style:cursor={oncursor ? 'crosshair' : 'default'}
-	style:touch-action="pan-y"
-	onpointerdown={(e) => {
-		dragging = true;
-		pick(e);
-	}}
-	onpointermove={(e) => dragging && pick(e)}
-	onpointerup={() => (dragging = false)}
-	onpointerleave={() => (dragging = false)}
->
-	{#each yTicks as v (v)}
-		<line
-			x1={m.l}
-			x2={width - m.r}
-			y1={ys(v)}
-			y2={ys(v)}
-			stroke="var(--line-faint)"
-			stroke-width="0.6"
-		/>
-		<text x={m.l - 6} y={ys(v) + 3} class="tick" text-anchor="end">{fmtY(v)}</text>
-	{/each}
-	{#each xTicks as d (+d)}
-		<text x={xs(d)} y={height - 6} class="tick" text-anchor="middle">{d.getUTCFullYear()}</text>
-	{/each}
-	{#each Object.entries(events) as [name, d] (name)}
-		{@const dt = new Date(d + 'T00:00:00Z')}
-		{#if dt >= t[lo] && dt <= t[hiI]}
+<div class="tc" bind:clientWidth={cw}>
+	<svg
+		bind:this={svg}
+		viewBox="0 0 {W} {H}"
+		width={W}
+		height={H}
+		role="img"
+		aria-label={ylabel || 'time series'}
+		style:cursor={oncursor ? 'crosshair' : 'default'}
+		style:touch-action="pan-y"
+		onpointerdown={(e) => {
+			if (!oncursor) return;
+			dragging = true;
+			svg.setPointerCapture?.(e.pointerId);
+			pick(e);
+		}}
+		onpointermove={(e) => dragging && pick(e)}
+		onpointerup={() => (dragging = false)}
+		onpointercancel={() => (dragging = false)}
+	>
+		{#each yTicks as v (v)}
 			<line
-				x1={xs(dt)}
-				x2={xs(dt)}
-				y1={m.t}
-				y2={height - m.b}
-				stroke="var(--ink-ghost)"
-				stroke-dasharray="2 3"
-			>
-				<title>{name}</title>
-			</line>
+				x1={m.l}
+				x2={W - m.r}
+				y1={ys(v)}
+				y2={ys(v)}
+				stroke="var(--line-faint)"
+				stroke-width="0.6"
+			/>
+			<text x={m.l - 6} y={ys(v) + 3} class="tick" text-anchor="end">{fmtY(v)}</text>
+		{/each}
+		{#each xTicks as d (+d)}
+			<text x={xs(d)} y={H - 6} class="tick" text-anchor="middle">{d.getUTCFullYear()}</text>
+		{/each}
+		{#each Object.entries(events) as [name, d] (name)}
+			{@const dt = new Date(d + 'T00:00:00Z')}
+			{#if dt >= t[lo] && dt <= t[hiI]}
+				<line
+					x1={xs(dt)}
+					x2={xs(dt)}
+					y1={m.t}
+					y2={H - m.b}
+					stroke="var(--ink-ghost)"
+					stroke-dasharray="2 3"
+				>
+					<title>{name.replace('(-', '(−')}</title>
+				</line>
+			{/if}
+		{/each}
+		{#if band}
+			<path d={bandPath} fill={band.color} stroke="none" />
 		{/if}
-	{/each}
-	{#if band}
-		<path d={bandPath} fill={band.color} stroke="none" />
-	{/if}
-	{#each series as s (s.label)}
-		<path
-			d={pathFor(s.values)}
-			fill="none"
-			stroke={s.color}
-			stroke-width={s.width ?? 1.2}
-			stroke-dasharray={s.dash ?? ''}
-			opacity={s.opacity ?? 1}
-		/>
-	{/each}
-	{#if cursor >= lo && cursor <= hiI}
-		<line
-			x1={xs(t[cursor])}
-			x2={xs(t[cursor])}
-			y1={m.t}
-			y2={height - m.b}
-			stroke="var(--gold-bright)"
-			stroke-width="1.2"
-		/>
-	{/if}
-	{#if ylabel}
-		<text
-			x="12"
-			y={(height - m.b + m.t) / 2}
-			class="lab"
-			text-anchor="middle"
-			transform="rotate(-90 12 {(height - m.b + m.t) / 2})"
-		>
-			{ylabel}
-		</text>
-	{/if}
-</svg>
-<div class="legend ui">
+		{#each series as s (s.label)}
+			<path
+				d={pathFor(s.values)}
+				fill="none"
+				stroke={s.color}
+				stroke-width={s.width ?? 1.2}
+				stroke-dasharray={s.dash ?? ''}
+				opacity={s.opacity ?? 1}
+			/>
+		{/each}
+		{#if cursor >= lo && cursor <= hiI}
+			<line
+				x1={xs(t[cursor])}
+				x2={xs(t[cursor])}
+				y1={m.t}
+				y2={H - m.b}
+				stroke="var(--gold-bright)"
+				stroke-width="1.2"
+			/>
+		{/if}
+		{#if ylabel}
+			<text
+				x="11"
+				y={(H - m.b + m.t) / 2}
+				class="lab"
+				text-anchor="middle"
+				transform="rotate(-90 11 {(H - m.b + m.t) / 2})"
+			>
+				{ylabel}
+			</text>
+		{/if}
+	</svg>
+</div>
+<div class="legend ui" style:padding-left="{m.l}px">
 	{#each series as s (s.label)}
 		<span><i class="legend-swatch" style:background={s.color}></i>{s.label}</span>
 	{/each}
@@ -244,10 +254,20 @@
 	.legend {
 		display: flex;
 		flex-wrap: wrap;
-		gap: 1rem;
+		gap: 0.25rem 1.1rem;
 		color: var(--ink-dim);
-		font-size: 0.75rem;
-		margin-top: 0.2rem;
-		padding-left: 54px;
+		font-size: 0.74rem;
+		line-height: 1.45;
+		margin: 0.15rem 0 0.35rem;
+	}
+	.tc {
+		width: 100%;
+	}
+	.tc svg {
+		display: block;
+		width: 100%;
+		height: auto;
+		user-select: none;
+		-webkit-user-select: none;
 	}
 </style>

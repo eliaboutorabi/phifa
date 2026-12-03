@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Slider from '#lib/components/Slider.svelte';
 	import { resolve } from '$app/paths';
 	import M from '#lib/components/M.svelte';
 	import ForceGraph from '#lib/components/ForceGraph.svelte';
@@ -34,7 +35,6 @@
 	const base = $derived(y.reduce((a, v) => a + v, 0) / n);
 
 	let eps = $state(0.09);
-	let epsGraph = $state(0.09);
 	const g = $derived(ballMapper(points, eps));
 	const rates = $derived(
 		ballRates(
@@ -43,15 +43,14 @@
 		)
 	);
 	const I = $derived(moransI(rates, g.links));
-	const gg = $derived(ballMapper(points, epsGraph));
-	const ggRates = $derived(
-		ballRates(
-			gg.nodes.map((nd) => nd.members),
-			y
-		)
-	);
+	// the abstract graph starts from the ball centres, so it keeps the orientation of the plane
 	const fgNodes = $derived(
-		gg.nodes.map((nd) => ({ id: nd.id, size: nd.members.length, value: ggRates[nd.id] }))
+		g.nodes.map((nd) => ({
+			id: nd.id,
+			size: nd.members.length,
+			value: rates[nd.id],
+			coords: points[nd.centre]
+		}))
 	);
 	const vmax = $derived(Math.max(0.3, Math.min(0.8, ...rates)));
 	const pct = (x: number) => `${(100 * x).toFixed(1)}%`;
@@ -74,7 +73,7 @@
 	from the cloud to the line such as a model score or the first principal component; a
 	<em>cover</em>
 	of the line by overlapping intervals; and a
-	<em>clustering</em> method. Each interval's pre-image is clustered, every cluster becomes a node, and
+	<em>clustering</em> method. Each interval’s pre-image is clustered, every cluster becomes a node, and
 	two nodes are joined when their clusters share a point. The output depends on all three choices, which
 	makes Mapper flexible and hard to test.
 </p>
@@ -108,17 +107,10 @@
 	<div class="controls">
 		<label class="control">
 			Radius ε <span class="val">{eps.toFixed(3)}</span>
-			<input
-				type="range"
-				min="0.04"
-				max="0.25"
-				step="0.005"
-				bind:value={eps}
-				onchange={() => (epsGraph = eps)}
-			/>
+			<Slider min={0.04} max={0.25} step={0.005} bind:value={eps} />
 		</label>
 		<div class="btns">
-			<button class="btn" aria-pressed={pocket} onclick={() => (pocket = !pocket)}>
+			<button class="btn toggle" aria-pressed={pocket} onclick={() => (pocket = !pocket)}>
 				Pocket of extra risk
 			</button>
 			<button class="btn" onclick={() => (seed += 1)}>
@@ -135,7 +127,7 @@
 			<p class="pane-title">As an abstract graph</p>
 			<ForceGraph
 				nodes={fgNodes}
-				links={gg.links}
+				links={g.links}
 				{vmax}
 				valueLabel="failure rate"
 				width={420}
@@ -149,14 +141,14 @@
 		<div><span>base rate</span><b>{pct(base)}</b></div>
 		<div><span>balls · edges</span><b class="teal">{g.nodes.length} · {g.links.length}</b></div>
 		<div><span>highest ball rate</span><b class="rose">{pct(Math.max(...rates))}</b></div>
-		<div><span>Moran's I</span><b class="gold">{I.toFixed(2)}</b></div>
+		<div><span>Moran’s I</span><b class="gold">{I.toFixed(2)}</b></div>
 	</div>
 	{#snippet caption()}
 		Left: firms (failed ones in rose), the Ball Mapper centres coloured by the failure rate of their
 		ball, and edges between balls that share a firm; the faint discs are the balls themselves.
 		Right: the same graph laid out by a force simulation, node area proportional to ball size, as
-		the study pages draw it. The graph is redrawn when you release the slider. Moran's I is the
-		subject of the next chapter.
+		the study pages draw it; it is rebuilt as you move the slider. Moran’s I is the subject of the
+		next chapter.
 	{/snippet}
 </Figure>
 
@@ -183,7 +175,7 @@
 	<p>
 		A coloured Ball Mapper graph shows <em>where</em> an outcome concentrates. Whether it shows anything
 		that a linear model on the same coordinates would miss is a separate question with a separate test.
-		That test is chapter 8, and it is the main point of the paper's methods note.
+		That test is chapter 8, and it is the main point of the paper’s methods note.
 	</p>
 </Callout>
 

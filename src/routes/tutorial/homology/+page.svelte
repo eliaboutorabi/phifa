@@ -1,4 +1,6 @@
 <script lang="ts">
+	import Segmented from '#lib/components/Segmented.svelte';
+	import Slider from '#lib/components/Slider.svelte';
 	import M from '#lib/components/M.svelte';
 	import PointCloud from '#lib/components/PointCloud.svelte';
 	import LinePlot from '#lib/components/tutorial/LinePlot.svelte';
@@ -75,7 +77,7 @@
 </Thm>
 
 <p>
-	"Independent" needs a little algebra. Write a loop as the set of its edges, and add two loops by
+	“Independent” needs a little algebra. Write a loop as the set of its edges, and add two loops by
 	taking every edge that is in exactly one of them (coefficients modulo 2). Going around both halves
 	of a figure eight and adding gives the outer loop, so the three loops of a figure eight are not
 	independent: only two are. <M tex={String.raw`\beta_1`} /> is the number of loops you need so that every
@@ -96,7 +98,7 @@
 
 <h2>Triangles fill loops</h2>
 <p>
-	In a complex, a triangle's boundary is a loop of three edges, and that loop no longer counts: it
+	In a complex, a triangle’s boundary is a loop of three edges, and that loop no longer counts: it
 	is filled. A loop that is a sum of triangle boundaries is filled too. So the loops of the complex
 	are those of its graph minus those the triangles account for,
 </p>
@@ -105,7 +107,7 @@
 	tex={String.raw`\beta_1(K) = \big(|E| - |V| + c\big) - \operatorname{rank} \partial_2,`}
 />
 <p>
-	where <M tex={String.raw`\operatorname{rank}\partial_2`} /> counts how many independent loops the triangles'
+	where <M tex={String.raw`\operatorname{rank}\partial_2`} /> counts how many independent loops the triangles’
 	boundaries span. Try it on the smallest example.
 </p>
 
@@ -138,10 +140,10 @@
 		</svg>
 		<div class="side">
 			<div class="btns">
-				<button class="btn" aria-pressed={fillA} onclick={() => (fillA = !fillA)}>
+				<button class="btn toggle" aria-pressed={fillA} onclick={() => (fillA = !fillA)}>
 					Fill triangle A
 				</button>
-				<button class="btn" aria-pressed={fillB} onclick={() => (fillB = !fillB)}>
+				<button class="btn toggle" aria-pressed={fillB} onclick={() => (fillB = !fillB)}>
 					Fill triangle B
 				</button>
 			</div>
@@ -155,7 +157,7 @@
 	</div>
 	{#snippet caption()}
 		A square with one diagonal has 4 vertices, 5 edges and 1 component, so its graph has 5 − 4 + 1 =
-		2 independent loops (the two triangles' outlines; the outer square is their sum). Each filled
+		2 independent loops (the two triangles’ outlines; the outer square is their sum). Each filled
 		triangle removes one. With both filled, β₁ = 0 even though the graph has two loops.
 	{/snippet}
 </Figure>
@@ -171,16 +173,16 @@
 
 <Figure n={2} wide>
 	<div class="controls">
-		<div class="btns">
-			{#each names as name (name)}
-				<button class="btn" aria-pressed={preset === name} onclick={() => load(name)}>
-					{name}
-				</button>
-			{/each}
-		</div>
+		<Segmented
+			size="sm"
+			options={names}
+			value={preset || null}
+			onchange={load}
+			label="Point cloud"
+		/>
 		<label class="control">
 			Scale ε <span class="val">{eps.toFixed(2)}</span>
-			<input type="range" min="0" max={top} step="0.005" bind:value={eps} />
+			<Slider min={0} max={top} step={0.005} bind:value={eps} />
 		</label>
 	</div>
 	<div class="demo">
@@ -217,14 +219,14 @@
 	{#snippet caption()}
 		Left: the complex at the chosen scale. Right: its Betti curves, with the cursor at ε (the β₀
 		curve is cut at 12). The readouts check the identity of this chapter: the graph of the complex
-		has a large cycle rank, almost all of it filled by triangles, and what is left is β₁. With "Two
-		loops", find the range of ε where β₁ = 2.
+		has a large cycle rank, almost all of it filled by triangles, and what is left is β₁. With “Two
+		loops”, find the range of ε where β₁ = 2.
 	{/snippet}
 </Figure>
 
 <Callout kind="key" title="What to take away">
 	<p>
-		A graph's loops and a complex's loops are different numbers. Study 4 measures both for the
+		A graph’s loops and a complex’s loops are different numbers. Study 4 measures both for the
 		neighbourhood of a transaction: the cycle rank of the graph, and the persistent loops of its
 		flag complex, which are what remains after triangles fill the rest (chapter 10).
 	</p>

@@ -1,6 +1,6 @@
 <script lang="ts">
 	import './layout.css';
-	import { onMount } from 'svelte';
+	import { onMount, flushSync } from 'svelte';
 	import favicon from '#lib/assets/favicon.svg';
 	import { page } from '$app/state';
 	import { resolve } from '$app/paths';
@@ -84,6 +84,19 @@
 		open = false;
 		studiesOpen = false;
 	});
+
+	// day and night cross-fade (where the browser supports view transitions); canvases are
+	// redrawn inside the update, so they fade with everything else
+	function switchTheme() {
+		const doc = document as Document & {
+			startViewTransition?: (cb: () => void) => { finished: Promise<void> };
+		};
+		const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+		if (!doc.startViewTransition || still) return theme.toggle();
+		document.documentElement.classList.add('theme-fade');
+		const vt = doc.startViewTransition(() => flushSync(() => theme.toggle()));
+		void vt.finished.finally(() => document.documentElement.classList.remove('theme-fade'));
+	}
 </script>
 
 <svelte:head>
@@ -156,7 +169,7 @@
 			</a>
 			<button
 				class="icon-btn"
-				onclick={() => theme.toggle()}
+				onclick={switchTheme}
 				aria-label={theme.current === 'day' ? 'Switch to night mode' : 'Switch to day mode'}
 				title={theme.current === 'day' ? 'Night mode' : 'Day mode'}
 			>
@@ -469,6 +482,7 @@
 		}
 		nav.open {
 			display: flex;
+			animation: nav-in 0.2s var(--ease-out);
 		}
 		.menu-pop {
 			position: static;
@@ -485,7 +499,23 @@
 			transform: none;
 		}
 		.foot {
-			grid-template-columns: 1fr 1fr;
+			grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+			gap: 1.75rem 1.5rem;
+		}
+		.f-about {
+			grid-column: 1 / -1;
+		}
+	}
+	@media (max-width: 520px) {
+		.foot-base {
+			flex-direction: column;
+			gap: 0.6rem;
+		}
+	}
+	@keyframes nav-in {
+		from {
+			opacity: 0;
+			transform: translateY(-6px);
 		}
 	}
 </style>

@@ -37,7 +37,8 @@ const TOKENS = [
 	'cloud-simplex',
 	'cloud-edge',
 	'cloud-point',
-	'cloud-glow'
+	'cloud-glow',
+	'graph-edge'
 ] as const;
 export type Token = (typeof TOKENS)[number];
 

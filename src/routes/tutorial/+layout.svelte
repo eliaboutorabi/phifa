@@ -6,6 +6,7 @@
 	import {
 		ArrowLeftIcon,
 		ArrowRightIcon,
+		ChevronDownIcon,
 		ClockIcon,
 		PaperIcon,
 		GoalIcon,
@@ -22,6 +23,13 @@
 	const next = $derived(i >= 0 && i < chapters.length - 1 ? chapters[i + 1] : null);
 	const parts = ['Foundations', 'Persistence', 'Inference', 'Graphs'] as const;
 	const href = (s: string) => `${resolve('/tutorial')}/${s}/`;
+
+	// the chapter list folds into a menu on narrow screens; it closes when a chapter is chosen
+	let menuOpen = $state(false);
+	$effect(() => {
+		void slug;
+		menuOpen = false;
+	});
 </script>
 
 {#if !ch}
@@ -52,6 +60,22 @@
 		</aside>
 
 		<article class="chapter">
+			<details class="mnav ui" bind:open={menuOpen}>
+				<summary>
+					<Icon icon={TutorialIcon} size={15} />
+					<span>Chapter {i + 1} of {chapters.length}</span>
+					<Icon icon={ChevronDownIcon} size={14} />
+				</summary>
+				<ol>
+					{#each chapters as c, k (c.slug)}
+						<li>
+							<a href={href(c.slug)} aria-current={c.slug === slug ? 'page' : undefined}>
+								<span class="num">{k + 1}</span>{c.title}
+							</a>
+						</li>
+					{/each}
+				</ol>
+			</details>
 			<header class="ch-head">
 				<p class="eyebrow"><Icon icon={ch.icon} size={15} />Chapter {i + 1} · {ch.part}</p>
 				<h1>{ch.title}</h1>
@@ -340,6 +364,76 @@
 		gap: 1rem;
 		margin-top: 3.5rem;
 	}
+	/* chapter menu for narrow screens */
+	.mnav {
+		display: none;
+		position: relative;
+		margin-bottom: 1.4rem;
+		font-size: 0.78rem;
+	}
+	.mnav summary {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+		list-style: none;
+		cursor: pointer;
+		padding: 0.4rem 0.8rem 0.4rem 0.7rem;
+		border: 1px solid var(--line);
+		border-radius: 999px;
+		background: var(--bg-1);
+		color: var(--ink);
+		font-weight: 500;
+		user-select: none;
+	}
+	.mnav summary::-webkit-details-marker {
+		display: none;
+	}
+	.mnav summary :global(.ico:last-child) {
+		color: var(--ink-faint);
+		transition: transform 0.2s var(--ease);
+	}
+	.mnav[open] summary :global(.ico:last-child) {
+		transform: rotate(180deg);
+	}
+	.mnav ol {
+		position: absolute;
+		z-index: 30;
+		top: calc(100% + 0.4rem);
+		left: 0;
+		width: min(20rem, 100%);
+		list-style: none;
+		margin: 0;
+		padding: 0.35rem;
+		border: 1px solid var(--line);
+		border-radius: var(--radius-sm);
+		background: var(--bg-1);
+		box-shadow: var(--shadow-pop);
+		animation: drop 0.18s var(--ease-out);
+	}
+	.mnav li a {
+		display: flex;
+		gap: 0.6rem;
+		align-items: baseline;
+		padding: 0.42rem 0.6rem;
+		border-radius: var(--radius-xs);
+		background: none;
+		color: var(--ink-dim);
+	}
+	.mnav li a:hover {
+		background: var(--hover);
+		color: var(--ink-bright);
+	}
+	.mnav li a[aria-current='page'] {
+		color: var(--ink-bright);
+		background: var(--gold-soft);
+		font-weight: 600;
+	}
+	@keyframes drop {
+		from {
+			opacity: 0;
+			transform: translateY(-4px);
+		}
+	}
 	.pg {
 		display: grid;
 		gap: 0.2rem;
@@ -374,10 +468,23 @@
 	}
 	@media (max-width: 980px) {
 		.tut {
-			grid-template-columns: 1fr;
+			grid-template-columns: minmax(0, 1fr);
+			padding-top: 1.4rem;
 		}
 		.side {
 			display: none;
+		}
+		.mnav {
+			display: block;
+		}
+	}
+	@media (max-width: 560px) {
+		.pager {
+			grid-template-columns: minmax(0, 1fr);
+			gap: 0.6rem;
+		}
+		.pt {
+			font-size: 1.12rem;
 		}
 	}
 </style>

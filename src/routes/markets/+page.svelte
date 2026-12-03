@@ -7,6 +7,7 @@
 	import PointCloud from '#lib/components/PointCloud.svelte';
 	import PersistenceDiagram from '#lib/components/PersistenceDiagram.svelte';
 	import M from '#lib/components/M.svelte';
+	import Segmented from '#lib/components/Segmented.svelte';
 	import { theme, alpha } from '#lib/theme.svelte.js';
 	import {
 		rips,
@@ -247,6 +248,15 @@
 		}
 	>;
 	const pct = (v: number, d = 0) => (100 * v).toFixed(d) + '%';
+	const sgnPct = (v: number, d = 0) => (v >= 0 ? '+' : '−') + pct(Math.abs(v), d);
+	/** Fixed decimals with a true minus sign. */
+	const fx = (v: number, d = 2) => v.toFixed(d).replace('-', '−');
+	/** "S&P peak 2007-10-09 (-57%)": true minus, and the date kept on one line. */
+	const evParts = (e: string) => {
+		const t = e.replace(' (GK)', ', Gidea\u2060–\u2060Katz').replace('(-', '(−');
+		const m = t.match(/^(.*?)(\d{4}-\d{2}-\d{2})(.*)$/);
+		return m ? { pre: m[1], date: m[2], post: m[3] } : { pre: t, date: '', post: '' };
+	};
 
 	// ---- ten universes, three twins (results/markets_panel.json) ----------------
 	type Cal = { above: number; below: number; above_ci: number[]; below_ci: number[] };
@@ -288,7 +298,7 @@
 	/>
 </svelte:head>
 
-<section class="plate head">
+<section class="plate page-head">
 	<p class="eyebrow"><Icon icon={MarketsIcon} size={15} />Study 1 · Equity markets</p>
 	<h1>Is there a topological crash signal?</h1>
 	<p class="lede">
@@ -317,10 +327,7 @@
 	</div>
 	<div>
 		<span class="stat">
-			{(vol['HAR+VIX+L1']['oos_r2_vs_HAR+VIX'] ?? 0) >= 0 ? '+' : ''}{pct(
-				vol['HAR+VIX+L1']['oos_r2_vs_HAR+VIX'] ?? 0,
-				1
-			)}
+			{sgnPct(vol['HAR+VIX+L1']['oos_r2_vs_HAR+VIX'] ?? 0, 1)}
 		</span>
 		<span class="stat-label">
 			out-of-sample gain from adding the norm to a HAR + VIX volatility forecast
@@ -335,21 +342,22 @@
 {:else}
 	<section class="wide explorer">
 		<div class="toolbar ui">
-			<div class="seg">
-				{#each Object.keys(ranges) as r (r)}
-					<button class="btn" aria-pressed={rangeName === r} onclick={() => (rangeName = r)}>
-						{r}
-					</button>
-				{/each}
-			</div>
-			<div class="seg">
+			<Segmented options={Object.keys(ranges)} bind:value={rangeName} label="Period shown" />
+			<div class="jumps">
+				<span class="faint">Jump to</span>
 				{#each Object.entries(data.events) as [name, d] (name)}
 					{#if name.includes('GK')}
-						<button class="btn" onclick={() => jumpTo(d)}>{name.replace(' (GK)', '')}</button>
+						<button
+							class="btn btn-sm"
+							aria-pressed={cursor === idxOf(sdates, d)}
+							onclick={() => jumpTo(d)}
+						>
+							{name.replace(' (GK)', '')}
+						</button>
 					{/if}
 				{/each}
 			</div>
-			<span class="faint">Drag across any chart to move the window.</span>
+			<span class="faint hint">Drag across any chart to move the window.</span>
 		</div>
 
 		<div class="charts panel">
@@ -405,13 +413,15 @@
 					<p class="eyebrow small">The {data.window}-day window ending</p>
 					<p class="date">{sdates[cursor]}</p>
 				</div>
-				<div class="seg ui">
-					{#each Object.entries(modeLabel) as [k, label] (k)}
-						<button class="btn" aria-pressed={mode === k} onclick={() => (mode = k as Mode)}>
-							{label}
-						</button>
-					{/each}
-				</div>
+				<Segmented
+					size="sm"
+					options={Object.entries(modeLabel).map(([value, label]) => ({
+						value: value as Mode,
+						label
+					}))}
+					bind:value={mode}
+					label="Coordinates of the window"
+				/>
 			</div>
 			<div class="w-body">
 				<figure>
@@ -421,12 +431,12 @@
 						showBalls={false}
 						showSimplices={false}
 						colors={ageColours}
-						width={280}
-						height={280}
+						width={260}
+						height={200}
 						label="Principal-component view of the window"
 					/>
 					<figcaption class="figure-caption">
-						The window's {data.window} days as points in 4-D (one coordinate per index), seen through
+						The window’s {data.window} days as points in 4-D (one coordinate per index), seen through
 						their first two principal components. Brighter points are more recent.
 					</figcaption>
 				</figure>
@@ -436,7 +446,7 @@
 						h1={win.obs.h1}
 						ghost={win.ghost}
 						max={dmax}
-						size={280}
+						size={260}
 						title="Persistence diagram of the window"
 					/>
 					<figcaption class="figure-caption">
@@ -488,14 +498,14 @@
 		</sup>
 		norm of its H₁ landscape, as Gidea and Katz did. For every window we then drew 40
 		<em>Gaussian twins</em>: clouds of 50 independent draws from a normal distribution with the
-		window's own mean and covariance. A twin has the same scale and correlation as the real window
+		window’s own mean and covariance. A twin has the same scale and correlation as the real window
 		and nothing else. If the topology carried information beyond the second moments, the real norm
-		would sit outside the twins' range more often than one time in twenty.
+		would sit outside the twins’ range more often than one time in twenty.
 	</p>
 	<p>
-		It does not. Only {pct(gn.share_above_95, 1)} of windows lie above their twin's 95th percentile and
+		It does not. Only {pct(gn.share_above_95, 1)} of windows lie above their twin’s 95th percentile and
 		{pct(gn.share_below_05, 1)} below the 5th; the real norm is, if anything, slightly smaller than a
-		Gaussian cloud's, as fat tails would predict (a few far points and a dense core make fewer mid-sized
+		Gaussian cloud’s, as fat tails would predict (a few far points and a dense core make fewer mid-sized
 		loops). A second null that shuffles each index independently, which keeps the marginal distributions
 		but destroys the correlation, puts the real norm below the 5th percentile in
 		{pct(pn.share_below_05)} of windows: correlation, not shape, is what separates the real cloud from
@@ -503,20 +513,22 @@
 	</p>
 	<p>
 		The scaling identity of <a href={`${resolve('/tutorial')}/landscapes/`}>tutorial chapter 5</a>
-		explains why. The norm is a sum of squared bar lengths, so it grows with the square of the
-		cloud's spread, and falls as correlation squeezes the cloud towards a line. A regression of the
-		log norm on log realised variance and mean correlation gives slopes of {R.explained_variance.ols_logL1_on_logrv_corr.coef.log_rv.toFixed(
+		explains why. The norm is a sum of squared bar lengths, so it grows with the square of the cloud’s
+		spread, and falls as correlation squeezes the cloud towards a line. A regression of the log norm on
+		log realised variance and mean correlation gives slopes of {fx(
+			R.explained_variance.ols_logL1_on_logrv_corr.coef.log_rv,
 			2
-		)} and {R.explained_variance.ols_logL1_on_logrv_corr.coef.mean_corr.toFixed(1)}
-		(t = {R.explained_variance.ols_logL1_on_logrv_corr.t.log_rv.toFixed(1)} and {R.explained_variance.ols_logL1_on_logrv_corr.t.mean_corr.toFixed(
+		)} and {fx(R.explained_variance.ols_logL1_on_logrv_corr.coef.mean_corr, 1)}
+		(t = {fx(R.explained_variance.ols_logL1_on_logrv_corr.t.log_rv, 1)} and {fx(
+			R.explained_variance.ols_logL1_on_logrv_corr.t.mean_corr,
 			1
 		)}).
 	</p>
 
 	<h2>The pre-crash trend</h2>
 	<p>
-		Gidea and Katz measured the trend of the norm's rolling variance (and of its low-frequency
-		power) over the 250 trading days before an event with Kendall's τ. We repeat the test for their
+		Gidea and Katz measured the trend of the norm’s rolling variance (and of its low-frequency
+		power) over the 250 trading days before an event with Kendall’s τ. We repeat the test for their
 		two events and for every later S&P 500 drawdown of 15% or more (seven episodes since 1998), and
 		compare each τ with the distribution of τ over all 250-day stretches in the sample (the
 		placebo). The placebo matters: τ is above {placebo[1].toFixed(2)}
@@ -528,9 +540,9 @@
 		).tau_var.toFixed(2)}), and so does realised variance itself (τ = {leh(
 			'Realised variance'
 		).tau_var.toFixed(2)}). With the norm series used as it is, the dot-com trend does not appear.
-		Under the detrending protocol of Gidea and Katz both trends replicate, but trends that strong are
-		then common at ordinary dates, and none of them is unusual against its placebo; nor is a trend
-		before any other drawdown.
+		Under the detrending protocol of Gidea and Katz both trends replicate, but trends that strong
+		are then common at ordinary dates, and none of them is unusual against its placebo; nor is a
+		trend before any other drawdown.
 	</p>
 </section>
 
@@ -545,11 +557,14 @@
 		</thead>
 		<tbody>
 			{#each kendallL1 as k (k.event)}
+				{@const ep = evParts(k.event)}
 				<tr>
-					<td>{k.event.replace(' (GK)', ', Gidea–Katz')}</td>
-					<td class="num">{k.tau_var.toFixed(2)}</td>
+					<td>
+						{ep.pre}{#if ep.date}<span class="nw">{ep.date}</span>{/if}{ep.post}
+					</td>
+					<td class="num">{fx(k.tau_var)}</td>
 					<td class="num" class:hot={k.p_var < 0.05}>{k.p_var.toFixed(2)}</td>
-					<td class="num">{k.tau_psd.toFixed(2)}</td>
+					<td class="num">{fx(k.tau_psd)}</td>
 					<td class="num" class:hot={k.p_psd < 0.05}>{k.p_psd.toFixed(2)}</td>
 				</tr>
 			{/each}
@@ -557,7 +572,7 @@
 	</table>
 	<p class="figure-caption">
 		Placebo p: share of all 250-day stretches with a τ at least as large. Placebo quantiles of τ for
-		the rolling variance: median {placebo[0].toFixed(2)}, 90% {placebo[1].toFixed(2)}, 95% {placebo[2].toFixed(
+		the rolling variance: median {fx(placebo[0])}, 90% {placebo[1].toFixed(2)}, 95% {placebo[2].toFixed(
 			2
 		)}. Full robustness tables (windows of 30 and 100 days, L<sup>2</sup> norms) are in the paper.
 	</p>
@@ -566,28 +581,27 @@
 <section class="prose">
 	<h2>Ten markets, three kinds of twin</h2>
 	<p>
-		A Gaussian twin keeps a window's covariance but not its tails, and return windows have heavy
+		A Gaussian twin keeps a window’s covariance but not its tails, and return windows have heavy
 		tails. Heavy tails make a dense core and a few far points, which form fewer loops, so against
 		Gaussian twins a real window looks as if it had <em>missing</em> topology. To separate the two
 		we repeated the test in ten universes (index blocks for the US, Europe, Asia-Pacific and the
 		Americas, US sector funds, ten large US stocks, a cross-asset block, four cryptocurrencies, and
 		delay embeddings of the S&P 500 and of Bitcoin), every fifth window, with {P.twins_per_window} twins
-		of three kinds: Gaussian; Gaussian with the window's covariance reproduced exactly; and
+		of three kinds: Gaussian; Gaussian with the window’s covariance reproduced exactly; and
 		<em>elliptical</em>, where each whitened return keeps its length and gets a random direction, so
-		that the twin keeps the window's covariance and its tails and nothing else.
+		that the twin keeps the window’s covariance and its tails and nothing else.
 	</p>
 	<p>
 		Against Gaussian twins the norm falls below the 5th percentile in {pct(Math.min(...gaussBelow))} to
 		{pct(Math.max(...gaussBelow))} of windows. Against elliptical twins that excess disappears in six
 		universes, and in {calibrated} of them both tails are within sampling error of the nominal 4.95%.
-		The elliptical-twin test is not exact, though: the twins are drawn from the window's own covariance
+		The elliptical-twin test is not exact, though: the twins are drawn from the window’s own covariance
 		and radii, and in nine or ten dimensions with heavy tails that alone pushes a window below its twins.
 		Calibrated against simulated windows that really are elliptical, the norm matches its twins in
-		{consistentEllip} universes. Where it departs ({departLabels}), it departs <em>downwards</em>: fewer
-		loops than a cloud with the same covariance and tails, which is the opposite of a crash signal. Before {evp.events} drawdowns of 20%
-		or more across the ten universes, the norm's pre-crash trend has a placebo p below 0.1 {evp[
-			'norm_p_below_0.1'
-		]}
+		{consistentEllip} universes. Where it departs ({departLabels}), it departs <em>downwards</em>:
+		fewer loops than a cloud with the same covariance and tails, which is the opposite of a crash
+		signal. Before {evp.events} drawdowns of 20% or more across the ten universes, the norm’s pre-crash
+		trend has a placebo p below 0.1 {evp['norm_p_below_0.1']}
 		times, where {(0.1 * evp.events).toFixed(1)} would be expected by chance.
 	</p>
 </section>
@@ -655,17 +669,19 @@
 		alone gives an AUC of {dd['RV'].auc.toFixed(3)}; a model with VIX, mean correlation and the
 		leading-eigenvalue share gives {dd['base'].auc.toFixed(3)}, and adding the landscape norm to it
 		gives
-		{dd['base+norm'].auc.toFixed(3)} (difference {dd['base+norm'].delta_vs_base?.toFixed(3)}, 95%
+		{dd['base+norm'].auc.toFixed(3)} (difference {fx(dd['base+norm'].delta_vs_base ?? 0, 3)}, 95%
 		interval
-		{dd['base+norm'].ci95?.[0].toFixed(3)} to {dd['base+norm'].ci95?.[1].toFixed(3)}). For
+		{fx(dd['base+norm'].ci95?.[0] ?? 0, 3)} to {fx(dd['base+norm'].ci95?.[1] ?? 0, 3)}). For
 		one-month-ahead realised volatility, a HAR model with VIX is not improved by the norm
-		(out-of-sample R² change {pct(vol['HAR+VIX+L1']['oos_r2_vs_HAR+VIX'] ?? 0, 2)}, Diebold–Mariano
-		p = {(vol['HAR+VIX+L1']['dm_vs_HAR+VIX']?.[1] ?? 1).toFixed(2)}).
+		(out-of-sample R² change {pct(vol['HAR+VIX+L1']['oos_r2_vs_HAR+VIX'] ?? 0, 2).replace(
+			'-',
+			'−'
+		)}, Diebold–Mariano p = {(vol['HAR+VIX+L1']['dm_vs_HAR+VIX']?.[1] ?? 1).toFixed(2)}).
 	</p>
 	<p>
 		The honest summary is that the landscape norm of a return window is a nonlinear, noisy
 		volatility and correlation index. That is not nothing: it is a reason the original finding
-		replicates where it does. But a claim that topology "sees" a crash coming has to beat a twin
+		replicates where it does. But a claim that topology “sees” a crash coming has to beat a twin
 		with the same covariance and tails, and on this evidence it does not.
 	</p>
 	<M
@@ -675,74 +691,66 @@
 </section>
 
 <style>
-	.head {
-		padding-top: 3.5rem;
-	}
-	.verdict {
-		display: grid;
-		grid-template-columns: repeat(3, 1fr);
-		gap: 1.5rem;
-		padding: 1.4rem 1.6rem;
-		margin: 1.5rem auto 2rem;
-	}
-	.verdict > div {
-		display: grid;
-		gap: 0.4rem;
-		align-content: start;
-	}
-	.verdict .stat-label {
-		text-transform: none;
-		letter-spacing: 0.01em;
-		font-size: 0.78rem;
-		line-height: 1.45;
+	.nw {
+		white-space: nowrap;
 	}
 	.explorer {
 		display: grid;
-		gap: 1rem;
+		grid-template-columns: minmax(0, 1fr);
+		gap: 0.9rem;
+		margin-bottom: 1rem;
 	}
 	.toolbar {
 		display: flex;
 		flex-wrap: wrap;
-		gap: 0.8rem;
+		gap: 0.7rem 1.25rem;
 		align-items: center;
-		font-size: 0.78rem;
+		font-size: 0.76rem;
 	}
-	.seg {
+	.jumps {
 		display: flex;
 		flex-wrap: wrap;
-		gap: 0.3rem;
-	}
-	.charts {
-		padding: 1rem 1rem 0.6rem;
-		display: grid;
+		align-items: center;
 		gap: 0.4rem;
 	}
+	.jumps .faint {
+		margin-right: 0.15rem;
+	}
+	.toolbar .hint {
+		margin-left: auto;
+	}
+	.charts {
+		padding: 1rem 1.1rem 0.6rem 0.6rem;
+		display: grid;
+		gap: 0.3rem;
+	}
 	.window {
-		padding: 1.2rem;
+		padding: 1.3rem 1.4rem 1.4rem;
 	}
 	.w-head {
 		display: flex;
 		justify-content: space-between;
 		align-items: end;
 		flex-wrap: wrap;
-		gap: 1rem;
-		margin-bottom: 0.8rem;
+		gap: 0.9rem 1rem;
+		margin-bottom: 1.1rem;
 	}
 	.date {
 		font-family: var(--font-elegant);
-		font-size: 1.8rem;
+		font-size: 1.75rem;
+		font-variant-numeric: lining-nums;
 		color: var(--gold-bright);
-		margin: 0;
+		margin: 0.25rem 0 0;
 		line-height: 1;
 	}
 	.small {
-		font-size: 0.66rem;
-		margin-bottom: 0.2rem;
+		font-size: 0.64rem;
+		margin: 0;
 	}
 	.w-body {
 		display: grid;
-		grid-template-columns: 280px 280px 1fr;
-		gap: 1.5rem;
+		grid-template-columns: 260px 260px minmax(0, 1fr);
+		gap: 1.75rem;
 		align-items: start;
 	}
 	figure {
@@ -750,34 +758,21 @@
 	}
 	.w-stats {
 		display: grid;
-		gap: 0.35rem;
-		font-size: 0.82rem;
-	}
-	.kv {
-		display: flex;
-		justify-content: space-between;
-		gap: 1rem;
-		border-bottom: 1px solid var(--line-faint);
-		padding-bottom: 0.25rem;
-	}
-	.kv span {
-		color: var(--ink-dim);
-	}
-	.kv b {
-		font-weight: 500;
-		color: var(--ink-bright);
-		font-variant-numeric: tabular-nums;
+		gap: 0;
 	}
 	.hot {
 		color: var(--rose) !important;
 	}
 	.w-stats hr {
-		margin: 0.5rem 0;
+		margin: 0.6rem 0 0.2rem;
+		border: 0;
+		height: 0;
 	}
 	.note {
-		font-size: 0.78rem;
-		line-height: 1.5;
-		margin-top: 0.5rem;
+		font-size: 0.76rem;
+		line-height: 1.55;
+		margin: 0.8rem 0 0;
+		text-wrap: pretty;
 	}
 	@media (max-width: 1000px) {
 		.w-body {
@@ -786,11 +781,21 @@
 		.w-stats {
 			grid-column: 1 / -1;
 		}
+		.toolbar .hint {
+			margin-left: 0;
+			width: 100%;
+		}
 	}
-	@media (max-width: 700px) {
-		.verdict,
+	@media (max-width: 640px) {
 		.w-body {
-			grid-template-columns: 1fr;
+			grid-template-columns: minmax(0, 1fr);
+			gap: 1.25rem;
+		}
+		.window {
+			padding: 1rem;
+		}
+		.charts {
+			padding: 0.7rem 0.6rem 0.4rem 0.2rem;
 		}
 	}
 </style>

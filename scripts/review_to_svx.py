@@ -72,7 +72,14 @@ def math(p: str) -> str:
     return "$`" + p[1:-1] + "`$"
 
 
-parts = [math(p) if p.startswith("$") else p.replace("{", "&#123;").replace("}", "&#125;") for p in parts]
+def smart(p: str) -> str:
+    """Typographic quotes and apostrophes in prose (math is split out before this)."""
+    p = re.sub(r'(^|[\s(\[—–])"', "\\1“", p)
+    p = re.sub(r"(^|[\s(\[—–])'", "\\1‘", p)
+    return p.replace('"', "”").replace("'", "’")
+
+
+parts = [math(p) if p.startswith("$") else smart(p).replace("{", "&#123;").replace("}", "&#125;") for p in parts]
 text = "".join(parts)
 
 head = """---

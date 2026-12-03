@@ -1,11 +1,14 @@
 <script lang="ts">
 	import Icon from '#lib/components/Icon.svelte';
-	import { PlaygroundIcon, TutorialIcon } from '#lib/icons.js';
+	import { PlaygroundIcon, TutorialIcon, PlayIcon, PauseIcon } from '#lib/icons.js';
 	import PointCloud from '#lib/components/PointCloud.svelte';
 	import PersistenceDiagram from '#lib/components/PersistenceDiagram.svelte';
 	import Barcode from '#lib/components/Barcode.svelte';
 	import LandscapePlot from '#lib/components/LandscapePlot.svelte';
 	import M from '#lib/components/M.svelte';
+	import Slider from '#lib/components/Slider.svelte';
+	import Segmented from '#lib/components/Segmented.svelte';
+	import { onDestroy } from 'svelte';
 	import { rips, landscapeNorm, persistenceEntropy, type Pair } from '#lib/tda/index.js';
 	import { presets, circle, noise } from '#lib/clouds.js';
 	import { resolve } from '$app/paths';
@@ -33,7 +36,32 @@
 		preset = name;
 		points = presets[name]();
 		selected = null;
+		eps = Math.min(eps, maxDeath);
 	}
+
+	// ---- sweep: let ε grow across the whole filtration in about four seconds ------
+	let playing = $state(false);
+	let raf = 0;
+	function stop() {
+		playing = false;
+		if (raf) cancelAnimationFrame(raf);
+		raf = 0;
+	}
+	function play() {
+		if (playing) return stop();
+		if (eps >= maxDeath * 0.98) eps = 0;
+		playing = true;
+		let last = performance.now();
+		const tick = (now: number) => {
+			const dt = Math.min(64, now - last);
+			last = now;
+			eps = Math.min(maxDeath, eps + (maxDeath * dt) / 4200);
+			if (eps >= maxDeath) return stop();
+			raf = requestAnimationFrame(tick);
+		};
+		raf = requestAnimationFrame(tick);
+	}
+	onDestroy(stop);
 
 	// ---- scaling demo: the same cloud at scale c ---------------------------
 	let c = $state(1);
@@ -41,7 +69,14 @@
 	const baseL1 = landscapeNorm(rips(base).h1, 1);
 	const scaled = $derived(base.map(([x, y]) => [c * x, c * y]));
 	const scaledL1 = $derived(landscapeNorm(rips(scaled).h1, 1));
-	const curve = Array.from({ length: 41 }, (_, i) => 0.25 + (i / 40) * 1.75);
+	const curve = Array.from({ length: 61 }, (_, i) => 0.25 + (i / 60) * 1.75);
+	// the chart is drawn at the width of its column
+	let sw = $state(0);
+	const SW = $derived(sw > 0 ? sw : 420);
+	const SH = $derived(Math.round(Math.min(260, Math.max(200, SW * 0.55))));
+	const sm = { l: 38, r: 14, t: 34, b: 34 };
+	const cx = (v: number) => sm.l + ((v - 0.25) / 1.75) * (SW - sm.l - sm.r);
+	const cy = (L: number) => SH - sm.b - (L / (4 * baseL1)) * (SH - sm.t - sm.b);
 
 	// ---- noise-only clouds still have H1 ------------------------------------
 	const nulls = Array.from({ length: 6 }, (_, i) => {
@@ -59,7 +94,7 @@
 	/>
 </svelte:head>
 
-<section class="plate head">
+<section class="plate page-head">
 	<p class="eyebrow"><Icon icon={PlaygroundIcon} size={15} />Playground</p>
 	<h1>From points to persistence</h1>
 	<p class="lede">
@@ -74,78 +109,94 @@
 	</p>
 </section>
 
-<section class="wide lab panel">
-	<div class="lab-left">
-		<div class="presets">
-			{#each Object.keys(presets) as name (name)}
-				<button class="btn" aria-pressed={preset === name} onclick={() => load(name)}>
-					{name}
-				</button>
-			{/each}
-		</div>
-		<PointCloud
-			{points}
-			{eps}
-			editable
-			highlight={selected?.edge ?? null}
-			onchange={(p) => {
-				points = p;
-				selected = null;
-				preset = '';
-			}}
-			label="Editable point cloud with its Vietoris–Rips complex"
+<section class="wide pg panel">
+	<div class="pg-left">
+		<Segmented
+			size="sm"
+			options={Object.keys(presets)}
+			value={preset || null}
+			onchange={load}
+			label="Preset point clouds"
 		/>
-		<label class="control">
-			<span>
-				scale ε = {eps.toFixed(2)} · balls of radius ε/2 · {h0Alive} component{h0Alive === 1
-					? ''
-					: 's'} · {h1Alive} loop{h1Alive === 1 ? '' : 's'}
+		<div class="cloud">
+			<PointCloud
+				{points}
+				{eps}
+				editable
+				highlight={selected?.edge ?? null}
+				onchange={(p) => {
+					points = p;
+					selected = null;
+					preset = '';
+				}}
+				label="Editable point cloud with its Vietoris–Rips complex"
+			/>
+		</div>
+		<div class="eps-row">
+			<button
+				class="icon-btn play"
+				aria-label={playing ? 'Pause the sweep' : 'Sweep ε across the filtration'}
+				title={playing ? 'Pause' : 'Sweep ε from 0 to the last death'}
+				onclick={play}
+			>
+				<Icon icon={playing ? PauseIcon : PlayIcon} size={14} />
+			</button>
+			<label class="control">
+				<span>Scale ε <span class="faint">(balls of radius ε/2)</span></span>
+				<span class="val">{eps.toFixed(2)}</span>
+				<Slider min={0} max={maxDeath} step={0.005} bind:value={eps} oninput={stop} />
+			</label>
+		</div>
+		<p class="counts ui">
+			<span class="chip">
+				<i style:background="var(--teal)"></i>{h0Alive} component{h0Alive === 1 ? '' : 's'}
 			</span>
-			<input type="range" min="0" max={maxDeath} step="0.005" bind:value={eps} />
-		</label>
+			<span class="chip">
+				<i style:background="var(--rose)"></i>{h1Alive} loop{h1Alive === 1 ? '' : 's'}
+			</span>
+			<span class="faint">{dgm.stats.edges} edges · computed in {dgm.stats.ms.toFixed(1)} ms</span>
+		</p>
 		<p class="figure-caption">
 			Drag a point to move it; shift-click empty space to add one. An edge joins two points within ε
 			of each other and a triangle fills in when all three edges are present (the Vietoris–Rips
 			complex). Click a rose point in the diagram to see the edge that creates that loop.
 		</p>
 	</div>
-	<div class="lab-right">
+	<div class="pg-right">
 		<div>
-			<p class="eyebrow small">Barcode</p>
-			<Barcode h0={dgm.h0} h1={dgm.h1} {eps} max={maxDeath} width={420} />
+			<p class="pane-label">Barcode</p>
+			<Barcode h0={dgm.h0} h1={dgm.h1} {eps} max={maxDeath} width={520} />
 		</div>
 		<div class="row2">
 			<div>
-				<p class="eyebrow small">Persistence diagram</p>
+				<p class="pane-label">Persistence diagram</p>
 				<PersistenceDiagram
 					h0={dgm.h0}
 					h1={dgm.h1}
 					{eps}
 					max={maxDeath}
-					size={260}
+					size={250}
 					{selected}
 					onselect={(p) => (selected = p)}
 				/>
 			</div>
-			<div class="stats">
-				<div><span class="stat">{dgm.h1.length}</span><span class="stat-label">H₁ pairs</span></div>
+			<dl class="stats">
 				<div>
-					<span class="stat">{L1.toPrecision(3)}</span><span class="stat-label">
-						landscape <span class="nocaps">‖λ‖₁</span>
-					</span>
+					<dt>H₁ pairs</dt>
+					<dd>{dgm.h1.length}</dd>
 				</div>
 				<div>
-					<span class="stat">{persistenceEntropy(dgm.h1).toFixed(2)}</span><span class="stat-label">
-						H₁ entropy
-					</span>
+					<dt>Landscape ‖λ‖₁</dt>
+					<dd>{L1.toPrecision(3)}</dd>
 				</div>
-				<div class="ui faint tiny">
-					{dgm.stats.edges} edges · computed in {dgm.stats.ms.toFixed(1)} ms
+				<div>
+					<dt>H₁ entropy</dt>
+					<dd>{persistenceEntropy(dgm.h1).toFixed(2)}</dd>
 				</div>
-			</div>
+			</dl>
 		</div>
 		<div>
-			<p class="eyebrow small">Persistence landscape (H₁)</p>
+			<p class="pane-label">Persistence landscape (H₁)</p>
 			<LandscapePlot pairs={dgm.h1} max={maxDeath} />
 		</div>
 	</div>
@@ -165,7 +216,7 @@
 	<p>
 		Diagrams are awkward inputs for statistics, so they are usually turned into vectors or
 		functions. The
-		<em>persistence landscape</em> of Bubenik stacks the "tent" functions of the pairs and keeps the
+		<em>persistence landscape</em> of Bubenik stacks the “tent” functions of the pairs and keeps the
 		k-th largest value at every scale. Its L<sup>p</sup> norm is the summary used most often in the finance
 		literature, following Gidea and Katz. For a single tent the integral is easy to do by hand, and summing
 		over pairs gives a closed form that this site and the paper both use:
@@ -191,60 +242,71 @@
 </section>
 
 <section class="plate panel scale-demo">
-	<div>
+	<div class="sd-left">
 		<PointCloud
 			points={scaled}
 			eps={0.6}
 			domain={[-2.4, 2.4, -2.4, 2.4]}
-			width={300}
-			height={300}
+			width={260}
+			height={260}
 			showBalls={false}
 			label="The same loop at scale c"
 		/>
 		<label class="control">
-			<span>scale c = {c.toFixed(2)}</span>
-			<input type="range" min="0.25" max="2" step="0.01" bind:value={c} />
+			<span>Scale c</span>
+			<span class="val">{c.toFixed(2)}</span>
+			<Slider min={0.25} max={2} step={0.01} bind:value={c} />
 		</label>
 	</div>
-	<div>
-		<svg viewBox="0 0 360 240" width="100%" role="img" aria-label="Landscape norm against scale">
+	<figure class="sd-right" bind:clientWidth={sw}>
+		<svg
+			viewBox="0 0 {SW} {SH}"
+			width={SW}
+			height={SH}
+			role="img"
+			aria-label="Landscape norm against scale"
+		>
 			{#each [0.5, 1, 1.5, 2] as v (v)}
-				<line
-					x1={40 + ((v - 0.25) / 1.75) * 300}
-					x2={40 + ((v - 0.25) / 1.75) * 300}
-					y1="16"
-					y2="206"
-					stroke="var(--line-faint)"
-				/>
-				<text x={40 + ((v - 0.25) / 1.75) * 300} y="222" class="tk" text-anchor="middle">{v}</text>
+				<line x1={cx(v)} x2={cx(v)} y1={sm.t - 6} y2={SH - sm.b} stroke="var(--line-faint)" />
+				<text x={cx(v)} y={SH - sm.b + 15} class="tk" text-anchor="middle">{v}</text>
 			{/each}
+			<line x1={sm.l} x2={SW - sm.r} y1={SH - sm.b} y2={SH - sm.b} stroke="var(--line)" />
 			<path
 				d={curve
-					.map(
-						(x, i) =>
-							`${i ? 'L' : 'M'}${40 + ((x - 0.25) / 1.75) * 300},${206 - ((x * x * baseL1) / (4 * baseL1)) * 190}`
-					)
+					.map((x, i) => `${i ? 'L' : 'M'}${cx(x).toFixed(1)},${cy(x * x * baseL1).toFixed(1)}`)
 					.join('')}
 				fill="none"
 				stroke="var(--gold)"
+				stroke-width="1.2"
 				stroke-dasharray="3 3"
 			/>
+			<line
+				x1={cx(c)}
+				x2={cx(c)}
+				y1={cy(scaledL1)}
+				y2={SH - sm.b}
+				stroke="var(--rose)"
+				stroke-opacity="0.35"
+			/>
 			<circle
-				cx={40 + ((c - 0.25) / 1.75) * 300}
-				cy={206 - (scaledL1 / (4 * baseL1)) * 190}
+				cx={cx(c)}
+				cy={cy(scaledL1)}
 				r="5"
 				fill="var(--rose)"
+				stroke="var(--bg-1)"
+				stroke-width="1.5"
 			/>
-			<text x="40" y="236" class="tk">scale c</text>
-			<text x="44" y="28" class="tk">
-				‖λ‖₁ = {scaledL1.toPrecision(3)} (c² × {baseL1.toPrecision(3)})
+			<text x={SW - sm.r} y={SH - 4} class="tk" text-anchor="end">scale c</text>
+			<text x={sm.l} y={14} class="tk strong">
+				‖λ‖₁ = {scaledL1.toPrecision(3)}
+				<tspan class="tk">= c² × {baseL1.toPrecision(3)}</tspan>
 			</text>
 		</svg>
-		<p class="figure-caption">
+		<figcaption class="figure-caption">
 			The rose dot is the H₁ landscape norm computed from scratch at each scale; the dashed curve is
 			c² times its value at c = 1. They coincide exactly.
-		</p>
-	</div>
+		</figcaption>
+	</figure>
 </section>
 
 <section class="prose">
@@ -252,7 +314,7 @@
 	<p>
 		The second fact the reader should keep in mind is that pure noise produces H₁ pairs. Below are
 		six samples of 50 independent Gaussian points; every one has a handful of short loops and a
-		positive landscape norm. A test that compares a market's topology with "no topology" will always
+		positive landscape norm. A test that compares a market’s topology with “no topology” will always
 		find something. The right comparison is with a <em>null model</em>: a cloud with the same scale
 		and correlation but no further structure. The <a href={resolve('/markets')}>markets study</a> builds
 		exactly that comparison.
@@ -289,93 +351,196 @@
 </section>
 
 <style>
-	.head {
-		padding-top: 3.5rem;
+	.tut-link {
+		margin-top: 1.4rem;
 	}
-	.lab {
+	.pg {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-		gap: 2rem;
-		padding: 1.5rem;
-		margin-bottom: 2rem;
+		gap: 2.25rem;
+		padding: 1.4rem 1.5rem 1.5rem;
+		margin-bottom: 2.5rem;
 	}
-	.lab-left {
+	.pg-left {
 		display: grid;
-		gap: 0.8rem;
+		gap: 0.9rem;
 		align-content: start;
-		justify-items: center;
+		min-width: 0;
 	}
-	.lab-left > * {
-		width: 100%;
+	.cloud {
+		display: flex;
+		justify-content: center;
+		padding: 0.25rem 0;
 	}
-	.lab-right {
+	.eps-row {
 		display: grid;
-		gap: 1rem;
-		align-content: start;
+		grid-template-columns: auto minmax(0, 1fr);
+		gap: 0.9rem;
+		align-items: end;
 	}
-	.presets {
+	.play {
+		margin-bottom: -0.2rem;
+	}
+	.counts {
 		display: flex;
 		flex-wrap: wrap;
-		gap: 0.4rem;
+		align-items: center;
+		gap: 0.45rem;
+		margin: 0;
+		font-size: 0.74rem;
+	}
+	.counts .chip {
+		font-variant-numeric: tabular-nums;
+		color: var(--ink);
+	}
+	.counts .chip i {
+		width: 7px;
+		height: 7px;
+		border-radius: 50%;
+	}
+	.counts .faint {
+		margin-left: auto;
+	}
+	.pg-left .figure-caption {
+		margin: 0.2rem 0 0;
+	}
+	.pg-right {
+		display: grid;
+		gap: 1.4rem;
+		align-content: start;
+		min-width: 0;
+		border-left: 1px solid var(--line-faint);
+		padding-left: 2.25rem;
+	}
+	.pane-label {
+		font-family: var(--font-ui);
+		font-size: 0.66rem;
+		font-weight: 600;
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
+		color: var(--ink-faint);
+		margin: 0 0 0.5rem;
 	}
 	.row2 {
 		display: grid;
-		grid-template-columns: 260px 1fr;
-		gap: 1rem;
+		grid-template-columns: minmax(0, 250px) minmax(0, 1fr);
+		gap: 1.5rem;
 		align-items: center;
 	}
 	.stats {
 		display: grid;
-		gap: 0.8rem;
+		gap: 1.1rem;
+		margin: 0;
 	}
-	.stats > div {
+	.stats div {
 		display: grid;
+		gap: 0.1rem;
 	}
-	.stats .stat {
-		font-size: 1.8rem;
+	.stats dt {
+		order: 2;
+		font-family: var(--font-ui);
+		font-size: 0.72rem;
+		color: var(--ink-faint);
 	}
-	.tiny {
-		font-size: 0.7rem;
-	}
-	.small {
-		font-size: 0.66rem;
-		margin-bottom: 0.2rem;
+	.stats dd {
+		order: 1;
+		margin: 0;
+		font-family: var(--font-elegant);
+		font-size: 1.65rem;
+		line-height: 1.05;
+		color: var(--gold-bright);
+		font-variant-numeric: lining-nums tabular-nums;
 	}
 	.scale-demo {
 		display: grid;
-		grid-template-columns: 300px 1fr;
-		gap: 2rem;
+		grid-template-columns: 260px minmax(0, 1fr);
+		gap: 2.25rem;
 		align-items: center;
-		padding: 1.5rem;
-		margin: 1rem auto 2rem;
+		padding: 1.5rem 1.6rem;
+		margin: 1.25rem auto 2.5rem;
+	}
+	.sd-left {
+		display: grid;
+		gap: 0.9rem;
+	}
+	.sd-right {
+		margin: 0;
+		min-width: 0;
+	}
+	.sd-right svg {
+		display: block;
+		overflow: visible;
 	}
 	.tk {
 		font-family: var(--font-ui);
 		font-size: 10px;
 		fill: var(--ink-faint);
+		font-variant-numeric: tabular-nums;
+	}
+	.tk.strong {
+		font-size: 11.5px;
+		fill: var(--ink-bright);
 	}
 	.nulls {
 		display: grid;
-		grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
-		gap: 0.8rem;
-		margin: 1rem auto 2rem;
+		grid-template-columns: repeat(6, minmax(0, 1fr));
+		gap: 0.75rem;
+		margin: 1.25rem auto 2.5rem;
 	}
 	.nulls figure {
 		margin: 0;
-		padding: 0.6rem;
+		padding: 0.7rem 0.7rem 0.6rem;
 		text-align: center;
 	}
 	figcaption {
 		font-size: 0.72rem;
-		margin-top: 0.3rem;
+		margin-top: 0.35rem;
 	}
-	@media (max-width: 900px) {
-		.lab,
+	@media (max-width: 960px) {
+		.pg,
 		.scale-demo {
-			grid-template-columns: 1fr;
+			grid-template-columns: minmax(0, 1fr);
+		}
+		.nulls {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+		.pg-right {
+			border-left: 0;
+			padding-left: 0;
+			border-top: 1px solid var(--line-faint);
+			padding-top: 1.4rem;
+		}
+		.sd-left {
+			max-width: 340px;
+			width: 100%;
+			justify-self: center;
+		}
+	}
+	@media (max-width: 640px) {
+		.pg {
+			padding: 1rem;
+			gap: 1.5rem;
 		}
 		.row2 {
-			grid-template-columns: 1fr;
+			grid-template-columns: minmax(0, 1fr);
+		}
+		.stats {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			gap: 0.75rem;
+		}
+		.stats dd {
+			font-size: 1.35rem;
+		}
+		.scale-demo {
+			padding: 1rem;
+		}
+		.counts .faint {
+			margin-left: 0;
+			width: 100%;
+		}
+		.nulls {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			gap: 0.5rem;
 		}
 	}
 </style>

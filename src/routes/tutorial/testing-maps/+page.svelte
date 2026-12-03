@@ -1,4 +1,6 @@
 <script lang="ts">
+	import Segmented from '#lib/components/Segmented.svelte';
+	import Slider from '#lib/components/Slider.svelte';
 	import { onDestroy } from 'svelte';
 	import { resolve } from '$app/paths';
 	import M from '#lib/components/M.svelte';
@@ -153,13 +155,13 @@
 
 <p>
 	Chapter 7 drew maps in which the outcome rate varies smoothly across the graph. This chapter asks
-	what such a map proves. It turns "the colours cluster" into a number, tests the number against two
+	what such a map proves. It turns “the colours cluster” into a number, tests the number against two
 	different nulls, and shows why only the second one asks a question topology could answer.
 </p>
 
-<h2>Moran's I on a graph</h2>
+<h2>Moran’s I on a graph</h2>
 <p>
-	Spatial statisticians measure whether neighbours resemble each other with Moran's <M tex="I" />.
+	Spatial statisticians measure whether neighbours resemble each other with Moran’s <M tex="I" />.
 	On a Ball Mapper graph with ball rates <M tex="v_j" />, deviations <M
 		tex={String.raw`z_j = v_j - \bar v`}
 	/>, <M tex="N" /> balls and edge set <M tex="E" />,
@@ -206,14 +208,12 @@
 			Extra risk in the pocket <span class="val">
 				{strength === 0 ? 'none' : `+${strength} on the log-odds`}
 			</span>
-			<input type="range" min="0" max="2" step="1" bind:value={sIdx} />
+			<Slider min={0} max={2} step={1} bind:value={sIdx} />
 		</label>
-		<label class="control">
-			Score bins <span class="val">{nBins}</span>
-			<select bind:value={nBins}>
-				{#each [5, 10, 20, 40] as k (k)}<option value={k}>{k}</option>{/each}
-			</select>
-		</label>
+		<div class="seg-control">
+			<span>Score bins</span>
+			<Segmented size="sm" options={[5, 10, 20, 40]} bind:value={nBins} label="Score bins" />
+		</div>
 		<button class="btn" onclick={() => (seed += 1)}>
 			<Icon icon={ShuffleIcon} size={15} />New sample
 		</button>
@@ -249,7 +249,7 @@
 	</div>
 	<div class="demo hists">
 		<div>
-			<p class="pane-title">Moran's I · labels shuffled</p>
+			<p class="pane-title">Moran’s I · labels shuffled</p>
 			<Histogram
 				values={res.permI}
 				observed={res.I}
@@ -260,7 +260,7 @@
 			<p class="pv ui">p = <b>{pv(res.I, res.permI)}</b></p>
 		</div>
 		<div>
-			<p class="pane-title">Moran's I · within score bins</p>
+			<p class="pane-title">Moran’s I · within score bins</p>
 			<Histogram
 				values={res.binI}
 				observed={res.I}
@@ -297,7 +297,7 @@
 		{n} simulated firms whose risk rises linearly towards the top right, plus an optional pocket of extra
 		risk (dashed circle). Top right: the firms coloured by their bin of the fitted logistic score, from
 		the lowest bin (dark) to the highest (rose); the colour changes along straight lines because the score
-		is linear. Bottom: {PERMS} shuffles under each null for two statistics, Moran's I on the Ball Mapper
+		is linear. Bottom: {PERMS} shuffles under each null for two statistics, Moran’s I on the Ball Mapper
 		graph and the share of failures among the 10 nearest neighbours of failures; rose is the observed
 		value, p is one-sided.
 		{done ? '' : 'Computing…'}
@@ -308,11 +308,11 @@
 <ol>
 	<li>
 		With no pocket, label permutation rejects for both statistics, usually at p = 0.01, the smallest
-		value possible with 99 shuffles. The score null does not reject. The map is "spatially
-		structured", and all of that structure is the linear gradient.
+		value possible with 99 shuffles. The score null does not reject. The map is “spatially
+		structured”, and all of that structure is the linear gradient.
 	</li>
 	<li>
-		Add the strongest pocket. Moran's I barely moves and the score null still does not reject it:
+		Add the strongest pocket. Moran’s I barely moves and the score null still does not reject it:
 		averaging over balls and edges dilutes a small region. The nearest-neighbour case share almost
 		always rejects. Draw a few new samples to see how often.
 	</li>
@@ -326,9 +326,9 @@
 <Callout kind="key" title="What to take away">
 	<p>
 		Label permutations reject almost always for any outcome that a useful score predicts, so a
-		significant Moran's I is evidence of a gradient, not of shape. The question that matters for
+		significant Moran’s I is evidence of a gradient, not of shape. The question that matters for
 		topology is answered by the linear-score null, and for that question the statistic matters too:
-		Moran's I keeps its size but has little power, and the nearest-neighbour share is a better
+		Moran’s I keeps its size but has little power, and the nearest-neighbour share is a better
 		choice.
 	</p>
 </Callout>
@@ -336,7 +336,7 @@
 <Callout kind="paper" title="In the paper">
 	<p>
 		On the real maps of Studies 2 and 3, label permutations reject strongly and the linear-score
-		null does not reject, for Moran's I or for the nearest-neighbour share, with in-sample or
+		null does not reject, for Moran’s I or for the nearest-neighbour share, with in-sample or
 		cross-fitted bins, coarse or fine, or a parametric bootstrap without bins. The methods note
 		studies the size and power of these tests by simulation. See <a href={resolve('/bankruptcy')}>
 			corporate failure
@@ -363,7 +363,7 @@
 	</p>
 </details>
 <details class="check">
-	<summary>Moran's I is 0.5 and label permutations give p = 0.001. What can you conclude?</summary>
+	<summary>Moran’s I is 0.5 and label permutations give p = 0.001. What can you conclude?</summary>
 	<p>
 		That the outcome is related to where a firm sits in the ratio space. Not that the map shows
 		anything a logistic regression on the same ratios would miss: for that you need the score null.
@@ -371,10 +371,6 @@
 </details>
 
 <style>
-	.controls select {
-		width: auto;
-		justify-self: start;
-	}
 	.demo.hists {
 		grid-template-columns: repeat(4, minmax(0, 1fr));
 		gap: 1rem;
@@ -392,10 +388,6 @@
 		font-variant-numeric: tabular-nums;
 	}
 	@media (max-width: 860px) {
-		.controls select {
-			width: auto;
-			justify-self: start;
-		}
 		.demo.hists {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}

@@ -73,8 +73,8 @@
 			tag: 'Study 2 · Accounting fraud',
 			title: 'Where do misstatements live?',
 			stat: fbm.morans_I.toFixed(2),
-			statLabel: `Moran's I of the AAER rate on the Ball Mapper graph (null 95th percentile ${fbm.morans_I_null_q95.toFixed(2)})`,
-			text: `146,045 firm-years from the public AAER benchmark, mapped by Ball Mapper and tested out of time. The map's structure is that of a linear score; local topology changes AUC by ${fd.mean >= 0 ? '+' : ''}${fd.mean.toFixed(3)} over raw items and geometry.`
+			statLabel: `Moran’s I of the AAER rate on the Ball Mapper graph (null 95th percentile ${fbm.morans_I_null_q95.toFixed(2)})`,
+			text: `146,045 firm-years from the public AAER benchmark, mapped by Ball Mapper and tested out of time. The map’s structure is that of a linear score; local topology changes AUC by ${fd.mean >= 0 ? '+' : '−'}${Math.abs(fd.mean).toFixed(3)} over raw items and geometry.`
 		},
 		{
 			href: '/bankruptcy' as const,
@@ -83,7 +83,7 @@
 			title: 'The shape of corporate failure',
 			stat: BK.neighbours['10'].lift.toFixed(1) + '×',
 			statLabel: 'concentration of failed firms among the neighbours of failed firms',
-			text: `6,819 Taiwanese firms in an Altman-style ratio space, with a Ball Mapper you can rebuild and recolour in your browser. Failure is local, and a straight line explains where; local topology adds ${bkd.d_auc_mean >= 0 ? '+' : ''}${bkd.d_auc_mean.toFixed(3)} AUC.`
+			text: `6,819 Taiwanese firms in an Altman-style ratio space, with a Ball Mapper you can rebuild and recolour in your browser. Failure is local, and a straight line explains where; local topology adds ${bkd.d_auc_mean >= 0 ? '+' : '−'}${Math.abs(bkd.d_auc_mean).toFixed(3)} AUC.`
 		},
 		{
 			href: '/network' as const,
@@ -92,7 +92,7 @@
 			title: 'The topology of a payment network',
 			stat: `${elDelta.mean >= 0 ? '+' : '−'}${Math.abs(elDelta.mean).toFixed(3)}`,
 			statLabel: 'change in average precision from adding ego-network topology to the best model',
-			text: `${EL.n_labelled.toLocaleString()} labelled Bitcoin transactions, with each neighbourhood's cycles and persistent homology computed live. On its own, neighbourhood topology predicts illicit payments mostly through the distances it is built from, and the transaction's own features already know it.`
+			text: `${EL.n_labelled.toLocaleString()} labelled Bitcoin transactions, with each neighbourhood’s cycles and persistent homology computed live. On its own, neighbourhood topology predicts illicit payments mostly through the distances it is built from, and the transaction’s own features already know it.`
 		}
 	];
 </script>
@@ -107,7 +107,9 @@
 
 <section class="wide hero">
 	<div class="hero-text">
-		<p class="eyebrow">Persistent homology · finance · accounting</p>
+		<p class="eyebrow">
+			<span>Persistent homology ·</span> <span>finance ·</span> <span>accounting</span>
+		</p>
 		<h1>What does topology <span class="iridescent">add</span>?</h1>
 		<p class="lede">
 			Topological data analysis promises to see the shape of markets and balance sheets: loops in
@@ -196,12 +198,12 @@
 			firms with the same score and every pattern remains. As a <em>predictor</em> the record is no better:
 			the celebrated landscape norm of return windows is explained by volatility, correlation and heavy
 			tails in ten markets, and local persistent homology adds nothing to raw accounting data, simple
-			geometry or a transaction's own features.
+			geometry or a transaction’s own features.
 		</p>
 		<p>
 			Relational data were the best hope, so we tested a payment network too. The topology of a
-			Bitcoin transaction's neighbourhood does carry signal, and illicit payments sit near fewer
-			cycles than licit ones, but nothing that the transaction's features do not already know. What
+			Bitcoin transaction’s neighbourhood does carry signal, and illicit payments sit near fewer
+			cycles than licit ones, but nothing that the transaction’s features do not already know. What
 			stays open is narrower: ledgers and account-based payments, where money can come back to where
 			it started.
 		</p>
@@ -210,8 +212,8 @@
 		<p class="eyebrow"><Icon icon={CheckListIcon} size={15} />Seven validation standards</p>
 		<ol class="ui">
 			<li>
-				Compare with a null that matches the claim (an elliptical twin for "shape beyond
-				covariance", a linear-score null for "structure a linear model misses"), and check its
+				Compare with a null that matches the claim (an elliptical twin for “shape beyond
+				covariance”, a linear-score null for “structure a linear model misses”), and check its
 				power.
 			</li>
 			<li>Report volatility, correlation and VIX alongside any norm.</li>
@@ -299,9 +301,19 @@
 		font-size: 1.6rem;
 		margin: 0.1rem 0 0.4rem;
 	}
-	.study p {
+	.study p:not(.eyebrow) {
 		font-size: 0.95rem;
 		margin: 0;
+	}
+	.study .eyebrow {
+		margin: 0 0 0.2rem;
+	}
+	.hero .eyebrow {
+		flex-wrap: wrap;
+		column-gap: 0.4em;
+	}
+	.hero .eyebrow span {
+		white-space: nowrap;
 	}
 	.stat-row {
 		display: grid;
@@ -426,10 +438,34 @@
 		.summary,
 		.studies,
 		.learn-card {
-			grid-template-columns: 1fr;
+			grid-template-columns: minmax(0, 1fr);
 		}
 		.hero {
 			padding-top: 2.5rem;
+			gap: 1.5rem;
+		}
+		.hero-art {
+			max-width: 24rem;
+			width: 100%;
+			justify-self: center;
+		}
+	}
+	@media (max-width: 640px) {
+		.learn-card {
+			padding: 1.3rem 1.2rem;
+			gap: 1.5rem;
+		}
+		.learn-list {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		.study {
+			padding: 1.2rem 1.2rem 1.25rem;
+		}
+		.study h2 {
+			font-size: 1.4rem;
+		}
+		.engine {
+			padding: 1.25rem 1.2rem;
 		}
 	}
 </style>

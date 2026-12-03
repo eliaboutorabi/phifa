@@ -8,6 +8,7 @@ import {
 	auc,
 	prCurve,
 	kendallTime,
+	kendallTimeRolling,
 	percentileRanks,
 	complexCounts,
 	betti
@@ -49,6 +50,21 @@ describe('tutorial helpers', () => {
 	it("Kendall's τ of a monotone series is ±1", () => {
 		expect(kendallTime([1, 2, 3, 4, 5])).toBe(1);
 		expect(kendallTime([5, 4, 3, 2, 1])).toBe(-1);
+	});
+
+	it('rolling Kendall τ equals the direct computation in every window', () => {
+		let u = 7;
+		const x = Array.from({ length: 400 }, (_, t) => {
+			u = (u * 16807) % 2147483647;
+			return Math.sin(t / 30) + u / 2147483647 + (t % 17 === 0 ? 0.5 : 0);
+		});
+		x[50] = x[51]; // a tie
+		const L = 60;
+		const r = kendallTimeRolling(x, L, 5);
+		const d: number[] = [];
+		for (let end = L; end <= x.length; end += 5) d.push(kendallTime(x, end - L, end));
+		expect(r.length).toBe(d.length);
+		r.forEach((v, i) => expect(v).toBeCloseTo(d[i], 12));
 	});
 
 	it('percentile ranks are uniform and average ties', () => {

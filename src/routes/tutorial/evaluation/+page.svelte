@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Slider from '#lib/components/Slider.svelte';
 	import { resolve } from '$app/paths';
 	import M from '#lib/components/M.svelte';
 	import LinePlot from '#lib/components/tutorial/LinePlot.svelte';
@@ -9,7 +10,7 @@
 	import Icon from '#lib/components/Icon.svelte';
 	import { ShuffleIcon } from '#lib/icons.js';
 	import { rng, gaussian } from '#lib/tda/index.js';
-	import { rocCurve, prCurve, auc, kendallTime } from '#lib/tutorial/sim.js';
+	import { rocCurve, prCurve, auc, kendallTime, kendallTimeRolling } from '#lib/tutorial/sim.js';
 
 	// ---- AUC and AP ---------------------------------------------------------------------------
 	let sep = $state(1.5);
@@ -42,11 +43,8 @@
 		for (let t = 1; t < T; t++) x[t] = phi * x[t - 1] + Math.sqrt(1 - phi * phi) * gaussian(u);
 		return x;
 	});
-	const placebo = $derived.by(() => {
-		const out: number[] = [];
-		for (let end = L; end <= T; end += 5) out.push(kendallTime(series, end - L, end));
-		return out;
-	});
+	// every 250-day window ending at L, L + 5, …, T (updated as the window slides: a few ms)
+	const placebo = $derived(kendallTimeRolling(series, L, 5));
 	let event = $state(1500);
 	const tauEvent = $derived(kendallTime(series, event - L, event));
 	const pPlacebo = $derived(placebo.filter((t) => t >= tauEvent).length / placebo.length);
@@ -63,6 +61,13 @@
 
 	// ---- expanding windows schematic --------------------------------------------------------
 	const years = [2000, 2001, 2002, 2003, 2004, 2005];
+	// the schema is laid out at its measured width: on a phone the blocks shrink, the text does not
+	let schW = $state(0);
+	const SW = $derived(schW > 0 ? schW : 640);
+	const schNarrow = $derived(SW < 520);
+	const sx0 = $derived(schNarrow ? 44 : 80);
+	const su = $derived(Math.min(62, (SW - 8 - sx0) / (1 + years.length - 1 + 150 / 62)));
+	const sGap = $derived(su * (14 / 62));
 </script>
 
 <svelte:head>
@@ -96,11 +101,11 @@
 	<div class="controls">
 		<label class="control">
 			Separation of cases <span class="val">{sep.toFixed(2)} sd</span>
-			<input type="range" min="0" max="3" step="0.05" bind:value={sep} />
+			<Slider min={0} max={3} step={0.05} bind:value={sep} />
 		</label>
 		<label class="control">
 			Base rate π <span class="val">{(100 * base).toFixed(1)}%</span>
-			<input type="range" min="0" max={rates.length - 1} step="1" bind:value={rateIdx} />
+			<Slider min={0} max={rates.length - 1} step={1} bind:value={rateIdx} />
 		</label>
 	</div>
 	<div class="demo">
@@ -167,73 +172,77 @@
 </p>
 
 <Figure n={2}>
-	<svg
-		viewBox="0 0 640 190"
-		class="schema"
-		role="img"
-		aria-label="Expanding-window evaluation with a gap"
-	>
-		{#each years as yr, k (yr)}
-			{@const yTop = 14 + k * 27}
-			{@const testX = 230 + k * 62}
-			<text x="8" y={yTop + 13} class="lab">test {yr}</text>
-			<rect
-				x="80"
-				y={yTop}
-				width={testX - 80 - 14}
-				height="17"
-				rx="3"
-				fill="var(--teal-soft)"
-				stroke="var(--teal)"
-				stroke-width="0.8"
-			/>
-			<rect
-				x={testX - 14}
-				y={yTop}
-				width="14"
-				height="17"
-				fill="var(--bg-2)"
-				stroke="var(--line)"
-				stroke-width="0.6"
-				stroke-dasharray="2 2"
-			/>
-			<rect
-				x={testX}
-				y={yTop}
-				width="62"
-				height="17"
-				rx="3"
-				fill="var(--gold-soft)"
-				stroke="var(--gold)"
-				stroke-width="0.8"
-			/>
-		{/each}
-		<g transform="translate(80 180)">
-			<rect
-				width="12"
-				height="8"
-				fill="var(--teal-soft)"
-				stroke="var(--teal)"
-				stroke-width="0.8"
-			/><text x="17" y="8" class="lab">training data</text>
-			<rect
-				x="120"
-				width="12"
-				height="8"
-				fill="var(--bg-2)"
-				stroke="var(--line)"
-				stroke-dasharray="2 2"
-			/><text x="137" y="8" class="lab">gap = horizon</text>
-			<rect
-				x="250"
-				width="12"
-				height="8"
-				fill="var(--gold-soft)"
-				stroke="var(--gold)"
-				stroke-width="0.8"
-			/><text x="267" y="8" class="lab">test year</text>
-		</g>
-	</svg>
+	<div class="schema-wrap" bind:clientWidth={schW}>
+		<svg
+			viewBox="0 0 {SW} 190"
+			width={SW}
+			height="190"
+			class="schema"
+			role="img"
+			aria-label="Expanding-window evaluation with a gap"
+		>
+			{#each years as yr, k (yr)}
+				{@const yTop = 14 + k * 27}
+				{@const testX = sx0 + su * (150 / 62) + k * su}
+				<text x="8" y={yTop + 13} class="lab">{schNarrow ? yr : `test ${yr}`}</text>
+				<rect
+					x={sx0}
+					y={yTop}
+					width={testX - sx0 - sGap}
+					height="17"
+					rx="3"
+					fill="var(--teal-soft)"
+					stroke="var(--teal)"
+					stroke-width="0.8"
+				/>
+				<rect
+					x={testX - sGap}
+					y={yTop}
+					width={sGap}
+					height="17"
+					fill="var(--bg-2)"
+					stroke="var(--line)"
+					stroke-width="0.6"
+					stroke-dasharray="2 2"
+				/>
+				<rect
+					x={testX}
+					y={yTop}
+					width={su}
+					height="17"
+					rx="3"
+					fill="var(--gold-soft)"
+					stroke="var(--gold)"
+					stroke-width="0.8"
+				/>
+			{/each}
+			<g transform="translate({schNarrow ? 8 : sx0} 180)">
+				<rect
+					width="12"
+					height="8"
+					fill="var(--teal-soft)"
+					stroke="var(--teal)"
+					stroke-width="0.8"
+				/><text x="17" y="8" class="lab">training data</text>
+				<rect
+					x={schNarrow ? 100 : 120}
+					width="12"
+					height="8"
+					fill="var(--bg-2)"
+					stroke="var(--line)"
+					stroke-dasharray="2 2"
+				/><text x={schNarrow ? 117 : 137} y="8" class="lab">gap = horizon</text>
+				<rect
+					x={schNarrow ? 204 : 250}
+					width="12"
+					height="8"
+					fill="var(--gold-soft)"
+					stroke="var(--gold)"
+					stroke-width="0.8"
+				/><text x={schNarrow ? 221 : 267} y="8" class="lab">test year</text>
+			</g>
+		</svg>
+	</div>
 	{#snippet caption()}
 		Expanding-window evaluation, as in Study 1. Each year is predicted by a model fitted on all
 		earlier days, with a gap equal to the forecast horizon so that no training target overlaps the
@@ -244,7 +253,7 @@
 
 <p>
 	Two further rules matter for the comparison itself. Compare <em>nested</em> models, the same model with
-	and without the topological block, so that any difference is the block's. And put an interval on the
+	and without the topological block, so that any difference is the block’s. And put an interval on the
 	difference with a bootstrap that respects dependence: blocks of consecutive days in Study 1, whole time
 	steps in Study 4, cases and non-cases resampled separately within each test year in Study 2.
 </p>
@@ -252,7 +261,7 @@
 <h2>Calibrate a trend against a placebo</h2>
 <p>
 	A famous argument for topological crash signals is a trend: in the 250 days before a crash, a
-	rolling statistic of the landscape norm rises steadily, and Kendall's <M tex={String.raw`\tau`} /> between
+	rolling statistic of the landscape norm rises steadily, and Kendall’s <M tex={String.raw`\tau`} /> between
 	the statistic and time is close to one. But a rolling statistic is very persistent, and persistent series
 	trend all the time. The fair question is how often a trend at least that strong appears in a 250-day
 	stretch chosen with no crash in mind.
@@ -271,11 +280,11 @@
 	<div class="controls">
 		<label class="control">
 			Persistence φ <span class="val">{phi}</span>
-			<input type="range" min="0" max={phis.length - 1} step="1" bind:value={phiIdx} />
+			<Slider min={0} max={phis.length - 1} step={1} bind:value={phiIdx} />
 		</label>
 		<label class="control">
 			Event day <span class="val">{event}</span>
-			<input type="range" min={L} max={T} step="5" bind:value={event} />
+			<Slider min={L} max={T} step={5} bind:value={event} />
 		</label>
 		<button class="btn" onclick={() => (seed += 1)}>
 			<Icon icon={ShuffleIcon} size={15} />New series
@@ -302,7 +311,7 @@
 				domain={[-1, 1]}
 				bins={40}
 				color="var(--violet)"
-				xLabel="Kendall's τ over a 250-day stretch"
+				xLabel="Kendall’s τ over a 250-day stretch"
 				height={150}
 				observedLabel="before the event"
 			/>
@@ -315,7 +324,7 @@
 	</div>
 	{#snippet caption()}
 		A simulated AR(1) series with persistence φ, standing in for a rolling statistic; there are no
-		events in it. Rose: the 250 days before the chosen "event". Histogram: τ over every 250-day
+		events in it. Rose: the 250 days before the chosen “event”. Histogram: τ over every 250-day
 		stretch (step 5), the placebo distribution. With φ = 0 large trends never happen; with φ close
 		to one they happen all the time, and a τ that looks dramatic has an unremarkable placebo p.
 	{/snippet}
@@ -324,7 +333,7 @@
 <Callout kind="paper" title="In the paper">
 	<p>
 		Study 1 reproduces the strong pre-Lehman trend of the norm and then calibrates it with exactly
-		this placebo. The trend is real but not rare, and realised volatility and the norm's Gaussian
+		this placebo. The trend is real but not rare, and realised volatility and the norm’s Gaussian
 		expectation trend even more strongly. Across 46 drawdowns in ten markets the trend test fires
 		about as often as its false-positive rate. See <a href={resolve('/markets')}>Study 1</a>.
 	</p>
@@ -364,6 +373,9 @@
 </details>
 
 <style>
+	.schema-wrap {
+		min-width: 0;
+	}
 	.schema {
 		width: 100%;
 		height: auto;
