@@ -1,0 +1,1878 @@
+{
+ "edelsbrunner2002": {
+  "note": "Topological persistence and simplification",
+  "crossref": {
+   "title": "Topological Persistence and Simplification",
+   "authors": [
+    "Edelsbrunner",
+    "Letscher",
+    "Zomorodian"
+   ],
+   "venue": "Discrete &amp; Computational Geometry",
+   "year": 2002,
+   "volume": "28",
+   "issue": "4",
+   "pages": "511-533",
+   "type": "journal-article"
+  },
+  "verified": true
+ },
+ "zomorodian2005": {
+  "note": "Computing persistent homology",
+  "crossref": {
+   "title": "Computing Persistent Homology",
+   "authors": [
+    "Afra Zomorodian",
+    "Gunnar Carlsson"
+   ],
+   "venue": "Discrete &amp; Computational Geometry",
+   "year": 2005,
+   "volume": "33",
+   "issue": "2",
+   "pages": "249-274",
+   "type": "journal-article"
+  },
+  "verified": true
+ },
+ "cohensteiner2007": {
+  "note": "Stability of persistence diagrams",
+  "crossref": {
+   "title": "Stability of Persistence Diagrams",
+   "authors": [
+    "David Cohen-Steiner",
+    "Herbert Edelsbrunner",
+    "John Harer"
+   ],
+   "venue": "Discrete &amp; Computational Geometry",
+   "year": 2007,
+   "volume": "37",
+   "issue": "1",
+   "pages": "103-120",
+   "type": "journal-article"
+  },
+  "verified": true
+ },
+ "carlsson2009": {
+  "note": "Topology and data",
+  "crossref": {
+   "title": "Topology and data",
+   "authors": [
+    "Gunnar Carlsson"
+   ],
+   "venue": "Bulletin of the American Mathematical Society",
+   "year": 2009,
+   "volume": "46",
+   "issue": "2",
+   "pages": "255-308",
+   "type": "journal-article"
+  },
+  "verified": true
+ },
+ "edelsbrunner2010": {
+  "note": "Computational topology book",
+  "crossref": {
+   "title": "Computational Topology",
+   "authors": [
+    "Herbert Edelsbrunner",
+    "John Harer"
+   ],
+   "venue": "American Mathematical Society",
+   "year": 2009,
+   "volume": null,
+   "issue": null,
+   "pages": null,
+   "type": "monograph"
+  },
+  "verified": true
+ },
+ "chazal2014": {
+  "note": "Persistence stability for geometric complexes",
+  "crossref": {
+   "title": "Persistence stability for geometric complexes",
+   "authors": [
+    "Frédéric Chazal",
+    "Vin de Silva",
+    "Steve Oudot"
+   ],
+   "venue": "Geometriae Dedicata",
+   "year": 2014,
+   "volume": "173",
+   "issue": "1",
+   "pages": "193-214",
+   "type": "journal-article"
+  },
+  "verified": true
+ },
+ "bubenik2015": {
+  "note": "Statistical TDA using persistence landscapes JMLR 16",
+  "arxiv": {
+   "title": "Statistical topological data analysis using persistence landscapes",
+   "authors": [
+    "Peter Bubenik"
+   ],
+   "year": 2012,
+   "journal_ref": "Journal of Machine Learning Research, 16 (2015), 77-102",
+   "doi": null,
+   "primary": "math.AT"
+  },
+  "verified": true
+ },
+ "adams2017": {
+  "note": "Persistence images JMLR 18",
+  "arxiv": {
+   "title": "Persistence Images: A Stable Vector Representation of Persistent Homology",
+   "authors": [
+    "Henry Adams",
+    "Sofya Chepushtanova",
+    "Tegan Emerson",
+    "Eric Hanson",
+    "Michael Kirby",
+    "Francis Motta",
+    "Rachel Neville",
+    "Chris Peterson",
+    "Patrick Shipman",
+    "Lori Ziegelmeier"
+   ],
+   "year": 2015,
+   "journal_ref": "Journal of Machine Learning Research 18 (2017), Number 8, 1-35",
+   "doi": null,
+   "primary": "cs.CG"
+  },
+  "verified": true
+ },
+ "singh2007": {
+  "note": "Mapper",
+  "crossref_error": "HTTP Error 429: Too Many Requests",
+  "verified": false
+ },
+ "dlotko2019ballmapper": {
+  "note": "Ball mapper",
+  "arxiv": {
+   "title": "Ball mapper: a shape summary for topological data analysis",
+   "authors": [
+    "Paweł Dłotko"
+   ],
+   "year": 2019,
+   "journal_ref": null,
+   "doi": null,
+   "primary": "math.AT"
+  },
+  "verified": true
+ },
+ "bauer2021": {
+  "note": "Ripser",
+  "crossref": {
+   "title": "Ripser: efficient computation of Vietoris–Rips persistence barcodes",
+   "authors": [
+    "Ulrich Bauer"
+   ],
+   "venue": "Journal of Applied and Computational Topology",
+   "year": 2021,
+   "volume": "5",
+   "issue": "3",
+   "pages": "391-423",
+   "type": "journal-article"
+  },
+  "verified": true
+ },
+ "tralie2018": {
+  "note": "Ripser.py",
+  "crossref": {
+   "title": "Ripser.py: A Lean Persistent Homology Library for Python",
+   "authors": [
+    "Christopher Tralie",
+    "Nathaniel Saul",
+    "Rann Bar-On"
+   ],
+   "venue": "Journal of Open Source Software",
+   "year": 2018,
+   "volume": "3",
+   "issue": "29",
+   "pages": "925",
+   "type": "journal-article"
+  },
+  "verified": true
+ },
+ "takens1981": {
+  "note": "Detecting strange attractors",
+  "crossref": {
+   "title": "Detecting strange attractors in turbulence",
+   "authors": [
+    "Floris Takens"
+   ],
+   "venue": "Lecture Notes in Mathematics Dynamical Systems and Turbulence, Warwick 1980",
+   "year": 1981,
+   "volume": null,
+   "issue": null,
+   "pages": "366-381",
+   "type": "book-chapter"
+  },
+  "verified": true
+ },
+ "ghrist2008": {
+  "note": "Barcodes",
+  "crossref": {
+   "title": "Barcodes: The persistent topology of data",
+   "authors": [
+    "Robert Ghrist"
+   ],
+   "venue": "Bulletin of the American Mathematical Society",
+   "year": 2007,
+   "volume": "45",
+   "issue": "1",
+   "pages": "61-75",
+   "type": "journal-article"
+  },
+  "verified": true
+ },
+ "otter2017": {
+  "note": "Roadmap computation PH",
+  "crossref": {
+   "title": "A roadmap for the computation of persistent homology",
+   "authors": [
+    "Nina Otter",
+    "Mason A Porter",
+    "Ulrike Tillmann",
+    "Peter Grindrod",
+    "Heather A Harrington"
+   ],
+   "venue": "EPJ Data Science",
+   "year": 2017,
+   "volume": "6",
+   "issue": "1",
+   "pages": "17",
+   "type": "journal-article"
+  },
+  "verified": true
+ },
+ "chazal2021": {
+  "note": "Intro to TDA",
+  "crossref": {
+   "title": "An Introduction to Topological Data Analysis: Fundamental and Practical Aspects for Data Scientists",
+   "authors": [
+    "Frédéric Chazal",
+    "Bertrand Michel"
+   ],
+   "venue": "Frontiers in Artificial Intelligence",
+   "year": 2021,
+   "volume": "4",
+   "issue": null,
+   "pages": "667963",
+   "type": "journal-article"
+  },
+  "verified": true
+ },
+ "tauzin2021": {
+  "note": "giotto-tda",
+  "arxiv": {
+   "title": "giotto-tda: A Topological Data Analysis Toolkit for Machine Learning and Data Exploration",
+   "authors": [
+    "Guillaume Tauzin",
+    "Umberto Lupo",
+    "Lewis Tunstall",
+    "Julian Burella Pérez",
+    "Matteo Caorsi",
+    "Wojciech Reise",
+    "Anibal Medina-Mardones",
+    "Alberto Dassatti",
+    "Kathryn Hess"
+   ],
+   "year": 2020,
+   "journal_ref": "NeurIPS 2020 workshop \"Topological Data Analysis and beyond\" (https://openreview.net/forum?id=fjQtZJOCTXf); JMLR 22 (https://www.jmlr.org/papers/v22/20-325.html)",
+   "doi": null,
+   "primary": "cs.LG"
+  },
+  "verified": true
+ },
+ "maria2014": {
+  "note": "GUDHI",
+  "crossref": {
+   "title": "The Gudhi Library: Simplicial Complexes and Persistent Homology",
+   "authors": [
+    "Clément Maria",
+    "Jean-Daniel Boissonnat",
+    "Marc Glisse",
+    "Mariette Yvinec"
+   ],
+   "venue": "Lecture Notes in Computer Science Mathematical Software – ICMS 2014",
+   "year": 2014,
+   "volume": null,
+   "issue": null,
+   "pages": "167-174",
+   "type": "book-chapter"
+  },
+  "verified": true
+ },
+ "theiler1992": {
+  "note": "Surrogate data",
+  "crossref": {
+   "title": "Testing for nonlinearity in time series: the method of surrogate data",
+   "authors": [
+    "James Theiler",
+    "Stephen Eubank",
+    "André Longtin",
+    "Bryan Galdrikian",
+    "J. Doyne Farmer"
+   ],
+   "venue": "Physica D: Nonlinear Phenomena",
+   "year": 1992,
+   "volume": "58",
+   "issue": "1-4",
+   "pages": "77-94",
+   "type": "journal-article"
+  },
+  "verified": true
+ },
+ "fasy2014": {
+  "note": "Confidence sets persistence diagrams",
+  "crossref": {
+   "title": "Confidence sets for persistence diagrams",
+   "authors": [
+    "Brittany Terese Fasy",
+    "Fabrizio Lecci",
+    "Alessandro Rinaldo",
+    "Larry Wasserman",
+    "Sivaraman Balakrishnan",
+    "Aarti Singh"
+   ],
+   "venue": "The Annals of Statistics",
+   "year": 2014,
+   "volume": "42",
+   "issue": "6",
+   "pages": "2301-2339",
+   "type": "journal-article"
+  },
+  "verified": true
+ },
+ "ali2023": {
+  "note": "Survey of vectorization methods",
+  "crossref": {
+   "title": "A Survey of Vectorization Methods in Topological Data Analysis",
+   "authors": [
+    "Dashti Ali",
+    "Aras Asaad",
+    "Maria-Jose Jimenez",
+    "Vidit Nanda",
+    "Eduardo Paluzo-Hidalgo",
+    "Manuel Soriano-Trigueros"
+   ],
+   "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence",
+   "year": 2023,
+   "volume": "45",
+   "issue": "12",
+   "pages": "14069-14080",
+   "type": "journal-article"
+  },
+  "verified": true
+ },
+ "gidea2018": {
+  "note": "Landscapes of crashes",
+  "crossref": {
+   "title": "Topological data analysis of financial time series: Landscapes of crashes",
+   "authors": [
+    "Marian Gidea",
+    "Yuri Katz"
+   ],
+   "venue": "Physica A: Statistical Mechanics and its Applications",
+   "year": 2018,
+   "volume": "491",
+   "issue": null,
+   "pages": "820-834",
+   "type": "journal-article"
+  },
+  "arxiv": {
+   "title": "Topological Data Analysis of Financial Time Series: Landscapes of Crashes",
+   "authors": [
+    "Marian Gidea",
+    "Yuri Katz"
+   ],
+   "year": 2017,
+   "journal_ref": null,
+   "doi": "10.1016/j.physa.2017.09.028",
+   "primary": "q-fin.MF"
+  },
+  "verified": true
+ },
+ "gidea2017": {
+  "note": "Critical transitions financial networks",
+  "arxiv": {
+   "title": "Topology data analysis of critical transitions in financial networks",
+   "authors": [
+    "Marian Gidea"
+   ],
+   "year": 2017,
+   "journal_ref": null,
+   "doi": null,
+   "primary": "q-fin.MF"
+  },
+  "verified": true
+ },
+ "gidea2020": {
+  "note": "Crypto critical transitions",
+  "crossref": {
+   "title": "Topological recognition of critical transitions in time series of cryptocurrencies",
+   "authors": [
+    "Marian Gidea",
+    "Daniel Goldsmith",
+    "Yuri Katz",
+    "Pablo Roldan",
+    "Yonah Shmalo"
+   ],
+   "venue": "Physica A: Statistical Mechanics and its Applications",
+   "year": 2020,
+   "volume": "548",
+   "issue": null,
+   "pages": "123843",
+   "type": "journal-article"
+  },
+  "verified": true
+ },
+ "katz2021": {
+  "note": "Time-resolved TDA market instabilities",
+  "crossref": {
+   "title": "Time-resolved topological data analysis of market instabilities",
+   "authors": [
+    "Yuri A. Katz",
+    "Alain Biem"
+   ],
+   "venue": "Physica A: Statistical Mechanics and its Applications",
+   "year": 2021,
+   "volume": "571",
+   "issue": null,
+   "pages": "125816",
+   "type": "journal-article"
+  },
+  "verified": true
+ },
+ "akingbade2024": {
+  "note": "Why TDA detects bubbles",
+  "crossref": {
+   "title": "Why topological data analysis detects financial bubbles?",
+   "authors": [
+    "Samuel W. Akingbade",
+    "Marian Gidea",
+    "Matteo Manzi",
+    "Vahid Nateghi"
+   ],
+   "venue": "Communications in Nonlinear Science and Numerical Simulation",
+   "year": 2024,
+   "volume": "128",
+   "issue": null,
+   "pages": "107665",
+   "type": "journal-article"
+  },
+  "arxiv": {
+   "title": "Why Topological Data Analysis Detects Financial Bubbles?",
+   "authors": [
+    "Samuel W. Akingbade",
+    "Marian Gidea",
+    "Matteo Manzi",
+    "Vahid Nateghi"
+   ],
+   "year": 2023,
+   "journal_ref": null,
+   "doi": null,
+   "primary": "q-fin.ST"
+  },
+  "verified": true
+ },
+ "ismail2022": {
+  "note": "Early warning signals PH",
+  "crossref": {
+   "title": "Early warning signals of financial crises using persistent homology",
+   "authors": [
+    "Mohd Sabri Ismail",
+    "Mohd Salmi Md Noorani",
+    "Munira Ismail",
+    "Fatimah Abdul Razak",
+    "Mohd Almie Alias"
+   ],
+   "venue": "Physica A: Statistical Mechanics and its Applications",
+   "year": 2022,
+   "volume": "586",
+   "issue": null,
+   "pages": "126459",
+   "type": "journal-article"
+  },
+  "verified": true
+ },
+ "rudkin2023uncertainty": {
+  "note": "Uncertainty volatility persistence norms",
+  "crossref": {
+   "title": "Uncertainty, volatility and the persistence norms of financial time series",
+   "authors": [
+    "Simon Rudkin",
+    "Wanling Qiu",
+    "Paweł Dłotko"
+   ],
+   "venue": "Expert Systems with Applications",
+   "year": 2023,
+   "volume": "223",
+   "issue": null,
+   "pages": "119894",
+   "type": "journal-article"
+  },
+  "arxiv": {
+   "title": "Uncertainty, volatility and the persistence norms of financial time series",
+   "authors": [
+    "Simon Rudkin",
+    "Wanling Qiu",
+    "Pawel Dlotko"
+   ],
+   "year": 2021,
+   "journal_ref": null,
+   "doi": null,
+   "primary": "q-fin.GN"
+  },
+  "verified": true
+ },
+ "aromi2021": {
+  "note": "Topological features multivariate distributions covariance",
+  "crossref": {
+   "title": "Topological features of multivariate distributions: Dependency on the covariance matrix",
+   "authors": [
+    "Lloyd L. Aromi",
+    "Yuri A. Katz",
+    "Josep Vives"
+   ],
+   "venue": "Communications in Nonlinear Science and Numerical Simulation",
+   "year": 2021,
+   "volume": "103",
+   "issue": null,
+   "pages": "105996",
+   "type": "journal-article"
+  },
+  "verified": true
+ },
+ "akingbade2026": {
+  "note": "Null-validated topological signatures",
+  "crossref": {
+   "title": "Null-validated topological signatures of financial market dynamics",
+   "authors": [
+    "Samuel W. Akingbade"
+   ],
+   "venue": "Communications in Nonlinear Science and Numerical Simulation",
+   "year": 2026,
+   "volume": "163",
+   "issue": null,
+   "pages": "110630",
+   "type": "journal-article"
+  },
+  "arxiv": {
+   "title": "Null-Validated Topological Signatures of Financial Market Dynamics",
+   "authors": [
+    "Samuel W. Akingbade"
+   ],
+   "year": 2026,
+   "journal_ref": null,
+   "doi": "10.1016/j.cnsns.2026.110630",
+   "primary": "q-fin.ST"
+  },
+  "verified": true
+ },
+ "valdivia2023": {
+  "note": "Topological variability",
+  "crossref": {
+   "title": "Topological variability in financial markets",
+   "authors": [
+    "Aaron D Valdivia"
+   ],
+   "venue": "Quantitative Finance and Economics",
+   "year": 2023,
+   "volume": "7",
+   "issue": "3",
+   "pages": "391-402",
+   "type": "journal-article"
+  },
+  "verified": true
+ },
+ "guritanu2025": {
+  "note": "Topological ML financial crisis detection",
+  "crossref": {
+   "title": "Topological Machine Learning for Financial Crisis Detection: Early Warning Signals from Persistent Homology",
+   "authors": [
+    "Ecaterina Guritanu",
+    "Enrico Barbierato",
+    "Alice Gatti"
+   ],
+   "venue": "Computers",
+   "year": 2025,
+   "volume": "14",
+   "issue": "10",
+   "pages": "408",
+   "type": "journal-article"
+  },
+  "verified": true
+ },
+ "baitinger2021": {
+  "note": "Better turbulence index",
+  "crossref": {
+   "title": "The better turbulence index? Forecasting adverse financial markets regimes with persistent homology",
+   "authors": [
+    "Eduard Baitinger",
+    "Samuel Flegel"
+   ],
+   "venue": "Financial Markets and Portfolio Management",
+   "year": 2021,
+   "volume": "35",
+   "issue": "3",
+   "pages": "277-308",
+   "type": "journal-article"
+  },
+  "verified": true
+ },
+ "ruizortiz2022": {
+  "note": "PH turbulence index",
+  "arxiv": {
+   "title": "A persistent-homology-based turbulence index & some applications of TDA on financial markets",
+   "authors": [
+    "Miguel A. Ruiz-Ortiz",
+    "José Carlos Gómez-Larrañaga",
+    "Jesús Rodríguez-Viorato"
+   ],
+   "year": 2022,
+   "journal_ref": null,
+   "doi": null,
+   "primary": "q-fin.MF"
+  },
+  "verified": true
+ },
+ "goel2020": {
+  "note": "TDA in investment decisions",
+  "crossref": {
+   "title": "Topological data analysis in investment decisions",
+   "authors": [
+    "Anubha Goel",
+    "Puneet Pasricha",
+    "Aparna Mehra"
+   ],
+   "venue": "Expert Systems with Applications",
+   "year": 2020,
+   "volume": "147",
+   "issue": null,
+   "pages": "113222",
+   "type": "journal-article"
+  },
+  "verified": true
+ },
+ "goel2026omega": {
+  "note": "Risk reduced sparse index tracking",
+  "crossref": {
+   "title": "Risk reduced sparse index tracking portfolio: A topological data analysis approach",
+   "authors": [
+    "Anubha Goel",
+    "Puneet Pasricha",
+    "Juho Kanniainen"
+   ],
+   "venue": "Omega",
+   "year": 2026,
+   "volume": "138",
+   "issue": null,
+   "pages": "103432",
+   "type": "journal-article"
+  },
+  "arxiv": {
+   "title": "Sparse Index Tracking via Topological Learning",
+   "authors": [
+    "Anubha Goel",
+    "Puneet Pasricha",
+    "Juho Kanniainen"
+   ],
+   "year": 2023,
+   "journal_ref": null,
+   "doi": null,
+   "primary": "cs.CE"
+  },
+  "verified": true
+ },
+ "goel2025qf": {
+  "note": "Sparse portfolio selection TDA clustering",
+  "crossref": {
+   "title": "Sparse portfolio selection via topological data analysis based clustering",
+   "authors": [
+    "Anubha Goel",
+    "Damir Filipović",
+    "Puneet Pasricha"
+   ],
+   "venue": "Quantitative Finance",
+   "year": 2025,
+   "volume": "25",
+   "issue": "8",
+   "pages": "1261-1291",
+   "type": "journal-article"
+  },
+  "arxiv": {
+   "title": "Sparse Portfolio Selection via Topological Data Analysis based Clustering",
+   "authors": [
+    "Anubha Goel",
+    "Damir Filipović",
+    "Puneet Pasricha"
+   ],
+   "year": 2024,
+   "journal_ref": null,
+   "doi": null,
+   "primary": "q-fin.PM"
+  },
+  "verified": true
+ },
+ "goel2026ptr": {
+  "note": "Class of topological portfolios",
+  "arxiv": {
+   "title": "Class of topological portfolios: Are they better than classical portfolios?",
+   "authors": [
+    "Anubha Goel",
+    "Amita Sharma",
+    "Juho Kanniainen"
+   ],
+   "year": 2026,
+   "journal_ref": null,
+   "doi": null,
+   "primary": "q-fin.PM"
+  },
+  "verified": true
+ },
+ "souto2023": {
+  "note": "Topological tail dependence",
+  "crossref": {
+   "title": "Topological tail dependence: Evidence from forecasting realized volatility",
+   "authors": [
+    "Hugo Gobato Souto"
+   ],
+   "venue": "The Journal of Finance and Data Science",
+   "year": 2023,
+   "volume": "9",
+   "issue": null,
+   "pages": "100107",
+   "type": "journal-article"
+  },
+  "verified": true
+ },
+ "souto2024": {
+  "note": "Generalization TTD",
+  "crossref": {
+   "title": "A generalization of the Topological Tail Dependence theory: From indices to individual stocks",
+   "authors": [
+    "Hugo Gobato Souto",
+    "Amir Moradi"
+   ],
+   "venue": "Decision Analytics Journal",
+   "year": 2024,
+   "volume": "12",
+   "issue": null,
+   "pages": "100512",
+   "type": "journal-article"
+  },
+  "verified": true
+ },
+ "rudkin2023crypto": {
+  "note": "Topology of cryptocurrency markets",
+  "crossref": {
+   "title": "On the topology of cryptocurrency markets",
+   "authors": [
+    "Simon Rudkin",
+    "Wanling Rudkin",
+    "Paweł Dłotko"
+   ],
+   "venue": "International Review of Financial Analysis",
+   "year": 2023,
+   "volume": "89",
+   "issue": null,
+   "pages": "102759",
+   "type": "journal-article"
+  },
+  "verified": true
+ },
+ "yen2021": {
+  "note": "TDA SGX Taiwan",
+  "crossref": {
+   "title": "Using Topological Data Analysis (TDA) and Persistent Homology to Analyze the Stock Markets in Singapore and Taiwan",
+   "authors": [
+    "Peter Tsung-Wen Yen",
+    "Siew Ann Cheong"
+   ],
+   "venue": "Frontiers in Physics",
+   "year": 2021,
+   "volume": "9",
+   "issue": null,
+   "pages": "572216",
+   "type": "journal-article"
+  },
+  "verified": true
+ },
+ "kim2021flash": {
+  "note": "Flash crash TDA",
+  "crossref": {
+   "title": "Investigation of flash crash via topological data analysis",
+   "authors": [
+    "Wonse Kim",
+    "Younng-Jin Kim",
+    "Gihyun Lee",
+    "Woong Kook"
+   ],
+   "venue": "Topology and its Applications",
+   "year": 2021,
+   "volume": "301",
+   "issue": null,
+   "pages": "107523",
+   "type": "journal-article"
+  },
+  "arxiv": {
+   "title": "Investigation of Flash Crash via Topological Data Analysis",
+   "authors": [
+    "Wonse Kim",
+    "Younng-Jin Kim",
+    "Gihyun Lee",
+    "Woong Kook"
+   ],
+   "year": 2020,
+   "journal_ref": null,
+   "doi": null,
+   "primary": "q-fin.ST"
+  },
+  "verified": true
+ },
+ "majumdar2020": {
+  "note": "Clustering and classification time series TDA",
+  "crossref": {
+   "title": "Clustering and classification of time series using topological data analysis with applications to finance",
+   "authors": [
+    "Sourav Majumdar",
+    "Arnab Kumar Laha"
+   ],
+   "venue": "Expert Systems with Applications",
+   "year": 2020,
+   "volume": "162",
+   "issue": null,
+   "pages": "113868",
+   "type": "journal-article"
+  },
+  "verified": true
+ },
+ "song2025": {
+  "note": "Crypto topological transitions EWS",
+  "crossref": {
+   "title": "Can topological transitions in cryptocurrency systems serve as early warning signals for extreme fluctuations in traditional markets?",
+   "authors": [
+    "Shijia Song",
+    "Handong Li"
+   ],
+   "venue": "Physica A: Statistical Mechanics and its Applications",
+   "year": 2025,
+   "volume": "657",
+   "issue": null,
+   "pages": "130194",
+   "type": "journal-article"
+  },
+  "verified": true
+ },
+ "yao2025": {
+  "note": "Change point detection TDA",
+  "crossref": {
+   "title": "Change Point Detection in Financial Market Using Topological Data Analysis",
+   "authors": [
+    "Jian Yao",
+    "Jingyan Li",
+    "Jie Wu",
+    "Mengxi Yang",
+    "Xiaoxi Wang"
+   ],
+   "venue": "Systems",
+   "year": 2025,
+   "volume": "13",
+   "issue": "10",
+   "pages": "875",
+   "type": "journal-article"
+  },
+  "verified": true
+ },
+ "arvanitis2024": {
+  "note": "Mild explosivity PH crypto bubbles",
+  "crossref": {
+   "title": "Mild explocivity, persistent homology and cryptocurrencies' bubbles: An empirical exercise",
+   "authors": [
+    "Stelios Arvanitis",
+    "Michalis Detsis"
+   ],
+   "venue": "AIMS Mathematics",
+   "year": 2024,
+   "volume": "9",
+   "issue": "1",
+   "pages": "896-917",
+   "type": "journal-article"
+  },
+  "verified": true
+ },
+ "souto2024fintda": {
+  "note": "FinTDA",
+  "crossref": {
+   "title": "FinTDA: Python package for estimating market change through persistent homology diagrams",
+   "authors": [
+    "Hugo Gobato Souto",
+    "Ismail Baris",
+    "Storm Koert Heuvel",
+    "Amir Moradi"
+   ],
+   "venue": "Software Impacts",
+   "year": 2024,
+   "volume": "20",
+   "issue": null,
+   "pages": "100637",
+   "type": "journal-article"
+  },
+  "verified": true
+ },
+ "dlotko2023datasaurus": {
+  "note": "Persistence norms and the datasaurus",
+  "arxiv": {
+   "title": "Persistence Norms and the Datasaurus",
+   "authors": [
+    "Pawel Dlotko",
+    "Simon Rudkin"
+   ],
+   "year": 2023,
+   "journal_ref": null,
+   "doi": null,
+   "primary": "stat.ME"
+  },
+  "verified": true
+ },
+ "edelsbrunner2026jpm": {
+  "note": "Topological view of financial markets",
+  "crossref": {
+   "title": "A Topological View of Financial Markets: Rethinking Markets as Shapes with Hidden Structure: Conceptual Framework and Portfolio Implications",
+   "authors": [
+    "Herbert Edelsbrunner",
+    "Frank J. Fabozzi",
+    "Gueorgui S. Konstantinov"
+   ],
+   "venue": "The Journal of Portfolio Management",
+   "year": 2026,
+   "volume": "52",
+   "issue": "10",
+   "pages": "10-20",
+   "type": "journal-article"
+  },
+  "verified": true
+ },
+ "sandhu2016": {
+  "note": "Ricci curvature financial fragility",
+  "crossref": {
+   "title": "Ricci curvature: An economic indicator for market fragility and systemic risk",
+   "authors": [
+    "Romeil S. Sandhu",
+    "Tryphon T. Georgiou",
+    "Allen R. Tannenbaum"
+   ],
+   "venue": "Science Advances",
+   "year": 2016,
+   "volume": "2",
+   "issue": "5",
+   "pages": "e1501495",
+   "type": "journal-article"
+  },
+  "verified": true
+ },
+ "sharma2026mixup": {
+  "note": "Mixup barcodes",
+  "arxiv": {
+   "title": "Mixup Barcodes for Topology-Aware Financial Decision Making",
+   "authors": [
+    "Buddha Nath Sharma",
+    "Joe Opitz",
+    "Adam Moser",
+    "Sayam Palrecha",
+    "Sushovan Majhi",
+    "Atish Mitra"
+   ],
+   "year": 2026,
+   "journal_ref": null,
+   "doi": null,
+   "primary": "stat.AP"
+  },
+  "verified": true
+ },
+ "qiu2020": {
+  "note": "Corporate failure Ball Mapper Z-score",
+  "crossref": {
+   "title": "Refining understanding of corporate failure through a topological data analysis mapping of Altman’s Z-score model",
+   "authors": [
+    "Wanling Qiu",
+    "Simon Rudkin",
+    "Paweł Dłotko"
+   ],
+   "venue": "Expert Systems with Applications",
+   "year": 2020,
+   "volume": "156",
+   "issue": null,
+   "pages": "113475",
+   "type": "journal-article"
+  },
+  "arxiv": {
+   "title": "Refining Understanding of Corporate Failure through a Topological Data Analysis Mapping of Altman's Z-Score Model",
+   "authors": [
+    "Wanling Qiu",
+    "Simon Rudkin",
+    "Pawel Dlotko"
+   ],
+   "year": 2020,
+   "journal_ref": null,
+   "doi": null,
+   "primary": "q-fin.GN"
+  },
+  "verified": true
+ },
+ "dlotko2024ejf": {
+  "note": "Financial ratios and stock returns",
+  "crossref": {
+   "title": "Financial ratios and stock returns reappraised through a topological data analysis lens",
+   "authors": [
+    "P. Dłotko",
+    "W. Qiu",
+    "S. T. Rudkin"
+   ],
+   "venue": "The European Journal of Finance",
+   "year": 2024,
+   "volume": "30",
+   "issue": "1",
+   "pages": "53-77",
+   "type": "journal-article"
+  },
+  "arxiv": {
+   "title": "Financial ratios and stock returns reappraised through a topological data analysis lens",
+   "authors": [
+    "Pawel Dlotko",
+    "Wanling Qiu",
+    "Simon Rudkin"
+   ],
+   "year": 2019,
+   "journal_ref": null,
+   "doi": null,
+   "primary": "q-fin.ST"
+  },
+  "verified": true
+ },
+ "dlotko2022bmfinance": {
+  "note": "Ball Mapper for finance",
+  "arxiv": {
+   "title": "Topological Data Analysis Ball Mapper for Finance",
+   "authors": [
+    "Pawel Dlotko",
+    "Wanling Qiu",
+    "Simon Rudkin"
+   ],
+   "year": 2022,
+   "journal_ref": null,
+   "doi": null,
+   "primary": "q-fin.GN"
+  },
+  "verified": true
+ },
+ "dlotko2019macro": {
+  "note": "Topologically mapping the macroeconomy",
+  "arxiv": {
+   "title": "Topologically Mapping the Macroeconomy",
+   "authors": [
+    "Pawel Dlotko",
+    "Simon Rudkin",
+    "Wanling Qiu"
+   ],
+   "year": 2019,
+   "journal_ref": null,
+   "doi": null,
+   "primary": "econ.EM"
+  },
+  "verified": true
+ },
+ "goel2026insider": {
+  "note": "Topological clustering agents information contagion",
+  "crossref": {
+   "title": "Topological clustering of agents in information contagions: Application to financial markets",
+   "authors": [
+    "Anubha Goel",
+    "Henri Hansen",
+    "Juho Kanniainen"
+   ],
+   "venue": "Expert Systems with Applications",
+   "year": 2026,
+   "volume": "305",
+   "issue": null,
+   "pages": "130789",
+   "type": "journal-article"
+  },
+  "arxiv": {
+   "title": "Topological Clustering of Agents in Hidden Information Contagions: Application to Financial Markets",
+   "authors": [
+    "Anubha Goel",
+    "Henri Hansen",
+    "Juho Kanniainen"
+   ],
+   "year": 2024,
+   "journal_ref": null,
+   "doi": null,
+   "primary": "stat.ME"
+  },
+  "verified": true
+ },
+ "charmpi2025": {
+  "note": "Mapping borrowers data credit scoring",
+  "crossref": {
+   "title": "Mapping Borrowers’ Data: A Topological Approach to Credit Scoring",
+   "authors": [
+    "Myrto Charmpi",
+    "Panagiota Giannouli",
+    "Stylianos Xanthopoulos"
+   ],
+   "venue": "The Journal of Financial Data Science",
+   "year": 2025,
+   "volume": "7",
+   "issue": "1",
+   "pages": "166-195",
+   "type": "journal-article"
+  },
+  "verified": true
+ },
+ "cooper2022": {
+  "note": "Topological analysis of credit data",
+  "crossref": {
+   "title": "Topological Analysis of Credit Data: Preliminary Findings",
+   "authors": [
+    "James Cooper",
+    "Peter Mitic",
+    "Gesine Reinert",
+    "Tadas Temčinas"
+   ],
+   "venue": "Lecture Notes in Computer Science Intelligent Data Engineering and Automated Learning – IDEAL 2022",
+   "year": 2022,
+   "volume": null,
+   "issue": null,
+   "pages": "432-442",
+   "type": "book-chapter"
+  },
+  "verified": true
+ },
+ "liu2025htgnn": {
+  "note": "Bank credit ratings HTGNN",
+  "arxiv": {
+   "title": "Prediction of Bank Credit Ratings using Heterogeneous Topological Graph Neural Networks",
+   "authors": [
+    "Junyi Liu",
+    "Stanley Kok"
+   ],
+   "year": 2025,
+   "journal_ref": null,
+   "doi": null,
+   "primary": "cs.LG"
+  },
+  "verified": true
+ },
+ "barberi2025": {
+  "note": "TDA banking anomaly detection",
+  "arxiv": {
+   "title": "Topological Data Analysis for Unsupervised Anomaly Detection and Customer Segmentation on Banking Data",
+   "authors": [
+    "Leonardo Aldo Alejandro Barberi",
+    "Linda Maria De Cave"
+   ],
+   "year": 2025,
+   "journal_ref": null,
+   "doi": null,
+   "primary": "cs.LG"
+  },
+  "verified": true
+ },
+ "ballmapperstata": {
+  "note": "ballmapper Stata",
+  "arxiv": {
+   "title": "ballmapper: Applying Topological Data Analysis Ball Mapper in Stata",
+   "authors": [
+    "Simon Rudkin",
+    "Wanling Rudkin"
+   ],
+   "year": 2026,
+   "journal_ref": null,
+   "doi": null,
+   "primary": "stat.ME"
+  },
+  "verified": true
+ },
+ "mapperreview2025": {
+  "note": "Mapper review 2007-2025",
+  "arxiv": {
+   "title": "A Comprehensive Review of the Mapper Algorithm, a Topological Data Analysis Technique, and Its Applications Across Various Fields (2007-2025)",
+   "authors": [
+    "Vine Nwabuisi Madukpe",
+    "Bright Chukwuma Ugoala",
+    "Nur Fariha Syaqina Zulkepli"
+   ],
+   "year": 2025,
+   "journal_ref": null,
+   "doi": null,
+   "primary": "math.GN"
+  },
+  "verified": true
+ },
+ "akcora2018": {
+  "note": "Forecasting bitcoin price graph chainlets",
+  "crossref": {
+   "title": "Forecasting Bitcoin Price with Graph Chainlets",
+   "authors": [
+    "Cuneyt G. Akcora",
+    "Asim Kumer Dey",
+    "Yulia R. Gel",
+    "Murat Kantarcioglu"
+   ],
+   "venue": "Lecture Notes in Computer Science Advances in Knowledge Discovery and Data Mining",
+   "year": 2018,
+   "volume": null,
+   "issue": null,
+   "pages": "765-776",
+   "type": "book-chapter"
+  },
+  "verified": true
+ },
+ "abay2019": {
+  "note": "ChainNet",
+  "crossref": {
+   "title": "ChainNet: Learning on Blockchain Graphs with Topological Features",
+   "authors": [
+    "Nazmiye Ceren Abay",
+    "Cuneyt Gurcan Akcora",
+    "Yulia R Gel",
+    "Murat Kantarcioglu",
+    "Umar D. Islambekov",
+    "Yahui Tian",
+    "Bhavani Thuraisingham"
+   ],
+   "venue": "2019 IEEE International Conference on Data Mining (ICDM)",
+   "year": 2019,
+   "volume": null,
+   "issue": null,
+   "pages": "946-951",
+   "type": "proceedings-article"
+  },
+  "arxiv": {
+   "title": "ChainNet: Learning on Blockchain Graphs with Topological Features",
+   "authors": [
+    "Nazmiye Ceren Abay",
+    "Cuneyt Gurcan Akcora",
+    "Yulia R. Gel",
+    "Umar D. Islambekov",
+    "Murat Kantarcioglu",
+    "Yahui Tian",
+    "Bhavani Thuraisingham"
+   ],
+   "year": 2019,
+   "journal_ref": null,
+   "doi": null,
+   "primary": "cs.LG"
+  },
+  "verified": true
+ },
+ "li2020eth": {
+  "note": "Dissecting Ethereum",
+  "crossref": {
+   "title": "Dissecting Ethereum Blockchain Analytics: What We Learn from Topology and Geometry of the Ethereum Graph?",
+   "authors": [
+    "Yitao Li",
+    "Umar Islambekov",
+    "Cuneyt Akcora",
+    "Ekaterina Smirnova",
+    "Yulia R. Gel",
+    "Murat Kantarcioglu"
+   ],
+   "venue": "Proceedings of the 2020 SIAM International Conference on Data Mining",
+   "year": 2020,
+   "volume": null,
+   "issue": null,
+   "pages": "523-531",
+   "type": "book-chapter"
+  },
+  "arxiv": {
+   "title": "Dissecting Ethereum Blockchain Analytics: What We Learn from Topology and Geometry of Ethereum Graph",
+   "authors": [
+    "Yitao Li",
+    "Umar Islambekov",
+    "Cuneyt Akcora",
+    "Ekaterina Smirnova",
+    "Yulia R. Gel",
+    "Murat Kantarcioglu"
+   ],
+   "year": 2019,
+   "journal_ref": null,
+   "doi": null,
+   "primary": "cs.SI"
+  },
+  "verified": true
+ },
+ "akcora2020heist": {
+  "note": "BitcoinHeist",
+  "crossref": {
+   "title": "BitcoinHeist: Topological Data Analysis for Ransomware Prediction on the Bitcoin Blockchain",
+   "authors": [
+    "Cuneyt G. Akcora",
+    "Yitao Li",
+    "Yulia R. Gel",
+    "Murat Kantarcioglu"
+   ],
+   "venue": "Proceedings of the Twenty-Ninth International Joint Conference on Artificial Intelligence",
+   "year": 2020,
+   "volume": null,
+   "issue": null,
+   "pages": "4439-4445",
+   "type": "proceedings-article"
+  },
+  "verified": true
+ },
+ "oforiboateng2021": {
+  "note": "Topological anomaly detection multilayer blockchain",
+  "crossref": {
+   "title": "Topological Anomaly Detection in Dynamic Multilayer Blockchain Networks",
+   "authors": [
+    "D. Ofori-Boateng",
+    "I. Segovia Dominguez",
+    "C. Akcora",
+    "M. Kantarcioglu",
+    "Y. R. Gel"
+   ],
+   "venue": "Lecture Notes in Computer Science Machine Learning and Knowledge Discovery in Databases. Research Track",
+   "year": 2021,
+   "volume": null,
+   "issue": null,
+   "pages": "788-804",
+   "type": "book-chapter"
+  },
+  "arxiv": {
+   "title": "Topological Anomaly Detection in Dynamic Multilayer Blockchain Networks",
+   "authors": [
+    "Dorcas Ofori-Boateng",
+    "Ignacio Segovia Dominguez",
+    "Murat Kantarcioglu",
+    "Cuneyt G. Akcora",
+    "Yulia R. Gel"
+   ],
+   "year": 2021,
+   "journal_ref": null,
+   "doi": null,
+   "primary": "cs.CR"
+  },
+  "verified": true
+ },
+ "chen2021zgcnets": {
+  "note": "Z-GCNETs",
+  "arxiv": {
+   "title": "Z-GCNETs: Time Zigzags at Graph Convolutional Networks for Time Series Forecasting",
+   "authors": [
+    "Yuzhou Chen",
+    "Ignacio Segovia-Dominguez",
+    "Yulia R. Gel"
+   ],
+   "year": 2021,
+   "journal_ref": null,
+   "doi": null,
+   "primary": "cs.LG"
+  },
+  "verified": true
+ },
+ "weber2019": {
+  "note": "Elliptic AML GCN",
+  "arxiv": {
+   "title": "Anti-Money Laundering in Bitcoin: Experimenting with Graph Convolutional Networks for Financial Forensics",
+   "authors": [
+    "Mark Weber",
+    "Giacomo Domeniconi",
+    "Jie Chen",
+    "Daniel Karl I. Weidele",
+    "Claudio Bellei",
+    "Tom Robinson",
+    "Charles E. Leiserson"
+   ],
+   "year": 2019,
+   "journal_ref": null,
+   "doi": null,
+   "primary": "cs.SI"
+  },
+  "verified": true
+ },
+ "bellei2024": {
+  "note": "Elliptic2 shape of money laundering",
+  "arxiv": {
+   "title": "The Shape of Money Laundering: Subgraph Representation Learning on the Blockchain with the Elliptic2 Dataset",
+   "authors": [
+    "Claudio Bellei",
+    "Muhua Xu",
+    "Ross Phillips",
+    "Tom Robinson",
+    "Mark Weber",
+    "Tim Kaler",
+    "Charles E. Leiserson",
+    " Arvind",
+    "Jie Chen"
+   ],
+   "year": 2024,
+   "journal_ref": null,
+   "doi": null,
+   "primary": "cs.LG"
+  },
+  "verified": true
+ },
+ "bao2020": {
+  "note": "Detecting accounting fraud ML",
+  "crossref": {
+   "title": "Detecting Accounting Fraud in Publicly Traded U.S. Firms Using a Machine Learning Approach",
+   "authors": [
+    "YANG BAO",
+    "BIN KE",
+    "BIN LI",
+    "Y. JULIA YU",
+    "JIE ZHANG"
+   ],
+   "venue": "Journal of Accounting Research",
+   "year": 2020,
+   "volume": "58",
+   "issue": "1",
+   "pages": "199-235",
+   "type": "journal-article"
+  },
+  "verified": true
+ },
+ "bao2022erratum": {
+  "note": "Erratum",
+  "crossref": {
+   "title": "Erratum",
+   "authors": [],
+   "venue": "Journal of Accounting Research",
+   "year": 2022,
+   "volume": "60",
+   "issue": "4",
+   "pages": "1635-1646",
+   "type": "journal-article"
+  },
+  "verified": true
+ },
+ "dechow2011": {
+  "note": "Predicting material accounting misstatements",
+  "crossref": {
+   "title": "Predicting Material Accounting Misstatements*",
+   "authors": [
+    "PATRICIA M. DECHOW",
+    "WEILI GE",
+    "CHAD R. LARSON",
+    "RICHARD G. SLOAN"
+   ],
+   "venue": "Contemporary Accounting Research",
+   "year": 2011,
+   "volume": "28",
+   "issue": "1",
+   "pages": "17-82",
+   "type": "journal-article"
+  },
+  "verified": true
+ },
+ "altman1968": {
+  "note": "Altman Z-score",
+  "crossref": {
+   "title": "FINANCIAL RATIOS, DISCRIMINANT ANALYSIS AND THE PREDICTION OF CORPORATE BANKRUPTCY",
+   "authors": [
+    "Edward I. Altman"
+   ],
+   "venue": "The Journal of Finance",
+   "year": 1968,
+   "volume": "23",
+   "issue": "4",
+   "pages": "589-609",
+   "type": "journal-article"
+  },
+  "verified": true
+ },
+ "liang2023": {
+  "note": "Bookkeeping graphs",
+  "crossref": {
+   "title": "Bookkeeping Graphs: Computational Theory and Applications",
+   "authors": [
+    "Pierre Jinghong Liang"
+   ],
+   "venue": "Foundations and Trends® in Accounting",
+   "year": 2023,
+   "volume": "17",
+   "issue": "2",
+   "pages": "77-172",
+   "type": "journal-article"
+  },
+  "verified": true
+ },
+ "fujiwara2021": {
+  "note": "Money flow network Japan bank",
+  "crossref_error": "HTTP Error 404: Not Found",
+  "verified": false
+ },
+ "huang2014": {
+  "note": "GHSOM fraudulent financial reporting",
+  "crossref": {
+   "title": "A wrapper approach for feature selection based on Bat Algorithm and Optimum-Path Forest",
+   "authors": [
+    "Douglas Rodrigues",
+    "Luís A.M. Pereira",
+    "Rodrigo Y.M. Nakamura",
+    "Kelton A.P. Costa",
+    "Xin-She Yang",
+    "André N. Souza",
+    "João Paulo Papa"
+   ],
+   "venue": "Expert Systems with Applications",
+   "year": 2014,
+   "volume": "41",
+   "issue": "5",
+   "pages": "2250-2258",
+   "type": "journal-article"
+  },
+  "verified": true
+ },
+ "schreyer2017": {
+  "note": "Accounting anomalies deep autoencoders",
+  "arxiv": {
+   "title": "Detection of Anomalies in Large Scale Accounting Data using Deep Autoencoder Networks",
+   "authors": [
+    "Marco Schreyer",
+    "Timur Sattarov",
+    "Damian Borth",
+    "Andreas Dengel",
+    "Bernd Reimer"
+   ],
+   "year": 2017,
+   "journal_ref": null,
+   "doi": null,
+   "primary": "cs.LG"
+  },
+  "verified": true
+ },
+ "liang2016": {
+  "note": "Taiwan bankruptcy ratios governance",
+  "crossref": {
+   "title": "Financial ratios and corporate governance indicators in bankruptcy prediction: A comprehensive study",
+   "authors": [
+    "Deron Liang",
+    "Chia-Chi Lu",
+    "Chih-Fong Tsai",
+    "Guan-An Shih"
+   ],
+   "venue": "European Journal of Operational Research",
+   "year": 2016,
+   "volume": "252",
+   "issue": "2",
+   "pages": "561-572",
+   "type": "journal-article"
+  },
+  "verified": true
+ },
+ "ucitaiwan": {
+  "note": "UCI Taiwanese bankruptcy dataset",
+  "crossref_error": "HTTP Error 404: Not Found",
+  "verified": false
+ },
+ "seiffert2010": {
+  "note": "RUSBoost",
+  "crossref": {
+   "title": "RUSBoost: A Hybrid Approach to Alleviating Class Imbalance",
+   "authors": [
+    "Chris Seiffert",
+    "Taghi M. Khoshgoftaar",
+    "Jason Van Hulse",
+    "Amri Napolitano"
+   ],
+   "venue": "IEEE Transactions on Systems, Man, and Cybernetics - Part A: Systems and Humans",
+   "year": 2010,
+   "volume": "40",
+   "issue": "1",
+   "pages": "185-197",
+   "type": "journal-article"
+  },
+  "verified": true
+ },
+ "ikeda2023": {
+  "note": "Hodge XRP",
+  "crossref": {
+   "title": "Hodge Decomposition of the Remittance Network on the XRP Ledger in the Price Hike of January 2018",
+   "authors": [
+    "Yuichi Ikeda",
+    "Abhijit Chakraborty"
+   ],
+   "venue": "Proceedings of Blockchain Kaigi 2022 (BCK22)",
+   "year": 2023,
+   "volume": null,
+   "issue": null,
+   "pages": null,
+   "type": "proceedings-article"
+  },
+  "verified": true
+ },
+ "horn2022togl": {
+  "note": "TOGL",
+  "arxiv": {
+   "title": "Topological Graph Neural Networks",
+   "authors": [
+    "Max Horn",
+    "Edward De Brouwer",
+    "Michael Moor",
+    "Yves Moreau",
+    "Bastian Rieck",
+    "Karsten Borgwardt"
+   ],
+   "year": 2021,
+   "journal_ref": "Tenth International Conference on Learning Representations (ICLR), 2022",
+   "doi": null,
+   "primary": "cs.LG"
+  },
+  "verified": true
+ },
+ "carriere2020perslay": {
+  "note": "PersLay",
+  "arxiv": {
+   "title": "PersLay: A Neural Network Layer for Persistence Diagrams and New Graph Topological Signatures",
+   "authors": [
+    "Mathieu Carrière",
+    "Frédéric Chazal",
+    "Yuichi Ike",
+    "Théo Lacombe",
+    "Martin Royer",
+    "Yuhei Umeda"
+   ],
+   "year": 2019,
+   "journal_ref": null,
+   "doi": null,
+   "primary": "stat.ML"
+  },
+  "verified": true
+ },
+ "hensel2021": {
+  "note": "Survey topological ML",
+  "crossref": {
+   "title": "A Survey of Topological Machine Learning Methods",
+   "authors": [
+    "Felix Hensel",
+    "Michael Moor",
+    "Bastian Rieck"
+   ],
+   "venue": "Frontiers in Artificial Intelligence",
+   "year": 2021,
+   "volume": "4",
+   "issue": null,
+   "pages": "681108",
+   "type": "journal-article"
+  },
+  "verified": true
+ },
+ "diebold1995": {
+  "note": "Comparing predictive accuracy",
+  "crossref": {
+   "title": "Comparing Predictive Accuracy",
+   "authors": [
+    "Francis X. Diebold",
+    "Roberto S. Mariano"
+   ],
+   "venue": "Journal of Business &amp; Economic Statistics",
+   "year": 1995,
+   "volume": "13",
+   "issue": "3",
+   "pages": "253-263",
+   "type": "journal-article"
+  },
+  "verified": true
+ },
+ "corsi2009": {
+  "note": "HAR RV",
+  "crossref": {
+   "title": "A Simple Approximate Long-Memory Model of Realized Volatility",
+   "authors": [
+    "F. Corsi"
+   ],
+   "venue": "Journal of Financial Econometrics",
+   "year": 2008,
+   "volume": "7",
+   "issue": "2",
+   "pages": "174-196",
+   "type": "journal-article"
+  },
+  "verified": true
+ },
+ "mantegna1999": {
+  "note": "Hierarchical structure markets",
+  "crossref": {
+   "title": "Hierarchical structure in financial markets",
+   "authors": [
+    "R.N. Mantegna"
+   ],
+   "venue": "The European Physical Journal B",
+   "year": 1999,
+   "volume": "11",
+   "issue": "1",
+   "pages": "193-197",
+   "type": "journal-article"
+  },
+  "verified": true
+ },
+ "scheffer2009": {
+  "note": "Early-warning signals",
+  "crossref": {
+   "title": "Early-warning signals for critical transitions",
+   "authors": [
+    "Marten Scheffer",
+    "Jordi Bascompte",
+    "William A. Brock",
+    "Victor Brovkin",
+    "Stephen R. Carpenter",
+    "Vasilis Dakos",
+    "Hermann Held",
+    "Egbert H. van Nes",
+    "Max Rietkerk",
+    "George Sugihara"
+   ],
+   "venue": "Nature",
+   "year": 2009,
+   "volume": "461",
+   "issue": "7260",
+   "pages": "53-59",
+   "type": "journal-article"
+  },
+  "verified": true
+ },
+ "delong1988": {
+  "note": "Comparing AUCs",
+  "crossref": {
+   "title": "Comparing the Areas under Two or More Correlated Receiver Operating Characteristic Curves: A Nonparametric Approach",
+   "authors": [
+    "Elizabeth R. DeLong",
+    "David M. DeLong",
+    "Daniel L. Clarke-Pearson"
+   ],
+   "venue": "Biometrics",
+   "year": 1988,
+   "volume": "44",
+   "issue": "3",
+   "pages": "837",
+   "type": "journal-article"
+  },
+  "verified": true
+ },
+ "politis1994": {
+  "note": "Stationary bootstrap",
+  "crossref": {
+   "title": "The Stationary Bootstrap",
+   "authors": [
+    "Dimitris N. Politis",
+    "Joseph P. Romano"
+   ],
+   "venue": "Journal of the American Statistical Association",
+   "year": 1994,
+   "volume": "89",
+   "issue": "428",
+   "pages": "1303-1313",
+   "type": "journal-article"
+  },
+  "verified": true
+ },
+ "kritzman2010": {
+  "note": "Skulls financial turbulence",
+  "crossref": {
+   "title": "Skulls, Financial Turbulence, and Risk Management",
+   "authors": [
+    "Mark Kritzman",
+    "Yuanzhen Li"
+   ],
+   "venue": "Financial Analysts Journal",
+   "year": 2010,
+   "volume": "66",
+   "issue": "5",
+   "pages": "30-41",
+   "type": "journal-article"
+  },
+  "verified": true
+ },
+ "kritzman2011": {
+  "note": "Principal components systemic risk absorption ratio",
+  "crossref": {
+   "title": "Principal Components as a Measure of Systemic Risk",
+   "authors": [
+    "Mark Kritzman",
+    "Yuanzhen Li",
+    "Sébastien Page",
+    "Roberto Rigobon"
+   ],
+   "venue": "The Journal of Portfolio Management",
+   "year": 2011,
+   "volume": "37",
+   "issue": "4",
+   "pages": "112-126",
+   "type": "journal-article"
+  },
+  "verified": true
+ },
+ "bubenik2017toolbox": {
+  "note": "Persistence landscape toolbox",
+  "crossref": {
+   "title": "A persistence landscapes toolbox for topological statistics",
+   "authors": [
+    "Peter Bubenik",
+    "Paweł Dłotko"
+   ],
+   "venue": "Journal of Symbolic Computation",
+   "year": 2017,
+   "volume": "78",
+   "issue": null,
+   "pages": "91-114",
+   "type": "journal-article"
+  },
+  "verified": true
+ },
+ "carriere2018mapper": {
+  "note": "Statistical analysis parameter selection Mapper",
+  "arxiv": {
+   "title": "Statistical Analysis and Parameter Selection for Mapper",
+   "authors": [
+    "Mathieu Carrière",
+    "Bertrand Michel",
+    "Steve Oudot"
+   ],
+   "year": 2017,
+   "journal_ref": null,
+   "doi": null,
+   "primary": "cs.CG"
+  },
+  "verified": true
+ },
+ "jiang2011hodge": {
+  "note": "Statistical ranking Hodge",
+  "crossref": {
+   "title": "Statistical ranking and combinatorial Hodge theory",
+   "authors": [
+    "Xiaoye Jiang",
+    "Lek-Heng Lim",
+    "Yuan Yao",
+    "Yinyu Ye"
+   ],
+   "venue": "Mathematical Programming",
+   "year": 2011,
+   "volume": "127",
+   "issue": "1",
+   "pages": "203-244",
+   "type": "journal-article"
+  },
+  "verified": true
+ },
+ "perea2015": {
+  "note": "Sliding windows persistence",
+  "crossref": {
+   "title": "Sliding Windows and Persistence: An Application of Topological Methods to Signal Analysis",
+   "authors": [
+    "Jose A. Perea",
+    "John Harer"
+   ],
+   "venue": "Foundations of Computational Mathematics",
+   "year": 2015,
+   "volume": "15",
+   "issue": "3",
+   "pages": "799-838",
+   "type": "journal-article"
+  },
+  "verified": true
+ }
+}

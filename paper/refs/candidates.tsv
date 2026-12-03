@@ -1,0 +1,99 @@
+key	doi	arxiv	note
+edelsbrunner2002	10.1007/s00454-002-2885-2		Topological persistence and simplification
+zomorodian2005	10.1007/s00454-004-1146-y		Computing persistent homology
+cohensteiner2007	10.1007/s00454-006-1276-5		Stability of persistence diagrams
+carlsson2009	10.1090/S0273-0979-09-01249-X		Topology and data
+edelsbrunner2010	10.1090/mbk/069		Computational topology book
+chazal2014	10.1007/s10711-013-9937-z		Persistence stability for geometric complexes
+bubenik2015		1207.6437	Statistical TDA using persistence landscapes JMLR 16
+adams2017		1507.06217	Persistence images JMLR 18
+singh2007	10.2312/SPBG/SPBG07/091-100		Mapper
+dlotko2019ballmapper		1901.07410	Ball mapper
+bauer2021	10.1007/s41468-021-00071-5		Ripser
+tralie2018	10.21105/joss.00925		Ripser.py
+takens1981	10.1007/BFb0091924		Detecting strange attractors
+ghrist2008	10.1090/S0273-0979-07-01191-3		Barcodes
+otter2017	10.1140/epjds/s13688-017-0109-5		Roadmap computation PH
+chazal2021	10.3389/frai.2021.667963		Intro to TDA
+tauzin2021		2004.02551	giotto-tda
+maria2014	10.1007/978-3-662-44199-2_28		GUDHI
+theiler1992	10.1016/0167-2789(92)90102-S		Surrogate data
+fasy2014	10.1214/14-AOS1252		Confidence sets persistence diagrams
+ali2023	10.1109/TPAMI.2023.3308391		Survey of vectorization methods
+gidea2018	10.1016/j.physa.2017.09.028	1703.04385	Landscapes of crashes
+gidea2017		1701.06081	Critical transitions financial networks
+gidea2020	10.1016/j.physa.2019.123843		Crypto critical transitions
+katz2021	10.1016/j.physa.2021.125816		Time-resolved TDA market instabilities
+akingbade2024	10.1016/j.cnsns.2023.107665	2304.06877	Why TDA detects bubbles
+ismail2022	10.1016/j.physa.2021.126459		Early warning signals PH
+rudkin2023uncertainty	10.1016/j.eswa.2023.119894	2110.00098	Uncertainty volatility persistence norms
+aromi2021	10.1016/j.cnsns.2021.105996		Topological features multivariate distributions covariance
+akingbade2026	10.1016/j.cnsns.2026.110630	2602.00383	Null-validated topological signatures
+valdivia2023	10.3934/QFE.2023019		Topological variability
+guritanu2025	10.3390/computers14100408		Topological ML financial crisis detection
+baitinger2021	10.1007/s11408-020-00377-x		Better turbulence index
+ruizortiz2022		2203.05603	PH turbulence index
+goel2020	10.1016/j.eswa.2020.113222		TDA in investment decisions
+goel2026omega	10.1016/j.omega.2025.103432	2310.09578	Risk reduced sparse index tracking
+goel2025qf	10.1080/14697688.2025.2544762	2401.16920	Sparse portfolio selection TDA clustering
+goel2026ptr		2601.03974	Class of topological portfolios
+souto2023	10.1016/j.jfds.2023.100107		Topological tail dependence
+souto2024	10.1016/j.dajour.2024.100512		Generalization TTD
+rudkin2023crypto	10.1016/j.irfa.2023.102759		Topology of cryptocurrency markets
+yen2021	10.3389/fphy.2021.572216		TDA SGX Taiwan
+kim2021flash	10.1016/j.topol.2020.107523	2008.11558	Flash crash TDA
+majumdar2020	10.1016/j.eswa.2020.113868		Clustering and classification time series TDA
+song2025	10.1016/j.physa.2024.130194		Crypto topological transitions EWS
+yao2025	10.3390/systems13100875		Change point detection TDA
+arvanitis2024	10.3934/math.2024045		Mild explosivity PH crypto bubbles
+souto2024fintda	10.1016/j.simpa.2024.100637		FinTDA
+dlotko2023datasaurus		2309.13479	Persistence norms and the datasaurus
+edelsbrunner2026jpm	10.3905/jpm.2026.038		Topological view of financial markets
+sandhu2016	10.1126/sciadv.1501495		Ricci curvature financial fragility
+sharma2026mixup		2610.12396	Mixup barcodes
+qiu2020	10.1016/j.eswa.2020.113475	2004.10318	Corporate failure Ball Mapper Z-score
+dlotko2024ejf	10.1080/1351847X.2021.2009892	1911.10297	Financial ratios and stock returns
+dlotko2022bmfinance		2206.03622	Ball Mapper for finance
+dlotko2019macro		1911.10476	Topologically mapping the macroeconomy
+goel2026insider	10.1016/j.eswa.2025.130789	2410.21104	Topological clustering agents information contagion
+charmpi2025	10.3905/jfds.2024.1.178		Mapping borrowers data credit scoring
+cooper2022	10.1007/978-3-031-21753-1_42		Topological analysis of credit data
+liu2025htgnn		2506.06293	Bank credit ratings HTGNN
+barberi2025		2508.14136	TDA banking anomaly detection
+ballmapperstata		2601.00508	ballmapper Stata
+mapperreview2025		2504.09042	Mapper review 2007-2025
+akcora2018	10.1007/978-3-319-93040-4_60		Forecasting bitcoin price graph chainlets
+abay2019	10.1109/ICDM.2019.00105	1908.06971	ChainNet
+li2020eth	10.1137/1.9781611976236.59	1912.10105	Dissecting Ethereum
+akcora2020heist	10.24963/ijcai.2020/612		BitcoinHeist
+oforiboateng2021	10.1007/978-3-030-86486-6_48	2106.01806	Topological anomaly detection multilayer blockchain
+chen2021zgcnets		2105.04100	Z-GCNETs
+weber2019		1908.02591	Elliptic AML GCN
+bellei2024		2404.19109	Elliptic2 shape of money laundering
+bao2020	10.1111/1475-679X.12292		Detecting accounting fraud ML
+bao2022erratum	10.1111/1475-679X.12454		Erratum
+dechow2011	10.1111/j.1911-3846.2010.01041.x		Predicting material accounting misstatements
+altman1968	10.1111/j.1540-6261.1968.tb00843.x		Altman Z-score
+liang2023	10.1561/1400000070		Bookkeeping graphs
+fujiwara2021	10.1140/epjds/s13688-021-00274-x		Money flow network Japan bank
+huang2014	10.1016/j.eswa.2014.01.012		GHSOM fraudulent financial reporting
+schreyer2017		1709.05254	Accounting anomalies deep autoencoders
+liang2016	10.1016/j.ejor.2016.01.012		Taiwan bankruptcy ratios governance
+ucitaiwan	10.24432/C5004D		UCI Taiwanese bankruptcy dataset
+seiffert2010	10.1109/TSMCA.2009.2029559		RUSBoost
+ikeda2023	10.7566/JPSCP.40.011004		Hodge XRP
+horn2022togl		2102.07835	TOGL
+carriere2020perslay		1904.09378	PersLay
+hensel2021	10.3389/frai.2021.681108		Survey topological ML
+diebold1995	10.1080/07350015.1995.10524599		Comparing predictive accuracy
+corsi2009	10.1093/jjfinec/nbp001		HAR RV
+mantegna1999	10.1007/s100510050929		Hierarchical structure markets
+scheffer2009	10.1038/nature08227		Early-warning signals
+delong1988	10.2307/2531595		Comparing AUCs
+politis1994	10.1080/01621459.1994.10476870		Stationary bootstrap
+kritzman2010	10.2469/faj.v66.n5.3		Skulls financial turbulence
+kritzman2011	10.3905/jpm.2011.37.4.112		Principal components systemic risk absorption ratio
+bubenik2017toolbox	10.1016/j.jsc.2016.03.009		Persistence landscape toolbox
+carriere2018mapper		1706.00204	Statistical analysis parameter selection Mapper
+jiang2011hodge	10.1007/s10107-010-0419-x		Statistical ranking Hodge
+perea2015	10.1007/s10208-014-9206-z		Sliding windows persistence
