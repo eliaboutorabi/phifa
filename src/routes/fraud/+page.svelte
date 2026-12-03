@@ -217,8 +217,8 @@
 		are handled as in their published code: training firm-years that belong to the same AAER case as
 		a test-year fraud are recoded as clean, so the model cannot simply recognise a case it has seen.
 		Walker showed that this rule is fragile when case identifiers are inconsistent, so we repeat the
-		main comparisons under a stricter rule that recodes every training year of any firm that
-		misstates in the test year.
+		main comparisons under a firm-level rule that recodes every training year of any firm that
+		misstates in the test year. In these data the two rules recode almost the same firm-years.
 	</p>
 	<p>
 		For each firm-year we add two blocks of features computed from its 40 nearest neighbours among
@@ -256,8 +256,9 @@
 	</table>
 	<p class="figure-caption">
 		Mean over the six test years 2003–2008 of the out-of-time AUC and NDCG at the top 1%, with
-		scores averaged over five (RUSBoost) or three (gradient boosting) seeds. RUSBoost: 300 trees,
-		learning rate 0.1, minimum leaf size 5, as in Bao et al.
+		scores averaged over five (RUSBoost) or three (gradient boosting) seeds. RUSBoost: at most 300
+		trees, learning rate 0.1, minimum leaf size 5, the settings of Bao et al.; this is the
+		imbalanced-learn learner, which stops adding trees early, not their MATLAB learner.
 	</p>
 
 	<table class="data deltas">
@@ -330,8 +331,9 @@
 		)}, against {lnf.morans_I.toFixed(2)} observed (p = {lnf.score_null.p.toFixed(2)}; at ε = 0.45, {LN.aaer.moran_score_null[
 			'0.45'
 		].score_null.mean.toFixed(2)} against {LN.aaer.moran_score_null['0.45'].morans_I.toFixed(2)}).
-		The connected high-rate region is the high end of a linear score in accruals, soft assets and
-		size. The same holds in the
+		The connected high-rate region is accounted for by the high end of a linear score in accruals,
+		soft assets and size. Misstatements are rare, so the test cannot rule out a small pocket beyond
+		that score. The same holds in the
 		<a href={resolve('/bankruptcy')}>failure study</a>, where you can recolour the map by the linear
 		score yourself.
 	</p>

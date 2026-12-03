@@ -1,0 +1,301 @@
+{
+ "recoded_training_misstatements": {
+  "2003": {
+   "train_misstatements": 499,
+   "paaer": 97,
+   "firm": 100
+  },
+  "2004": {
+   "train_misstatements": 576,
+   "paaer": 109,
+   "firm": 111
+  },
+  "2005": {
+   "train_misstatements": 645,
+   "paaer": 107,
+   "firm": 109
+  },
+  "2006": {
+   "train_misstatements": 703,
+   "paaer": 43,
+   "firm": 45
+  },
+  "2007": {
+   "train_misstatements": 748,
+   "paaer": 28,
+   "firm": 28
+  },
+  "2008": {
+   "train_misstatements": 781,
+   "paaer": 23,
+   "firm": 23
+  }
+ },
+ "rusboost": {
+  "fits": [
+   {
+    "model": "rusboost",
+    "year": 2003,
+    "seed": 0,
+    "size": 183,
+    "median_leaves": 95.0
+   },
+   {
+    "model": "rusboost",
+    "year": 2003,
+    "seed": 1,
+    "size": 144,
+    "median_leaves": 93.0
+   },
+   {
+    "model": "rusboost",
+    "year": 2003,
+    "seed": 2,
+    "size": 166,
+    "median_leaves": 93.0
+   },
+   {
+    "model": "rusboost",
+    "year": 2004,
+    "seed": 0,
+    "size": 209,
+    "median_leaves": 109.0
+   },
+   {
+    "model": "rusboost",
+    "year": 2004,
+    "seed": 1,
+    "size": 114,
+    "median_leaves": 106.0
+   },
+   {
+    "model": "rusboost",
+    "year": 2004,
+    "seed": 2,
+    "size": 141,
+    "median_leaves": 107.0
+   },
+   {
+    "model": "rusboost",
+    "year": 2005,
+    "seed": 0,
+    "size": 191,
+    "median_leaves": 124.0
+   },
+   {
+    "model": "rusboost",
+    "year": 2005,
+    "seed": 1,
+    "size": 179,
+    "median_leaves": 124.0
+   },
+   {
+    "model": "rusboost",
+    "year": 2005,
+    "seed": 2,
+    "size": 137,
+    "median_leaves": 121.0
+   },
+   {
+    "model": "rusboost",
+    "year": 2006,
+    "seed": 0,
+    "size": 175,
+    "median_leaves": 147.0
+   },
+   {
+    "model": "rusboost",
+    "year": 2006,
+    "seed": 1,
+    "size": 158,
+    "median_leaves": 146.0
+   },
+   {
+    "model": "rusboost",
+    "year": 2006,
+    "seed": 2,
+    "size": 154,
+    "median_leaves": 146.0
+   },
+   {
+    "model": "rusboost",
+    "year": 2007,
+    "seed": 0,
+    "size": 164,
+    "median_leaves": 159.5
+   },
+   {
+    "model": "rusboost",
+    "year": 2007,
+    "seed": 1,
+    "size": 164,
+    "median_leaves": 159.0
+   },
+   {
+    "model": "rusboost",
+    "year": 2007,
+    "seed": 2,
+    "size": 199,
+    "median_leaves": 162.0
+   },
+   {
+    "model": "rusboost",
+    "year": 2008,
+    "seed": 0,
+    "size": 168,
+    "median_leaves": 169.0
+   },
+   {
+    "model": "rusboost",
+    "year": 2008,
+    "seed": 1,
+    "size": 167,
+    "median_leaves": 169.0
+   },
+   {
+    "model": "rusboost",
+    "year": 2008,
+    "seed": 2,
+    "size": 227,
+    "median_leaves": 172.0
+   }
+  ],
+  "min": 114,
+  "max": 227,
+  "mean": 168.88888888888889,
+  "median_leaves_per_tree": 135.0
+ },
+ "hgb": {
+  "fits": [
+   {
+    "model": "hgb",
+    "year": 2003,
+    "seed": 0,
+    "size": 66,
+    "median_leaves": null
+   },
+   {
+    "model": "hgb",
+    "year": 2003,
+    "seed": 1,
+    "size": 62,
+    "median_leaves": null
+   },
+   {
+    "model": "hgb",
+    "year": 2003,
+    "seed": 2,
+    "size": 50,
+    "median_leaves": null
+   },
+   {
+    "model": "hgb",
+    "year": 2004,
+    "seed": 0,
+    "size": 47,
+    "median_leaves": null
+   },
+   {
+    "model": "hgb",
+    "year": 2004,
+    "seed": 1,
+    "size": 41,
+    "median_leaves": null
+   },
+   {
+    "model": "hgb",
+    "year": 2004,
+    "seed": 2,
+    "size": 44,
+    "median_leaves": null
+   },
+   {
+    "model": "hgb",
+    "year": 2005,
+    "seed": 0,
+    "size": 84,
+    "median_leaves": null
+   },
+   {
+    "model": "hgb",
+    "year": 2005,
+    "seed": 1,
+    "size": 38,
+    "median_leaves": null
+   },
+   {
+    "model": "hgb",
+    "year": 2005,
+    "seed": 2,
+    "size": 51,
+    "median_leaves": null
+   },
+   {
+    "model": "hgb",
+    "year": 2006,
+    "seed": 0,
+    "size": 49,
+    "median_leaves": null
+   },
+   {
+    "model": "hgb",
+    "year": 2006,
+    "seed": 1,
+    "size": 75,
+    "median_leaves": null
+   },
+   {
+    "model": "hgb",
+    "year": 2006,
+    "seed": 2,
+    "size": 82,
+    "median_leaves": null
+   },
+   {
+    "model": "hgb",
+    "year": 2007,
+    "seed": 0,
+    "size": 70,
+    "median_leaves": null
+   },
+   {
+    "model": "hgb",
+    "year": 2007,
+    "seed": 1,
+    "size": 77,
+    "median_leaves": null
+   },
+   {
+    "model": "hgb",
+    "year": 2007,
+    "seed": 2,
+    "size": 74,
+    "median_leaves": null
+   },
+   {
+    "model": "hgb",
+    "year": 2008,
+    "seed": 0,
+    "size": 54,
+    "median_leaves": null
+   },
+   {
+    "model": "hgb",
+    "year": 2008,
+    "seed": 1,
+    "size": 77,
+    "median_leaves": null
+   },
+   {
+    "model": "hgb",
+    "year": 2008,
+    "seed": 2,
+    "size": 88,
+    "median_leaves": null
+   }
+  ],
+  "min": 38,
+  "max": 88,
+  "mean": 62.72222222222222
+ }
+}

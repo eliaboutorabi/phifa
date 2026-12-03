@@ -94,6 +94,51 @@ def kendall_all(series: pd.Series, n: int = 250, step: int = 5) -> np.ndarray:
     return np.array(out)
 
 
+# Gidea & Katz (2018) "follow Guttal et al. [2016]": the indicator series is first detrended with a
+# Gaussian kernel smoother (R ksmooth, bandwidth 25) and the indicators are computed on the residuals;
+# low-frequency power is R's spectrum() (linear detrend, 10% split-cosine taper, padding to a highly
+# composite length) averaged over the lowest 1/8 of the Fourier frequencies, zero excluded.
+
+def ksmooth_resid(x: pd.Series, bw: float = 25.0) -> pd.Series:
+    """Residuals of R's ksmooth(1:n, x, "normal", bandwidth = bw) (two-sided, so up to 4 sd = 37 days of look-ahead)."""
+    y = x.values.astype(float)
+    sd = 0.3706506 * bw
+    cut = int(np.floor(4 * sd))
+    k = np.exp(-0.5 * (np.arange(-cut, cut + 1) / sd) ** 2)
+    sm = np.convolve(y, k, mode="same") / np.convolve(np.ones(len(y)), k, mode="same")
+    return pd.Series(y - sm, index=x.index)
+
+
+def _r_lowfreq_power(x: np.ndarray, frac: float = 1 / 8, taper: float = 0.1) -> float:
+    n0 = len(x)
+    t = np.arange(n0) - (n0 - 1) / 2
+    x = x - x.mean() - np.sum(x * t) / np.sum(t ** 2) * t
+    m = int(np.floor(n0 * taper))
+    w = np.ones(n0)
+    if m > 0:
+        w[:m] = 0.5 * (1 - np.cos(np.pi * (2 * np.arange(1, m + 1) - 1) / (2 * m)))
+        w[n0 - m:] = w[:m][::-1]
+    n = n0
+    while True:
+        r = n
+        for f in (2, 3, 5):
+            while r % f == 0:
+                r //= f
+        if r == 1:
+            break
+        n += 1
+    p = np.abs(np.fft.fft(np.r_[x * w, np.zeros(n - n0)])[1 : n // 2 + 1]) ** 2 / (n0 * (1 - 1.25 * taper))
+    return float(p[: max(1, int(np.floor(frac * (n // 2))))].mean())
+
+
+def rolling_lowfreq_psd_r(x: pd.Series, n: int = 500) -> pd.Series:
+    v = x.values
+    out = np.full(len(v), np.nan)
+    for i in range(n - 1, len(v)):
+        out[i] = _r_lowfreq_power(v[i - n + 1 : i + 1])
+    return pd.Series(out, index=x.index)
+
+
 # ----------------------------------------------------------------------------
 # Out-of-sample forecasting
 # ----------------------------------------------------------------------------
@@ -282,6 +327,22 @@ def main() -> None:
     res["placebo_tau_quantiles"] = {
         k: {m: np.quantile(v[m], [0.5, 0.9, 0.95]).round(3).tolist() for m in ("var", "psd")}
         for k, v in placebo.items()
+    }
+    # The same test under the protocol Gidea & Katz state they follow (Guttal et al. 2016): kernel-detrended residuals.
+    gk_rows, gk_pl = [], {}
+    for name, s in series.items():
+        rs = ksmooth_resid(s)
+        var, psd = rolling_variance(rs), rolling_lowfreq_psd_r(rs)
+        gk_pl[name] = {"var": kendall_all(var), "psd": kendall_all(psd)}
+        for ev, date in events.items():
+            tv, tp = kendall_before(var, pd.Timestamp(date)), kendall_before(psd, pd.Timestamp(date))
+            gk_rows.append({"series": name, "event": ev, "date": date, "tau_var": tv, "tau_psd": tp,
+                            "p_var": float((gk_pl[name]["var"] >= tv).mean()),
+                            "p_psd": float((gk_pl[name]["psd"] >= tp).mean())})
+    res["kendall_gk_protocol"] = pd.DataFrame(gk_rows).round(3).to_dict(orient="records")
+    res["placebo_tau_quantiles_gk_protocol"] = {
+        k: {m: np.quantile(v[m], [0.5, 0.9, 0.95]).round(3).tolist() for m in ("var", "psd")}
+        for k, v in gk_pl.items()
     }
 
     # ---------------- 4. Out-of-sample: forward drawdown classification ---------

@@ -234,11 +234,11 @@
    "morans_I": 0.31827261173610627,
    "morans_I_null_mean": 0.027436378874572145,
    "morans_I_null_q95": 0.04203916716832191,
-   "morans_I_p": 0.0,
+   "morans_I_p": 0.004975124378109453,
    "top_balls_fraud_capture": 0.58377239199157,
    "top_balls_firm_share": 0.246629860811661,
    "top_capture_null_q95": 0.5427291886195996,
-   "top_capture_p": 0.0
+   "top_capture_p": 0.004975124378109453
   },
   "0.55": {
    "eps": 0.55,
@@ -248,11 +248,11 @@
    "morans_I": 0.3000938043741552,
    "morans_I_null_mean": 0.02395894057595548,
    "morans_I_null_q95": 0.049357017405251905,
-   "morans_I_p": 0.0,
+   "morans_I_p": 0.004975124378109453,
    "top_balls_fraud_capture": 0.5542676501580611,
    "top_balls_firm_share": 0.26184231919300455,
    "top_capture_null_q95": 0.5090621707060062,
-   "top_capture_p": 0.0
+   "top_capture_p": 0.004975124378109453
   }
  },
  "cluster_bootstrap": {

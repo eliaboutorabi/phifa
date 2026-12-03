@@ -13,8 +13,10 @@ For each universe:
                (a) log mean squared equal-weight portfolio return over the next 22 days, HAR
                (daily, weekly, monthly log RV of the portfolio) + mean correlation + leading-
                eigenvalue share, with and without the 20-day mean log norm; out-of-sample R^2 and
-               Diebold-Mariano test (HAC lag 22);
-               (b) a forward 20-day drawdown of the portfolio beyond the universe's 85th percentile,
+               Diebold-Mariano test (HAC lag 22); and again with the log trace of the window's own
+               50-day covariance added to the base;
+               (b) a forward 20-day drawdown of the portfolio beyond the 85th percentile of the drawdowns
+               that have matured before the first test year (fixed, so no label depends on test data),
                logistic on log monthly RV, mean correlation and eigenvalue share, with and without
                the norm; AUC difference with a moving-block bootstrap interval;
   trends       Gidea-Katz trend test before every drawdown of 20% or more of the portfolio:
@@ -88,6 +90,7 @@ def portfolio_features(d: pd.DataFrame) -> pd.DataFrame:
         "rv_m": np.log(p2.rolling(22).mean() + 1e-10),
         "corr": d["mean_corr"], "eig": d["top_share"],
         "log_L1": np.log(d["L1"].rolling(20).mean() + 1e-12),
+        "log_trace": np.log(d["trace"]),
     }, index=d.index)
 
 
@@ -104,6 +107,15 @@ def forecasts(d: pd.DataFrame) -> dict:
     vol = {"start_year": start, "n": int(m.sum()), "mse_base": float(np.mean(e0 ** 2)),
            "mse_plus_norm": float(np.mean(e1 ** 2)), "oos_r2_gain": float(1 - np.mean(e1 ** 2) / np.mean(e0 ** 2)),
            "dm": diebold_mariano(e1, e0)}
+    # the same comparison with the window's own 50-day variance (log trace of its covariance) in the base,
+    # so that the norm is not credited with the volatility information of its own window
+    bt = base + ["log_trace"]
+    p0t = expanding_ols(F[bt], tgt, start, 22)
+    p1t = expanding_ols(F[bt + ["log_L1"]], tgt, start, 22)
+    mt = m & p0t.notna() & p1t.notna()
+    f0, f1, g0 = (tgt - p0t)[mt].values, (tgt - p1t)[mt].values, (tgt - p0)[mt].values
+    vol["with_trace"] = {"n": int(mt.sum()), "trace_gain_over_base": float(1 - np.mean(f0 ** 2) / np.mean(g0 ** 2)),
+                         "oos_r2_gain": float(1 - np.mean(f1 ** 2) / np.mean(f0 ** 2)), "dm": diebold_mariano(f1, f0)}
     # forward 20-day drawdown of the cumulative portfolio log return
     cum = d["port"].cumsum()
     v = cum.values
@@ -111,7 +123,11 @@ def forecasts(d: pd.DataFrame) -> dict:
     for i in range(len(v) - 20):
         fwd[i] = v[i + 1:i + 21].min() - v[i]
     fwd = pd.Series(fwd, index=d.index)
-    thr = float(np.nanquantile(fwd, 0.15))
+    # Event threshold: 15th percentile of the outcomes that have matured before the first test year (the first
+    # training set of the expanding refit), so that no label depends on held-out data.
+    first_test = F.index[F.index.year >= start][0]
+    matured = fwd.reindex(F.index).loc[:first_test].iloc[:-21].dropna()
+    thr = float(np.quantile(matured, 0.15))
     y = (fwd <= thr).astype(float).where(fwd.notna()).reindex(F.index)
     cols0 = ["rv_m", "corr", "eig"]
     q0 = expanding_logit(F[cols0], y, start, 20)
@@ -127,7 +143,7 @@ def forecasts(d: pd.DataFrame) -> dict:
         if yy[idx].min() == yy[idx].max():
             continue
         diffs.append(roc_auc_score(yy[idx], a1[idx]) - roc_auc_score(yy[idx], a0[idx]))
-    dd = {"threshold_log_return": thr, "base_rate": float(yy.mean()), "n": n,
+    dd = {"threshold_log_return": thr, "threshold_n_matured": int(len(matured)), "base_rate": float(yy.mean()), "n": n,
           "auc_base": float(roc_auc_score(yy, a0)), "auc_plus_norm": float(roc_auc_score(yy, a1)),
           "delta_auc": float(roc_auc_score(yy, a1) - roc_auc_score(yy, a0)),
           "ci95": [float(np.quantile(diffs, 0.025)), float(np.quantile(diffs, 0.975))]}

@@ -75,6 +75,51 @@ def local_features(Y: np.ndarray, k: int = K) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
+def train_ranks(raw: np.ndarray, tr: np.ndarray) -> np.ndarray:
+    """Percentile ranks from the training rows only (pandas' average pct rank for training rows,
+    the training ECDF mid-rank for held-out rows)."""
+    out = np.empty(raw.shape, float)
+    for j in range(raw.shape[1]):
+        srt = np.sort(raw[tr, j])
+        lo, hi = np.searchsorted(srt, raw[:, j], "left"), np.searchsorted(srt, raw[:, j], "right")
+        out[:, j] = (lo + hi + 1) / 2 / len(srt)
+    return out
+
+
+def local_features_inductive(Y: np.ndarray, tr: np.ndarray, k: int = K) -> pd.DataFrame:
+    """local_features with a training reference bank: every firm's cloud is the firm plus its k nearest
+    TRAINING firms (a training firm never counts itself), so held-out firms never see each other.
+    With tr = all rows this equals local_features(Y)."""
+    bank = Y[tr]
+    tree = cKDTree(bank)
+    centre = np.median(bank, 0)
+    pos = -np.ones(len(Y), int)
+    pos[tr] = np.arange(len(tr))
+    dist, nn = tree.query(Y, k=k + 1)
+    rows = []
+    for i in range(len(Y)):
+        keep = nn[i] != pos[i]
+        if keep.all():
+            keep[-1] = False
+        d, ii = dist[i][keep][:k], nn[i][keep][:k]
+        cloud = np.vstack([Y[i], bank[ii]])
+        s = tda.summary(cloud)
+        mpd = pdist(cloud).mean()
+        sn = tda.summary(cloud / mpd)
+        ev = np.sort(np.maximum(np.linalg.eigvalsh(np.cov((cloud - cloud.mean(0)).T)), 0))[::-1]
+        rows.append({
+            "geo_knn_mean": d.mean(), "geo_knn_max": d[-1],
+            "geo_centrality": np.linalg.norm(Y[i] - centre), "geo_pc1_share": ev[0] / ev.sum(),
+            "geo_local_dim": ev.sum() ** 2 / (ev ** 2).sum(),
+            "geo_offset": np.linalg.norm(Y[i] - cloud.mean(0)) / mpd,
+            "tda_h0_total": s["h0_total"], "tda_h0_max": s["h0_max"], "tda_h1_total": s["h1_total"],
+            "tda_h1_max": s["h1_max"], "tda_h1_L2": s["h1_L2"], "tda_h1_count": s["h1_count"],
+            "tda_h1_entropy": s["h1_entropy"], "tdan_h0_total": sn["h0_total"],
+            "tdan_h1_total": sn["h1_total"], "tdan_h1_max": sn["h1_max"], "tdan_h1_entropy": sn["h1_entropy"],
+        })
+    return pd.DataFrame(rows)
+
+
 def cv_eval(X: np.ndarray, y: np.ndarray, kind: str, n_rep: int = 10) -> pd.DataFrame:
     cv = RepeatedStratifiedKFold(n_splits=5, n_repeats=n_rep, random_state=0)
 
@@ -84,12 +129,26 @@ def cv_eval(X: np.ndarray, y: np.ndarray, kind: str, n_rep: int = 10) -> pd.Data
         else:
             m = HistGradientBoostingClassifier(max_iter=300, learning_rate=0.05, max_leaf_nodes=15,
                                                l2_regularization=1.0, class_weight="balanced", random_state=fold)
-        m.fit(X[tr], y[tr])
-        p = m.predict_proba(X[te])[:, 1]
+        Xf = X(fold, tr, te) if callable(X) else X
+        m.fit(Xf[tr], y[tr])
+        p = m.predict_proba(Xf[te])[:, 1]
         return {"fold": fold, "auc": roc_auc_score(y[te], p), "ap": average_precision_score(y[te], p)}
 
-    out = Parallel(n_jobs=-1)(delayed(job)(f, tr, te) for f, (tr, te) in enumerate(cv.split(X, y)))
+    out = Parallel(n_jobs=-1)(delayed(job)(f, tr, te) for f, (tr, te) in enumerate(cv.split(np.zeros((len(y), 1)), y)))
     return pd.DataFrame(out)
+
+
+def cover_half(y: np.ndarray, members: list) -> float:
+    """Share of firms in the highest-rate balls (ties broken by ball order) that together hold half of the
+    bankrupt firms."""
+    rate = np.array([y[m].mean() for m in members])
+    seen = np.zeros(len(y), bool)
+    tot = y.sum()
+    for i in np.argsort(-rate, kind="stable"):
+        seen[members[i]] = True
+        if y[seen].sum() >= 0.5 * tot:
+            break
+    return float(seen.mean())
 
 
 def bankrupt_neighbour_stats(Y, y, k=10, B=1000, seed=0):
@@ -105,7 +164,7 @@ def bankrupt_neighbour_stats(Y, y, k=10, B=1000, seed=0):
         null.append(yp[nn[yp == 1]].mean())
     null = np.array(null)
     return {"k": k, "obs_share_bankrupt_neighbours": float(obs), "null_mean": float(null.mean()),
-            "null_q95": float(np.quantile(null, 0.95)), "p": float((null >= obs).mean()),
+            "null_q95": float(np.quantile(null, 0.95)), "p": float((1 + (null >= obs).sum()) / (B + 1)),
             "lift": float(obs / y.mean()),
             "share_bankrupt_with_no_bankrupt_neighbour": float((y[nn[y == 1]].sum(1) == 0).mean())}
 
@@ -131,23 +190,21 @@ def main() -> None:
         sizes = np.array([len(m) for m in members])
         I = morans_i(rate, E)
         rng = np.random.default_rng(2)
-        In = np.array([morans_i(np.array([yp[m].mean() for m in members]), E)
-                       for yp in (rng.permutation(y) for _ in range(500))])
-        # concentration: smallest set of balls (by rate) covering half of bankrupt firms
-        o = np.argsort(-rate)
-        cov_b, cov_f = [], []
-        seen = np.zeros(len(y), bool)
-        for i in o:
-            seen[members[i]] = True
-            cov_b.append(y[seen].sum() / y.sum())
-            cov_f.append(seen.mean())
-        cov_b, cov_f = np.array(cov_b), np.array(cov_f)
-        half = int(np.searchsorted(cov_b, 0.5))
+        perms = [rng.permutation(y) for _ in range(500)]
+        In = np.array([morans_i(np.array([yp[m].mean() for m in members]), E) for yp in perms])
+        # concentration: share of firms in the smallest set of balls (by rate) covering half of the bankrupt
+        # firms, against the same label permutations (balls of one failed firm have rate 1, so at small radii
+        # the statistic is driven by singletons and is no smaller than chance)
+        cover = cover_half(y, members)
+        cover_null = np.array([cover_half(yp, members) for yp in perms])
         bm[str(eps)] = {"n_balls": int(len(centres)), "n_edges": int(len(E)),
                         "morans_I": I, "morans_I_null_q95": float(np.quantile(In, 0.95)),
-                        "morans_I_p": float((In >= I).mean()),
+                        "morans_I_p": float((1 + (In >= I).sum()) / (len(In) + 1)),
                         "balls_with_any_bankrupt": int((rate > 0).sum()),
-                        "firm_share_to_cover_half_of_bankrupt": float(cov_f[half]),
+                        "firm_share_to_cover_half_of_bankrupt": cover,
+                        "cover_half_null_mean": float(cover_null.mean()),
+                        "cover_half_p_lower": float((1 + (cover_null <= cover).sum()) / (len(cover_null) + 1)),
+                        "singleton_balls": int((sizes == 1).sum()),
                         "max_ball_rate": float(rate[sizes >= 10].max())}
         if eps == 0.15:
             keep = (centres, members, edges, rate, sizes)
@@ -241,5 +298,73 @@ def figure(A, y, keep, folds) -> None:
     plt.close(fig)
 
 
+def main_inductive(n_rep: int = 10) -> None:
+    """Prediction block only, with ranks and local features rebuilt inside every training fold.
+    Writes results/bankruptcy_cv_inductive.json."""
+    df = pd.read_csv(ROOT / "data" / "raw" / "taiwan" / "data.csv")
+    y = df["Bankrupt?"].values.astype(int)
+    raw5 = df[list(ALTMAN.values())].values
+    all95 = df.drop(columns=["Bankrupt?"]).values
+    cache: dict = {}
+
+    def fold_feats(fold, tr):
+        if fold not in cache:
+            Ai = train_ranks(raw5, tr)
+            L = local_features_inductive(Ai, tr)
+            cache.clear()
+            cache[fold] = (Ai, L[[c for c in L.columns if c.startswith("geo_")]].values,
+                           L[[c for c in L.columns if c.startswith("tda")]].values)
+        return cache[fold]
+
+    def build(*blocks):
+        def f(fold, tr, te):
+            Ai, geo, top = fold_feats(fold, tr)
+            parts = {"A": Ai, "geo": geo, "top": top, "all95": all95}
+            return np.hstack([parts[b] for b in blocks])
+        return f
+
+    specs = {
+        "Altman-5 logit": (build("A"), "logit"),
+        "Altman-5 + geo logit": (build("A", "geo"), "logit"),
+        "Altman-5 + TDA logit": (build("A", "top"), "logit"),
+        "Altman-5 + geo + TDA logit": (build("A", "geo", "top"), "logit"),
+        "All-95 GBM": (all95, "gbm"),
+        "All-95 + geo GBM": (build("all95", "geo"), "gbm"),
+        "All-95 + TDA GBM": (build("all95", "top"), "gbm"),
+        "All-95 + geo + TDA GBM": (build("all95", "geo", "top"), "gbm"),
+    }
+    # loop folds outermost so that each fold's features are built once
+    cv = RepeatedStratifiedKFold(n_splits=5, n_repeats=n_rep, random_state=0)
+    rows = []
+    for fold, (tr, te) in enumerate(cv.split(np.zeros((len(y), 1)), y)):
+        for name, (X, kind) in specs.items():
+            Xf = X(fold, tr, te) if callable(X) else X
+            if kind == "logit":
+                m = make_pipeline(StandardScaler(), LogisticRegression(max_iter=5000, class_weight="balanced"))
+            else:
+                m = HistGradientBoostingClassifier(max_iter=300, learning_rate=0.05, max_leaf_nodes=15,
+                                                   l2_regularization=1.0, class_weight="balanced", random_state=fold)
+            p = m.fit(Xf[tr], y[tr]).predict_proba(Xf[te])[:, 1]
+            rows.append({"spec": name, "fold": fold, "auc": roc_auc_score(y[te], p),
+                         "ap": average_precision_score(y[te], p)})
+    D = pd.DataFrame(rows)
+    folds = {k: g.sort_values("fold").reset_index(drop=True) for k, g in D.groupby("spec")}
+    cvres = {k: {"auc_mean": float(r.auc.mean()), "auc_sd": float(r.auc.std()),
+                 "ap_mean": float(r.ap.mean()), "ap_sd": float(r.ap.std())} for k, r in folds.items()}
+    for a, b in (("Altman-5 + geo logit", "Altman-5 logit"), ("Altman-5 + TDA logit", "Altman-5 logit"),
+                 ("Altman-5 + geo + TDA logit", "Altman-5 + geo logit"),
+                 ("All-95 + TDA GBM", "All-95 GBM"), ("All-95 + geo + TDA GBM", "All-95 + geo GBM")):
+        d = folds[a].auc.values - folds[b].auc.values
+        dap = folds[a].ap.values - folds[b].ap.values
+        cvres[f"{a} minus {b}"] = {"d_auc_mean": float(d.mean()), "d_auc_share_positive": float((d > 0).mean()),
+                                    "d_ap_mean": float(dap.mean()), "d_ap_share_positive": float((dap > 0).mean())}
+    dump_json(RES / "bankruptcy_cv_inductive.json", {"n_rep": n_rep, "cv": cvres})
+    print(json.dumps(cvres, indent=1))
+
+
 if __name__ == "__main__":
-    main()
+    import sys
+    if "--inductive" in sys.argv:
+        main_inductive()
+    else:
+        main()

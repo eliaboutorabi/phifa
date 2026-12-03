@@ -5,7 +5,13 @@ Protocol follows Bao et al. (2020) and their public code (run_RUSBoost.m):
   * test years 2003-2008, training years 1991..(test-2) (two-year gap);
   * serial-fraud handling: training firm-years whose AAER id (p_aaer) also
     appears among the test year's fraud observations are recoded to 0;
-  * RUSBoost, 300 trees, learning rate 0.1, min leaf size 5, 1:1 undersampling;
+  * RUSBoost, 300 trees, learning rate 0.1, min leaf size 5, 1:1 undersampling. This is the
+    imbalanced-learn RUSBoost: SAMME boosting of unpruned trees, which stops adding trees once one
+    reaches a weighted error of one half (114-227 trees on the raw items). Bao et al. used MATLAB's RUSBoost
+    (AdaBoost.M2 on shallow trees), so it matches their settings, not their learner;
+  * histogram gradient boosting, at most 400 iterations, with scikit-learn's automatic early stopping
+    (on for more than 10,000 rows: a random 10% validation split, so fits on the raw items stop after 38-88 iterations);
+    fraud_protocol_check.py records the fitted sizes and the serial-fraud recode counts;
   * AUC and NDCG@k (k = top 1%) per test year, averaged over years.
 
 Also: Ball Mapper of the pooled firm-year cloud and a spatial-autocorrelation
@@ -15,6 +21,7 @@ within-year label-permutation null.
 
 from __future__ import annotations
 
+import hashlib
 import json
 import warnings
 from pathlib import Path
@@ -41,6 +48,7 @@ RAW28 = ["act", "ap", "at", "ceq", "che", "cogs", "csho", "dlc", "dltis", "dltt"
          "ivao", "ivst", "lct", "lt", "ni", "ppegt", "pstk", "re", "rect", "sale", "sstk", "txp", "txt",
          "xint", "prcc_f"]
 TEST_YEARS = list(range(2003, 2009))
+CACHE_VERSION = "rus300-msl5-lr0.1|hgb400-lr0.05-leaf31-l2-1"  # bump when fit_predict changes
 SEEDS = [0, 1, 2, 3, 4]
 
 
@@ -55,7 +63,10 @@ def ndcg_at_k(y: np.ndarray, s: np.ndarray, frac: float = 0.01) -> float:
 def load() -> tuple[pd.DataFrame, dict[str, list[str]]]:
     raw = pd.read_csv(ROOT / "data" / "raw" / "jar" / "data_FraudDetection_JAR2020.csv")
     F = pd.read_csv(ROOT / "data" / "fraud_features.csv")
-    assert (raw["gvkey"].values == F["gvkey"].values).all()
+    # align on the unique firm-year key and check the copied labels, not on gvkey alone
+    for c in ("gvkey", "fyear", "misstate"):
+        assert (raw[c].values == F[c].values).all(), c
+    assert raw.set_index(["gvkey", "fyear"]).index.is_unique
     df = pd.concat([raw, F.drop(columns=["fyear", "gvkey", "p_aaer", "misstate"])], axis=1)
     geo = [c for c in F.columns if c.startswith("geo_")]
     tda_ = [c for c in F.columns if c.startswith("tda_") or c.startswith("tdan_")]
@@ -88,7 +99,8 @@ def split(df: pd.DataFrame, year: int, mode: str = "paaer"):
     return tr, te
 
 
-def fit_predict(model: str, Xtr, ytr, Xte, seed: int) -> np.ndarray:
+def fit(model: str, Xtr, ytr, seed: int):
+    """Fit one learner and return it (fit_predict uses it; fraud_protocol_check.py reads the fitted sizes)."""
     if model == "rusboost":
         # AdaBoost aborts if the very first undersampled tree is worse than chance on the
         # full (weighted) training set; this happens occasionally for low-dimensional
@@ -98,15 +110,18 @@ def fit_predict(model: str, Xtr, ytr, Xte, seed: int) -> np.ndarray:
                                    learning_rate=0.1, sampling_strategy=1.0,
                                    random_state=seed + 1000 * attempt)
             try:
-                m.fit(np.nan_to_num(Xtr), ytr)
-                return m.predict_proba(np.nan_to_num(Xte))[:, 1]
+                return m.fit(np.nan_to_num(Xtr), ytr)
             except ValueError:
                 continue
         raise RuntimeError("RUSBoost failed to fit after 8 re-draws")
     m = HistGradientBoostingClassifier(max_iter=400, learning_rate=0.05, max_leaf_nodes=31,
                                        l2_regularization=1.0, class_weight="balanced", random_state=seed)
-    m.fit(Xtr, ytr)
-    return m.predict_proba(Xte)[:, 1]
+    return m.fit(Xtr, ytr)
+
+
+def fit_predict(model: str, Xtr, ytr, Xte, seed: int) -> np.ndarray:
+    m = fit(model, Xtr, ytr, seed)
+    return m.predict_proba(np.nan_to_num(Xte) if model == "rusboost" else Xte)[:, 1]
 
 
 def run_models(df, sets, mode: str = "paaer", n_rus: int = 5, n_hgb: int = 3) -> list:
@@ -122,7 +137,13 @@ def run_models(df, sets, mode: str = "paaer", n_rus: int = 5, n_hgb: int = 3) ->
 
     def job(model, name, cols, year, seed):
         tr, te = split(df, year, mode)
-        f = cache / f"{mode}_{model}_{name.replace('+', '-')}_{year}_{seed}.npy"
+        # the key fingerprints the exact training/test rows, labels, features and model settings, so a
+        # change to any of them (or a row reordering) can never reuse an old prediction
+        h = hashlib.sha1()
+        for a in (tr[cols].values, tr.misstate.values, te[cols].values, te.index.values):
+            h.update(np.ascontiguousarray(a).tobytes())
+        h.update(repr((cols, CACHE_VERSION)).encode())
+        f = cache / f"{mode}_{model}_{name.replace('+', '-')}_{year}_{seed}_{h.hexdigest()[:16]}.npy"
         if f.exists():
             p = np.load(f)
         else:
@@ -244,10 +265,10 @@ def bm_analysis(df, rk_cols, eps=0.45, B=200):
         "median_ball_size": float(np.median(sizes)),
         "morans_I": I_obs, "morans_I_null_mean": float(I_null.mean()),
         "morans_I_null_q95": float(np.quantile(I_null, 0.95)),
-        "morans_I_p": float((I_null >= I_obs).mean()),
+        "morans_I_p": float((1 + (I_null >= I_obs).sum()) / (B + 1)),
         "top_balls_fraud_capture": float(cap_obs[0]), "top_balls_firm_share": float(cap_obs[1]),
         "top_capture_null_q95": float(np.quantile(top_null, 0.95)),
-        "top_capture_p": float((np.array(top_null) >= cap_obs[0]).mean()),
+        "top_capture_p": float((1 + (np.array(top_null) >= cap_obs[0]).sum()) / (B + 1)),
     }
     return res, centres, members, edges, rate, sizes
 

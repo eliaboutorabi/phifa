@@ -152,7 +152,7 @@
 		<span class="stat">{cyc.ratio_obs_to_null.toFixed(2)}×</span>
 		<span class="stat-label">
 			illicit transactions near a cycle, relative to random labelling within the same time step,
-			degree and neighbourhood size: illicit payments avoid cycles
+			degree and neighbourhood size: illicit payments sit near fewer cycles, though not on fewer
 		</span>
 	</div>
 	<div>
@@ -376,7 +376,8 @@
 	<p>
 		Relational data were supposed to be where topology wins. On the standard public benchmark of
 		labelled transactions, the cycles and persistent homology of a transaction's neighbourhood add
-		nothing that its own features and its neighbours' averages do not already carry, a tree ensemble
+		nothing that its own features and its neighbours' averages do not already carry (on their own
+		they mostly measure the distances along the neighbourhood's edges), a tree ensemble
 		beats a graph convolutional network, and topology does not rescue detection after the dark
 		market closes. This does not close the question everywhere. Bitcoin's transaction graph cannot
 		contain money that returns to its origin, so account-based payment networks and ledgers, where

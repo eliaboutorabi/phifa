@@ -54,7 +54,9 @@ D, RHO, PREV, EPS, K_NN, B = 5, 0.5, 0.05, 0.25, 10, 200
 W = np.array([1.0, 0.8, 0.6, 0.0, -0.4])
 W /= np.linalg.norm(W)
 NULLS = ["label", "bin_in", "bin_cf", "bin_cf_fine", "bern_in", "bern_cf"]
-SCENARIOS = ["H0 logit", "H0 step", "H1 additive", "H1 pocket", "H1 interact", "H0 curved", "H1 off-index"]
+SCENARIOS = ["H0 logit", "H0 step", "H1 additive", "H1 pocket", "H1 interact", "H0 curved", "H1 off-index", "H0 U-link"]
+# "H0 U-link" (appended last so earlier seeds are unchanged): a single index with a symmetric, non-monotone
+# link, which a linear logistic score cannot recover; it shows where binning the fitted score stops being valid.
 
 
 def design(n: int, rng):
@@ -73,6 +75,8 @@ def outcome(kind: str, X, Z, rng):
     elif kind == "H0 step":
         cut = np.quantile(s, 0.85)
         eta = lambda a: a + 4.0 * (s > cut)
+    elif kind == "H0 U-link":
+        eta = lambda a: a + 3.0 * np.abs(s)
     elif kind == "H1 additive":
         g = norm.ppf(np.clip(X, 0.5 / len(X), 1 - 0.5 / len(X))) @ W
         g = g / g.std()
@@ -210,11 +214,22 @@ def design_checks(n: int = 50_000, seed: int = 99) -> dict:
             "corr_additive_index": float(np.corrcoef(g, s)[0, 1])}
 
 
-def summarise(df=None) -> None:
-    """Rejection rates at 5% and 1% from data/score_null_sim.csv -> results/score_null_sim.json."""
+def add_designs(reps: int, kinds: list[str], n_jobs: int = -1) -> None:
+    """Run extra designs and merge their rows into results/score_null_sim.json without rerunning the others
+    (each replication has its own seed, so the result is the same as a full rerun)."""
+    import json
+
     import pandas as pd
-    if df is None:
-        df = pd.read_csv(ROOT / "data" / "score_null_sim.csv")
+    jobs = [(k, n, r) for k in kinds for n in (2000, 7000) for r in range(reps)]
+    df = pd.DataFrame(Parallel(n_jobs=n_jobs, verbose=0)(delayed(one)(*j) for j in jobs))
+    df.to_csv(ROOT / "data" / "score_null_sim_extra.csv", index=False)
+    path = ROOT / "results" / "score_null_sim.json"
+    R = json.loads(path.read_text())
+    R["results"].update(rejection_table(df))
+    dump_json(path, R)
+
+
+def rejection_table(df) -> dict:
     table = {}
     for (k, n), g in df.groupby(["kind", "n"]):
         ent = {"reps": len(g), "balls_median": float(g.balls.median()), "cases_median": float(g.cases.median())}
@@ -229,6 +244,15 @@ def summarise(df=None) -> None:
                     ent[f"moran_{nl}"]["reject_05_twosided"] = float(((p <= 0.025) | (lo <= 0.025)).mean())
                     ent[f"moran_{nl}"]["reject_05_lower"] = float((lo <= 0.05).mean())
         table.setdefault(k, {})[str(n)] = ent
+    return table
+
+
+def summarise(df=None) -> None:
+    """Rejection rates at 5% and 1% from data/score_null_sim.csv -> results/score_null_sim.json."""
+    import pandas as pd
+    if df is None:
+        df = pd.read_csv(ROOT / "data" / "score_null_sim.csv")
+    table = rejection_table(df)
     dump_json(ROOT / "results" / "score_null_sim.json",
               {"design": {"d": D, "rho": RHO, "prevalence": PREV, "eps": EPS, "k": K_NN, "draws": B,
                           "reps": int(df.groupby(["kind", "n"]).size().min()), "alpha": 0.05},

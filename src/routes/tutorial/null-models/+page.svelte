@@ -19,6 +19,7 @@
 		rankBelow
 	} from '#lib/tutorial/sim.js';
 	import P from '../../../../results/markets_panel.json';
+	import TC from '../../../../results/markets_twin_calibration.json';
 
 	type Twin = 'perm' | 'gauss' | 'ellip';
 	const twins: { key: Twin; label: string; keeps: string; colour: string }[] = [
@@ -140,6 +141,10 @@
 	const U = Object.values(P.universes);
 	const gBelow = U.map((u) => u.calibration.norm_gauss.below);
 	const ellipOk = U.filter((u) => u.calibration.norm_ellip.below_ci[0] <= 5 / 101).length;
+	// after calibrating the elliptical-twin test itself against truly elliptical windows
+	const ellipCal =
+		Object.keys(TC.universes).length -
+		new Set([...TC.departs_below, ...TC.departs_above]).size;
 </script>
 
 <svelte:head>
@@ -395,6 +400,8 @@
 		Gaussian twins, the norm falls below the 5th percentile in {pct1(Math.min(...gBelow))} to {pct1(
 			Math.max(...gBelow)
 		)} of windows, where 5% is expected; elliptical twins remove that excess in {ellipOk} of the ten.
+		The elliptical test is itself slightly biased towards "below" in nine or ten dimensions; calibrated
+		against simulated windows that really are elliptical, the norm matches them in {ellipCal} of the ten.
 		The departures that remain are shortfalls, fewer loops than the twins, never a surplus that a crash
 		signal would need. See <a href={resolve('/markets')}>Study 1</a>.
 	</p>

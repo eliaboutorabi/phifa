@@ -92,7 +92,7 @@
 			title: 'The topology of a payment network',
 			stat: `${elDelta.mean >= 0 ? '+' : '−'}${Math.abs(elDelta.mean).toFixed(3)}`,
 			statLabel: 'change in average precision from adding ego-network topology to the best model',
-			text: `${EL.n_labelled.toLocaleString()} labelled Bitcoin transactions, with each neighbourhood's cycles and persistent homology computed live. Topology predicts illicit payments on its own, but the transaction's own features already know it.`
+			text: `${EL.n_labelled.toLocaleString()} labelled Bitcoin transactions, with each neighbourhood's cycles and persistent homology computed live. On its own, neighbourhood topology predicts illicit payments mostly through the distances it is built from, and the transaction's own features already know it.`
 		}
 	];
 </script>

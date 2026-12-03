@@ -1,0 +1,83 @@
+{
+ "n_rep": 10,
+ "cv": {
+  "All-95 + TDA GBM": {
+   "auc_mean": 0.9407975760082039,
+   "auc_sd": 0.011969219167085795,
+   "ap_mean": 0.48619399173102346,
+   "ap_sd": 0.055531649033949984
+  },
+  "All-95 + geo + TDA GBM": {
+   "auc_mean": 0.9409923561028996,
+   "auc_sd": 0.012055315457905126,
+   "ap_mean": 0.4795441180253446,
+   "ap_sd": 0.055583159796879625
+  },
+  "All-95 + geo GBM": {
+   "auc_mean": 0.9406285093160567,
+   "auc_sd": 0.012221624982823604,
+   "ap_mean": 0.48374401903812697,
+   "ap_sd": 0.057015928917041866
+  },
+  "All-95 GBM": {
+   "auc_mean": 0.9401336017665106,
+   "auc_sd": 0.012659539084306412,
+   "ap_mean": 0.4863964797978634,
+   "ap_sd": 0.052799716891685104
+  },
+  "Altman-5 + TDA logit": {
+   "auc_mean": 0.9288965702061626,
+   "auc_sd": 0.012138036559606996,
+   "ap_mean": 0.3398836705047436,
+   "ap_sd": 0.05615346255465176
+  },
+  "Altman-5 + geo + TDA logit": {
+   "auc_mean": 0.9290187558610434,
+   "auc_sd": 0.012289653075372563,
+   "ap_mean": 0.3533008509254789,
+   "ap_sd": 0.056031450296404606
+  },
+  "Altman-5 + geo logit": {
+   "auc_mean": 0.9295193265621965,
+   "auc_sd": 0.012941634940256188,
+   "ap_mean": 0.35850570157650014,
+   "ap_sd": 0.053501125956551814
+  },
+  "Altman-5 logit": {
+   "auc_mean": 0.9277279024304664,
+   "auc_sd": 0.01321068528871565,
+   "ap_mean": 0.34737632603919333,
+   "ap_sd": 0.04556748787429342
+  },
+  "Altman-5 + geo logit minus Altman-5 logit": {
+   "d_auc_mean": 0.0017914241317301372,
+   "d_auc_share_positive": 0.7,
+   "d_ap_mean": 0.01112937553730672,
+   "d_ap_share_positive": 0.64
+  },
+  "Altman-5 + TDA logit minus Altman-5 logit": {
+   "d_auc_mean": 0.0011686677756961728,
+   "d_auc_share_positive": 0.56,
+   "d_ap_mean": -0.007492655534449657,
+   "d_ap_share_positive": 0.44
+  },
+  "Altman-5 + geo + TDA logit minus Altman-5 + geo logit": {
+   "d_auc_mean": -0.0005005707011530847,
+   "d_auc_share_positive": 0.44,
+   "d_ap_mean": -0.00520485065102115,
+   "d_ap_share_positive": 0.48
+  },
+  "All-95 + TDA GBM minus All-95 GBM": {
+   "d_auc_mean": 0.000663974241693226,
+   "d_auc_share_positive": 0.6,
+   "d_ap_mean": -0.00020248806684004084,
+   "d_ap_share_positive": 0.5
+  },
+  "All-95 + geo + TDA GBM minus All-95 + geo GBM": {
+   "d_auc_mean": 0.0003638467868428674,
+   "d_auc_share_positive": 0.58,
+   "d_ap_mean": -0.004199901012782332,
+   "d_ap_share_positive": 0.5
+  }
+ }
+}
