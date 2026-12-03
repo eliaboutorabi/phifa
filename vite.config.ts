@@ -25,7 +25,9 @@ import { sveltekit } from '@sveltejs/kit/vite';
 export default defineConfig({
 	plugins: [
 		mdsvex({
+			extensions: ['.svx', '.md'],
 			heading_ids: true,
+			math: { renderer: 'katex' },
 			unwrap_images: true,
 			plugins: [
 				callouts(),
@@ -54,7 +56,9 @@ export default defineConfig({
 				runes: ({ filename }) =>
 					filename.split(/[/\\]/).includes('node_modules') ? undefined : true
 			},
-			adapter: adapter()
+			adapter: adapter({ fallback: '404.html' }),
+			paths: { base: (process.env.BASE_PATH ?? '') as '' | `/${string}` },
+			prerender: { handleHttpError: 'warn', handleMissingId: 'warn' }
 		})
 	],
 	test: {

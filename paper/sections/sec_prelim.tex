@@ -1,0 +1,64 @@
+\section{Topological preliminaries}\label{sec:prelim}
+
+This section fixes notation and proves two short results that are used throughout. Readers who know persistent homology can skip to \cref{sec:landscapes}.
+
+\subsection{Persistent homology of point clouds}
+
+Let $X=\{x_1,\dots,x_n\}$ be a finite set of points in a metric space. For a scale $\varepsilon\ge 0$ the \emph{Vietoris--Rips complex} $\VR_\varepsilon(X)$ is the simplicial complex with a $k$-simplex for every set of $k+1$ points whose pairwise distances are all at most $\varepsilon$. Increasing $\varepsilon$ adds simplices, so the complexes form a nested family (a \emph{filtration}). Homology with field coefficients counts, in degree $0$, the connected components of each complex and, in degree $1$, its independent loops. Following each class through the filtration, a class is \emph{born} at the scale $b$ where it first appears and \emph{dies} at the scale $d$ where it merges with an older class or is filled in. The multiset $\Dgm_k(X)=\{(b_i,d_i)\}$ of these pairs in degree $k$ is the \emph{persistence diagram}; drawn as intervals it is the \emph{barcode} \citep{edelsbrunner2002,zomorodian2005,ghrist2008}. For a Rips filtration every $H_0$ class is born at $0$ and the $H_0$ death times are the edge lengths of a minimum spanning tree; $H_1$ classes are born when an edge closes a loop and die when triangles fill it in.
+
+The \emph{stability theorem} bounds the bottleneck distance between the diagrams of two clouds by twice their Gromov--Hausdorff distance \citep{cohensteiner2007,chazal2014}, and confidence sets separate features from sampling noise \citep{fasy2014}. Efficient software exists \citep{bauer2021,tralie2018,maria2014,tauzin2021,otter2017}. Time series enter in two ways: a window of a multivariate series is itself a point cloud, or a univariate series is lifted by a delay embedding \citep{takens1981,perea2015}. Networks of assets enter through a correlation distance such as $\sqrt{2(1-\rho_{ij})}$ \citep{mantegna1999}.
+
+\subsection{Persistence landscapes and an identity}\label{sec:landscapes}
+
+For a pair $(b,d)$ let $f_{(b,d)}(t)=\max\{0,\min(t-b,\,d-t)\}$, a tent of height $h=(d-b)/2$. The \emph{persistence landscape} of a finite diagram $D$ is the sequence of functions $\lambda_k(t)=\operatorname{kmax}_{(b,d)\in D} f_{(b,d)}(t)$, where $\operatorname{kmax}$ is the $k$-th largest value \citep{bubenik2015}. Landscapes live in a Banach space, have means, and satisfy a law of large numbers and a central limit theorem, which is why their norms $\|\lambda\|_p=(\sum_k\|\lambda_k\|_p^p)^{1/p}$ became the standard scalar summary in finance following \citet{gidea2018}. The following identity is elementary, but we have not found it stated in the finance literature and it explains much of what follows.
+
+\begin{proposition}[Landscape norms are power sums of persistence]\label{prop:identity}
+Let $D=\{(b_i,d_i)\}_{i=1}^N$ be a finite diagram with $h_i=(d_i-b_i)/2$, and let $1\le p<\infty$. Then
+\[
+\|\lambda\|_p^p=\sum_{k\ge 1}\int_{\R}\lambda_k(t)^p\,dt=\sum_{i=1}^N\frac{2\,h_i^{\,p+1}}{p+1}.
+\]
+In particular $\|\lambda\|_1=\tfrac14\sum_i(d_i-b_i)^2$ and $\|\lambda\|_2^2=\tfrac1{12}\sum_i(d_i-b_i)^3$. If every point of the underlying cloud is multiplied by $c>0$, then $\|\lambda\|_p$ is multiplied by $c^{(p+1)/p}$; for $p=1$, by $c^2$.
+\end{proposition}
+
+\begin{proof}
+For each $t$ the numbers $\lambda_1(t)\ge\lambda_2(t)\ge\dots$ are the values $f_{(b_i,d_i)}(t)$ sorted in decreasing order, so $\sum_k\lambda_k(t)^p=\sum_i f_{(b_i,d_i)}(t)^p$ for every $t$. Integrating, and using $\int f_{(b,d)}^p=2\int_0^h s^p\,ds=2h^{p+1}/(p+1)$, gives the identity. Scaling the cloud by $c$ scales every pairwise distance, hence every Rips filtration value, every $b_i$ and $d_i$, by $c$.
+\end{proof}
+
+Landscape norms are therefore a family of weighted power sums of bar lengths: they weight long bars more heavily than total persistence $\sum_i(d_i-b_i)$ does, but they carry no information beyond the lifetimes, and they are homogeneous in the scale of the data. Any quantity that inflates the spread of a return window, such as volatility, inflates its landscape norm mechanically. (Implementations that truncate the landscape to its first few layers break the identity only for diagrams with many overlapping bars; we use all layers, and we verified the identity numerically against direct integration of the landscape.)
+
+\subsection{Gaussian twins}\label{sec:twins}
+
+To ask whether a return window has topology \emph{beyond} its second moments, we compare it with Gaussian data that share those moments. The next result says exactly what such a comparison controls for.
+
+\begin{proposition}[Gaussian twins factorise]\label{prop:gauss}
+Let $Z_1,\dots,Z_n$ be independent $N(\mu,\Sigma)$ vectors in $\R^m$, with $\Sigma=s^2\,Q\Lambda Q^\top$, where $s^2=\tr\Sigma$, $Q$ is orthogonal and $\Lambda=\operatorname{diag}(\ell_1,\dots,\ell_m)$ with $\sum_j\ell_j=1$. Let $W_1,\dots,W_n$ be independent $N(0,I_m)$. Then, for every homological degree,
+\[
+\Dgm\big(\VR(Z_1,\dots,Z_n)\big)\overset{d}{=}s\cdot\Dgm\big(\VR(\Lambda^{1/2}W_1,\dots,\Lambda^{1/2}W_n)\big),
+\]
+so for the landscape of the $H_1$ diagram $\|\lambda\|_p^p\overset{d}{=}s^{\,p+1}\,N_p(\ell)$, where the law of $N_p(\ell)$ depends only on $n$, $p$ and the normalised spectrum $\ell=(\ell_1,\dots,\ell_m)$. In particular
+\[
+\E\|\lambda\|_1=\tr(\Sigma)\cdot\varphi_n(\ell),\qquad \varphi_n(\ell)=\E N_1(\ell).
+\]
+\end{proposition}
+
+\begin{proof}
+Write $Z_i=\mu+s\,Q\Lambda^{1/2}W_i$. Rips filtrations depend only on pairwise distances, which are unchanged by the translation $\mu$ and the orthogonal map $Q$ and multiplied by $s$ under scaling. The landscape statement then follows from \cref{prop:identity}.
+\end{proof}
+
+Under the Gaussian null, then, $\log\E\|\lambda\|_1=\log\tr\Sigma+\log\varphi_n(\ell)$: a volatility term with coefficient exactly one, plus a term that depends only on the \emph{shape} of the covariance matrix. For four equicorrelated assets with correlation $\rho$ the normalised spectrum is $\ell=\big(\tfrac{1+3\rho}{4},\tfrac{1-\rho}{4},\tfrac{1-\rho}{4},\tfrac{1-\rho}{4}\big)$; as $\rho\to1$ the cloud collapses onto a line, where Rips complexes carry no loops, and $\varphi_n\to0$. \Cref{fig:phi} shows $\varphi_{50}$ as a function of $\rho$. Rising correlation in a crisis therefore \emph{lowers} the $H_1$ norm while rising volatility raises it quadratically. The Gaussian twin of a window has both effects built in; a test against it isolates whatever is left.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\linewidth]{figures/markets_phi.pdf}
+\caption{The Gaussian factor of \cref{prop:gauss}. Left: $\varphi_{50}(\rho)$, the expected $H_1$ landscape $L^1$ norm of 50 Gaussian points in $\R^4$ with unit total variance and equicorrelation $\rho$ (Monte Carlo, 400 draws per point; band: 5--95\% of single draws). Right: the observed norm of each 50-day window of the four US index returns divided by its covariance trace, against the window's mean pairwise correlation, with the curve from the left panel.}\label{fig:phi}
+\end{figure}
+
+\subsection{Ball Mapper and spatial autocorrelation}\label{sec:ballmapper}
+
+Mapper \citep{singh2007} summarises a cloud by a graph: a lens function is covered by overlapping intervals, each pre-image is clustered, and clusters that share points are joined. Ball Mapper \citep{dlotko2019ballmapper} removes the lens and the clustering. Given a radius $\varepsilon$, a greedy pass selects centres $c_1,c_2,\dots$ such that every point lies within $\varepsilon$ of some centre and no centre lies within $\varepsilon$ of an earlier one (an $\varepsilon$-net); each ball $B(c_j,\varepsilon)\cap X$ becomes a node, and two nodes are joined when their balls share a point. With a single parameter and no projection, it has become the tool of choice in the finance and economics work of Dłotko, Qiu and Rudkin \citep{dlotko2019macro,dlotko2022bmfinance,qiu2020,dlotko2024ejf}.
+
+Colouring each node by the share of its points with some outcome, a Ball Mapper graph shows where the outcome concentrates. To make that statement testable we use Moran's $I$ \citep{moran1950} on the graph. With node values $v_j$, $z_j=v_j-\bar v$, $N$ nodes and edge set $E$,
+\[
+I=\frac{N}{2|E|}\,\frac{2\sum_{\{j,k\}\in E}z_jz_k}{\sum_j z_j^2},
+\]
+which is positive when adjacent regions of the cloud have similar outcome rates. Its null distribution is obtained by permuting the outcome labels over the observations (within year where the data are a panel) and recomputing the node rates on the fixed graph.

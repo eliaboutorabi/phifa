@@ -1,0 +1,49 @@
+\section{Study 3: the shape of corporate failure}\label{sec:failure}
+
+\subsection{Design}
+
+\paragraph{Data and ratio space.} We use the Taiwanese bankruptcy data of \citet{liang2016} \citep{ucitaiwan}: 6,819 records of Taiwanese companies collected from the Taiwan Economic Journal for 1999--2009, each with 95 financial ratios and no missing values, of which 220 are failures as defined by the business regulations of the Taiwan Stock Exchange. The records carry no company identifiers or dates, so the study is cross-sectional, and we cannot rule out that a company appears more than once. We call the records firms. \Citet{qiu2020} placed US firms in the five-dimensional space of Altman's Z-score predictors \citep{altman1968}; we take the five closest analogues among the 95 ratios (working capital, retained earnings and, in place of EBIT, return on assets before interest, each over total assets; equity to liabilities, a book analogue of Altman's market-value ratio; and total asset turnover), each converted to its percentile rank.
+
+\paragraph{The shape of failure.} We ask three questions of this space, each against label permutations (1,000 draws). Are failed firms near one another? For each failed firm we take the share of its $k$ nearest neighbours ($k=5,10,20$) that also failed. Is failure spatially autocorrelated on the Ball Mapper graph? We compute Moran's $I$ of the failed share on graphs with $\varepsilon=0.10$, $0.15$ and $0.20$ (\cref{sec:ballmapper}), and the share of firms in the highest-rate balls that together hold half of all failures. And is a linear ``danger zone'' homogeneous? We define the zone as the top decile of an in-sample logistic score on the five ranks, the analogue of the Z-score's distress zone, take the balls of the $\varepsilon=0.15$ graph with at least five firms of which most lie in the zone, and measure the size-weighted standard deviation of their failure rates.
+
+\paragraph{A linear-score null.} Label permutations answer whether outcomes are spatially structured at all. They do not answer the question that matters for topology: whether the map shows anything that a linear model on the same coordinates would miss. A linear score is smooth, so nearby firms have similar scores and similar risk, and spatial autocorrelation follows without any topology. We therefore repeat every test with labels shuffled only among firms with nearly the same score, within 100 equal-count bins of the in-sample logistic score. This null keeps everything the linear score knows and destroys everything else. (For the AAER map of \cref{sec:fraud} we shuffle within 20 score bins in each fiscal year.)
+
+\paragraph{Prediction.} For each firm we compute the topology and geometry blocks of \cref{sec:fraud} on the 31-point cloud of the firm and its 30 nearest neighbours in the five-dimensional rank space (eleven topological and six geometric features; \cref{app:fraud}). The features use no labels, so computing them once on all firms leaks no outcome information. We compare logistic regression (standardised features, balanced class weights) and histogram gradient boosting (300 iterations, learning rate 0.05, 15 leaves, $\ell_2$ penalty 1, balanced class weights) on the five ranks and on all 95 ratios, with and without the two blocks, under five-fold stratified cross-validation repeated ten times (50 folds), and report the area under the ROC curve (AUC) and average precision (AP).
+
+\subsection{Results}
+
+\paragraph{Failure is local.} Of the ten nearest neighbours of a failed firm, 22.2\% have also failed, against a base rate of 3.2\% and a permutation 95th percentile of 4.0\% (\cref{tab:failure-shape}); the lift is about seven at every $k$. On the Ball Mapper graph, Moran's $I$ of the failed share is 0.75, 0.53 and 0.50 at the three radii, against permutation 95th percentiles of 0.17, 0.09 and 0.09, and the highest-rate balls that hold half of all failures contain only 2.4--4.3\% of firms. Failure is not everywhere local, however: a quarter of failed firms (24.5\%) have no failed firm among their ten nearest neighbours, which is the observation of \citet{qiu2020} that ``failing firms are not often neighbours'' in a weaker form.
+
+\paragraph{The danger zone is heterogeneous.} The top decile of the linear score holds 10.0\% of firms and 74.1\% of failures, with a failure rate of 23.9\%. Inside it, the 82 balls of the $\varepsilon=0.15$ graph (median size 11 firms) have failure rates from zero to 60\%, with quartiles of 8\%, 20\% and 33\%, and 16 of them contain no failure. The size-weighted standard deviation of these rates is 0.149, against 0.105 (95th percentile 0.121, $p<0.001$) when labels are shuffled inside and outside the zone separately. A firm's risk is not determined by being in the zone: some regions of it are empty of failures and others are very risky, as \citet{qiu2020} argued from their maps.
+
+\paragraph{But a linear score sees all of it.} Under the linear-score null every one of these findings disappears (\cref{tab:failure-shape,fig:linear-null}). With labels shuffled within score bins, the share of failed neighbours is 22.3\% on average, against 22.2\% observed ($p=0.53$); Moran's $I$ on the graph has null means of 0.97, 0.58 and 0.50 against observed values of 0.75, 0.53 and 0.50 ($p=0.97$, $0.72$ and $0.46$); and the spread of failure rates inside the danger zone is 0.151 under the null against 0.149 observed ($p=0.60$). The differences between zone balls follow the score itself: the Spearman correlation between a ball's failure rate and its mean score is 0.69 (\cref{fig:linear-null}, left). The empty balls are the zone's low-score end, the very risky ones its high-score end. The same holds for the AAER map (\cref{tab:fraud-bm}): Moran's $I$ of the misstatement rate is 0.32 and 0.30 against linear-score null means of 0.33 and 0.32 ($p=0.79$ and $0.89$). On the finest graph of the Taiwanese data the observed $I$ even lies below the null's 5th percentile: failures are, if anything, arranged less smoothly than a linear gradient would make them.
+
+\begin{table}[t]
+\centering\small
+\caption{The shape of failure in the Taiwanese data (6,819 firms, 220 failures), in the space of five Altman-style ranks. ``Labels shuffled'': 1,000 permutations of the failure labels. ``Shuffled within score bins'': labels permuted within 100 equal-count bins of an in-sample logistic score on the same five ranks (1,000 draws).}\label{tab:failure-shape}
+\input{tables/bankruptcy_shape}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/linear_null.pdf}
+\caption{What the Ball Mapper maps show beyond a linear score. Left: the 82 balls of the Taiwanese graph ($\varepsilon=0.15$) that lie mostly in the linear danger zone; failure rate against the ball's mean logistic score (area proportional to size). Right: Moran's $I$ of the outcome rate on the Ball Mapper graphs of Studies~2 and~3 (dots) against labels shuffled over all firms (Taiwan) or within fiscal year (AAER) (grey) and labels shuffled within bins of a linear score (gold); bars show the 5th to 95th percentiles of the nulls.}\label{fig:linear-null}
+\end{figure}
+
+\paragraph{Local topology does not improve prediction.} \Cref{tab:failure-cv,fig:failure} give the cross-validated results. A logistic regression on the five ranks reaches an AUC of 0.928; adding the geometry block, the topology block or both changes it by less than 0.002 and lowers average precision when topology is added. Gradient boosting on the same five ranks does worse than the logistic regression (0.915), as one would expect if the space holds no non-linear structure for a flexible learner to find. With all 95 ratios, boosting reaches 0.940; adding topology changes the AUC by $+0.0017$ and $+0.0013$ (with and without geometry), gains in only 54\% and 58\% of folds, against a fold-to-fold standard deviation of 0.012, and average precision falls slightly in both cases.
+
+\begin{table}[t]
+\centering\small
+\caption{Cross-validated prediction of failure (five folds, ten repeats). Top: mean and standard deviation over the 50 folds. Bottom: mean paired difference and the share of folds in which the larger model is better.}\label{tab:failure-cv}
+\input{tables/bankruptcy_cv}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/bankruptcy.pdf}
+\caption{Left: Ball Mapper graph of the Taiwanese firms in the five Altman-style ranks ($\varepsilon=0.15$), balls placed at the first two principal components of their centres and coloured by the share of failed firms. Right: cross-validated AUC by feature set (mean and standard deviation over 50 folds; gold: ratios only, teal: with geometry, blue: with topology).}\label{fig:failure}
+\end{figure}
+
+\subsection{Reading}
+
+The Ball Mapper picture of failure replicates on new data, and it can be made quantitative: failure is strongly localised in ratio space, and a single linear danger zone mixes regions with no failures and regions where a third or more of firms fail. Both observations are true, and both are what a linear score already says. A zone is a threshold on a continuous score; the heterogeneity inside it is the variation of the score that the threshold discards, and the ``opportunity amongst subsets of firms that are traditionally considered to be in danger'' that \citet{qiu2020} describe is, in these data, found by keeping the score continuous. Ball Mapper draws this gradient faithfully, and the drawing is useful for communication, but it does not reveal non-linear structure, and local persistent homology adds nothing to prediction. Two caveats limit the comparison with \citet{qiu2020}: our score is fitted to the same firms rather than Altman's published coefficients, and Taiwanese companies are not the US firms of their study.

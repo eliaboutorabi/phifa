@@ -1,0 +1,22 @@
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\multicolumn{4}{@{}l}{\emph{(a) Failed firms among the $k$ nearest neighbours of a failed firm}} \\
+& $k=5$ & $k=10$ & $k=20$ \\
+\midrule
+observed share & 22.8\% & 22.2\% & 21.9\% \\
+\quad labels shuffled: 95th percentile & 4.4\% & 4.0\% & 3.8\% \\
+\quad shuffled within score bins: mean ($p$) & & 22.3\% (0.53) & \\
+lift over the base rate & 7.1 & 6.9 & 6.8 \\
+failed firms with no failed neighbour & 34.5\% & 24.5\% & 15.5\% \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{(b) Ball Mapper graph on the five Altman-style ranks}} \\
+& $\varepsilon=0.10$ & $\varepsilon=0.15$ & $\varepsilon=0.20$ \\
+\midrule
+balls (edges) & 3,916 (1,808) & 1,764 (4,282) & 823 (4,086) \\
+balls containing a failed firm & 192 & 175 & 136 \\
+firms in top balls holding half of failures & 2.4\% & 3.8\% & 4.3\% \\
+Moran's $I$ of failed share & 0.748 & 0.533 & 0.503 \\
+\quad labels shuffled: 95th percentile ($p$) & 0.171 ($<0.001$) & 0.095 ($<0.001$) & 0.086 ($<0.001$) \\
+\quad shuffled within score bins: mean ($p$) & 0.968 (0.97) & 0.583 (0.72) & 0.499 (0.46) \\
+\bottomrule
+\end{tabular}

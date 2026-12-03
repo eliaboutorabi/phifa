@@ -1,0 +1,19 @@
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+& \multicolumn{2}{c}{RUSBoost} & \multicolumn{2}{c}{Gradient boosting} \\
+\cmidrule(l){2-3}\cmidrule(l){4-5}
+Features & AUC & NDCG@1\% & AUC & NDCG@1\% \\
+\midrule
+28 raw items & 0.722 & 0.014 & 0.709 & 0.022 \\
+raw + geometry & 0.717 & 0.015 & 0.709 & 0.027 \\
+raw + topology & 0.715 & 0.015 & 0.705 & 0.027 \\
+raw + geometry + topology & 0.711 & 0.016 & 0.704 & 0.025 \\
+\addlinespace
+15 ratio ranks & 0.668 & 0.047 & 0.666 & 0.023 \\
+ratios + geometry & 0.667 & 0.028 & 0.667 & 0.026 \\
+ratios + geometry + topology & 0.669 & 0.031 & 0.664 & 0.022 \\
+\addlinespace
+geometry only & 0.559 & 0.013 & 0.592 & 0.030 \\
+topology only & 0.592 & 0.007 & 0.609 & 0.008 \\
+\bottomrule
+\end{tabular}

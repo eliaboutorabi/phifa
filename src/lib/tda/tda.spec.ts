@@ -1,0 +1,60 @@
+import { describe, expect, it } from 'vitest';
+import fixtures from './fixtures/ripser.json';
+import { rips, finite } from './rips';
+import { landscapeNorm, landscapeNormNumeric } from './summaries';
+import { ballMapper } from './ballmapper';
+import { eigSym, pca } from './linalg';
+
+type Fixture = { points: number[][]; h0: number[][]; h1: number[][] };
+
+// ripser computes in float32-ish precision; compare loosely and only non-trivial bars
+const sortPairs = (p: number[][]) =>
+	p.filter(([b, d]) => d - b > 1e-9).map(([b, d]) => [+b.toFixed(5), +d.toFixed(5)]).sort((x, y) => x[0] - y[0] || x[1] - y[1]);
+
+describe('Vietoris–Rips persistence matches ripser.py', () => {
+	(fixtures as Fixture[]).forEach((f, i) => {
+		it(`fixture ${i} (n=${f.points.length}, d=${f.points[0].length})`, () => {
+			const dg = rips(f.points);
+			const h0 = sortPairs(finite(dg.h0).map((p) => [p.birth, p.death]));
+			const h1 = sortPairs(finite(dg.h1).map((p) => [p.birth, p.death]));
+			const r0 = sortPairs(f.h0);
+			const r1 = sortPairs(f.h1);
+			expect(h0.length).toBe(r0.length);
+			expect(h1.length).toBe(r1.length);
+			h0.forEach((p, k) => {
+				expect(p[1]).toBeCloseTo(r0[k][1], 4);
+			});
+			h1.forEach((p, k) => {
+				expect(p[0]).toBeCloseTo(r1[k][0], 4);
+				expect(p[1]).toBeCloseTo(r1[k][1], 4);
+			});
+		});
+	});
+});
+
+describe('landscape norm identity', () => {
+	it('closed form equals numerical integration', () => {
+		const f = (fixtures as Fixture[])[3];
+		const dg = rips(f.points);
+		for (const p of [1, 2]) {
+			expect(landscapeNorm(dg.h1, p)).toBeCloseTo(landscapeNormNumeric(dg.h1, p, 20000), 4);
+		}
+	});
+});
+
+describe('helpers', () => {
+	it('Ball Mapper covers every point', () => {
+		const pts = (fixtures as Fixture[])[2].points;
+		const g = ballMapper(pts, 1.0);
+		const seen = new Set(g.nodes.flatMap((n) => n.members));
+		expect(seen.size).toBe(pts.length);
+	});
+	it('Jacobi eigenvalues of a diagonal-ish matrix', () => {
+		const { values } = eigSym([
+			[4, 1],
+			[1, 3]
+		]);
+		expect(values[0]).toBeCloseTo((7 + Math.sqrt(5)) / 2, 8);
+		expect(pca([[0, 0], [1, 1], [2, 2]], 1).values[0]).toBeCloseTo(2, 8);
+	});
+});

@@ -1,0 +1,51 @@
+\section{Study 2: where do misstatements live?}\label{sec:fraud}
+
+\subsection{Design}
+
+\paragraph{Data and protocol.} We use the public panel of \citet{bao2020} \citep{jarfraudrepo}: 146,045 Compustat firm-years with fiscal years 1990--2014, 28 raw financial-statement items, 14 financial ratios in the tradition of \citet{dechow2011}, and an indicator of misstatement derived from the SEC's Accounting and Auditing Enforcement Releases (AAERs). We follow the published out-of-time protocol: each test year $t\in\{2003,\dots,2008\}$ is predicted by models trained on fiscal years 1991 to $t-2$, the gap allowing for the time misstatements take to come to light. Serial frauds are treated as in the authors' public code: a training firm-year that belongs to the same AAER case as a misstating test-year firm is recoded as clean. Because \citet{walker2021} showed that this rule is sensitive to the coding of case identifiers (a point disputed in the published erratum to the paper and in Walker's reply to it; \citealp{bao2022erratum,walker2022}), we repeat the main comparisons under a stricter \emph{firm-level} rule that recodes every training year of any firm that misstates in the test year. The six test years contain 35,166 firm-years, of which 261 misstate.
+
+\paragraph{Ratio space and local features.} For the topological features we place each firm-year in a 15-dimensional space: the 14 ratios and log total assets, each converted to its percentile rank within the fiscal year (missing values at the median rank). Ranking within the cross-section uses no future information. For each firm-year we take its 40 nearest neighbours among firm-years of the same fiscal year and compute two blocks of features from the 41-point neighbourhood (\cref{app:fraud}). The \emph{topology} block summarises its Vietoris--Rips persistence: total and maximal $H_0$ persistence, total and maximal $H_1$ persistence, the $H_1$ landscape $L^2$ norm, the number of $H_1$ pairs and their persistent entropy for the raw neighbourhood, and five of these again after dividing it by its mean pairwise distance (twelve features). The \emph{geometry} block contains ordinary local statistics: mean and maximal neighbour distance, mean pairwise distance, distance to the cross-sectional median, the share of the first principal component, a participation-ratio estimate of local dimension, and the offset of the firm from its neighbours' centroid (seven features). The geometry block is there so that topology is not credited with what plain geometry already knows.
+
+\paragraph{Models and metrics.} RUSBoost \citep{seiffert2010} with the settings of \citet{bao2020} (300 trees, learning rate 0.1, minimum leaf size 5, balanced random undersampling), averaged over five seeds, and histogram gradient boosting (400 iterations, learning rate 0.05, 31 leaves, balanced class weights), averaged over three seeds. We report the test-year AUC and NDCG at the top 1\% of the ranking, averaged over the six test years. Differences in AUC are assessed with a paired bootstrap that resamples misstating and clean firm-years separately within each test year (500 replications) and averages the difference over years.
+
+\paragraph{Ball Mapper.} To map where misstatement concentrates we use a seven-dimensional subspace of interpretable signals (accruals, change in receivables, change in inventory, soft assets, change in cash sales, change in return on assets and size, all as within-year ranks) over fiscal years 1991--2014, with radii $\varepsilon=0.45$ and $0.55$. We colour balls by their AAER rate and test spatial structure with Moran's $I$ (\cref{sec:ballmapper}) against 200 permutations of the labels within fiscal year, and against 200 permutations within 20 bins of a linear score in each fiscal year, a null that keeps what a logistic regression on the seven ranks knows (\cref{sec:failure}). We also select the highest-rate balls until they account for a tenth of all ball memberships and record the share of misstatements they contain, under the data and under the same permutations.
+
+\subsection{Results}
+
+\paragraph{Misstatement is spatially structured.} \Cref{fig:fraud-bm} shows the atlas at $\varepsilon=0.55$: 313 balls (median size 1,348 firm-years) joined by 10,997 edges. AAER rates vary from zero to over 3\%, against an overall rate below 1\%, and they vary smoothly over the graph. Moran's $I$ is 0.30 at $\varepsilon=0.55$ and 0.32 at $\varepsilon=0.45$, against permutation 95th percentiles of 0.05 and 0.04 (\cref{tab:fraud-bm}). The highest-rate balls hold about a quarter of firm-years and 55--58\% of misstatements, more than any of 200 within-year permutations (whose 95th percentile is 51--54\%, high because selecting the highest-rate balls also selects noise). The balls in the top decile of AAER rates are centred, on average, at the 69th percentile of accruals, the 65th and 63rd of changes in receivables and inventory, the 79th of soft assets and the 80th of size, against the 34th to 42nd percentiles for the lower half of balls: a profile consistent with the accrual-based signals of \citet{dechow2011}. Size is the strongest single correlate of a ball's rate (correlation 0.55 across balls), which in part reflects which firms the SEC pursues rather than which firms misreport. The map shows that the high-rate region is a connected part of the graph rather than a scatter of isolated firms. It is not, however, a region that a linear model would miss. When labels are shuffled only among firm-years with nearly the same score from a logistic regression on the seven ranks, Moran's $I$ has null means of 0.33 and 0.32, against observed values of 0.32 and 0.30 ($p=0.79$ and $0.89$; \cref{tab:fraud-bm,fig:linear-null}): the spatial structure of misstatement on the map is the gradient of a linear score in accruals, soft assets and size.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fraud_ballmapper.pdf}
+\caption{Ball Mapper atlas of the AAER panel, fiscal years 1991--2014, in a seven-dimensional space of within-year percentile ranks. Left: balls coloured by the share of firm-years later named in an AAER (node area proportional to $\sqrt{\text{size}}$). Right: the same graph coloured by the centre's percentile on accruals, soft assets and size. Layout: force-directed, for display only.}\label{fig:fraud-bm}
+\end{figure}
+
+\begin{table}[t]
+\centering\small
+\caption{Spatial structure of misstatement on the Ball Mapper graph. Permutation nulls shuffle AAER labels within fiscal year (200 draws).}\label{tab:fraud-bm}
+\input{tables/fraud_bm}
+\end{table}
+
+\paragraph{Local topology does not improve prediction.} \Cref{tab:fraud-auc} and \cref{fig:fraud-auc} give the out-of-time results. The raw-item RUSBoost model reaches a mean AUC of 0.722 and the raw-item model outperforms the ratio-based one under both learners, consistent with the central finding of \citet{bao2020}. The topological features carry information on their own: alone, they give an AUC of 0.59 (RUSBoost) to 0.61 (gradient boosting), and they do slightly better than the geometry block alone (difference $+0.033$ and $+0.017$, with intervals that include zero). But that information is already in the accounting data. Adding topology to raw items, to raw items and geometry, or to ratios and geometry changes the AUC by between $-0.007$ and $+0.003$, and no interval excludes zero on the positive side (\cref{tab:fraud-delta}). The same holds under the firm-level recode, where all models lose a little accuracy and adding topology to raw items and geometry changes the RUSBoost AUC by $-0.009$ (95\% interval $-0.018$ to $0.000$). NDCG at the top 1\% is noisy with 261 misstatements over six years and does not change the conclusion.
+
+\begin{table}[t]
+\centering\small
+\caption{Out-of-time prediction of AAER misstatement, test years 2003--2008 (protocol of \citealp{bao2020}). Mean over test years of AUC and NDCG at the top 1\%.}\label{tab:fraud-auc}
+\input{tables/fraud_auc}
+\end{table}
+
+\begin{table}[t]
+\centering\small
+\caption{Paired bootstrap differences in mean test-year AUC (500 replications, stratified within year). ``AAER case'': serial-fraud recode of \citet{bao2020}; ``Firm'': all training years of firms that misstate in the test year recoded. HGB: histogram gradient boosting.}\label{tab:fraud-delta}
+\input{tables/fraud_delta}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fraud_auc.pdf}
+\caption{Test-year AUC by feature set (grey: individual years 2003--2008; coloured: mean). Blue marks sets that include topological features.}\label{fig:fraud-auc}
+\end{figure}
+
+\subsection{Reading}
+
+This is, to our knowledge, the first topological analysis of the AAER benchmark. As a \emph{map}, Ball Mapper shows that misstatement occupies a connected, identifiable region of ratio space, with strong and statistically unambiguous spatial autocorrelation, the kind of test the exploratory Ball Mapper literature has lacked. The same test against a linear-score null shows that the region is the high end of a linear score: the map is a faithful and readable picture, useful for explaining a model's flags to an auditor, but not a discovery of non-linear structure. As a \emph{predictor}, local persistent homology is redundant once the raw items are in the model. The neighbourhood of a firm-year is a cloud of 41 points in 15 dimensions; its persistence mostly measures local density and spread, which a boosted tree can already read off the firm's own position.

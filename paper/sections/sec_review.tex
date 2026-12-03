@@ -1,0 +1,101 @@
+
+This section reviews the literature by domain. \Cref{tab:studies} summarises representative empirical studies and, importantly, how each was evaluated.
+
+\input{tables/studies}
+
+\subsection{Markets I: crash and regime warning}\label{sec:lit-crash}
+
+\citet{gidea2018} built a 4-dimensional point cloud from daily log-returns of the S\&P 500, DJIA, NASDAQ Composite and Russell 2000, slid a window along it, and tracked the $L^p$ norms of $H_1$ persistence landscapes. In their words, the average low-frequency spectral density of the norm series ``demonstrates a strong rising trend for 250 trading days prior to either dotcom crash on 03/10/2000, or to the Lehman bankruptcy on 09/15/2008''. The template (sliding window → Rips → $H_1$ landscape norm → trend statistic) dominates the field.
+
+Extensions followed quickly: correlation networks of stocks before 2007--2008 \citep{gidea2017}; cryptocurrencies before the January 2018 crash \citep{gidea2020}; a time-resolved variant \citep{katz2021}; combinations with critical-slowing-down indicators across US, Singapore and Malaysia \citetext{\citealp{ismail2022}; \citealp[cf.][]{scheffer2009}}; the 2010 Flash Crash at intraday frequency \citep{kim2021flash}; Betti numbers, Euler characteristic and persistent entropy of correlation complexes in Singapore and Taiwan \citep{yen2021}; individual-stock persistence measures across several historical downturns \citep{valdivia2023}; change-point detection on 26 stocks over 12 years \citep{yao2025}; and crypto-market topology as a lead indicator for traditional markets \citep{song2025}. On the theory side, \citet{akingbade2024} argue that whenever a log-periodic power-law singularity (LPPLS) bubble model fits the data, TDA should generate early warnings, which gives a mechanism for when a signal ought to appear.
+
+\subsection{Markets II: is it just volatility?}\label{sec:lit-critique}
+
+The central question for any market TDA indicator is whether it adds information beyond scale and correlation. Four lines of work bear on it.
+
+\begin{itemize}
+\item \textbf{Theory of scaling.} \citet{aromi2021} study how topological features of multivariate distributions depend on the covariance matrix. Combined with Proposition~\ref{prop:identity}, a pure volatility expansion inflates landscape norms mechanically, while rising correlation collapses the cloud towards a line and can reduce $H_1$ features.
+\item \textbf{Regression evidence.} \citet{rudkin2023uncertainty} find that market persistence norms help explain financial uncertainty and that ``volatility is insignificant in the determination of norms when uncertainty enters the regression'', suggesting norms capture something beyond volatility.
+\item \textbf{Same moments, different shapes.} \citet{dlotko2023datasaurus} show that clouds with identical covariance and correlation can have very different persistence norms (the Datasaurus examples), and warn users to check the distribution of the point clouds behind the norms.
+\item \textbf{Null models.} \citet{akingbade2026} compute $L^1$ landscape norms from delay embeddings of Bitcoin and S\&P 500 returns and test them against shuffle and phase-randomised surrogates \citep{theiler1992}. The norm ``co-moves strongly with stochastic volatility during periods of market stress'', yet the surrogate tests reject both nulls, indicating temporal organisation beyond marginal distributions and linear correlation.
+\end{itemize}
+
+Evaluation practice is the weakest link. Most studies inspect a handful of known crashes in sample, choose window, embedding and norm after seeing the data, and set alarm thresholds on the full sample. \citet{guritanu2025} is the clearest attempt at a strictly causal evaluation: on the same four US indices over 1999--2021, a causal decision rule on the landscape $L^2$ norm reached an F1 of about 0.50 with an average lead of about 34 days, anticipating two of four canonical crises and flagging 2008 contemporaneously. That is a respectable result, but it is far from the visual impression given by in-sample figures.
+
+\textbf{Our reading.} The robust fact is that the topological complexity of return clouds rises in stressed regimes. Whether it \emph{leads} crashes out of sample, and whether it adds to volatility, VIX and correlation, remains open. Study~1 (Section~\ref{sec:markets}) tests exactly this, with covariance-matched Gaussian nulls and out-of-sample comparisons.
+
+\subsection{Markets III: volatility, turbulence, portfolios and crypto-assets}\label{sec:lit-vol}
+
+\paragraph{Volatility forecasting and turbulence indices.}
+
+\citet{souto2023} introduces ``topological tail dependence'' and reports that persistence-based features improve realised-volatility forecasts in turbulent periods; \citet{souto2024} extends this from indices to individual stocks, and \citet{souto2024fintda} releases the FinTDA Python package. \citet{baitinger2021} build a persistent-homology turbulence index and compare it with established turbulence measures in a forecasting setting (cf.~the Mahalanobis turbulence of \citet{kritzman2010} and the absorption ratio of \citet{kritzman2011}). \citet{ruizortiz2022} propose a related index tested on S\&P 500, Russell 2000, S\&P/BMV IPC and Nikkei 225 around the Black Monday, dot-com, 2007--08 and COVID-19 crashes. These papers compare against HAR-type benchmarks \citep{corsi2009} or classical turbulence measures, which is the right comparison; forecast-comparison tests such as \citet{diebold1995} should be standard.
+
+\paragraph{Portfolio construction.}
+
+A coherent programme by Goel and co-authors embeds persistent homology in asset selection and optimisation: enhanced indexing from persistence norms \citep{goel2020}; sparse index tracking in which landscape-based asset risk sets the regularisation weights, validated against Elastic-Net and SLOPE on 23 years of S\&P 500 data \citep{goel2026omega}; clustering-based stock selection with new time-aware distances between diagrams and landscapes \citep{goel2025qf}; and a ``topological risk'' portfolio that minimises the variation of each asset's landscape norm, compared with seven classical optimisation models \citep[preprint]{goel2026ptr}. In the practitioner literature, \citet{edelsbrunner2026jpm} present a topological view of markets ``as shapes with hidden structure'' in \emph{The Journal of Portfolio Management}, a sign that the ideas have reached asset-management audiences; related geometric work uses Ricci curvature as a fragility indicator \citep{sandhu2016}. A recent preprint couples ``mixup barcodes'' with a moving-average trading rule; its abstract reports Sharpe ratios at embedding settings chosen by maximising \textbf{in-sample} Sharpe over a 72-point grid \citep{sharma2026mixup}, which illustrates both the promise and the overfitting risk of the area.
+
+\paragraph{Cryptocurrency markets and other asset classes.}
+
+\citet{rudkin2023crypto} relate persistence norms of cryptocurrency returns to volatility, connectedness and crashes; \citet{arvanitis2024} compare persistent homology with econometric bubble timestamping (Phillips--Shi--Yu) on Bitcoin, Ethereum, Ripple and Litecoin and find suggestive evidence. \citet{majumdar2020} use topological features of delay embeddings to cluster and classify stock-return series by sector.
+
+
+\subsection{Firms and credit}\label{sec:lit-firms}
+
+\paragraph{Ball Mapper of corporate data.}
+
+The closest high-quality work to accounting uses Ball Mapper on firm ratios. \citet{qiu2020} place US firms in the five-dimensional space of Altman's Z-score predictors \citep{altman1968} and find that ``failing firms are not often neighbours''; lenders ``may find opportunity amongst subsets of firms that are traditionally considered to be in danger of bankruptcy but actually sit in characteristic spaces where failure has not occurred''. \citet{dlotko2024ejf} apply the same lens to seven common financial ratios and stock returns and find the relationships ``seldom monotonic''. Both are visual and exploratory rather than predictive, which is the gap Study~3 (Section~\ref{sec:failure}) addresses quantitatively.
+
+\paragraph{Credit scoring and bank ratings.}
+
+\citet{cooper2022} add persistent-homology features of borrower neighbourhoods to credit models on Lending Club data and present them as preliminary findings. \citet{charmpi2025} build a credit-scoring approach from Ball Mapper neighbourhoods (``Mapping Borrowers' Data''). \citet{liu2025htgnn} (preprint) use persistent homology of bank financial statements to construct a bank--bank network, combine it with a lending network in a heterogeneous graph neural network, and report improved credit-rating prediction on a global dataset.
+
+\subsection{Accounting: fraud, audit and ledgers}\label{sec:lit-acct}
+
+\textbf{The AAER benchmark.} \citet{bao2020} assembled 146,045 Compustat firm-years (fiscal years 1990--2014 in the released file) with SEC AAER-based misstatement labels and 28 raw accounting items, released them publicly \citep{jarfraudrepo}, and showed that an ensemble learner (RUSBoost, \citet{seiffert2010}) on raw items outperforms the ratio-based logistic model of \citet{dechow2011}. The study prescribes an out-of-time protocol (train up to year $t-2$, test on $t$) and a treatment of \emph{serial fraud}: training firm-years belonging to the same AAER case as a test-year fraud are recoded to zero. This treatment turned out to matter. \citet{walker2021} showed that, in the data behind the published results, some serial-fraud cases carried modified case identifiers, so their training years were not recoded and the model could ``recognise'' firms it had already seen; with the original identifiers the number of correctly flagged frauds fell substantially. The authors published an erratum \citep{bao2022erratum}, whose characterisation Walker disputes \citep{walker2022}. The lesson for any new method is simple: report the serial-fraud rule exactly, and check results under a stricter firm-level rule. We found no paper applying persistent homology or Mapper to this benchmark.
+
+\textbf{Ledgers and journal entries.} \citet{liang2023} formalises double-entry bookkeeping as graphs and reviews pattern-recognition and anomaly-detection methods on real corporate journal entries. Deep autoencoders flag anomalous journal entries in real ERP data \citep{schreyer2017}. Neither uses persistent homology, but both supply the natural substrate: cycles in a posting graph are exactly what $H_1$ and Hodge decompositions measure. \citet{fujiwara2021} apply the Hodge decomposition to every transfer in a Japanese regional bank and find that the Hodge potential of an account tracks its position in the network's upstream--downstream (``walnut'') structure.
+
+\textbf{Non-TDA ``topology''.} \citet{huang2014} extract ``topological patterns'' for fraudulent financial reporting with growing hierarchical self-organising maps; this is useful prior work on Taiwanese reporting fraud but is not persistent homology.
+
+\paragraph{Surveillance and banking anomalies.}
+
+\citet{goel2026insider} use Mapper, validated by persistent homology, to identify investors who trade opportunistically on insider information, with a deliberately conservative design to limit false positives. \citet{barberi2025} (preprint) combine Mapper and persistent homology for unsupervised anomaly detection and customer segmentation in banking data.
+
+\subsection{Blockchains and financial crime}\label{sec:lit-chain}
+
+Public blockchains are the most naturally topological financial data: the whole transaction graph is observable. Akcora, Gel, Kantarcioglu and co-authors built the core of this strand: graph ``chainlets'' for Bitcoin price prediction \citep{akcora2018}; Betti-number features of the transaction graph that predict Bitcoin price dynamics better than degree-based features \citep{abay2019}; topology and functional data depth on Ethereum token networks \citep{li2020eth}; Mapper-based detection of ransomware payments, including families with no prior records \citep{akcora2020heist}; and stacked persistence diagrams for anomaly detection in multilayer Ethereum and Ripple networks \citep{oforiboateng2021}. Zigzag persistence images inside time-aware graph convolutional networks outperformed 13 state-of-the-art methods on four time-series datasets, including Ethereum token prices \citep{chen2021zgcnets}. The Elliptic dataset (``over 200K Bitcoin transactions (nodes), 234K directed payment flows (edges), and 166 node features'', \citet{weber2019}) and Elliptic2 (122K labelled subgraphs in a background graph of 49M clusters and 196M edges, framed explicitly as learning the ``shapes'' of money laundering, \citet{bellei2024}) are the standard labelled resources. To our knowledge, subgraph-level persistent homology on Elliptic2 is still open.
+
+\textbf{Assessment.} This is the strand where topology most clearly works as a feature-engineering layer, because the objects are graphs with genuine cycles and flows. Reported gains, however, are usually against simple baselines; comparisons with modern temporal graph neural networks on identical splits are scarce.
+
+\subsection{What has been deployed?}\label{sec:lit-deploy}
+
+The honest answer is: \textbf{open-source tooling, research prototypes and practitioner frameworks, but very little documented production use.}
+
+\begin{itemize}
+\item \emph{Software} is mature: Ripser and ripser.py \citep{bauer2021, tralie2018}, GUDHI \citep{maria2014}, giotto-tda \citep{tauzin2021}, persistence-landscape toolboxes \citep{bubenik2017toolbox}, FinTDA for finance \citep{souto2024fintda} and Ball Mapper in R, Python and Stata \citep{ballmapperstata}.
+\item \emph{Practitioner channels} have opened: a two-part framework in \emph{The Journal of Portfolio Management} \citep{edelsbrunner2026jpm} and credit-scoring work in \emph{The Journal of Financial Data Science} \citep{charmpi2025}.
+\item \emph{Surveillance and AML} are the most plausible production settings (insider-trading surveillance, \citet{goel2026insider}; ransomware and laundering detection on blockchains, \citet{akcora2020heist}; \citet{bellei2024}), and Elliptic2 was released by a blockchain-analytics company with academic partners.
+\end{itemize}
+
+We found no peer-reviewed account of a production deployment with reported live performance. Claims of industrial use circulate in grey literature but could not be verified to the standard used here, so we do not repeat them.
+
+\subsection{Public datasets}\label{sec:lit-data}
+
+Table~\ref{tab:datasets} lists the public datasets that recur in this literature or that suit the open problems of Section~\ref{sec:agenda}. The first three are used in our studies.
+
+\begin{table}[t]
+\centering\small
+\caption{Public datasets for topological finance and accounting.}\label{tab:datasets}
+\begin{tabularx}{\linewidth}{@{}l X X X@{}}
+\toprule
+Domain & Dataset & Size and labels & Notes \\
+\midrule
+Equity indices & Daily S\&P 500, DJIA, NASDAQ Composite, Russell 2000 and VIX & 1990s--present, daily & Used for the Gidea--Katz replication; vendor terms restrict redistribution of raw prices \\
+Accounting fraud & AAER panel of \citet{bao2020}, released at \citet{jarfraudrepo} & 146,045 firm-years, AAER labels, 28 raw items, 14 ratios & Serial-fraud protocol; out-of-time splits \\
+Bankruptcy & UCI Taiwanese bankruptcy data \citep{ucitaiwan,liang2016} & 6,819 firms, 95 ratios, 220 failures, no missing values & CC BY 4.0; no per-firm dates \\
+Bitcoin AML & Elliptic \citep{weber2019}; Elliptic2 \citep{bellei2024} & 200K+ transactions; 122K labelled subgraphs & Temporal splits \\
+Financial statements & SEC Financial Statement Data Sets (XBRL) & All US filers since 2009 & Taxonomy harmonisation needed \\
+Enforcement & SEC Accounting and Auditing Enforcement Releases & Label source & Enforcement lags misconduct; avoid look-ahead \\
+\bottomrule
+\end{tabularx}
+\end{table}

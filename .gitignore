@@ -24,3 +24,22 @@ vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
 # Playwright
 test-results
+
+# research data (re-created by analysis/download_data.py and the compute scripts)
+data/raw/
+data/*.csv
+__pycache__/
+*.pyc
+paper/build/
+paper/*.aux
+paper/*.log
+paper/*.bbl
+paper/*.blg
+paper/*.out
+paper/*.fls
+paper/*.fdb_latexmk
+data/cache/
+
+__pycache__/
+paper/main.pdf
+paper/*.toc
