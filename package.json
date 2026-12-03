@@ -22,6 +22,7 @@
 	},
 	"devDependencies": {
 		"@eslint/js": "^10.0.1",
+		"@hugeicons/core-free-icons": "^4.4.0",
 		"@mdsvex/plugin-anchors": "^0.1.0",
 		"@mdsvex/plugin-callouts": "^0.1.0",
 		"@mdsvex/plugin-citations": "^0.1.0",

@@ -33,7 +33,8 @@
 	});
 	const top = $derived(
 		max ??
-			Math.max(1e-9, ...bars.map((b) => (Number.isFinite(b.p.death) ? b.p.death : b.p.birth))) * 1.05
+			Math.max(1e-9, ...bars.map((b) => (Number.isFinite(b.p.death) ? b.p.death : b.p.birth))) *
+				1.05
 	);
 	const end = (p: Pair) => (Number.isFinite(p.death) ? p.death : top);
 	const rowH = 5;
@@ -59,13 +60,24 @@
 	{#if n1 > 0}
 		<text x="2" y={m.t + 4} class="tick">H₁</text>
 	{/if}
-	<text x="2" y={m.t + n1 * rowH + 12} class="tick">H₀</text>
+	{#if bars.length > n1}
+		<text x="2" y={m.t + n1 * rowH + 12} class="tick">H₀</text>
+	{/if}
 	{#if eps != null}
-		<line x1={x(eps)} x2={x(eps)} y1={m.t - 4} y2={H - m.b + 2} stroke="var(--gold)" stroke-dasharray="2 3" />
+		<line
+			x1={x(eps)}
+			x2={x(eps)}
+			y1={m.t - 4}
+			y2={H - m.b + 2}
+			stroke="var(--gold)"
+			stroke-dasharray="2 3"
+		/>
 	{/if}
 	<line x1={m.l} x2={width - m.r} y1={H - m.b + 4} y2={H - m.b + 4} stroke="var(--line)" />
 	{#each [0, 0.5, 1] as f (f)}
-		<text x={x(f * top)} y={H - 6} class="tick" text-anchor="middle">{(f * top).toPrecision(2)}</text>
+		<text x={x(f * top)} y={H - 6} class="tick" text-anchor="middle">
+			{(f * top).toPrecision(2)}
+		</text>
 	{/each}
 </svg>
 

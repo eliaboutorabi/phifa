@@ -1,4 +1,6 @@
 <script lang="ts">
+	import Icon from '#lib/components/Icon.svelte';
+	import { FraudIcon } from '#lib/icons.js';
 	import { onMount } from 'svelte';
 	import { asset, resolve } from '$app/paths';
 	import ForceGraph from '#lib/components/ForceGraph.svelte';
@@ -113,7 +115,7 @@
 </svelte:head>
 
 <section class="plate head">
-	<p class="eyebrow">Study 2 · Accounting fraud</p>
+	<p class="eyebrow"><Icon icon={FraudIcon} size={15} />Study 2 · Accounting fraud</p>
 	<h1>Where do misstatements live?</h1>
 	<p class="lede">
 		The SEC's Accounting and Auditing Enforcement Releases name firms that misstated their accounts.

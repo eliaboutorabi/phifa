@@ -7,11 +7,14 @@
 @import 'katex/dist/katex.min.css';
 
 /*
- * phifa design system. Night-sky navy, gold ink, serif reading type.
- * Every colour used by charts lives here so SVG and canvas code can read
- * the same tokens through getComputedStyle.
+ * phifa design system, in two themes.
+ *   night: deep navy, gold ink, luminous data colours (the original look)
+ *   day:   warm paper, near-black ink, an ochre accent and print-strength data colours
+ * Every colour used by charts lives here. SVG reads the tokens directly through var(); canvas
+ * code and colour interpolation read them through `theme.palette` (src/lib/theme.svelte.ts).
  */
-:root {
+:root,
+:root[data-theme='night'] {
 	--bg-0: #04060c;
 	--bg-1: #070b15;
 	--bg-2: #0c1222;
@@ -19,6 +22,11 @@
 	--bg-4: #1a2440;
 	--panel: linear-gradient(180deg, rgba(18, 26, 47, 0.78), rgba(9, 14, 27, 0.86));
 	--panel-solid: #0d1426;
+	--plot-bg: rgba(12, 18, 34, 0.6);
+	--topbar-bg: rgba(4, 6, 12, 0.8);
+	--tooltip-bg: rgba(9, 14, 27, 0.96);
+	--body-glow-1: rgba(164, 147, 255, 0.08);
+	--body-glow-2: rgba(95, 214, 207, 0.06);
 
 	--ink: #ebe5d5;
 	--ink-bright: #fbf6e8;
@@ -46,9 +54,99 @@
 	--violet-soft: rgba(164, 147, 255, 0.14);
 	--rose-soft: rgba(242, 141, 182, 0.14);
 	--blue-soft: rgba(116, 169, 255, 0.13);
+	--green-soft: rgba(132, 217, 162, 0.13);
+	--amber-soft: rgba(244, 181, 95, 0.13);
 	--gold-soft: rgba(216, 178, 110, 0.12);
 	--iridescent: linear-gradient(115deg, #6fd6e8 0%, #8f7cf7 38%, #ee8fbf 70%, #f6d29a 100%);
 
+	/* sequential ramp for outcome rates (Ball Mapper nodes) */
+	--ramp-0: #24304f;
+	--ramp-1: #5fd6cf;
+	--ramp-2: #f4d79c;
+	--ramp-3: #f28db6;
+
+	/* point clouds and Rips complexes on canvas */
+	--cloud-ball: rgba(216, 178, 110, 0.07);
+	--cloud-ball-edge: rgba(216, 178, 110, 0.22);
+	--cloud-simplex: rgba(95, 214, 207, 0.1);
+	--cloud-edge: rgba(95, 214, 207, 0.55);
+	--cloud-point: #f4d79c;
+	--cloud-glow: rgba(242, 205, 135, 0.6);
+
+	--btn-bg: #121a2f;
+	--btn-primary-bg: linear-gradient(180deg, #e7c584, #b98d45);
+	--btn-primary-ink: #1b1407;
+	--shadow: 0 18px 50px -20px rgba(0, 0, 0, 0.75), 0 2px 0 rgba(255, 255, 255, 0.02) inset;
+	--shadow-soft: 0 10px 30px -18px rgba(0, 0, 0, 0.8);
+	color-scheme: dark;
+}
+
+:root[data-theme='day'] {
+	--bg-0: #fbf9f4;
+	--bg-1: #f6f2ea;
+	--bg-2: #efe9dd;
+	--bg-3: #f3eee4;
+	--bg-4: #e4dccb;
+	--panel: linear-gradient(180deg, #ffffff, #fdfbf7);
+	--panel-solid: #ffffff;
+	--plot-bg: #fdfcf9;
+	--topbar-bg: rgba(251, 249, 244, 0.86);
+	--tooltip-bg: rgba(255, 255, 255, 0.98);
+	--body-glow-1: rgba(90, 72, 196, 0.035);
+	--body-glow-2: rgba(14, 127, 122, 0.035);
+
+	--ink: #26231d;
+	--ink-bright: #121009;
+	--ink-dim: #4b463b;
+	--ink-faint: #706a5c;
+	--ink-ghost: #aaa290;
+
+	--gold: #8a6519;
+	--gold-bright: #7a5711;
+	--gold-pale: #5b3f07;
+	--gold-deep: #b48a3a;
+	--gold-glow: rgba(138, 101, 25, 0.2);
+	--line: rgba(70, 56, 30, 0.2);
+	--line-strong: rgba(70, 56, 30, 0.4);
+	--line-faint: rgba(70, 56, 30, 0.1);
+
+	--teal: #0b7d78;
+	--violet: #5a46c2;
+	--rose: #bf2f6d;
+	--blue: #2356c2;
+	--green: #22804a;
+	--amber: #b1650b;
+	--red: #c13030;
+	--teal-soft: rgba(11, 125, 120, 0.09);
+	--violet-soft: rgba(90, 70, 194, 0.08);
+	--rose-soft: rgba(191, 47, 109, 0.08);
+	--blue-soft: rgba(35, 86, 194, 0.08);
+	--green-soft: rgba(34, 128, 74, 0.08);
+	--amber-soft: rgba(177, 101, 11, 0.09);
+	--gold-soft: rgba(138, 101, 25, 0.08);
+	--iridescent: linear-gradient(115deg, #0b7d78 0%, #5a46c2 40%, #bf2f6d 72%, #9a6a12 100%);
+
+	--ramp-0: #e6e0d2;
+	--ramp-1: #5fb3ae;
+	--ramp-2: #d9a441;
+	--ramp-3: #bf2f6d;
+
+	--cloud-ball: rgba(138, 101, 25, 0.06);
+	--cloud-ball-edge: rgba(138, 101, 25, 0.3);
+	--cloud-simplex: rgba(11, 125, 120, 0.1);
+	--cloud-edge: rgba(11, 125, 120, 0.6);
+	--cloud-point: #26231d;
+	--cloud-glow: rgba(0, 0, 0, 0);
+
+	--btn-bg: #ffffff;
+	--btn-primary-bg: linear-gradient(180deg, #2b2f45, #1b1e2e);
+	--btn-primary-ink: #fbf6e8;
+	--shadow: 0 1px 2px rgba(60, 45, 20, 0.05), 0 12px 32px -20px rgba(60, 45, 20, 0.28);
+	--shadow-soft: 0 8px 24px -18px rgba(60, 45, 20, 0.3);
+	color-scheme: light;
+}
+
+:root {
 	--font-display: 'Cinzel Variable', 'Cinzel', Georgia, serif;
 	--font-elegant: 'Cormorant Garamond Variable', 'Cormorant Garamond', Garamond, Georgia, serif;
 	--font-body: 'Source Serif 4 Variable', 'Source Serif 4', Georgia, 'Times New Roman', serif;
@@ -60,19 +158,23 @@
 	--wide: 78rem;
 	--radius: 14px;
 	--radius-sm: 9px;
-	--shadow: 0 18px 50px -20px rgba(0, 0, 0, 0.75), 0 2px 0 rgba(255, 255, 255, 0.02) inset;
 	--ease: cubic-bezier(0.22, 0.61, 0.36, 1);
-	--topbar-h: 3.5rem;
-	color-scheme: dark;
+	--topbar-h: 3.6rem;
 }
 
 html {
+	font-variant-numeric: lining-nums;
 	background: var(--bg-0);
 	color: var(--ink);
 	font-family: var(--font-body);
 	font-size: 17px;
-	line-height: 1.65;
+	line-height: 1.68;
 	-webkit-font-smoothing: antialiased;
+	text-rendering: optimizeLegibility;
+	font-feature-settings:
+		'kern',
+		'liga',
+		'onum' 0;
 	scroll-behavior: smooth;
 	scroll-padding-top: calc(var(--topbar-h) + 1rem);
 }
@@ -81,14 +183,20 @@ body {
 	margin: 0;
 	min-height: 100vh;
 	background:
-		radial-gradient(1200px 700px at 80% -10%, rgba(164, 147, 255, 0.08), transparent 60%),
-		radial-gradient(900px 600px at -10% 10%, rgba(95, 214, 207, 0.06), transparent 60%),
-		var(--bg-0);
+		radial-gradient(1200px 700px at 80% -10%, var(--body-glow-1), transparent 60%),
+		radial-gradient(900px 600px at -10% 10%, var(--body-glow-2), transparent 60%), var(--bg-0);
+	transition: background-color 0.3s var(--ease);
 }
 
 ::selection {
 	background: var(--gold-glow);
 	color: var(--ink-bright);
+}
+
+:focus-visible {
+	outline: 2px solid var(--gold);
+	outline-offset: 2px;
+	border-radius: 4px;
 }
 
 a {
@@ -110,19 +218,22 @@ h3,
 h4 {
 	color: var(--ink-bright);
 	font-weight: 500;
-	line-height: 1.2;
+	line-height: 1.18;
+	text-wrap: balance;
+	font-variant-numeric: lining-nums;
 }
 h1 {
-	font-family: var(--font-display);
-	letter-spacing: 0.04em;
-	font-size: clamp(1.9rem, 3.6vw, 2.7rem);
+	font-family: var(--font-elegant);
+	font-weight: 600;
+	letter-spacing: -0.005em;
+	font-size: clamp(2.1rem, 4.2vw, 3.2rem);
 	margin: 0.4rem 0 1rem;
 }
 h2 {
 	font-family: var(--font-elegant);
 	font-size: 2rem;
 	font-weight: 600;
-	margin: 2.6rem 0 0.8rem;
+	margin: 2.8rem 0 0.8rem;
 }
 h3 {
 	font-family: var(--font-elegant);
@@ -130,8 +241,18 @@ h3 {
 	font-weight: 600;
 	margin: 2rem 0 0.5rem;
 }
+h4 {
+	font-family: var(--font-ui);
+	font-size: 0.82rem;
+	font-weight: 600;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	color: var(--ink-dim);
+	margin: 1.6rem 0 0.4rem;
+}
 p {
 	margin: 0 0 1.05rem;
+	text-wrap: pretty;
 }
 code {
 	font-family: var(--font-mono);
@@ -146,6 +267,11 @@ hr {
 	height: 1px;
 	background: linear-gradient(90deg, transparent, var(--line-strong), transparent);
 	margin: 3rem 0;
+}
+.display {
+	font-family: var(--font-display);
+	font-weight: 500;
+	letter-spacing: 0.04em;
 }
 
 /* ---------- layout primitives ---------- */
@@ -169,14 +295,20 @@ hr {
 	border: 1px solid var(--line-faint);
 	border-radius: var(--radius);
 	box-shadow: var(--shadow);
+}
+:root[data-theme='night'] .panel {
 	backdrop-filter: blur(6px);
 }
 .eyebrow {
 	font-family: var(--font-ui);
 	font-size: 0.72rem;
-	letter-spacing: 0.22em;
+	font-weight: 500;
+	letter-spacing: 0.2em;
 	text-transform: uppercase;
 	color: var(--gold);
+	display: inline-flex;
+	align-items: center;
+	gap: 0.45rem;
 }
 .ui {
 	font-family: var(--font-ui);
@@ -197,6 +329,10 @@ hr {
 	line-height: 1.45;
 	color: var(--ink-dim);
 }
+/* keep Greek letters lower-case inside upper-cased labels */
+.nocaps {
+	text-transform: none;
+}
 .iridescent {
 	background: var(--iridescent);
 	-webkit-background-clip: text;
@@ -208,14 +344,25 @@ hr {
 .btn {
 	font-family: var(--font-ui);
 	font-size: 0.8rem;
-	letter-spacing: 0.04em;
+	font-weight: 500;
+	letter-spacing: 0.02em;
 	color: var(--ink);
-	background: var(--bg-3);
+	background: var(--btn-bg);
 	border: 1px solid var(--line);
 	border-radius: 999px;
-	padding: 0.38rem 0.9rem;
+	padding: 0.4rem 0.95rem;
 	cursor: pointer;
-	transition: all 0.2s var(--ease);
+	display: inline-flex;
+	align-items: center;
+	gap: 0.45rem;
+	line-height: 1.2;
+	transition:
+		border-color 0.2s var(--ease),
+		color 0.2s var(--ease),
+		background 0.2s var(--ease);
+}
+a.btn {
+	background-image: none;
 }
 .btn:hover {
 	border-color: var(--line-strong);
@@ -227,15 +374,39 @@ hr {
 	border-color: var(--gold);
 	color: var(--gold-bright);
 }
-.btn-primary {
-	background: linear-gradient(180deg, #e7c584, #b98d45);
+.btn-primary,
+a.btn-primary {
+	background: var(--btn-primary-bg);
 	border-color: transparent;
-	color: #1b1407;
+	color: var(--btn-primary-ink);
 	font-weight: 600;
 }
 .btn-primary:hover {
-	color: #000;
+	color: var(--btn-primary-ink);
 	filter: brightness(1.08);
+}
+.icon-btn {
+	display: inline-grid;
+	place-items: center;
+	width: 2.1rem;
+	height: 2.1rem;
+	border-radius: 999px;
+	border: 1px solid var(--line-faint);
+	background: transparent;
+	color: var(--ink-dim);
+	cursor: pointer;
+	transition:
+		color 0.2s var(--ease),
+		background 0.2s var(--ease),
+		border-color 0.2s var(--ease);
+}
+a.icon-btn {
+	background-image: none;
+}
+.icon-btn:hover {
+	color: var(--gold-bright);
+	background: var(--gold-soft);
+	border-color: var(--line);
 }
 input[type='range'] {
 	accent-color: var(--gold);
@@ -244,7 +415,7 @@ input[type='range'] {
 select {
 	font-family: var(--font-ui);
 	font-size: 0.82rem;
-	background: var(--bg-3);
+	background: var(--btn-bg);
 	color: var(--ink);
 	border: 1px solid var(--line);
 	border-radius: 8px;
@@ -256,7 +427,21 @@ label.control {
 	font-family: var(--font-ui);
 	font-size: 0.75rem;
 	color: var(--ink-dim);
+	letter-spacing: 0.02em;
+}
+.chip {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.3rem;
+	font-family: var(--font-ui);
+	font-size: 0.7rem;
+	font-weight: 500;
 	letter-spacing: 0.03em;
+	color: var(--ink-dim);
+	border: 1px solid var(--line);
+	border-radius: 999px;
+	padding: 0.12rem 0.55rem;
+	background: var(--bg-1);
 }
 
 /* ---------- tables ---------- */
@@ -271,22 +456,108 @@ table.data th {
 	text-align: left;
 	font-weight: 600;
 	color: var(--gold);
-	border-bottom: 1px solid var(--line);
-	padding: 0.45rem 0.6rem;
+	border-bottom: 1px solid var(--line-strong);
+	padding: 0.5rem 0.6rem;
 }
 table.data td {
 	border-bottom: 1px solid var(--line-faint);
-	padding: 0.4rem 0.6rem;
+	padding: 0.42rem 0.6rem;
 	color: var(--ink);
+}
+table.data tbody tr:hover td {
+	background: var(--gold-soft);
 }
 table.data td.num,
 table.data th.num {
 	text-align: right;
 }
 
+/* ---------- academic furniture ---------- */
+.callout {
+	display: grid;
+	grid-template-columns: auto 1fr;
+	gap: 0.2rem 0.8rem;
+	border: 1px solid var(--line);
+	border-left: 3px solid var(--gold);
+	background: var(--gold-soft);
+	border-radius: var(--radius-sm);
+	padding: 0.85rem 1.1rem;
+	margin: 1.6rem 0;
+	font-size: 0.95rem;
+}
+.callout > .ico {
+	color: var(--gold);
+	margin-top: 0.2rem;
+}
+.callout p:last-child {
+	margin-bottom: 0;
+}
+.callout.teal {
+	border-left-color: var(--teal);
+	background: var(--teal-soft);
+}
+.callout.teal > .ico {
+	color: var(--teal);
+}
+.callout.rose {
+	border-left-color: var(--rose);
+	background: var(--rose-soft);
+}
+.callout.rose > .ico {
+	color: var(--rose);
+}
+.callout.violet {
+	border-left-color: var(--violet);
+	background: var(--violet-soft);
+}
+.callout.violet > .ico {
+	color: var(--violet);
+}
+.callout-title {
+	font-family: var(--font-ui);
+	font-size: 0.74rem;
+	font-weight: 600;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--ink-bright);
+	margin-bottom: 0.25rem;
+}
+.thm {
+	border-top: 1px solid var(--line);
+	border-bottom: 1px solid var(--line);
+	padding: 0.9rem 0;
+	margin: 1.6rem 0;
+}
+.thm-label {
+	font-family: var(--font-ui);
+	font-size: 0.74rem;
+	font-weight: 600;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	color: var(--gold);
+	margin-right: 0.4rem;
+}
+details.check {
+	border: 1px solid var(--line);
+	border-radius: var(--radius-sm);
+	padding: 0.7rem 1rem;
+	margin: 1rem 0;
+	background: var(--bg-1);
+}
+details.check summary {
+	cursor: pointer;
+	font-family: var(--font-ui);
+	font-size: 0.85rem;
+	font-weight: 500;
+	color: var(--ink-bright);
+}
+details.check[open] summary {
+	margin-bottom: 0.5rem;
+}
+
 /* ---------- markdown documents (review) ---------- */
 .doc h1 {
-	font-size: 2.2rem;
+	font-size: 2.4rem;
 }
 .doc table {
 	width: 100%;
@@ -332,6 +603,7 @@ table.data th.num {
 	padding: 0.5rem 0;
 }
 .doc .callout {
+	display: block;
 	border: 1px solid var(--line);
 	background: var(--gold-soft);
 	border-radius: var(--radius-sm);
@@ -344,8 +616,13 @@ table.data th.num {
 	font-family: var(--font-ui);
 	font-size: 0.78rem;
 	color: var(--ink-faint);
-	line-height: 1.5;
+	line-height: 1.55;
 	margin-top: 0.6rem;
+}
+.fig-label {
+	font-weight: 600;
+	color: var(--ink-dim);
+	margin-right: 0.25rem;
 }
 .legend-swatch {
 	display: inline-block;
@@ -357,15 +634,20 @@ table.data th.num {
 .stat {
 	font-family: var(--font-elegant);
 	font-size: 2.4rem;
+	font-weight: 600;
 	color: var(--gold-bright);
 	line-height: 1;
+	font-variant-numeric: lining-nums tabular-nums;
 }
 .stat-label {
 	font-family: var(--font-ui);
 	font-size: 0.72rem;
-	letter-spacing: 0.08em;
+	letter-spacing: 0.06em;
 	text-transform: uppercase;
 	color: var(--ink-faint);
+}
+.katex {
+	color: var(--ink-bright);
 }
 
 @media (prefers-reduced-motion: reduce) {

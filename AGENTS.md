@@ -9,8 +9,11 @@ Mapper-type outcome maps, an in-browser persistence engine, and a LaTeX paper. R
 | Path | What it is |
 |---|---|
 | `src/lib/tda/` | Dependency-free TypeScript TDA engine: Vietoris–Rips H0/H1 (`rips.ts`, cohomology with clearing and enclosing-radius cut-off, as in Ripser; `ripsDistances` also takes a weighted graph, `Infinity` = no edge, and reports essential H1 classes), landscapes and summaries (`summaries.ts`), linear algebra and samplers (`linalg.ts`), Ball Mapper and Moran's I (`ballmapper.ts`). Tests in `tda.spec.ts` compare with ripser.py fixtures. |
-| `src/lib/components/` | Visual components: `PointCloud` (canvas, Rips complex), `PersistenceDiagram`, `Barcode` (essential bars dashed), `EgoGraph` (transaction neighbourhood, d3-force), `LandscapePlot`, `TimeChart` (d3 scales, draggable cursor), `ForceGraph` (Ball Mapper graph), `M` (KaTeX), `DocHeader`. |
-| `src/routes/` | Pages: `/` landing, `/primer`, `/markets` (Study 1), `/fraud` (Study 2), `/bankruptcy` (Study 3), `/network` (Study 4), `/review` (generated, see below), `/paper`. |
+| `src/lib/components/` | Visual components: `PointCloud` (canvas, Rips complex), `PersistenceDiagram`, `Barcode` (essential bars dashed), `EgoGraph` (transaction neighbourhood, d3-force), `LandscapePlot`, `TimeChart` (d3 scales, draggable cursor), `ForceGraph` (Ball Mapper graph), `M` (KaTeX), `DocHeader`, `Icon` (HugeIcons rendered as plain SVG, so icons are in the prerendered HTML). `doc/` holds `Callout`, `Figure`, `Thm`; `tutorial/` holds `LinePlot`, `Histogram`, `BallMap2D`. |
+| `src/lib/icons.ts` | The HugeIcons (free Stroke Rounded set, `@hugeicons/core-free-icons`) used on the site, under the names the pages use. Import icons from here, one icon per idea. |
+| `src/lib/theme.svelte.ts` | Day/night theme state. `theme.palette` holds resolved colours for canvas drawing and d3 colour ramps; SVG should use `var(--token)` directly. |
+| `src/lib/tutorial/` | `chapters.ts` (chapter list, goals, where the paper uses each) and `sim.ts` (twins, Betti counts, bottleneck distance, ROC/PR, Kendall's τ, kNN shares) with tests in `sim.spec.ts`. |
+| `src/routes/` | Pages: `/` landing, `/tutorial` (index and ten chapters, one folder each, sharing `tutorial/+layout.svelte`), `/primer` (shown as "Playground"), `/markets` (Study 1), `/fraud` (Study 2), `/bankruptcy` (Study 3), `/network` (Study 4), `/review` (generated, see below), `/paper`. |
 | `src/routes/review/+page.svx` | **Generated** from `docs/review.md` by `python3 scripts/review_to_svx.py`. Edit the markdown, not the `.svx`. |
 | `analysis/` | Python pipeline. `download_data.py` → `markets_compute.py 50 40` (and 30, 100) → `markets_analysis.py`; `markets_panel.py` (ten universes, Gaussian/exact/elliptical twins) → `markets_panel_analysis.py`; `fraud_features.py` → `fraud_analysis.py` → `fraud_cluster_ci.py`; `bankruptcy.py`; `linear_null.py` (Ball Mapper maps against a linear-score null, both studies) and `fraud_topballs_null.py`; `score_null_sim.py` (methods-note simulation; run as `python3 -c "import score_null_sim as s; s.main(200)"`, since joblib cannot pickle from `__main__`); `elliptic_features.py` → `elliptic_analysis.py` → `elliptic_web.py` (Study 4); `gaussian_phi.py`; `ballmapper_figures.py`; `make_tables.py` (LaTeX tables from `results/*.json`). |
 | `results/` | Machine-readable results (committed). Pages import these JSON files at build time; the paper's tables are generated from them. Never type a number into the paper or a page by hand. |
@@ -47,18 +50,27 @@ cd paper/methods-note && latexmk -pdf main.tex  # methods note -> static/paper/p
 
 ## Design system
 
-Dark, quiet, scholarly; adapted from the homology explainer at neovand.github.io/homology.
-Tokens live in `src/routes/layout.css`.
+Quiet and scholarly, with a night theme (deep navy, adapted from the homology explainer at
+neovand.github.io/homology) and a day theme (warm paper). Tokens live in `src/routes/layout.css`,
+once per theme under `:root[data-theme='night']` and `:root[data-theme='day']`; the inline script in
+`app.html` sets `data-theme` before first paint (stored choice, else the system preference).
 
-- Backgrounds `--bg-0`…`--bg-4` (deep navy); panels use `.panel` (gradient, hairline gold border).
+- Every colour must come from a token, so both themes work: `var(--token)` in CSS and SVG, and
+  `theme.palette[token]` for canvas and d3 interpolation (add the token to `TOKENS` in
+  `theme.svelte.ts` if a canvas needs a new one). Check new figures in both themes.
+- Icons: HugeIcons through `#lib/icons.js` and `<Icon icon={X} size={15} />`.
+- Backgrounds `--bg-0`…`--bg-4` (navy at night, paper by day); panels use `.panel` (gradient, hairline gold border).
 - Ink `--ink`, `--ink-bright`, `--ink-dim`, `--ink-faint`, `--ink-ghost`.
 - Accent gold `--gold` / `--gold-bright` / `--gold-soft`; data colours `--teal` (H0, geometry),
   `--rose` (H1, events of interest), `--violet`, `--blue` (topology features), `--green`, `--amber`.
-- Type: Cinzel (`--font-display`, h1 and brand), Cormorant Garamond (`--font-elegant`, h2/h3, stats),
+- Type: Cinzel (`--font-display`, brand and `.display`), Cormorant Garamond (`--font-elegant`, h1–h3, stats; lining figures),
   Source Serif 4 (`--font-body`), Inter (`--font-ui`, controls, tables, captions), JetBrains Mono.
 - Layout widths: `.prose` (43rem), `.plate` (64rem), `.wide` (78rem). Use `.eyebrow`, `.lede`,
   `.stat`/`.stat-label`, `.figure-caption`, `table.data`, `.btn`/`.btn-primary`, `label.control`.
 - Charts: thin lines, no chart junk, legends under the plot, captions that say what to look for.
+- Academic furniture: `.callout` (with `.teal`, `.rose`, `.violet`), `.thm`/`.thm-label`, `details.check`,
+  `.chip`, `.icon-btn`, `.fig-label`; in the tutorial, `.demo`, `.controls`, `.readouts`, `.pane-title`.
+  Do not upper-case labels that contain Greek letters (β becomes Β); use `.nocaps` inside one.
 
 ---
 

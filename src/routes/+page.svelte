@@ -3,6 +3,23 @@
 	import { resolve } from '$app/paths';
 	import PointCloud from '#lib/components/PointCloud.svelte';
 	import { twoLoops } from '#lib/clouds.js';
+	import Icon from '#lib/components/Icon.svelte';
+	import { chapters } from '#lib/tutorial/chapters.js';
+	import {
+		PaperIcon,
+		TutorialIcon,
+		ReviewIcon,
+		ArrowRightIcon,
+		MarketsIcon,
+		FraudIcon,
+		FailureIcon,
+		NetworkIcon,
+		CpuIcon,
+		SourceCodeIcon,
+		CheckListIcon,
+		PlaygroundIcon
+	} from '#lib/icons.js';
+	import V from '../../results/engine_validation.json';
 	import FR from '../../results/fraud.json';
 	import BK from '../../results/bankruptcy.json';
 	import MP from '../../results/markets_panel.json';
@@ -43,6 +60,7 @@
 	const studies = [
 		{
 			href: '/markets' as const,
+			icon: MarketsIcon,
 			tag: 'Study 1 · Equity markets',
 			title: 'Is there a topological crash signal?',
 			stat: pct(MP.universes.us.calibration.norm_ellip.above, 1),
@@ -51,6 +69,7 @@
 		},
 		{
 			href: '/fraud' as const,
+			icon: FraudIcon,
 			tag: 'Study 2 · Accounting fraud',
 			title: 'Where do misstatements live?',
 			stat: fbm.morans_I.toFixed(2),
@@ -59,6 +78,7 @@
 		},
 		{
 			href: '/bankruptcy' as const,
+			icon: FailureIcon,
 			tag: 'Study 3 · Corporate failure',
 			title: 'The shape of corporate failure',
 			stat: BK.neighbours['10'].lift.toFixed(1) + '×',
@@ -67,6 +87,7 @@
 		},
 		{
 			href: '/network' as const,
+			icon: NetworkIcon,
 			tag: 'Study 4 · Payment networks',
 			title: 'The topology of a payment network',
 			stat: `${elDelta.mean >= 0 ? '+' : '−'}${Math.abs(elDelta.mean).toFixed(3)}`,
@@ -96,9 +117,15 @@
 			your browser.
 		</p>
 		<div class="cta">
-			<a class="btn btn-primary" href={resolve('/paper')}>Read the paper</a>
-			<a class="btn" href={resolve('/primer')}>Start with the primer</a>
-			<a class="btn" href={resolve('/review')}>The literature review</a>
+			<a class="btn btn-primary" href={resolve('/paper')}>
+				<Icon icon={PaperIcon} size={15} />Read the paper
+			</a>
+			<a class="btn" href={resolve('/tutorial')}>
+				<Icon icon={TutorialIcon} size={15} />Learn the prerequisites
+			</a>
+			<a class="btn" href={resolve('/review')}>
+				<Icon icon={ReviewIcon} size={15} />The literature review
+			</a>
 		</div>
 	</div>
 	<div class="hero-art" aria-hidden="true">
@@ -116,16 +143,47 @@
 <section class="wide studies">
 	{#each studies as s (s.href)}
 		<a class="study panel" href={resolve(s.href)}>
-			<p class="eyebrow">{s.tag}</p>
+			<p class="eyebrow"><span class="study-ico"><Icon icon={s.icon} size={16} /></span>{s.tag}</p>
 			<h2>{s.title}</h2>
 			<div class="stat-row">
 				<span class="stat">{s.stat}</span>
 				<span class="stat-label">{s.statLabel}</span>
 			</div>
 			<p>{s.text}</p>
-			<span class="more ui">Explore →</span>
+			<span class="more ui">Explore the study<Icon icon={ArrowRightIcon} size={14} /></span>
 		</a>
 	{/each}
+</section>
+
+<section class="wide learn">
+	<div class="learn-card panel">
+		<div class="learn-text">
+			<p class="eyebrow"><Icon icon={TutorialIcon} size={15} />Tutorial</p>
+			<h2>New to topology? Start here.</h2>
+			<p>
+				Ten short chapters teach everything the paper assumes, from point clouds and Vietoris–Rips
+				complexes to persistence, landscapes, null models, Ball Mapper, map tests, honest evaluation
+				and graph cycles. Every chapter has live figures and questions to check yourself.
+			</p>
+			<div class="cta">
+				<a class="btn btn-primary" href={resolve('/tutorial')}>
+					Open the tutorial<Icon icon={ArrowRightIcon} size={15} />
+				</a>
+				<a class="btn" href={resolve('/primer')}>
+					<Icon icon={PlaygroundIcon} size={15} />Persistence playground
+				</a>
+			</div>
+		</div>
+		<ol class="learn-list ui">
+			{#each chapters as c, k (c.slug)}
+				<li>
+					<a href={`${resolve('/tutorial')}/${c.slug}/`}>
+						<span class="ln">{k + 1}</span><Icon icon={c.icon} size={15} /><span>{c.title}</span>
+					</a>
+				</li>
+			{/each}
+		</ol>
+	</div>
 </section>
 
 <section class="plate summary">
@@ -135,10 +193,10 @@
 			Topology draws faithful pictures. Ball Mapper shows where in ratio space misstatement and
 			failure concentrate, and the concentration survives permutation tests. But in our data the
 			pictures show what a linear score on the same ratios already knows: shuffle the labels among
-			firms with the same score and every pattern remains. As a <em>predictor</em> the record is no
-			better: the celebrated landscape norm of return windows is explained by volatility, correlation
-			and heavy tails in ten markets, and local persistent homology adds nothing to raw accounting
-			data, simple geometry or a transaction's own features.
+			firms with the same score and every pattern remains. As a <em>predictor</em> the record is no better:
+			the celebrated landscape norm of return windows is explained by volatility, correlation and heavy
+			tails in ten markets, and local persistent homology adds nothing to raw accounting data, simple
+			geometry or a transaction's own features.
 		</p>
 		<p>
 			Relational data were the best hope, so we tested a payment network too. The topology of a
@@ -149,11 +207,12 @@
 		</p>
 	</div>
 	<div class="principles panel">
-		<p class="eyebrow">Seven validation standards</p>
+		<p class="eyebrow"><Icon icon={CheckListIcon} size={15} />Seven validation standards</p>
 		<ol class="ui">
 			<li>
-				Compare with a null that matches the claim (an elliptical twin for "shape beyond covariance",
-				a linear-score null for "structure a linear model misses"), and check its power.
+				Compare with a null that matches the claim (an elliptical twin for "shape beyond
+				covariance", a linear-score null for "structure a linear model misses"), and check its
+				power.
 			</li>
 			<li>Report volatility, correlation and VIX alongside any norm.</li>
 			<li>Use strictly past data, with a gap equal to the horizon.</li>
@@ -167,19 +226,18 @@
 
 <section class="plate engine panel">
 	<div>
-		<p class="eyebrow">Under the hood</p>
+		<p class="eyebrow"><Icon icon={CpuIcon} size={15} />Under the hood</p>
 		<h2>A persistence engine in your browser</h2>
 		<p>
 			Every diagram, barcode and Ball Mapper graph on this site is computed live by a small
 			TypeScript engine: Vietoris–Rips persistence in degrees 0 and 1 by coboundary reduction with
 			clearing (the approach of Ripser), persistence landscapes in closed form, and Ball Mapper. It
-			agrees with ripser.py on hundreds of random clouds and handles a 50-point window of market
-			returns in a few milliseconds.
+			agrees with ripser.py on all {V.pairs_compared.toLocaleString('en-US')} persistence pairs of {V.n_clouds}
+			test clouds, and handles a 50-point window of market returns in a few milliseconds.
 		</p>
-		<p class="ui faint">
-			Code, data pipeline and paper: <a href="https://github.com/eliaboutorabi/phifa">
-				github.com/eliaboutorabi/phifa
-			</a>
+		<p class="ui faint code-link">
+			<Icon icon={SourceCodeIcon} size={15} />Code, data pipeline and paper:
+			<a href="https://github.com/eliaboutorabi/phifa">github.com/eliaboutorabi/phifa</a>
 		</p>
 	</div>
 </section>
@@ -190,7 +248,8 @@
 		grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
 		gap: 3rem;
 		align-items: center;
-		padding: 4.5rem 0 3rem;
+		padding-top: 4.5rem;
+		padding-bottom: 3rem;
 	}
 	h1 {
 		font-size: clamp(2.4rem, 5.2vw, 4.2rem);
@@ -255,10 +314,80 @@
 		font-size: 0.75rem;
 		line-height: 1.4;
 	}
+	.study .eyebrow {
+		gap: 0.6rem;
+	}
+	.study-ico {
+		display: inline-grid;
+		place-items: center;
+		width: 1.9rem;
+		height: 1.9rem;
+		border-radius: 0.55rem;
+		background: var(--gold-soft);
+		color: var(--gold);
+	}
 	.more {
 		margin-top: 0.6rem;
 		font-size: 0.8rem;
 		color: var(--gold-bright);
+		display: inline-flex;
+		align-items: center;
+		gap: 0.35rem;
+		transition: gap 0.2s var(--ease);
+	}
+	.study:hover .more {
+		gap: 0.55rem;
+	}
+	.learn {
+		margin: 0 auto 3.5rem;
+	}
+	.learn-card {
+		display: grid;
+		grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+		gap: 2.5rem;
+		padding: 1.8rem 2rem;
+		align-items: center;
+	}
+	.learn-text h2 {
+		margin: 0.4rem 0 0.6rem;
+	}
+	.learn-list {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 0.15rem 1rem;
+	}
+	.learn-list a {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+		padding: 0.35rem 0.5rem;
+		border-radius: 0.5rem;
+		background: none;
+		color: var(--ink-dim);
+		font-size: 0.82rem;
+	}
+	.learn-list a:hover {
+		background: var(--gold-soft);
+		color: var(--ink-bright);
+	}
+	.learn-list .ln {
+		font-variant-numeric: tabular-nums;
+		color: var(--ink-faint);
+		min-width: 1.1rem;
+		text-align: right;
+	}
+	.learn-list :global(.ico) {
+		color: var(--gold);
+		flex: none;
+	}
+	.code-link {
+		display: flex;
+		align-items: center;
+		flex-wrap: wrap;
+		gap: 0.4rem;
 	}
 	.summary {
 		display: grid;
@@ -276,6 +405,7 @@
 	.principles ol {
 		margin: 0;
 		padding-left: 1.2rem;
+		list-style: decimal;
 		font-size: 0.82rem;
 		color: var(--ink-dim);
 		display: grid;
@@ -284,13 +414,18 @@
 	.engine {
 		padding: 1.6rem 1.8rem;
 	}
+	.principles li::marker {
+		color: var(--gold);
+		font-weight: 600;
+	}
 	.engine h2 {
 		margin-top: 0.2rem;
 	}
 	@media (max-width: 900px) {
 		.hero,
 		.summary,
-		.studies {
+		.studies,
+		.learn-card {
 			grid-template-columns: 1fr;
 		}
 		.hero {

@@ -5,6 +5,7 @@
 	 * Points can be dragged when `editable` is set.
 	 */
 	import { onMount } from 'svelte';
+	import { theme } from '#lib/theme.svelte.js';
 
 	interface Props {
 		points: number[][];
@@ -60,20 +61,24 @@
 
 	const scale = $derived(Math.min(width, height) / (bounds[1] - bounds[0]));
 	const sx = (x: number) => (x - bounds[0]) * scale + (width - (bounds[1] - bounds[0]) * scale) / 2;
-	const sy = (y: number) => height - ((y - bounds[2]) * scale + (height - (bounds[3] - bounds[2]) * scale) / 2);
-	const ix = (px: number) => (px - (width - (bounds[1] - bounds[0]) * scale) / 2) / scale + bounds[0];
-	const iy = (py: number) => (height - py - (height - (bounds[3] - bounds[2]) * scale) / 2) / scale + bounds[2];
+	const sy = (y: number) =>
+		height - ((y - bounds[2]) * scale + (height - (bounds[3] - bounds[2]) * scale) / 2);
+	const ix = (px: number) =>
+		(px - (width - (bounds[1] - bounds[0]) * scale) / 2) / scale + bounds[0];
+	const iy = (py: number) =>
+		(height - py - (height - (bounds[3] - bounds[2]) * scale) / 2) / scale + bounds[2];
 
 	function draw() {
 		if (!canvas) return;
 		const ctx = canvas.getContext('2d')!;
+		const pal = theme.palette;
 		ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 		ctx.clearRect(0, 0, width, height);
 		const n = points.length;
 		const r = (eps / 2) * scale;
 		if (showBalls && r > 0.5) {
-			ctx.fillStyle = 'rgba(216,178,110,0.07)';
-			ctx.strokeStyle = 'rgba(216,178,110,0.22)';
+			ctx.fillStyle = pal['cloud-ball'] || 'rgba(216,178,110,0.07)';
+			ctx.strokeStyle = pal['cloud-ball-edge'] || 'rgba(216,178,110,0.22)';
 			ctx.lineWidth = 0.8;
 			for (const p of points) {
 				ctx.beginPath();
@@ -86,9 +91,10 @@
 			const d = (a: number[], b: number[]) => Math.hypot(a[0] - b[0], a[1] - b[1]);
 			const adj: boolean[][] = Array.from({ length: n }, () => new Array(n).fill(false));
 			for (let i = 0; i < n; i++)
-				for (let j = i + 1; j < n; j++) if (d(points[i], points[j]) <= eps) adj[i][j] = adj[j][i] = true;
+				for (let j = i + 1; j < n; j++)
+					if (d(points[i], points[j]) <= eps) adj[i][j] = adj[j][i] = true;
 			if (n <= 160) {
-				ctx.fillStyle = 'rgba(95,214,207,0.10)';
+				ctx.fillStyle = pal['cloud-simplex'] || 'rgba(95,214,207,0.10)';
 				for (let i = 0; i < n; i++)
 					for (let j = i + 1; j < n; j++) {
 						if (!adj[i][j]) continue;
@@ -103,7 +109,7 @@
 						}
 					}
 			}
-			ctx.strokeStyle = 'rgba(95,214,207,0.55)';
+			ctx.strokeStyle = pal['cloud-edge'] || 'rgba(95,214,207,0.55)';
 			ctx.lineWidth = 1;
 			ctx.beginPath();
 			for (let i = 0; i < n; i++)
@@ -117,7 +123,7 @@
 		if (highlight) {
 			const [a, b] = highlight;
 			if (points[a] && points[b]) {
-				ctx.strokeStyle = '#f28db6';
+				ctx.strokeStyle = pal.rose || '#f28db6';
 				ctx.lineWidth = 3;
 				ctx.beginPath();
 				ctx.moveTo(sx(points[a][0]), sy(points[a][1]));
@@ -129,8 +135,8 @@
 			const p = points[i];
 			ctx.beginPath();
 			ctx.arc(sx(p[0]), sy(p[1]), editable ? 4.2 : 3, 0, 2 * Math.PI);
-			ctx.fillStyle = colors[i] ?? '#f4d79c';
-			ctx.shadowColor = 'rgba(242,205,135,0.6)';
+			ctx.fillStyle = colors[i] ?? (pal['cloud-point'] || '#f4d79c');
+			ctx.shadowColor = pal['cloud-glow'] || 'rgba(242,205,135,0.6)';
 			ctx.shadowBlur = 6;
 			ctx.fill();
 			ctx.shadowBlur = 0;
@@ -139,7 +145,18 @@
 
 	$effect(() => {
 		// redraw whenever inputs change
-		void [points, eps, width, height, showBalls, showSimplices, highlight, colors, bounds];
+		void [
+			points,
+			eps,
+			width,
+			height,
+			showBalls,
+			showSimplices,
+			highlight,
+			colors,
+			bounds,
+			theme.palette
+		];
 		draw();
 	});
 
@@ -150,7 +167,10 @@
 
 	function pos(e: PointerEvent) {
 		const rect = canvas.getBoundingClientRect();
-		return [((e.clientX - rect.left) / rect.width) * width, ((e.clientY - rect.top) / rect.height) * height];
+		return [
+			((e.clientX - rect.left) / rect.width) * width,
+			((e.clientY - rect.top) / rect.height) * height
+		];
 	}
 	function down(e: PointerEvent) {
 		if (!editable) return;

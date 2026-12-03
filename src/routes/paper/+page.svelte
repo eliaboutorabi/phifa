@@ -1,6 +1,18 @@
 <script lang="ts">
 	import { asset, resolve } from '$app/paths';
 	import DocHeader from '#lib/components/DocHeader.svelte';
+	import Icon from '#lib/components/Icon.svelte';
+	import {
+		PaperIcon,
+		PdfIcon,
+		TestIcon,
+		SourceCodeIcon,
+		GithubIcon,
+		CopyIcon,
+		CheckIcon,
+		TutorialIcon,
+		ArrowRightIcon
+	} from '#lib/icons.js';
 
 	const bib = `@misc{aboutorabi2026topology,
   title  = {What Does Topology Add? A Critical Review of Topological Data
@@ -22,7 +34,7 @@
 			n: '2',
 			t: 'Topological preliminaries',
 			d: 'Rips persistence, landscapes, Ball Mapper. Three propositions: landscape norms are power sums of bar lengths, and for Gaussian and elliptical data they factor into volatility times a function of the correlation structure and the tails.',
-			href: '/primer' as const
+			href: '/tutorial' as const
 		},
 		{
 			n: '3',
@@ -72,6 +84,7 @@
 </svelte:head>
 
 <DocHeader
+	icon={PaperIcon}
 	eyebrow="Working paper · December 2026"
 	title="What Does Topology Add?"
 	subtitle="A critical review of topological data analysis in finance and accounting, with four null-calibrated case studies"
@@ -79,7 +92,7 @@
 
 <section class="plate paper-top">
 	<div class="abstract panel">
-		<p class="eyebrow">Abstract</p>
+		<p class="eyebrow"><Icon icon={PaperIcon} size={15} />Abstract</p>
 		<p>
 			Topological data analysis (TDA) promises to see the shape of financial data: loops in clouds
 			of returns before a crash, pockets of ratio space where fraud and failure gather, cycles in
@@ -96,9 +109,9 @@
 			tails for missing topology in 8–43% of windows. The pre-Lehman trend is the trend of
 			volatility, trend tests before 46 drawdowns fire about as often as chance, and the norm adds
 			nothing to VIX out of sample and little to volatility models that do not use implied
-			volatility. On the AAER misstatement benchmark and on Taiwanese bankruptcies, Ball Mapper shows
-			spatial concentration of misstatement and failure far beyond label permutations, but a null
-			that shuffles labels within bins of a linear score reproduces all of it, including with a
+			volatility. On the AAER misstatement benchmark and on Taiwanese bankruptcies, Ball Mapper
+			shows spatial concentration of misstatement and failure far beyond label permutations, but a
+			null that shuffles labels within bins of a linear score reproduces all of it, including with a
 			statistic that simulations show has power. On the Elliptic Bitcoin transaction graph, the
 			persistent homology of a transaction's neighbourhood predicts illicit activity on its own but
 			adds nothing to the transaction's features, graph neural networks do no better than trees, and
@@ -110,10 +123,21 @@
 		</p>
 	</div>
 	<aside class="side">
-		<a class="btn btn-primary" href={asset('paper/phifa-paper.pdf')}>Download the PDF</a>
-		<a class="btn" href={asset('paper/phifa-methods-note.pdf')}>Methods note: Is it the shape or the score? (PDF)</a>
-		<a class="btn" href="https://github.com/eliaboutorabi/phifa/tree/main/paper">LaTeX source</a>
-		<a class="btn" href="https://github.com/eliaboutorabi/phifa">Code and data pipeline</a>
+		<a class="btn btn-primary" href={asset('paper/phifa-paper.pdf')}>
+			<Icon icon={PdfIcon} size={15} />Download the PDF
+		</a>
+		<a class="btn" href={asset('paper/phifa-methods-note.pdf')}>
+			<Icon icon={TestIcon} size={15} />Methods note: Is it the shape or the score? (PDF)
+		</a>
+		<a class="btn" href="https://github.com/eliaboutorabi/phifa/tree/main/paper">
+			<Icon icon={SourceCodeIcon} size={15} />LaTeX source
+		</a>
+		<a class="btn" href="https://github.com/eliaboutorabi/phifa">
+			<Icon icon={GithubIcon} size={15} />Code and data pipeline
+		</a>
+		<a class="btn" href={resolve('/tutorial')}>
+			<Icon icon={TutorialIcon} size={15} />Background: the tutorial
+		</a>
 		<div class="meta ui">
 			<div><span>Author</span><b>Elham Aboutorabi</b></div>
 			<div><span>Status</span><b>Working paper, not yet submitted</b></div>
@@ -132,7 +156,9 @@
 				<span class="num">{s.n}</span>
 				<div>
 					<p class="t">
-						{#if s.href}<a href={resolve(s.href)}>{s.t}</a>{:else}{s.t}{/if}
+						{#if s.href}<a href={resolve(s.href)}>
+								{s.t}<Icon icon={ArrowRightIcon} size={13} class="toc-arrow" />
+							</a>{:else}{s.t}{/if}
 					</p>
 					<p class="d">{s.d}</p>
 				</div>
@@ -153,12 +179,17 @@
 				setTimeout(() => (copied = false), 1500);
 			}}
 		>
-			{copied ? 'Copied' : 'Copy BibTeX'}
+			<Icon icon={copied ? CheckIcon : CopyIcon} size={15} />{copied ? 'Copied' : 'Copy BibTeX'}
 		</button>
 	</div>
 </section>
 
 <style>
+	.toc :global(.toc-arrow) {
+		margin-left: 0.35rem;
+		vertical-align: -0.1em;
+		opacity: 0.6;
+	}
 	.paper-top {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr) 260px;

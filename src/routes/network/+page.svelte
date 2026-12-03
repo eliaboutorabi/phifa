@@ -1,4 +1,6 @@
 <script lang="ts">
+	import Icon from '#lib/components/Icon.svelte';
+	import { NetworkIcon, ChevronRightIcon } from '#lib/icons.js';
 	import { onMount } from 'svelte';
 	import { asset, resolve } from '$app/paths';
 	import EgoGraph from '#lib/components/EgoGraph.svelte';
@@ -61,7 +63,10 @@
 
 	// ------------------------------------------------------------------ results
 	const S = E.summary as Record<string, Record<string, { auc: number; ap: number; f1: number }>>;
-	const C = E.paired_block_bootstrap as Record<string, Record<string, { mean: number; lo: number; hi: number }>>;
+	const C = E.paired_block_bootstrap as Record<
+		string,
+		Record<string, { mean: number; lo: number; hi: number }>
+	>;
 	const cyc = E.cycle_test;
 	const SETS: { k: string; t: string }[] = [
 		{ k: 'LF', t: 'local features (LF)' },
@@ -76,7 +81,9 @@
 		{ k: 'topo', t: 'ego topology only' },
 		{ k: 'graph+topo', t: 'graph + ego topology' }
 	];
-	const apMax = $derived(Math.max(...SETS.map((s) => Math.max(S.rf[s.k].ap, S.hgb[s.k].ap)), S.graph.GCN.ap));
+	const apMax = $derived(
+		Math.max(...SETS.map((s) => Math.max(S.rf[s.k].ap, S.hgb[s.k].ap)), S.graph.GCN.ap)
+	);
 	const dTopo = C['hgb: AF+graph+agg+topo vs AF+graph+agg'].ap;
 	const dAgg = C['hgb: AF+graph+agg vs AF'].ap;
 
@@ -86,7 +93,13 @@
 		.split('\n')
 		.slice(1)
 		.map((l) => l.split(','))
-		.map(([model, features, step, , , ap, f1]) => ({ model, features, step: +step, ap: +ap, f1: +f1 }));
+		.map(([model, features, step, , , ap, f1]) => ({
+			model,
+			features,
+			step: +step,
+			ap: +ap,
+			f1: +f1
+		}));
 	const LINES = [
 		{ m: 'rf', f: 'AF', c: 'var(--gold)', t: 'RF, all features' },
 		{ m: 'hgb', f: 'AF+graph+agg', c: 'var(--teal)', t: 'boosting + graph + aggregation' },
@@ -116,14 +129,14 @@
 </svelte:head>
 
 <section class="plate head">
-	<p class="eyebrow">Study 4 · Payment networks</p>
+	<p class="eyebrow"><Icon icon={NetworkIcon} size={15} />Study 4 · Payment networks</p>
 	<h1>The topology of a payment network</h1>
 	<p class="lede">
 		On returns and ratios, topology only ever saw geometry. A payment graph is different: a cycle is
-		money that splits and meets again. If topology earns its keep anywhere in finance, it should be here. We take
-		the {E.n_labelled.toLocaleString()} labelled Bitcoin transactions of the Elliptic data, describe the
-		neighbourhood of each by its cycles and its persistent homology, and ask whether that helps to
-		find the {E.n_illicit.toLocaleString()} illicit ones in the future.
+		money that splits and meets again. If topology earns its keep anywhere in finance, it should be
+		here. We take the {E.n_labelled.toLocaleString()} labelled Bitcoin transactions of the Elliptic data,
+		describe the neighbourhood of each by its cycles and its persistent homology, and ask whether that
+		helps to find the {E.n_illicit.toLocaleString()} illicit ones in the future.
 	</p>
 </section>
 
@@ -131,15 +144,15 @@
 	<div>
 		<span class="stat">{sgn(dTopo.mean)}</span>
 		<span class="stat-label">
-			change in average precision from adding ego-network topology to the best feature set
-			(95% interval {sgn(dTopo.lo)} to {sgn(dTopo.hi)}, test steps resampled)
+			change in average precision from adding ego-network topology to the best feature set (95%
+			interval {sgn(dTopo.lo)} to {sgn(dTopo.hi)}, test steps resampled)
 		</span>
 	</div>
 	<div>
 		<span class="stat">{cyc.ratio_obs_to_null.toFixed(2)}×</span>
 		<span class="stat-label">
-			illicit transactions near a cycle, relative to random labelling within the same time step, degree
-			and neighbourhood size: illicit payments avoid cycles
+			illicit transactions near a cycle, relative to random labelling within the same time step,
+			degree and neighbourhood size: illicit payments avoid cycles
 		</span>
 	</div>
 	<div>
@@ -184,25 +197,38 @@
 						{g.t}
 					</label>
 				{/each}
-				<button class="btn tiny-btn" onclick={() => ((idx += 1), (frac = 1))}>Next example</button>
+				<button class="btn tiny-btn" onclick={() => ((idx += 1), (frac = 1))}>
+					Next example<Icon icon={ChevronRightIcon} size={13} />
+				</button>
 			</fieldset>
 			<label class="control">
 				<span>filtration: edges with feature distance ≤ {t.toFixed(2)}</span>
 				<input type="range" min="0" max="1" step="0.005" bind:value={frac} />
 			</label>
-			<Barcode h0={ph.h0} h1={ph.h1} eps={t} max={wmax * 1.05} width={300} essential title="Barcode" />
+			<Barcode
+				h0={ph.h0}
+				h1={ph.h1}
+				eps={t}
+				max={wmax * 1.05}
+				width={300}
+				essential
+				title="Barcode"
+			/>
 			<div class="kv"><span>transaction</span><b>#{ego.tx}, step {ego.step}</b></div>
 			<div class="kv"><span>nodes, edges</span><b>{ego.cls.length}, {ego.edges.length}</b></div>
 			<div class="kv"><span>edges present at this scale</span><b>{edgesOn}</b></div>
 			<div class="kv"><span>cycle rank of the neighbourhood</span><b>{ego.cycle_rank}</b></div>
 			<div class="kv"><span>H₁ classes alive at this scale</span><b>{alive.length}</b></div>
 			<div class="kv"><span>cycles no triangle fills</span><b>{essential}</b></div>
-			<div class="kv"><span>persistence computed in your browser</span><b>{ph.stats.ms.toFixed(1)} ms</b></div>
+			<div class="kv">
+				<span>persistence computed in your browser</span><b>{ph.stats.ms.toFixed(1)} ms</b>
+			</div>
 			<p class="faint tiny">
 				Centre (gold ring): the transaction. <span class="rose">Rose</span>: illicit,
 				<span class="teal">teal</span>: licit, grey: unlabelled. Arrows are payment flows. Each edge
-				enters the filtration at the distance between the two transactions' features; gold edges create
-				a loop that is still open at the current scale. Dashed bars in the barcode never close.
+				enters the filtration at the distance between the two transactions' features; gold edges
+				create a loop that is still open at the current scale. Dashed bars in the barcode never
+				close.
 			</p>
 		</aside>
 	</section>
@@ -213,11 +239,11 @@
 	<p>
 		The Elliptic data set, released by Weber and co-authors in 2019, is a graph of 203,769 Bitcoin
 		transactions and 234,355 payment flows in 49 time steps about two weeks apart. Each transaction
-		has 166 anonymised features: 93 describe the transaction itself and 72 were aggregated by Elliptic
-		over its immediate neighbours. {E.n_illicit.toLocaleString()} transactions are labelled illicit
+		has 166 anonymised features: 93 describe the transaction itself and 72 were aggregated by
+		Elliptic over its immediate neighbours. {E.n_illicit.toLocaleString()} transactions are labelled illicit
 		(scams, malware, ransomware, Ponzi schemes) and {(E.n_labelled - E.n_illicit).toLocaleString()} licit;
-		the rest are unknown. We use the standard temporal split: train on steps 1–34, test on steps
-		35–49 ({E.n_test.toLocaleString()} labelled transactions, {E.n_test_illicit.toLocaleString()} illicit).
+		the rest are unknown. We use the standard temporal split: train on steps 1–34, test on steps 35–49
+		({E.n_test.toLocaleString()} labelled transactions, {E.n_test_illicit.toLocaleString()} illicit).
 		A Bitcoin transaction can only spend the outputs of earlier ones, so money never flows in a circle
 		here: we checked that the directed graph has no cycles at all. Every cycle in it is a place where
 		funds split and later merge again.
@@ -226,24 +252,47 @@
 	<h2>What we computed</h2>
 	<p>
 		For every labelled transaction we built its two-hop neighbourhood and described it in four ways,
-		without looking at any label: ordinary graph statistics (degrees, neighbourhood size and density,
-		triangles, clustering); its <em>topology</em> (the number of independent cycles, and the persistent
-		homology of the neighbourhood's flag complex when each payment edge enters at the distance between
-		the two transactions' features, which is what the panel above draws); the point-cloud persistence
+		without looking at any label: ordinary graph statistics (degrees, neighbourhood size and
+		density, triangles, clustering); its <em>topology</em> (the number of independent cycles, and the
+		persistent homology of the neighbourhood's flag complex when each payment edge enters at the distance
+		between the two transactions' features, which is what the panel above draws); the point-cloud persistence
 		that Studies 2 and 3 used; and plain averages of the neighbours' features. Then we trained random
-		forests and gradient boosting on nested combinations, and compared them with two graph neural
-		networks trained on the whole graph.
+		forests and gradient boosting on nested combinations, and compared them with two graph neural networks
+		trained on the whole graph.
 	</p>
 
 	<h2>Does topology help?</h2>
 	<figure>
-		<svg viewBox="0 0 640 {SETS.length * 22 + 34}" width="100%" role="img" aria-label="Average precision by feature set">
+		<svg
+			viewBox="0 0 640 {SETS.length * 22 + 34}"
+			width="100%"
+			role="img"
+			aria-label="Average precision by feature set"
+		>
 			{#each SETS as s, i (s.k)}
 				{@const y = 8 + i * 22}
 				<text x="250" y={y + 12} text-anchor="end" class="lab">{s.t}</text>
-				<rect x="258" {y} width={(S.rf[s.k].ap / apMax) * 360} height="8" fill="var(--gold)" opacity="0.8" />
-				<rect x="258" y={y + 9} width={(S.hgb[s.k].ap / apMax) * 360} height="8" fill="var(--blue)" opacity="0.85" />
-				<text x={262 + (Math.max(S.rf[s.k].ap, S.hgb[s.k].ap) / apMax) * 360} y={y + 13} class="num">
+				<rect
+					x="258"
+					{y}
+					width={(S.rf[s.k].ap / apMax) * 360}
+					height="8"
+					fill="var(--gold)"
+					opacity="0.8"
+				/>
+				<rect
+					x="258"
+					y={y + 9}
+					width={(S.hgb[s.k].ap / apMax) * 360}
+					height="8"
+					fill="var(--blue)"
+					opacity="0.85"
+				/>
+				<text
+					x={262 + (Math.max(S.rf[s.k].ap, S.hgb[s.k].ap) / apMax) * 360}
+					y={y + 13}
+					class="num"
+				>
 					{S.hgb[s.k].ap.toFixed(3)}
 				</text>
 			{/each}
@@ -256,8 +305,15 @@
 					stroke={c}
 					stroke-dasharray="3 3"
 				/>
-				<text x={258 + (S.graph[k].ap / apMax) * 360} y={SETS.length * 22 + 22} text-anchor="middle" class="num" fill={c}>
-					{k} {S.graph[k].ap.toFixed(3)}
+				<text
+					x={258 + (S.graph[k].ap / apMax) * 360}
+					y={SETS.length * 22 + 22}
+					text-anchor="middle"
+					class="num"
+					fill={c}
+				>
+					{k}
+					{S.graph[k].ap.toFixed(3)}
 				</text>
 			{/each}
 		</svg>
@@ -268,19 +324,20 @@
 	</figure>
 	<p>
 		The pattern is the one Studies 2 and 3 found on tables. Neighbourhood information helps when it
-		is the neighbours' <em>features</em>: averaging them over in-, out- and two-hop neighbours raises
-		the boosting model's average precision by {sgn(dAgg.mean)} (interval {sgn(dAgg.lo)} to {sgn(
+		is the neighbours' <em>features</em>: averaging them over in-, out- and two-hop neighbours
+		raises the boosting model's average precision by {sgn(dAgg.mean)} (interval {sgn(dAgg.lo)} to {sgn(
 			dAgg.hi
-		)}). The neighbourhood's <em>shape</em> does not: adding cycle ranks and flag-complex persistence on
-		top changes it by {sgn(dTopo.mean)} ({sgn(dTopo.lo)} to {sgn(dTopo.hi)}), and topology alone reaches
-		an average precision of {S.hgb.topo.ap.toFixed(3)}, against {S.hgb.graph.ap.toFixed(3)} for ordinary graph
-		statistics. That signal is real, but the transaction's own features already carry it. Cycles point
-		the other way from the usual story: {pct(cyc.share_labelled_in_cycle)} of labelled transactions have
-		one within two hops, and their illicit rate is {pct(cyc.illicit_rate_cyclic)} against
+		)}). The neighbourhood's <em>shape</em> does not: adding cycle ranks and flag-complex
+		persistence on top changes it by {sgn(dTopo.mean)} ({sgn(dTopo.lo)} to {sgn(dTopo.hi)}), and
+		topology alone reaches an average precision of {S.hgb.topo.ap.toFixed(3)}, against {S.hgb.graph.ap.toFixed(
+			3
+		)} for ordinary graph statistics. That signal is real, but the transaction's own features already
+		carry it. Cycles point the other way from the usual story: {pct(cyc.share_labelled_in_cycle)} of labelled
+		transactions have one within two hops, and their illicit rate is {pct(cyc.illicit_rate_cyclic)} against
 		{pct(cyc.illicit_rate_acyclic)} for the rest. Part of that gap comes from the time step, degree and
 		neighbourhood size, but not all: holding all three fixed, illicit transactions sit near a cycle
-		{cyc.ratio_obs_to_null.toFixed(2)} times as often as random labelling would put them there
-		(permutation p = {Math.min(cyc.p_low, cyc.p_high).toFixed(4)}).
+		{cyc.ratio_obs_to_null.toFixed(2)} times as often as random labelling would put them there (permutation
+		p = {Math.min(cyc.p_low, cyc.p_high).toFixed(4)}).
 	</p>
 
 	<h2>And over time?</h2>
@@ -293,7 +350,14 @@
 			{#each [35, 39, 43, 47] as s (s)}
 				<text x={sx(s)} y={H - 8} text-anchor="middle" class="num">{s}</text>
 			{/each}
-			<line x1={sx(42.5)} x2={sx(42.5)} y1={mg.t} y2={H - mg.b} stroke="var(--ink-faint)" stroke-dasharray="3 3" />
+			<line
+				x1={sx(42.5)}
+				x2={sx(42.5)}
+				y1={mg.t}
+				y2={H - mg.b}
+				stroke="var(--ink-faint)"
+				stroke-dasharray="3 3"
+			/>
 			<text x={sx(42.6)} y={mg.t + 10} class="num">dark-market shutdown</text>
 			{#each LINES as l (l.t)}
 				<path d={path(l.m, l.f)} fill="none" stroke={l.c} stroke-width="1.6" />
@@ -301,7 +365,9 @@
 		</svg>
 		<figcaption class="figure-caption">
 			F1 score of the illicit class by test time step.
-			{#each LINES as l, i (l.t)}<span style:color={l.c}>{l.t}</span>{i < LINES.length - 1 ? ', ' : '.'}{/each}
+			{#each LINES as l, i (l.t)}<span style:color={l.c}>{l.t}</span>{i < LINES.length - 1
+					? ', '
+					: '.'}{/each}
 			Every model shown fails after the shutdown at step 43, topology included.
 		</figcaption>
 	</figure>
@@ -311,12 +377,12 @@
 		Relational data were supposed to be where topology wins. On the standard public benchmark of
 		labelled transactions, the cycles and persistent homology of a transaction's neighbourhood add
 		nothing that its own features and its neighbours' averages do not already carry, a tree ensemble
-		beats a graph convolutional network, and topology does not rescue detection after the dark market closes.
-		This does not close the question everywhere. Bitcoin's transaction graph cannot contain money that
-		returns to its origin, so account-based payment networks and ledgers, where round-tripping is a
-		directed cycle, remain the natural next test, as does persistence across time steps. But "the data
-		are relational" is not, by itself, a reason to expect topology to help.
-		See the <a href={resolve('/paper')}>paper</a> for the full design and the intervals.
+		beats a graph convolutional network, and topology does not rescue detection after the dark
+		market closes. This does not close the question everywhere. Bitcoin's transaction graph cannot
+		contain money that returns to its origin, so account-based payment networks and ledgers, where
+		round-tripping is a directed cycle, remain the natural next test, as does persistence across
+		time steps. But "the data are relational" is not, by itself, a reason to expect topology to
+		help. See the <a href={resolve('/paper')}>paper</a> for the full design and the intervals.
 	</p>
 </section>
 
