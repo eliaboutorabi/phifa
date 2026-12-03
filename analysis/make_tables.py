@@ -2,6 +2,8 @@
 from __future__ import annotations
 
 import json
+
+import numpy as np
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -487,6 +489,228 @@ def elliptic() -> None:
     lines += [r"\bottomrule", r"\end{tabular}"]
     (TAB / "elliptic_delta.tex").write_text("\n".join(lines) + "\n")
 
+AML_SETS = {"RAW": "raw transaction features", "+DEG": "+ degrees", "+FLOW": "+ flow balance (base)",
+            "+CYC": "base + exact cycles (C)", "+TOPO": "base + topology (T)", "+CYC+TOPO": "base + C + T",
+            "+HODGE": "base + Hodge only", "+SCC": "base + SCC only", "+CYC+HODGE": "base + C + Hodge",
+            "+CYC+SCC": "base + C + SCC", "RAW+CYC": "raw + exact cycles", "RAW+TOPO": "raw + topology",
+            "+PAIR": "base + reverse transfer (R)"}
+AML_SHORT = {"+FLOW": "base", "+CYC": "base + C", "+TOPO": "base + T", "+CYC+TOPO": "base + C + T",
+             "+PAIR": "base + R"}
+AML_DS = {"transxion": "TransXion", "amlworld": "AMLworld HI-Small"}
+
+
+def aml() -> None:
+    """Study 5: bagged-ensemble comparison, single-model sensitivity, typologies, and the numbers
+    quoted in the text (as LaTeX macros, so that no number is typed by hand)."""
+    R = json.loads((RES / "aml.json").read_text())
+    D = {k: v for k, v in R["datasets"].items() if "ens" in v}
+    ds = [k for k in AML_DS if k in D]
+    ci = lambda v: f"[{f(v[0])}, {f(v[1])}]"
+    dci = lambda e, k="ap": f"{f(e['d_' + k], 3, True)} [{f(e['d_' + k + '_ci'][0])}, {f(e['d_' + k + '_ci'][1])}]"
+    keys = ["+FLOW", "+CYC", "+TOPO", "+CYC+TOPO"]
+
+    # 1. headline: ensembles, with null and stress
+    lines = [r"\begin{tabular}{@{}l" + "cccc" * len(ds) + "@{}}", r"\toprule",
+             "".join(rf" & \multicolumn{{4}}{{c}}{{{AML_DS[d]}}}" for d in ds) + r" \\",
+             "".join(rf"\cmidrule(l){{{2 + 4 * i}-{5 + 4 * i}}}" for i in range(len(ds))),
+             "Features" + r" & AP [95\% interval] & F1 & AP$_{\text{null}}$ & AP$_{\text{mule}}$" * len(ds) + r" \\",
+             r"\midrule"]
+    for k in ["+FLOW", "+PAIR", "+CYC", "+TOPO", "+CYC+TOPO"]:
+        if not all(k in D[d]["ens"]["ladder"] for d in ds):
+            continue
+        cells = []
+        for d in ds:
+            E = D[d]["ens"]
+            nul = E["null"][k]["ap"] if k in E.get("null", {}) else None
+            st = E["stress"][k]["ap"] if k in E["stress"] else None
+            cells += [f"{f(E['ladder'][k]['ap'])} {ci(E['ladder'][k]['ap_ci'])}", f(E["ladder"][k]["f1"]), f(nul), f(st)]
+        lab = {"+FLOW": "base (raw, degree, flow)"}.get(k, AML_SETS[k])
+        lines.append(f"{lab} & " + " & ".join(cells) + r" \\")
+    lines += [r"\bottomrule", r"\end{tabular}"]
+    (TAB / "aml.tex").write_text("\n".join(lines) + "\n")
+
+    # 2. differences: ensembles (all laundering, by stratum, null, stress), then single models
+    lines = [r"\begin{tabular}{@{}l" + "cc" * len(ds) + "@{}}", r"\toprule",
+             "".join(rf" & \multicolumn{{2}}{{c}}{{{AML_DS[d]}}}" for d in ds) + r" \\",
+             "".join(rf"\cmidrule(l){{{2 + 2 * i}-{3 + 2 * i}}}" for i in range(len(ds))),
+             "Comparison" + r" & $\Delta$AP [95\% interval] & $\Delta$F1 [95\% interval]" * len(ds) + r" \\",
+             r"\midrule"]
+
+    def block(title, get, pairs):
+        rows = []
+        for a, b in pairs:
+            es = [get(D[d], f"{a} -> {b}") for d in ds]
+            if any(e is None for e in es):
+                continue
+            rows.append(rf"\quad {AML_SHORT.get(b, b)} vs {AML_SHORT.get(a, a)} & "
+                        + " & ".join(f"{dci(e)} & {dci(e, 'f1')}" for e in es) + r" \\")
+        if rows:
+            lines.append(rf"\multicolumn{{{1 + 2 * len(ds)}}}{{@{{}}l}}{{\emph{{{title}}}}} \\")
+            lines.extend(rows)
+
+    P3 = [("+FLOW", "+CYC"), ("+FLOW", "+TOPO"), ("+FLOW", "+CYC+TOPO")]
+    g = lambda *path: (lambda Dd, k: _dig(Dd, *path, k))
+    block("Bagged ensembles, all laundering", g("ens", "pairs"), P3 + [("+CYC", "+CYC+TOPO")])
+    block("Bagged ensembles, laundering on a directed cycle", g("ens", "strata", "cyclic", "pairs"), P3)
+    block("Bagged ensembles, laundering not on a directed cycle", g("ens", "strata", "acyclic", "pairs"), P3)
+    block("Bagged ensembles, against base + reverse transfer (R), all laundering", g("ens", "pair_pairs"),
+          [("+FLOW", "+PAIR"), ("+PAIR", "+CYC"), ("+PAIR", "+TOPO")])
+    block("Bagged ensembles, against base + R, laundering on a directed cycle",
+          g("ens", "pair_strata", "cyclic", "pairs"), [("+FLOW", "+PAIR"), ("+PAIR", "+CYC"), ("+PAIR", "+TOPO")])
+    block("Bagged ensembles, rewired graph (null)", g("ens", "null_pairs"), P3)
+    block("Bagged ensembles, mule inserted on every test laundering transaction", g("ens", "stress_pairs"), P3)
+    block("Single models (3 seeds), hyper-parameters A", g("pairs"), P3)
+    block("Single models (3 seeds), hyper-parameters B", g("hp_B_pairs"), [("+FLOW", "+CYC"), ("+FLOW", "+TOPO")])
+    block("Single models (3 seeds), transductive protocol", g("centered_pairs"), [("+FLOW", "+CYC"), ("+FLOW", "+TOPO")])
+    lines += [r"\bottomrule", r"\end{tabular}"]
+    (TAB / "aml_delta.tex").write_text("\n".join(lines) + "\n")
+
+    # 3. single-model ladder (hyper-parameters A)
+    order = ["RAW", "+DEG", "+FLOW", "+CYC", "+TOPO", "+CYC+TOPO", "+HODGE", "+SCC", "+CYC+HODGE", "+CYC+SCC",
+             "RAW+CYC", "RAW+TOPO"]
+    lines = [r"\begin{tabular}{@{}lr" + "cc" * len(ds) + "@{}}", r"\toprule",
+             "&" + "".join(rf" & \multicolumn{{2}}{{c}}{{{AML_DS[d]}}}" for d in ds) + r" \\",
+             "".join(rf"\cmidrule(l){{{3 + 2 * i}-{4 + 2 * i}}}" for i in range(len(ds))),
+             "Features & $k$" + r" & AP [95\% interval] & F1" * len(ds) + r" \\", r"\midrule"]
+    for k in order:
+        if not all(k in D[d].get("ladder", {}) for d in ds):
+            continue
+        cells = [f"{f(D[d]['ladder'][k]['ap'])} {ci(D[d]['ladder'][k]['ap_ci'])} & {f(D[d]['ladder'][k]['f1'])}" for d in ds]
+        lines.append(f"{AML_SETS[k]} & {D[ds[0]]['ladder'][k]['n_features']} & " + " & ".join(cells) + r" \\")
+        if k in ("+FLOW", "+CYC+TOPO", "+CYC+SCC"):
+            lines.append(r"\addlinespace")
+    lines += [r"\bottomrule", r"\end{tabular}"]
+    (TAB / "aml_ladder.tex").write_text("\n".join(lines) + "\n")
+
+    # 4. AMLworld recall by typology (ensembles)
+    T = D.get("amlworld", {}).get("ens", {}).get("typology")
+    if T:
+        typs = sorted(T["+FLOW"], key=lambda t: (t == "NONE", -T["+FLOW"][t]["n"]))
+        lines = [r"\begin{tabular}{@{}lr" + "c" * len(keys) + "@{}}", r"\toprule",
+                 "Typology & $n$ & " + " & ".join(AML_SHORT[k] for k in keys) + r" \\", r"\midrule"]
+        for t in typs:
+            lab = t.lower().capitalize() if t != "NONE" else "not in the pattern file"
+            lines.append(f"{lab} & {T['+FLOW'][t]['n']:,} & " + " & ".join(f(T[k][t]["recall"]) for k in keys) + r" \\")
+        lines += [r"\bottomrule", r"\end{tabular}"]
+        (TAB / "aml_typology.tex").write_text("\n".join(lines) + "\n")
+
+    # 5. numbers quoted in the text
+    M = {}
+    pct = lambda v: f"{100 * v:.0f}"
+    for d in ds:
+        tag = {"transxion": "Tx", "amlworld": "Aml"}[d]
+        Dd, E = D[d], D[d]["ens"]
+        M[f"{tag}N"] = f"{Dd['data']['transactions']:,}"
+        M[f"{tag}Pos"] = f"{Dd['data']['laundering']:,}"
+        M[f"{tag}Acc"] = f"{Dd['data']['accounts']:,}"
+        M[f"{tag}TestPos"] = f"{Dd['test_pos']:,}"
+        M[f"{tag}Rate"] = f"{100 * Dd['data']['laundering'] / Dd['data']['transactions']:.2f}"
+        late_n = Dd["data"]["transactions_raw"] - Dd["data"]["transactions"]
+        if late_n:
+            late_y = Dd["data"]["laundering_raw"] - Dd["data"]["laundering"]
+            M[f"{tag}LateN"], M[f"{tag}LatePos"] = f"{late_n:,}", f"{late_y:,}"
+            M[f"{tag}LateShare"] = f"{100 * late_y / late_n:.0f}"
+        M[f"{tag}Schemes"] = f"{Dd['test_schemes']:,}"
+        for k, nm in (("+FLOW", "Base"), ("+CYC", "Cyc"), ("+TOPO", "Topo"), ("+CYC+TOPO", "CycTopo")):
+            M[f"{tag}{nm}AP"] = f(E["ladder"][k]["ap"])
+            M[f"{tag}{nm}Fone"] = f(E["ladder"][k]["f1"])
+            M[f"{tag}{nm}HP"] = E["ladder"][k]["hp"]
+            M[f"{tag}Stress{nm}AP"] = f(E["stress"][k]["ap"])
+        for k, nm in (("+CYC", "Cyc"), ("+TOPO", "Topo"), ("+CYC+TOPO", "CycTopo")):
+            for blk, bn in (("pairs", ""), ("null_pairs", "Null"), ("stress_pairs", "Stress")):
+                e = E[blk][f"+FLOW -> {k}"]
+                M[f"{tag}{bn}d{nm}"] = f(e["d_ap"], 3, True)
+                M[f"{tag}{bn}d{nm}Lo"], M[f"{tag}{bn}d{nm}Hi"] = f(e["d_ap_ci"][0]), f(e["d_ap_ci"][1])
+            for st, sn in (("cyclic", "Cyc"), ("acyclic", "Acyc")):
+                e = E["strata"][st]["pairs"][f"+FLOW -> {k}"]
+                M[f"{tag}{sn}d{nm}"] = f(e["d_ap"], 3, True)
+                M[f"{tag}{sn}d{nm}Lo"], M[f"{tag}{sn}d{nm}Hi"] = f(e["d_ap_ci"][0]), f(e["d_ap_ci"][1])
+            M[f"{tag}RepSd{nm}"] = f(E["pairs"][f"+FLOW -> {k}"]["rep_d_ap_sd"])
+        e = E["pairs"]["+CYC -> +CYC+TOPO"]
+        M[f"{tag}dCycToCycTopo"] = f(e["d_ap"], 3, True)
+        M[f"{tag}dCycToCycTopoLo"], M[f"{tag}dCycToCycTopoHi"] = f(e["d_ap_ci"][0]), f(e["d_ap_ci"][1])
+        for st, sn in (("cyclic", "Cyc"), ("acyclic", "Acyc")):
+            M[f"{tag}{sn}N"] = f"{E['strata'][st]['n_pos']:,}"
+            M[f"{tag}{sn}BaseAP"] = f(E["strata"][st]["+FLOW"]["ap"])
+            M[f"{tag}{sn}CycAP"] = f(E["strata"][st]["+CYC"]["ap"])
+            M[f"{tag}{sn}TopoAP"] = f(E["strata"][st]["+TOPO"]["ap"])
+            M[f"{tag}{sn}BaseRec"] = f(E["strata"][st]["+FLOW"]["recall"])
+            M[f"{tag}{sn}CycRec"] = f(E["strata"][st]["+CYC"]["recall"])
+        Cr = Dd.get("cyclic_return_distance")
+        if Cr:
+            M[f"{tag}RetN"], M[f"{tag}RetTwo"] = f"{Cr['n']:,}", f"{Cr['two']:,}"
+            M[f"{tag}RetThreeFive"], M[f"{tag}RetSix"] = f"{Cr['three_to_five']:,}", f"{Cr['six_plus']:,}"
+        if "+PAIR" in E["ladder"]:
+            M[f"{tag}PairAP"] = f(E["ladder"]["+PAIR"]["ap"])
+            for (a, b), nm in ((("+FLOW", "+PAIR"), "FlowPair"), (("+PAIR", "+CYC"), "PairCyc"),
+                               (("+PAIR", "+TOPO"), "PairTopo"), (("+PAIR", "+CYC+TOPO"), "PairCycTopo")):
+                for src, bn in ((E["pair_pairs"], ""), (E["pair_strata"]["cyclic"]["pairs"], "Cyc"),
+                                (E["pair_strata"]["acyclic"]["pairs"], "Acyc")):
+                    e = src[f"{a} -> {b}"]
+                    M[f"{tag}{bn}d{nm}"] = f(e["d_ap"], 3, True)
+                    M[f"{tag}{bn}d{nm}Lo"], M[f"{tag}{bn}d{nm}Hi"] = f(e["d_ap_ci"][0]), f(e["d_ap_ci"][1])
+            M[f"{tag}CycPairAP"] = f(E["pair_strata"]["cyclic"]["+PAIR"]["ap"])
+        Am = Dd.get("acyclic_mechanism")
+        if Am:
+            for k, nm in (("pFLOW", "Base"), ("pCYC", "Cyc"), ("pTOPO", "Topo")):
+                M[f"{tag}AcycOnly{nm}AP"] = f(Am[k]["vs_acyclic_normal"])
+                M[f"{tag}NormCycMed{nm}"] = f"{Am[k]['median_score_normal_cyclic'] / Am[k]['median_score_normal_acyclic']:.1f}"
+        M[f"{tag}CycShare"] = pct(Dd["coverage"]["endpoints in one SCC"]["laundering"])
+        M[f"{tag}CycShareNormal"] = f"{100 * Dd['coverage']['endpoints in one SCC']['normal']:.1f}"
+        M[f"{tag}StressSccShare"] = pct(E["stress_coverage"]["endpoints in one SCC"])
+        M[f"{tag}StressShortShare"] = pct(E["stress_coverage"]["on a cycle of length <= 5"])
+        for k, nm in (("RAW", "Raw"), ("+DEG", "Deg"), ("RAW+TOPO", "RawTopo"), ("RAW+CYC", "RawCyc")):
+            M[f"{tag}Single{nm}AP"] = f(Dd["ladder"][k]["ap"])
+        for blk, bn in (("pairs", "A"), ("hp_B_pairs", "B"), ("centered_pairs", "Cent")):
+            for k, nm in (("+CYC", "Cyc"), ("+TOPO", "Topo")):
+                e = Dd[blk][f"+FLOW -> {k}"]
+                M[f"{tag}Single{bn}d{nm}"] = f(e["d_ap"], 3, True)
+                M[f"{tag}Single{bn}d{nm}Lo"], M[f"{tag}Single{bn}d{nm}Hi"] = f(e["d_ap_ci"][0]), f(e["d_ap_ci"][1])
+    sds = [D[d]["ens"]["pairs"][k]["rep_d_ap_sd"] for d in ds for k in D[d]["ens"]["pairs"]
+           if "rep_d_ap_sd" in D[d]["ens"]["pairs"][k]]
+    M["RepSdMin"], M["RepSdMax"] = f(min(sds)), f(max(sds))
+    T = D.get("amlworld", {}).get("ens", {}).get("typology")
+    if T:
+        named = [t for t in T["+FLOW"] if t != "NONE"]
+        M["AmlTypNoneN"] = f"{T['+FLOW']['NONE']['n']:,}"
+        M["AmlTypNoneRecMax"] = f(max(T[k]["NONE"]["recall"] for k in keys))
+        M["AmlTypNamedN"] = f"{sum(T['+FLOW'][t]['n'] for t in named):,}"
+        M["AmlTypCycleN"] = f"{T['+FLOW']['CYCLE']['n']:,}"
+        M["AmlTypCycleBase"], M["AmlTypCycleTopo"] = f(T["+FLOW"]["CYCLE"]["recall"]), f(T["+TOPO"]["CYCLE"]["recall"])
+        up = [t for t in named if T["+TOPO"][t]["recall"] > T["+FLOW"][t]["recall"]]
+        M["AmlTypTopoUp"] = str(len(up))
+        M["AmlTypNamed"] = str(len(named))
+        words = "zero one two three four five six seven eight nine ten".split()
+        nn = words[len(named)] if len(named) < len(words) else str(len(named))
+        M["AmlTypTopoUpText"] = (f"all {nn}" if len(up) == len(named)
+                                 else f"{len(up)} of the {len(named)}")
+    V = R.get("verify", {})
+    if V:
+        M["VerTests"] = str(V["unit_tests"]["passed"])
+        M["VerTestsTotal"] = str(V["unit_tests"]["total"])
+        M["VerRecount"] = f"{sum(V['recount'][d]['cycles_checked'] for d in V['recount']):,}"
+        hd = max(V["recount"][d]["hodge_max_abs_diff_share"] for d in V["recount"])
+        M["VerHodgeDiff"] = f"{hd / 10 ** np.floor(np.log10(hd)):.0f}\\times10^{{{int(np.floor(np.log10(hd)))}}}"
+        P = V["planted_rings"]
+        long_ = [P["detect"][str(L)] for L in P["lengths"] if L >= 3]
+        M["VerRingAucLo"] = f(min(e["hodge_grad_share_auc"] for e in long_), 2)
+        M["VerRingAucHi"] = f(max(e["hodge_grad_share_auc"] for e in long_), 2)
+        M["VerRingGradMedLo"] = f(min(e["hodge_grad_share_median"] for e in long_), 2)
+        M["VerRingGradMedHi"] = f(max(e["hodge_grad_share_median"] for e in long_), 2)
+        M["VerRingGradMedNormal"] = f(P["normal_rates"]["hodge_grad_share_median"], 2)
+        M["VerRingSccNormal"] = f"{100 * P['normal_rates']['scc_same']:.1f}"
+    lines = [f"\\newcommand{{\\aml{k}}}{{{v}}}" for k, v in M.items()]
+    (TAB / "aml_numbers.tex").write_text("% generated by analysis/make_tables.py from results/aml.json\n"
+                                         + "\n".join(lines) + "\n")
+
+
+def _dig(d, *path):
+    for p in path:
+        if not isinstance(d, dict) or p not in d:
+            return None
+        d = d[p]
+    return d
+
 
 def engine() -> None:
     E = json.loads((RES / "engine_validation.json").read_text())
@@ -503,6 +727,6 @@ if __name__ == "__main__":
     markets()
     score_null_sim()
     score_null_apps()
-    for p in ("fraud", "bankruptcy", "elliptic", "markets_panel", "taiwan_power"):
+    for p in ("fraud", "bankruptcy", "elliptic", "markets_panel", "taiwan_power", "aml"):
         if (RES / f"{p}.json").exists():
             globals()[p]() if p in globals() else None
