@@ -8,7 +8,7 @@
    "obs_share_bankrupt_neighbours": 0.22818181818181818,
    "null_mean": 0.032063636363636364,
    "null_q95": 0.04363636363636364,
-   "p": 0.0,
+   "p": 0.000999000999000999,
    "lift": 7.072599173553719,
    "share_bankrupt_with_no_bankrupt_neighbour": 0.34545454545454546
   },
@@ -17,7 +17,7 @@
    "obs_share_bankrupt_neighbours": 0.22227272727272726,
    "null_mean": 0.032247727272727275,
    "null_q95": 0.04,
-   "p": 0.0,
+   "p": 0.000999000999000999,
    "lift": 6.889444214876033,
    "share_bankrupt_with_no_bankrupt_neighbour": 0.24545454545454545
   },
@@ -26,7 +26,7 @@
    "obs_share_bankrupt_neighbours": 0.21886363636363637,
    "null_mean": 0.03218568181818182,
    "null_q95": 0.037954545454545456,
-   "p": 0.0,
+   "p": 0.000999000999000999,
    "lift": 6.783777892561984,
    "share_bankrupt_with_no_bankrupt_neighbour": 0.15454545454545454
   }
@@ -37,9 +37,12 @@
    "n_edges": 1808,
    "morans_I": 0.7476701572154841,
    "morans_I_null_q95": 0.16703375269292442,
-   "morans_I_p": 0.0,
+   "morans_I_p": 0.001996007984031936,
    "balls_with_any_bankrupt": 192,
-   "firm_share_to_cover_half_of_bankrupt": 0.024050447279659774,
+   "firm_share_to_cover_half_of_bankrupt": 0.024637043554773426,
+   "cover_half_null_mean": 0.022691010412083885,
+   "cover_half_p_lower": 0.9560878243512974,
+   "singleton_balls": 1991,
    "max_ball_rate": 0.5833333333333334
   },
   "0.15": {
@@ -47,9 +50,12 @@
    "n_edges": 4282,
    "morans_I": 0.5326351823316815,
    "morans_I_null_q95": 0.09670751595400992,
-   "morans_I_p": 0.0,
+   "morans_I_p": 0.001996007984031936,
    "balls_with_any_bankrupt": 175,
    "firm_share_to_cover_half_of_bankrupt": 0.03768881067605221,
+   "cover_half_null_mean": 0.07099692036955565,
+   "cover_half_p_lower": 0.001996007984031936,
+   "singleton_balls": 329,
    "max_ball_rate": 0.5714285714285714
   },
   "0.2": {
@@ -57,9 +63,12 @@
    "n_edges": 4086,
    "morans_I": 0.5031419813626602,
    "morans_I_null_q95": 0.08421992141464806,
-   "morans_I_p": 0.0,
+   "morans_I_p": 0.001996007984031936,
    "balls_with_any_bankrupt": 136,
    "firm_share_to_cover_half_of_bankrupt": 0.04252822994573984,
+   "cover_half_null_mean": 0.14859568851737795,
+   "cover_half_p_lower": 0.001996007984031936,
+   "singleton_balls": 59,
    "max_ball_rate": 0.6153846153846154
   }
  },

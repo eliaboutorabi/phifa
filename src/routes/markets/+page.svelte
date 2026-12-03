@@ -21,6 +21,7 @@
 	} from '#lib/tda/index.js';
 	import R from '../../../results/markets.json';
 	import P from '../../../results/markets_panel.json';
+	import TC from '../../../results/markets_twin_calibration.json';
 
 	interface MarketData {
 		tickers: string[];
@@ -270,6 +271,12 @@
 			!off(u.ellip.below_ci[0], u.ellip.below_ci[1])
 	).length;
 	const gaussBelow = panel.map((u) => u.gauss.below);
+	// the elliptical-twin test calibrated against truly elliptical windows (markets_twin_calibration.py)
+	const departs = [...new Set([...TC.departs_below, ...TC.departs_above])];
+	const consistentEllip = Object.keys(TC.universes).length - departs.length;
+	const departLabels = departs
+		.map((k) => TC.universes[k as keyof typeof TC.universes].label)
+		.join('; ');
 	const evp = P.events_pooled;
 </script>
 
@@ -520,8 +527,10 @@
 			'Gaussian-expected L1'
 		).tau_var.toFixed(2)}), and so does realised variance itself (τ = {leh(
 			'Realised variance'
-		).tau_var.toFixed(2)}). The dot-com trend does not replicate, and nor does a trend before any
-		other drawdown.
+		).tau_var.toFixed(2)}). With the norm series used as it is, the dot-com trend does not appear.
+		Under the detrending protocol of Gidea and Katz both trends replicate, but trends that strong are
+		then common at ordinary dates, and none of them is unusual against its placebo; nor is a trend
+		before any other drawdown.
 	</p>
 </section>
 
@@ -571,9 +580,11 @@
 		Against Gaussian twins the norm falls below the 5th percentile in {pct(Math.min(...gaussBelow))} to
 		{pct(Math.max(...gaussBelow))} of windows. Against elliptical twins that excess disappears in six
 		universes, and in {calibrated} of them both tails are within sampling error of the nominal 4.95%.
-		Where the norm still departs from its elliptical twins (sector funds, single stocks, the two delay
-		embeddings), it departs mostly <em>downwards</em>: fewer loops than a cloud with the same
-		covariance and tails, which is the opposite of a crash signal. Before {evp.events} drawdowns of 20%
+		The elliptical-twin test is not exact, though: the twins are drawn from the window's own covariance
+		and radii, and in nine or ten dimensions with heavy tails that alone pushes a window below its twins.
+		Calibrated against simulated windows that really are elliptical, the norm matches its twins in
+		{consistentEllip} universes. Where it departs ({departLabels}), it departs <em>downwards</em>: fewer
+		loops than a cloud with the same covariance and tails, which is the opposite of a crash signal. Before {evp.events} drawdowns of 20%
 		or more across the ten universes, the norm's pre-crash trend has a placebo p below 0.1 {evp[
 			'norm_p_below_0.1'
 		]}

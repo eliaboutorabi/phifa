@@ -15,10 +15,8 @@ import json
 from pathlib import Path
 
 import numpy as np
-from sklearn.decomposition import PCA
-from sklearn.preprocessing import StandardScaler
 
-from elliptic_features import ego, load
+from elliptic_features import ego, feature_space, load
 
 ROOT = Path(__file__).resolve().parents[1]
 CAP = 120
@@ -28,7 +26,7 @@ def main() -> None:
     ids, X, y, A = load()
     ts = X[:, 0].astype(int)
     U = ((A + A.T) > 0).astype(np.float32).tocsr()
-    Z = PCA(20, random_state=0).fit_transform(StandardScaler().fit_transform(X[:, 1:94]))
+    Z = feature_space(X[:, 1:94], ts)
     F = np.load(ROOT / "data" / "elliptic_features.npz", allow_pickle=True)
     pos = {v: i for i, v in enumerate(ids)}
     names = list(F["topo_names"])

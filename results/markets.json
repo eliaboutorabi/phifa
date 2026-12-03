@@ -437,6 +437,382 @@
    ]
   }
  },
+ "kendall_gk_protocol": [
+  {
+   "series": "L1 norm",
+   "event": "S&P peak 1998-07-17 (-19%)",
+   "date": "1998-07-17",
+   "tau_var": -0.031,
+   "tau_psd": -0.047,
+   "p_var": 0.467,
+   "p_psd": 0.478
+  },
+  {
+   "series": "L1 norm",
+   "event": "S&P peak 2000-03-24 (-49%)",
+   "date": "2000-03-24",
+   "tau_var": 0.872,
+   "tau_psd": 0.964,
+   "p_var": 0.194,
+   "p_psd": 0.118
+  },
+  {
+   "series": "L1 norm",
+   "event": "S&P peak 2007-10-09 (-57%)",
+   "date": "2007-10-09",
+   "tau_var": -0.637,
+   "tau_psd": -0.767,
+   "p_var": 0.629,
+   "p_psd": 0.774
+  },
+  {
+   "series": "L1 norm",
+   "event": "S&P peak 2018-09-20 (-20%)",
+   "date": "2018-09-20",
+   "tau_var": -0.107,
+   "tau_psd": 0.131,
+   "p_var": 0.492,
+   "p_psd": 0.436
+  },
+  {
+   "series": "L1 norm",
+   "event": "S&P peak 2020-02-19 (-34%)",
+   "date": "2020-02-19",
+   "tau_var": 0.77,
+   "tau_psd": 0.833,
+   "p_var": 0.233,
+   "p_psd": 0.217
+  },
+  {
+   "series": "L1 norm",
+   "event": "S&P peak 2022-01-03 (-25%)",
+   "date": "2022-01-03",
+   "tau_var": 0.887,
+   "tau_psd": 0.818,
+   "p_var": 0.173,
+   "p_psd": 0.225
+  },
+  {
+   "series": "L1 norm",
+   "event": "S&P peak 2025-02-19 (-19%)",
+   "date": "2025-02-19",
+   "tau_var": 0.513,
+   "tau_psd": 0.584,
+   "p_var": 0.334,
+   "p_psd": 0.297
+  },
+  {
+   "series": "L1 norm",
+   "event": "Dot-com peak (GK)",
+   "date": "2000-03-10",
+   "tau_var": 0.872,
+   "tau_psd": 0.964,
+   "p_var": 0.198,
+   "p_psd": 0.118
+  },
+  {
+   "series": "L1 norm",
+   "event": "Lehman (GK)",
+   "date": "2008-09-15",
+   "tau_var": 0.964,
+   "tau_psd": 0.968,
+   "p_var": 0.078,
+   "p_psd": 0.101
+  },
+  {
+   "series": "L2 norm",
+   "event": "S&P peak 1998-07-17 (-19%)",
+   "date": "1998-07-17",
+   "tau_var": 0.305,
+   "tau_psd": 0.061,
+   "p_var": 0.411,
+   "p_psd": 0.459
+  },
+  {
+   "series": "L2 norm",
+   "event": "S&P peak 2000-03-24 (-49%)",
+   "date": "2000-03-24",
+   "tau_var": 0.751,
+   "tau_psd": 0.966,
+   "p_var": 0.214,
+   "p_psd": 0.085
+  },
+  {
+   "series": "L2 norm",
+   "event": "S&P peak 2007-10-09 (-57%)",
+   "date": "2007-10-09",
+   "tau_var": -0.55,
+   "tau_psd": -0.715,
+   "p_var": 0.646,
+   "p_psd": 0.819
+  },
+  {
+   "series": "L2 norm",
+   "event": "S&P peak 2018-09-20 (-20%)",
+   "date": "2018-09-20",
+   "tau_var": -0.11,
+   "tau_psd": 0.036,
+   "p_var": 0.482,
+   "p_psd": 0.467
+  },
+  {
+   "series": "L2 norm",
+   "event": "S&P peak 2020-02-19 (-34%)",
+   "date": "2020-02-19",
+   "tau_var": 0.816,
+   "tau_psd": 0.685,
+   "p_var": 0.159,
+   "p_psd": 0.262
+  },
+  {
+   "series": "L2 norm",
+   "event": "S&P peak 2022-01-03 (-25%)",
+   "date": "2022-01-03",
+   "tau_var": 0.568,
+   "tau_psd": 0.76,
+   "p_var": 0.31,
+   "p_psd": 0.194
+  },
+  {
+   "series": "L2 norm",
+   "event": "S&P peak 2025-02-19 (-19%)",
+   "date": "2025-02-19",
+   "tau_var": 0.539,
+   "tau_psd": 0.477,
+   "p_var": 0.317,
+   "p_psd": 0.334
+  },
+  {
+   "series": "L2 norm",
+   "event": "Dot-com peak (GK)",
+   "date": "2000-03-10",
+   "tau_var": 0.746,
+   "tau_psd": 0.966,
+   "p_var": 0.228,
+   "p_psd": 0.085
+  },
+  {
+   "series": "L2 norm",
+   "event": "Lehman (GK)",
+   "date": "2008-09-15",
+   "tau_var": 0.917,
+   "tau_psd": 0.976,
+   "p_var": 0.061,
+   "p_psd": 0.054
+  },
+  {
+   "series": "Gaussian-expected L1",
+   "event": "S&P peak 1998-07-17 (-19%)",
+   "date": "1998-07-17",
+   "tau_var": 0.741,
+   "tau_psd": 0.649,
+   "p_var": 0.334,
+   "p_psd": 0.304
+  },
+  {
+   "series": "Gaussian-expected L1",
+   "event": "S&P peak 2000-03-24 (-49%)",
+   "date": "2000-03-24",
+   "tau_var": 0.985,
+   "tau_psd": 0.996,
+   "p_var": 0.081,
+   "p_psd": 0.043
+  },
+  {
+   "series": "Gaussian-expected L1",
+   "event": "S&P peak 2007-10-09 (-57%)",
+   "date": "2007-10-09",
+   "tau_var": -0.368,
+   "tau_psd": -0.517,
+   "p_var": 0.571,
+   "p_psd": 0.633
+  },
+  {
+   "series": "Gaussian-expected L1",
+   "event": "S&P peak 2018-09-20 (-20%)",
+   "date": "2018-09-20",
+   "tau_var": -0.512,
+   "tau_psd": 0.078,
+   "p_var": 0.596,
+   "p_psd": 0.472
+  },
+  {
+   "series": "Gaussian-expected L1",
+   "event": "S&P peak 2020-02-19 (-34%)",
+   "date": "2020-02-19",
+   "tau_var": 0.605,
+   "tau_psd": -0.589,
+   "p_var": 0.387,
+   "p_psd": 0.673
+  },
+  {
+   "series": "Gaussian-expected L1",
+   "event": "S&P peak 2022-01-03 (-25%)",
+   "date": "2022-01-03",
+   "tau_var": 0.974,
+   "tau_psd": 0.947,
+   "p_var": 0.119,
+   "p_psd": 0.155
+  },
+  {
+   "series": "Gaussian-expected L1",
+   "event": "S&P peak 2025-02-19 (-19%)",
+   "date": "2025-02-19",
+   "tau_var": 0.609,
+   "tau_psd": 0.907,
+   "p_var": 0.385,
+   "p_psd": 0.19
+  },
+  {
+   "series": "Gaussian-expected L1",
+   "event": "Dot-com peak (GK)",
+   "date": "2000-03-10",
+   "tau_var": 0.985,
+   "tau_psd": 0.995,
+   "p_var": 0.081,
+   "p_psd": 0.068
+  },
+  {
+   "series": "Gaussian-expected L1",
+   "event": "Lehman (GK)",
+   "date": "2008-09-15",
+   "tau_var": 0.99,
+   "tau_psd": 0.914,
+   "p_var": 0.046,
+   "p_psd": 0.173
+  },
+  {
+   "series": "Realised variance",
+   "event": "S&P peak 1998-07-17 (-19%)",
+   "date": "1998-07-17",
+   "tau_var": 0.802,
+   "tau_psd": 0.798,
+   "p_var": 0.26,
+   "p_psd": 0.251
+  },
+  {
+   "series": "Realised variance",
+   "event": "S&P peak 2000-03-24 (-49%)",
+   "date": "2000-03-24",
+   "tau_var": -0.423,
+   "tau_psd": -0.632,
+   "p_var": 0.638,
+   "p_psd": 0.703
+  },
+  {
+   "series": "Realised variance",
+   "event": "S&P peak 2007-10-09 (-57%)",
+   "date": "2007-10-09",
+   "tau_var": 0.846,
+   "tau_psd": 0.786,
+   "p_var": 0.227,
+   "p_psd": 0.254
+  },
+  {
+   "series": "Realised variance",
+   "event": "S&P peak 2018-09-20 (-20%)",
+   "date": "2018-09-20",
+   "tau_var": 0.311,
+   "tau_psd": 0.486,
+   "p_var": 0.426,
+   "p_psd": 0.425
+  },
+  {
+   "series": "Realised variance",
+   "event": "S&P peak 2020-02-19 (-34%)",
+   "date": "2020-02-19",
+   "tau_var": 0.872,
+   "tau_psd": 0.573,
+   "p_var": 0.208,
+   "p_psd": 0.387
+  },
+  {
+   "series": "Realised variance",
+   "event": "S&P peak 2022-01-03 (-25%)",
+   "date": "2022-01-03",
+   "tau_var": -0.657,
+   "tau_psd": -0.147,
+   "p_var": 0.743,
+   "p_psd": 0.566
+  },
+  {
+   "series": "Realised variance",
+   "event": "S&P peak 2025-02-19 (-19%)",
+   "date": "2025-02-19",
+   "tau_var": -0.904,
+   "tau_psd": -0.697,
+   "p_var": 0.893,
+   "p_psd": 0.735
+  },
+  {
+   "series": "Realised variance",
+   "event": "Dot-com peak (GK)",
+   "date": "2000-03-10",
+   "tau_var": -0.353,
+   "tau_psd": -0.609,
+   "p_var": 0.62,
+   "p_psd": 0.696
+  },
+  {
+   "series": "Realised variance",
+   "event": "Lehman (GK)",
+   "date": "2008-09-15",
+   "tau_var": 0.966,
+   "tau_psd": 0.997,
+   "p_var": 0.058,
+   "p_psd": 0.051
+  }
+ ],
+ "placebo_tau_quantiles_gk_protocol": {
+  "L1 norm": {
+   "var": [
+    -0.138,
+    0.947,
+    0.981
+   ],
+   "psd": [
+    -0.176,
+    0.969,
+    0.992
+   ]
+  },
+  "L2 norm": {
+   "var": [
+    -0.194,
+    0.885,
+    0.93
+   ],
+   "psd": [
+    -0.048,
+    0.918,
+    0.987
+   ]
+  },
+  "Gaussian-expected L1": {
+   "var": [
+    0.057,
+    0.979,
+    0.989
+   ],
+   "psd": [
+    -0.057,
+    0.986,
+    0.995
+   ]
+  },
+  "Realised variance": {
+   "var": [
+    0.133,
+    0.938,
+    0.968
+   ],
+   "psd": [
+    0.212,
+    0.972,
+    0.997
+   ]
+  }
+ },
  "oos_drawdown": {
   "dd5_h20": {
    "RV": {

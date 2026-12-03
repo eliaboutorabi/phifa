@@ -8,14 +8,24 @@ as graph-learning baselines. Metrics on the test steps: AUC, average precision (
 score of the illicit class at threshold 0.5; differences are assessed by a block bootstrap that
 resamples the 15 test time steps (1,000 draws).
 
-A descriptive test: are illicit transactions more (or less) often part of a cycle in their two-hop
-neighbourhood than licit ones with the same degrees and neighbourhood size? Labels are permuted
-within strata of in-degree, out-degree and two-hop ego size.
+Controls for the topo block: the same feature distances summarised without homology (geo), and the
+topo block split into its H0 summaries, its H1 summaries and its cycle ranks (which are exact
+functions of the graph block's node and edge counts).
+
+A descriptive test: are illicit transactions more (or less) often near a cycle (one in their two-hop
+neighbourhood) or on a cycle (of their two-hop ego graph) than licit ones with the same degrees and
+neighbourhood size? Labels are permuted within strata of time step, in-degree, out-degree and two-hop
+ego size, coarse (as first specified) and exact (sensitivity).
+
+Predictions are cached in data/cache/elliptic, keyed by a hash of their inputs, settings and code and
+checked against the test ids on load.
 
 Writes results/elliptic.json, results/elliptic_by_step.csv, paper/figures/elliptic.pdf.
 """
 from __future__ import annotations
 
+import hashlib
+import inspect
 import json
 from pathlib import Path
 
@@ -39,17 +49,55 @@ style.setup()
 TRAIN_MAX, SHUTDOWN = 34, 43
 
 
+def _fingerprint(*parts) -> str:
+    """Hash of everything a cached prediction depends on: arrays by value, settings and code by repr."""
+    h = hashlib.sha1()
+    for p in parts:
+        if sp.issparse(p):
+            p = p.tocsr()
+            arrays = (p.indptr, p.indices, p.data)
+        elif isinstance(p, np.ndarray):
+            arrays = (p,)
+        else:
+            h.update(repr(p).encode())
+            continue
+        for a in arrays:
+            a = np.ascontiguousarray(a)
+            h.update(f"{a.dtype}{a.shape}".encode())
+            h.update(a.tobytes())
+    return h.hexdigest()[:16]
+
+
+def cached(stem: str, ids: np.ndarray, compute, *depends) -> np.ndarray:
+    """Test-set prediction from the cache if none of its inputs changed and it is aligned with `ids`;
+    otherwise compute and store it together with the test ids."""
+    f = CACHE / f"{stem}_{_fingerprint(ids, *depends)}.npz"
+    if f.exists():
+        z = np.load(f)
+        if np.array_equal(z["ids"], ids):
+            return z["p"]
+    p = compute()
+    np.savez(f, p=p, ids=ids)
+    return p
+
+
 def blocks():
     Z = np.load(ROOT / "data" / "elliptic_features.npz", allow_pickle=True)
     X = Z["X"]
     lf, af = X[:, 1:94], X[:, 1:]
-    g, t, c, a = Z["graph"], Z["topo"], Z["cloud"], Z["agg"]
+    g, t, c, a, e = Z["graph"], Z["topo"], Z["cloud"], Z["agg"], Z["geo"]
+    tn = list(Z["topo_names"])
+    cols = lambda pre: [tn.index(n) for n in tn if n.startswith(pre)]
     sets = {
         "LF": lf, "LF+graph": np.hstack([lf, g]), "LF+graph+topo": np.hstack([lf, g, t]),
         "LF+graph+cloud": np.hstack([lf, g, c]),
         "AF": af, "AF+graph": np.hstack([af, g]), "AF+graph+agg": np.hstack([af, g, a]),
         "AF+graph+agg+topo": np.hstack([af, g, a, t]), "AF+graph+agg+cloud": np.hstack([af, g, a, c]),
         "graph": g, "topo": t, "graph+topo": np.hstack([g, t]),
+        # what in the topo block carries its standalone signal: the edge lengths it is built from (geo, no
+        # homology), its H0 summaries, its H1 summaries, or the cycle ranks (functions of the graph counts)
+        "geo": e, "graph+geo": np.hstack([g, e]), "graph+geo+topo": np.hstack([g, e, t]),
+        "topo_h0": t[:, cols("t_h0")], "topo_h1": t[:, cols("t_h1")], "topo_cycle_rank": t[:, cols("t_beta1")],
     }
     return Z, sets
 
@@ -127,22 +175,20 @@ def graph_baselines(ids_lab):
     U = ((A + A.T) > 0).astype(np.float32).tocsr()
     Ahat = norm_adj(U)
     ts = X[:, 0].astype(int)
-    feats = StandardScaler().fit_transform(X[:, 1:]).astype(np.float32)
+    feats = StandardScaler().fit(X[ts <= TRAIN_MAX, 1:]).transform(X[:, 1:]).astype(np.float32)  # train steps only
     lab = y >= 0
     train = np.where(lab & (ts <= TRAIN_MAX))[0]
     pos = pd.Series(np.arange(len(ids)), index=ids)[ids_lab].values
     out = {}
     for seed in range(3):
-        f = CACHE / f"gcn_{seed}.npy"
-        if not f.exists():
-            np.save(f, gcn(Ahat, feats, y, train, seed)[pos])
-        out.setdefault("GCN", []).append(np.load(f))
-    f = CACHE / "sgc.npy"
-    if not f.exists():
+        out.setdefault("GCN", []).append(cached(f"gcn_{seed}", ids_lab, lambda: gcn(Ahat, feats, y, train, seed)[pos],
+                                                Ahat, feats, y[train], train, pos, seed, inspect.getsource(gcn)))
+
+    def sgc():
         S2 = Ahat @ (Ahat @ feats)
         lr = LogisticRegression(max_iter=3000, class_weight="balanced", C=1.0).fit(S2[train], y[train])
-        np.save(f, lr.predict_proba(S2[pos])[:, 1])
-    out["SGC"] = [np.load(f)]
+        return lr.predict_proba(S2[pos])[:, 1]
+    out["SGC"] = [cached("sgc", ids_lab, sgc, Ahat, feats, y[train], train, pos, inspect.getsource(graph_baselines))]
     return out
 
 
@@ -164,17 +210,23 @@ def block_boot(y, ts, pa, pb=None, B=1000, seed=0):
     return {k: [float(np.quantile(v, 0.025)), float(np.quantile(v, 0.975))] for k, v in out.items()}
 
 
-def cycle_test(Z, B=2000, seed=1):
+def cycle_test(Z, B=2000, seed=1, where="near", strata_kind="coarse"):
+    """Illicit transactions near a cycle (the two-hop neighbourhood contains one) or on a cycle (the
+    transaction lies on a cycle of its two-hop ego graph), against labels permuted within strata of time
+    step x in-degree x out-degree x two-hop neighbourhood size: degrees capped at 5 and size deciles
+    ("coarse", the original specification) or exact degrees and sizes ("exact", a sensitivity check;
+    strata with a single transaction drop out)."""
     names = list(Z["graph_names"])
-    G, T = Z["graph"], Z["topo"]
-    tn = list(Z["topo_names"])
+    G = Z["graph"]
     y = Z["y"]
     gin, gout = G[:, names.index("g_in")], G[:, names.index("g_out")]
     e2 = G[:, names.index("g_ego2_n")]
-    cyc = T[:, tn.index("t_beta1_ego2")] > 0
-    # strata: time step x capped in- and out-degree x decile of two-hop neighbourhood size
-    strata = pd.Series(list(zip(Z["ts"], np.minimum(gin, 5), np.minimum(gout, 5),
-                                pd.qcut(e2, 10, labels=False, duplicates="drop"))))
+    cyc = Z["cyc"][:, list(Z["cyc_names"]).index(f"x_{where}_cycle")] > 0
+    if strata_kind == "coarse":
+        strata = pd.Series(list(zip(Z["ts"], np.minimum(gin, 5), np.minimum(gout, 5),
+                                    pd.qcut(e2, 10, labels=False, duplicates="drop"))))
+    else:
+        strata = pd.Series(list(zip(Z["ts"], gin, gout, e2)))
     codes = pd.factorize(strata)[0]
     groups = [np.where(codes == k)[0] for k in np.unique(codes)]
     obs = y[cyc].sum()
@@ -190,7 +242,7 @@ def cycle_test(Z, B=2000, seed=1):
             "illicit_rate_acyclic": float(y[~cyc].mean()), "illicit_in_cyclic_obs": int(obs),
             "illicit_in_cyclic_null_mean": float(null.mean()), "ratio_obs_to_null": float(obs / null.mean()),
             "p_low": float((1 + (null <= obs).sum()) / (B + 1)), "p_high": float((1 + (null >= obs).sum()) / (B + 1)),
-            "n_strata": len(groups)}
+            "n_strata": len(groups), "n_cyclic": int(cyc.sum())}
 
 
 def graph_facts() -> dict:
@@ -217,16 +269,16 @@ def main() -> None:
         for model, seeds in (("rf", 3), ("hgb", 1)):
             ps = []
             for seed in range(seeds):
-                f = CACHE / f"{model}_{name.replace('+', '-')}_{seed}.npy"
-                if not f.exists():
-                    np.save(f, fit(model, M[tr], y[tr], M[te], seed))
-                ps.append(np.load(f))
+                ps.append(cached(f"{model}_{name.replace('+', '-')}_{seed}", Z["ids"][te],
+                                 lambda: fit(model, M[tr], y[tr], M[te], seed),
+                                 M[tr], y[tr], M[te], model, seed, inspect.getsource(fit)))
             preds.setdefault(model, {})[name] = np.mean(ps, 0)
         print(name, {m: round(metrics(y[te], preds[m][name])["ap"], 4) for m in preds}, flush=True)
     gb = graph_baselines(Z["ids"][te])
     preds["graph"] = {k: np.mean(v, 0) for k, v in gb.items()}
 
     yt, tt = y[te], ts[te]
+    cyc = {f"{w}_{k}": cycle_test(Z, where=w, strata_kind=k) for w in ("near", "on") for k in ("coarse", "exact")}
     summary = {m: {k: {**metrics(yt, p),
                        "ap_pre_shutdown": average_precision_score(yt[tt < SHUTDOWN], p[tt < SHUTDOWN]),
                        "ap_post_shutdown": average_precision_score(yt[tt >= SHUTDOWN], p[tt >= SHUTDOWN]),
@@ -237,7 +289,9 @@ def main() -> None:
     for m in ("rf", "hgb"):
         for a, b in (("LF+graph+topo", "LF+graph"), ("LF+graph+cloud", "LF+graph"), ("LF+graph", "LF"),
                      ("AF+graph+agg+topo", "AF+graph+agg"), ("AF+graph+agg+cloud", "AF+graph+agg"),
-                     ("AF+graph+agg", "AF"), ("AF", "LF"), ("topo", "graph"), ("graph+topo", "graph")):
+                     ("AF+graph+agg", "AF"), ("AF+graph+agg", "AF+graph"), ("AF", "LF"), ("topo", "graph"),
+                     ("graph+topo", "graph"), ("geo", "topo"), ("graph+geo", "graph+topo"),
+                     ("graph+geo+topo", "graph+geo")):
             pa, pb = preds[m][a], preds[m][b]
             d = {k: metrics(yt, pa)[k] - metrics(yt, pb)[k] for k in ("auc", "ap", "f1")}
             ci = block_boot(yt, tt, pa, pb)
@@ -257,8 +311,9 @@ def main() -> None:
            "test_base_rate_pre_shutdown": float(yt[tt < SHUTDOWN].mean()),
            "test_base_rate_post_shutdown": float(yt[tt >= SHUTDOWN].mean()),
            "test_n_post_shutdown": int((tt >= SHUTDOWN).sum()), "test_illicit_post_shutdown": int(yt[tt >= SHUTDOWN].sum()),
-           "graph": graph_facts(), "cycle_test": cycle_test(Z),
-           "feature_counts": {k: int(v.shape[1]) for k, v in sets.items()}}
+           "graph": graph_facts(), "cycle_test": cyc["near_coarse"], "cycle_test_variants": cyc,
+           "feature_counts": {k: int(v.shape[1]) for k, v in sets.items()},
+           "gcn_ap_by_seed": [float(average_precision_score(yt, p)) for p in gb["GCN"]]}
     dump_json(RES / "elliptic.json", res)
     print(json.dumps(res["cycle_test"], indent=1))
     print(json.dumps({k: {kk: round(vv["mean"], 4) for kk, vv in v.items()} for k, v in comps.items()}, indent=1))

@@ -31,12 +31,15 @@ npx vitest run --project server             # engine tests against ripser.py fix
 cd analysis && pip install -r requirements.txt
 python3 download_data.py                    # index prices, AAER panel, Taiwan data, Elliptic graph
 python3 markets_compute.py 50 40            # also 30 and 100 for robustness
-python3 markets_analysis.py
 python3 markets_panel.py download && python3 markets_panel.py   # ten universes, three twins
+python3 markets_analysis.py                 # after the panel: its figures read the panel files
 python3 markets_panel_analysis.py
+python3 markets_twin_calibration.py 400 && python3 markets_twin_calibration.py --compare   # calibrate the elliptical-twin test
 python3 fraud_features.py && python3 fraud_analysis.py
 python3 fraud_cluster_ci.py                 # firm-clustered bootstrap intervals (AUC, NDCG)
-python3 bankruptcy.py
+python3 fraud_protocol_check.py             # learner sizes and serial-fraud recode counts
+python3 bankruptcy.py && python3 bankruptcy.py --inductive   # the latter: features from training folds only
+python3 taiwan_power.py 200 200             # power of the score null at the Taiwanese configuration
 python3 linear_null.py                      # Ball Mapper maps against a linear-score null
 python3 fraud_topballs_null.py              # top-ball concentration against the same null
 python3 -c "import score_null_sim as s; s.main(200)"   # methods-note simulation

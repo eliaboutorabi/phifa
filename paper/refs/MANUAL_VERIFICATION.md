@@ -56,3 +56,11 @@ Prompted by an external review of the draft.
   name. `make_bib.py` overrides the author list (NAMES).
 - `berrett2020`, `candes2018`, `chernozhukov2018`, `ichimura1993`: Crossref records agree with the
   arXiv records where both exist; no correction.
+
+## Numbers quoted from references (audit, Dec 2026)
+
+- `walker2022`, Table 2 ("Summary of performance metrics by year", RUSBoost, 28 variables), read from
+  the free PDF at https://econjwatch.org/file_download/1245/WalkerSept2022.pdf: for 2003–2008 the
+  erratum's figures are AUC 0.7228 and NDCG@1% 0.0237 (10 frauds in the top 1%); Walker's two reruns
+  of the erratum code give AUC 0.7210 and 0.7230, NDCG 0.0174 and 0.0179 (8 frauds each). Section 5 of
+  the paper quotes these figures. The erratum itself (`bao2022erratum`) is paywalled and was not read.
