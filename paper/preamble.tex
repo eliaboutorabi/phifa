@@ -1,5 +1,10 @@
 % Shared settings for the paper and the methods note (both REVTeX 4.2, reprint mode).
 
+% The T1 Times fonts have an "ij" ligature, which turns the "ij" of names (Shijia) and DOIs
+% (10.24963/ijcai...) into one glyph that breaks copying and searching; no ligature starts with "i"
+% otherwise, so switch off exactly that one.
+\DisableLigatures[i]{encoding = T1}
+
 % ---------------------------------------------------------------- citations and links
 \setcitestyle{authoryear,round,aysep={},yysep={,}}
 \definecolor{linkblue}{RGB}{28,62,120}

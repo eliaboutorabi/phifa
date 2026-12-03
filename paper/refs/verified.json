@@ -1487,7 +1487,7 @@
     "Mark Weber",
     "Tim Kaler",
     "Charles E. Leiserson",
-    " Arvind",
+    "Arvind",
     "Jie Chen"
    ],
    "year": 2024,
@@ -2036,7 +2036,7 @@
    "authors": [
     "Felix Wu",
     "Tianyi Zhang",
-    "Amauri Holanda de Souza",
+    "Amauri Holanda de Souza Jr.",
     "Christopher Fifty",
     "Tao Yu",
     "Kilian Q. Weinberger"
@@ -2149,7 +2149,7 @@
    "journal_ref": null,
    "doi": null,
    "primary": "stat.ME",
-   "abstract": "We propose a general new method, the conditional permutation test, for testing the conditional independence of variables $X$ and $Y$ given a potentially high-dimensional random vector $Z$ that may contain confounding factors. The proposed test permutes entries of $X$ non-uniformly, so as to respect the existing dependence between $X$ and $Z$ and thus account for the presence of these confounders. Like the conditional randomization test of Candès et al. (2018), our test relies on the availability of an approximation to the distribution of $X \\mid Z$. While Candès et al. (2018)'s test uses this estimate to draw new $X$ values, for our test we use this approximation to design an appropriate non-uniform distribution on permutations of the $X$ values already seen in the true data. We provide an efficient Markov Chain Monte Carlo sampler for the implementation of our method, and establish bounds on the Type I error in terms of the error in the approximation of the conditional distribution of $X\\mid Z$, finding that, for the worst case test statistic, the inflation in Type I error of the conditional permutation test is no larger than that of the conditional randomization test. We validate these theoretical results with experiments on simulated data and on the Capital Bikeshare data set."
+   "abstract": "We propose a general new method, the conditional permutation test, for testing the conditional independence of variables $X$ and $Y$ given a potentially high-dimensional random vector $Z$ that may contain confounding factors. The proposed test permutes entries of $X$ non-uniformly, so as to respect the existing dependence between $X$ and $Z$ and thus account for the presence of these confounders. Like the conditional randomization test of Cand\\`es et al. (2018), our test relies on the availability of an approximation to the distribution of $X \\mid Z$. While Cand\\`es et al. (2018)'s test uses this estimate to draw new $X$ values, for our test we use this approximation to design an appropriate non-uniform distribution on permutations of the $X$ values already seen in the true data. We provide an efficient Markov Chain Monte Carlo sampler for the implementation of our method, and establish bounds on the Type I error in terms of the error in the approximation of the conditional distribution of $X\\mid Z$, finding that, for the worst case test statistic, the inflation in Type I error of the conditional permutation test is no larger than that of the conditional randomization test. We validate these theoretical results with experiments on simulated data and on the Capital Bikeshare data set."
   },
   "verified": true
  },
@@ -2183,7 +2183,7 @@
    "journal_ref": null,
    "doi": null,
    "primary": "stat.ME",
-   "abstract": "Many contemporary large-scale applications involve building interpretable models linking a large set of potential covariates to a response in a nonlinear fashion, such as when the response is binary. Although this modeling problem has been extensively studied, it remains unclear how to effectively control the fraction of false discoveries even in high-dimensional logistic regression, not to mention general high-dimensional nonlinear models. To address such a practical problem, we propose a new framework of $model$-$X$ knockoffs, which reads from a different perspective the knockoff procedure (Barber and Candès, 2015) originally designed for controlling the false discovery rate in linear models. Whereas the knockoffs procedure is constrained to homoscedastic linear models with $n\\ge p$, the key innovation here is that model-X knockoffs provide valid inference from finite samples in settings in which the conditional distribution of the response is arbitrary and completely unknown. Furthermore, this holds no matter the number of covariates. Correct inference in such a broad setting is achieved by constructing knockoff variables probabilistically instead of geometrically. To do this, our approach requires the covariates be random (independent and identically distributed rows) with a distribution that is known, although we provide preliminary experimental evidence that our procedure is robust to unknown/estimated distributions. To our knowledge, no other procedure solves the $controlled$ variable selection problem in such generality, but in the restricted settings where competitors exist, we demonstrate the superior power of knockoffs through simulations. Finally, we apply our procedure to data from a case-control study of Crohn's disease in the United Kingdom, making twice as many discoveries as the original analysis of the same data."
+   "abstract": "Many contemporary large-scale applications involve building interpretable models linking a large set of potential covariates to a response in a nonlinear fashion, such as when the response is binary. Although this modeling problem has been extensively studied, it remains unclear how to effectively control the fraction of false discoveries even in high-dimensional logistic regression, not to mention general high-dimensional nonlinear models. To address such a practical problem, we propose a new framework of $model$-$X$ knockoffs, which reads from a different perspective the knockoff procedure (Barber and Cand\\`es, 2015) originally designed for controlling the false discovery rate in linear models. Whereas the knockoffs procedure is constrained to homoscedastic linear models with $n\\ge p$, the key innovation here is that model-X knockoffs provide valid inference from finite samples in settings in which the conditional distribution of the response is arbitrary and completely unknown. Furthermore, this holds no matter the number of covariates. Correct inference in such a broad setting is achieved by constructing knockoff variables probabilistically instead of geometrically. To do this, our approach requires the covariates be random (independent and identically distributed rows) with a distribution that is known, although we provide preliminary experimental evidence that our procedure is robust to unknown/estimated distributions. To our knowledge, no other procedure solves the $controlled$ variable selection problem in such generality, but in the restricted settings where competitors exist, we demonstrate the superior power of knockoffs through simulations. Finally, we apply our procedure to data from a case-control study of Crohn's disease in the United Kingdom, making twice as many discoveries as the original analysis of the same data."
   },
   "verified": true
  },
@@ -2334,6 +2334,24 @@
  },
  "egressy2024": {
   "note": "Provably powerful GNNs for directed multigraphs (Multi-GNN)",
+  "crossref": {
+   "title": "Provably Powerful Graph Neural Networks for Directed Multigraphs",
+   "authors": [
+    "Béni Egressy",
+    "Luc Von Niederhäusern",
+    "Jovan Blanuša",
+    "Erik Altman",
+    "Roger Wattenhofer",
+    "Kubilay Atasu"
+   ],
+   "venue": "Proceedings of the AAAI Conference on Artificial Intelligence",
+   "year": 2024,
+   "volume": "38",
+   "issue": "10",
+   "pages": "11838-11846",
+   "type": "journal-article",
+   "abstract": "This paper analyses a set of simple adaptations that transform standard message-passing Graph Neural Networks (GNN) into provably powerful directed multigraph neural networks. The adaptations include multigraph port numbering, ego IDs, and reverse message passing. We prove that the combination of these theoretically enables the detection of any directed subgraph pattern. To validate the effectiveness of our proposed adaptations in practice, we conduct experiments on synthetic subgraph detection tasks, which demonstrate outstanding performance with almost perfect results. \nMoreover, we apply our proposed adaptations to two financial crime analysis tasks. We observe dramatic improvements in detecting money laundering transactions, improving the minority-class F1 score of a standard message-passing GNN by up to 30%, and closely matching or outperforming tree-based and GNN baselines. Similarly impressive results are observed on a real-world phishing detection dataset, boosting three standard GNNs’ F1 scores by around 15% and outperforming all baselines. An extended version with appendices can be found on arXiv: https://arxiv.org/abs/2306.11586."
+  },
   "arxiv": {
    "title": "Provably Powerful Graph Neural Networks for Directed Multigraphs",
    "authors": [
@@ -2408,6 +2426,80 @@
    "pages": "4142",
    "type": "journal-article",
    "abstract": ""
+  },
+  "verified": true
+ },
+ "pareja2020": {
+  "note": "EvolveGCN (temporal GCN; Elliptic baseline in Weber et al.)",
+  "crossref": {
+   "title": "EvolveGCN: Evolving Graph Convolutional Networks for Dynamic Graphs",
+   "authors": [
+    "Aldo Pareja",
+    "Giacomo Domeniconi",
+    "Jie Chen",
+    "Tengfei Ma",
+    "Toyotaro Suzumura",
+    "Hiroki Kanezashi",
+    "Tim Kaler",
+    "Tao Schardl",
+    "Charles Leiserson"
+   ],
+   "venue": "Proceedings of the AAAI Conference on Artificial Intelligence",
+   "year": 2020,
+   "volume": "34",
+   "issue": "04",
+   "pages": "5363-5370",
+   "type": "journal-article",
+   "abstract": "Graph representation learning resurges as a trending research subject owing to the widespread use of deep learning for Euclidean data, which inspire various creative designs of neural networks in the non-Euclidean domain, particularly graphs. With the success of these graph neural networks (GNN) in the static setting, we approach further practical scenarios where the graph dynamically evolves. Existing approaches typically resort to node embeddings and use a recurrent neural network (RNN, broadly speaking) to regulate the embeddings and learn the temporal dynamics. These methods require the knowledge of a node in the full time span (including both training and testing) and are less applicable to the frequent change of the node set. In some extreme scenarios, the node sets at different time steps may completely differ. To resolve this challenge, we propose EvolveGCN, which adapts the graph convolutional network (GCN) model along the temporal dimension without resorting to node embeddings. The proposed approach captures the dynamism of the graph sequence through using an RNN to evolve the GCN parameters. Two architectures are considered for the parameter evolution. We evaluate the proposed approach on tasks including link prediction, edge classification, and node classification. The experimental results indicate a generally higher performance of EvolveGCN compared with related approaches. The code is available at https://github.com/IBM/EvolveGCN."
+  },
+  "arxiv": {
+   "title": "EvolveGCN: Evolving Graph Convolutional Networks for Dynamic Graphs",
+   "authors": [
+    "Aldo Pareja",
+    "Giacomo Domeniconi",
+    "Jie Chen",
+    "Tengfei Ma",
+    "Toyotaro Suzumura",
+    "Hiroki Kanezashi",
+    "Tim Kaler",
+    "Tao B. Schardl",
+    "Charles E. Leiserson"
+   ],
+   "year": 2019,
+   "journal_ref": null,
+   "doi": null,
+   "primary": "cs.LG",
+   "abstract": "Graph representation learning resurges as a trending research subject owing to the widespread use of deep learning for Euclidean data, which inspire various creative designs of neural networks in the non-Euclidean domain, particularly graphs. With the success of these graph neural networks (GNN) in the static setting, we approach further practical scenarios where the graph dynamically evolves. Existing approaches typically resort to node embeddings and use a recurrent neural network (RNN, broadly speaking) to regulate the embeddings and learn the temporal dynamics. These methods require the knowledge of a node in the full time span (including both training and testing) and are less applicable to the frequent change of the node set. In some extreme scenarios, the node sets at different time steps may completely differ. To resolve this challenge, we propose EvolveGCN, which adapts the graph convolutional network (GCN) model along the temporal dimension without resorting to node embeddings. The proposed approach captures the dynamism of the graph sequence through using an RNN to evolve the GCN parameters. Two architectures are considered for the parameter evolution. We evaluate the proposed approach on tasks including link prediction, edge classification, and node classification. The experimental results indicate a generally higher performance of EvolveGCN compared with related approaches. The code is available at \\url{https://github.com/IBM/EvolveGCN}."
+  },
+  "verified": true
+ },
+ "elmougy2023": {
+  "note": "Elliptic++ (address-level Bitcoin graph)",
+  "crossref": {
+   "title": "Demystifying Fraudulent Transactions and Illicit Nodes in the Bitcoin Network for Financial Forensics",
+   "authors": [
+    "Youssef Elmougy",
+    "Ling Liu"
+   ],
+   "venue": "Proceedings of the 29th ACM SIGKDD Conference on Knowledge Discovery and Data Mining",
+   "year": 2023,
+   "volume": null,
+   "issue": null,
+   "pages": "3979-3990",
+   "type": "proceedings-article",
+   "abstract": ""
+  },
+  "arxiv": {
+   "title": "Demystifying Fraudulent Transactions and Illicit Nodes in the Bitcoin Network for Financial Forensics",
+   "authors": [
+    "Youssef Elmougy",
+    "Ling Liu"
+   ],
+   "year": 2023,
+   "journal_ref": null,
+   "doi": "10.1145/3580305.3599803",
+   "primary": "cs.CR",
+   "abstract": "Blockchain provides the unique and accountable channel for financial forensics by mining its open and immutable transaction data. A recent surge has been witnessed by training machine learning models with cryptocurrency transaction data for anomaly detection, such as money laundering and other fraudulent activities. This paper presents a holistic applied data science approach to fraud detection in the Bitcoin network with two original contributions. First, we contribute the Elliptic++ dataset, which extends the Elliptic transaction dataset to include over 822k Bitcoin wallet addresses (nodes), each with 56 features, and 1.27M temporal interactions. This enables both the detection of fraudulent transactions and the detection of illicit addresses (actors) in the Bitcoin network by leveraging four types of graph data: (i) the transaction-to-transaction graph, representing the money flow in the Bitcoin network, (ii) the address-to-address interaction graph, capturing the types of transaction flows between Bitcoin addresses, (iii) the address-transaction graph, representing the bi-directional money flow between addresses and transactions (BTC flow from input address to one or more transactions and BTC flow from a transaction to one or more output addresses), and (iv) the user entity graph, capturing clusters of Bitcoin addresses representing unique Bitcoin users. Second, we perform fraud detection tasks on all four graphs by using diverse machine learning algorithms. We show that adding enhanced features from the address-to-address and the address-transaction graphs not only assists in effectively detecting both illicit transactions and illicit addresses, but also assists in gaining in-depth understanding of the root cause of money laundering vulnerabilities in cryptocurrency transactions and the strategies for fraud detection and prevention. Released at github.com/git-disl/EllipticPlusPlus."
   },
   "verified": true
  }

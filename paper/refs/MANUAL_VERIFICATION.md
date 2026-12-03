@@ -65,3 +65,27 @@ Prompted by an external review of the draft.
   erratum's figures are AUC 0.7228 and NDCG@1% 0.0237 (10 frauds in the top 1%); Walker's two reruns
   of the erratum code give AUC 0.7210 and 0.7230, NDCG 0.0174 and 0.0179 (8 frauds each). Section 5 of
   the paper quotes these figures. The erratum itself (`bao2022erratum`) is paywalled and was not read.
+
+## Round 3 (December 3, 2026)
+
+Prompted by a second, AI-generated review of the draft.
+
+- **egressy2024**: now cited in its published version, Proceedings of the AAAI Conference on
+  Artificial Intelligence 38(10):11838–11846 (Crossref, DOI 10.1609/aaai.v38i10.29069), instead of
+  the arXiv preprint 2306.11586 (same title and authors).
+- **pareja2020** (EvolveGCN, DOI 10.1609/aaai.v34i04.5984; arXiv 1902.10191) and **elmougy2023**
+  (Elliptic++, KDD '23, DOI 10.1145/3580305.3599803; arXiv 2306.06108): added from Crossref. The
+  figures quoted from them were read from the arXiv PDFs: Elliptic++ has 822,942 wallet addresses
+  with 56 features and 1.27M temporal interactions (abstract and Section 1). The illicit F1 scores of
+  Weber et al. (2019, arXiv 1908.02591, Tables 1–2; random forest on all features 0.788, GCN 0.628,
+  Skip-GCN 0.705, EvolveGCN 0.720) and the minority-class F1 on AMLworld HI-Small of Egressy et al.
+  (arXiv 2306.11586, Table 2; Multi-PNA 64.59, Multi-PNA+EU 68.16) were read the same way.
+- **arXiv API**: export.arxiv.org answered HTTP 429 throughout this round, so `verify.py` and
+  `make_bib.py` read the same records from the public abstract pages (`arxiv_fallback.py`: the
+  citation meta tags, first-version date, journal reference and primary category). The only changes
+  to existing entries: `wu2019sgc` lists the third author as "Amauri Holanda de Souza Jr." (as on the
+  arXiv page; the API drops the suffix), and a doubled space in `bellei2024` is gone.
+- **Reviewer queries checked and kept**: `sharma2026mixup` (arXiv 2610.12396, an October 2026
+  submission, resolves to the cited title and authors); `edelsbrunner2026jpm` (Journal of Portfolio
+  Management 52(10):10–20, as on Crossref); `kim2021flash` ("Younng-Jin", see round 2); the ligature
+  in DOI 10.24963/ijcai.2020/612 was a typesetting artefact (microtype now disables the "ij" ligature).
