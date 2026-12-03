@@ -2,10 +2,10 @@
  * Clip 6, "Laundering rings" (Study 5): the narration take, where its sentences sit on the
  * timeline, and the times every scene keys on.
  */
-import take from '../../../public/audio/06-laundering-eli3.json';
+import take from '../../../public/audio/06-laundering-eli4.json';
 import { place } from '../../lib/narration';
 
-export const TAKE = 'audio/06-laundering-eli3.wav';
+export const TAKE = 'audio/06-laundering-eli4.wav';
 /** the score from narration/06-laundering.music.json, levelled to -20 LUFS by scripts/master.py */
 export const MUSIC = 'audio/06-laundering-music.wav';
 export const FPS = 60;
@@ -62,7 +62,7 @@ export const T = {
 	// the split
 	split: s(17),
 	third: s(18),
-	twelve: w('twelve', 1),
+	thirteen: w('thirteen'),
 	gainCyc: s(19),
 	tenth: w('tenth'),
 	fifth: w('fifth'),
@@ -74,6 +74,7 @@ export const T = {
 	most: s(22),
 	longer: s(23),
 	beyond: w('beyond', 1),
+	viaComponents: w('components', 2),
 	// checks
 	real: s(24),
 	rewired: w('rewired'),

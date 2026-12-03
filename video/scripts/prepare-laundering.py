@@ -4,8 +4,8 @@
 
 Writes src/data/laundering.json: the two benchmarks, the planted-ring control, the single-model
 ladder, the bagged-ensemble differences (all laundering, laundering on a directed cycle and the
-rest, round trips, the rewired null and the pass-through stress test), and the return distances of
-cyclic laundering. Every claim the narration makes about these numbers is asserted here, so a change
+rest, round trips, the rewired null and the pass-through stress test, also by stratum), the
+length-free split from results/aml_lenfree.json, and the return distances of cyclic laundering. Every claim the narration makes about these numbers is asserted here, so a change
 in results/ that breaks the script stops this script instead of the video.
 """
 import json
@@ -13,6 +13,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 R = json.loads((ROOT.parent / "results" / "aml.json").read_text())
+LF = json.loads((ROOT.parent / "results" / "aml_lenfree.json").read_text())
 
 # Chen et al. (2026), their best graph neural network under the same temporal split (Multi-PNA):
 # the paper quotes it in sec_aml.tex, from the verified reference.
@@ -70,6 +71,33 @@ def dataset(key: str) -> dict:
         "stressAP": {nm: E["stress"][k]["ap"] for k, nm in (("+FLOW", "base"), ("+CYC", "cyc"), ("+TOPO", "topo"))},
         "cleanAP": {nm: E["ladder"][k]["ap"] for k, nm in (("+FLOW", "base"), ("+CYC", "cyc"), ("+TOPO", "topo"))},
         "stressScc": E["stress_coverage"]["endpoints in one SCC"],
+        "stressStrata": {
+            st: {nm: ci(E["stress_strata"][st]["pairs"][f"+FLOW -> {k}"]) for k, nm in (("+CYC", "cyc"), ("+TOPO", "topo"))}
+            for st in ("cyclic", "acyclic")
+        },
+        "lenfree": lenfree(key),
+    }
+
+
+def neg(e: dict) -> dict:
+    return {"d": -e["d"], "lo": -e["hi"], "hi": -e["lo"]}
+
+
+def lenfree(key: str) -> dict:
+    """The length-free split (aml_models.py --only lenfree): Hodge shares alone (H) and with the
+    same-component flag (H+S), clean and under the pass-through attack, and what the attack does to
+    the circulating share of cyclic laundering."""
+    L = LF[key]
+    sets = (("+HODGE", "hodge"), ("+HODGE+SCC1", "hodgeScc"), ("+TOPO", "topo"))
+    med = L["laundering_feature_medians"]["hodge_edge_share"]
+    return {
+        "clean": {nm: ci(L["pairs"][f"+FLOW -> {k}"]) for k, nm in sets},
+        "cleanCyc": {nm: ci(L["strata"]["cyclic"]["pairs"][f"+FLOW -> {k}"]) for k, nm in sets},
+        "stress": {nm: ci(L["stress_pairs"][f"+FLOW -> {k}"]) for k, nm in sets},
+        "stressCyc": {nm: ci(L["stress_strata"]["cyclic"]["pairs"][f"+FLOW -> {k}"]) for k, nm in sets},
+        "circCyc": {"clean": med["clean_cyclic"], "stressed": med["stressed_cyclic"]},
+        # what component size and return distance add to H + S under the attack (sign flipped)
+        "stressLen": neg(ci(L["stress_pairs"]["+TOPO -> +HODGE+SCC1"])),
     }
 
 
@@ -101,7 +129,7 @@ for d in (tx, aml):
 assert tx["pairs"]["topo"]["lo"] < 0 < tx["pairs"]["topo"]["hi"], "the interval includes zero on TransXion"
 assert aml["pairs"]["topo"]["lo"] > 0, "and excludes it on AMLworld"
 assert 0.28 < tx["share"]["laundering"] < 0.38, "a third of TransXion's laundering goes round"
-assert 0.07 < aml["share"]["laundering"] < 0.095, "one transfer in twelve of AMLworld's"
+assert 1 / 13.5 < aml["share"]["laundering"] < 1 / 12.5, "one transfer in thirteen of AMLworld's"
 assert 0.08 < tx["strata"]["cyclic"]["topo"]["d"] < 0.13, "rises by a tenth on TransXion"
 assert 0.17 < aml["strata"]["cyclic"]["topo"]["d"] < 0.25, "and by a fifth on AMLworld"
 assert tx["strata"]["acyclic"]["topo"]["hi"] < 0, "on TransXion the rest pays for it"
@@ -110,7 +138,17 @@ assert aml["pair"]["pairTopo"]["lo"] > 0, "on AMLworld the length-free features 
 for d in (tx, aml):
     assert d["null"]["both"]["lo"] < 0 < d["null"]["both"]["hi"] or abs(d["null"]["both"]["d"]) < 0.001, "rewired: the gain disappears"
     assert d["stress"]["cyc"]["hi"] < 0, "exact cycle counts turn into a loss on both benchmarks"
-assert aml["stress"]["topo"]["lo"] > 0 and tx["stress"]["topo"]["d"] < 0, "length-free keeps its gain on AMLworld, not TransXion"
+for d in (tx, aml):
+    c = d["stressStrata"]["cyclic"]["topo"]
+    assert c["lo"] < 0 < c["hi"] and abs(c["d"]) < 0.01, "the gain on laundering that goes round disappears on both"
+    f = d["lenfree"]
+    assert f["stress"]["hodge"]["d"] < 0 and f["stress"]["hodgeScc"]["d"] < 0, "features with no cap on length fail too"
+    assert f["circCyc"]["stressed"] > f["circCyc"]["clean"] + 0.4, "an intermediary changes which flows go round"
+    # the two blocks agree: aml_lenfree.json reruns the same +FLOW and +TOPO ensembles
+    assert abs(f["clean"]["topo"]["d"] - d["pairs"]["topo"]["d"]) < 1e-9
+assert aml["stress"]["topo"]["lo"] > 0, "what topology keeps on AMLworld ..."
+assert aml["stressStrata"]["acyclic"]["topo"]["lo"] > 0, "... it earns on laundering that does not go round"
+assert aml["lenfree"]["stressLen"]["lo"] > 0, "through component size and return distance (on screen)"
 a, b = aml["singleCyc"]["A"], aml["singleCyc"]["B"]
 assert a["hi"] < 0 < b["lo"], "single models: the sign of the cycle gain changes with the settings"
 

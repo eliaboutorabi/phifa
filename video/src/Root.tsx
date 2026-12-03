@@ -11,6 +11,8 @@ import { Fraud } from './clips/fraud/Fraud';
 import { DURATION as FRAUD_DURATION } from './clips/fraud/timeline';
 import { Network } from './clips/network/Network';
 import { DURATION as NETWORK_DURATION } from './clips/network/timeline';
+import { Laundering } from './clips/laundering/Laundering';
+import { DURATION as LAUNDERING_DURATION } from './clips/laundering/timeline';
 
 /** Compositions are laid out at 1920×1080 and rendered at scale 2 for 3840×2160. */
 export const Root: React.FC = () => (
@@ -26,5 +28,7 @@ export const Root: React.FC = () => (
 		<Composition id="FraudDraft" component={Fraud} durationInFrames={Math.ceil((FRAUD_DURATION / FPS) * 30)} fps={30} width={1920} height={1080} />
 		<Composition id="Network" component={Network} durationInFrames={NETWORK_DURATION} fps={FPS} width={1920} height={1080} />
 		<Composition id="NetworkDraft" component={Network} durationInFrames={Math.ceil((NETWORK_DURATION / FPS) * 30)} fps={30} width={1920} height={1080} />
+		<Composition id="Laundering" component={Laundering} durationInFrames={LAUNDERING_DURATION} fps={FPS} width={1920} height={1080} />
+		<Composition id="LaunderingDraft" component={Laundering} durationInFrames={Math.ceil((LAUNDERING_DURATION / FPS) * 30)} fps={30} width={1920} height={1080} />
 	</>
 );
