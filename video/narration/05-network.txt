@@ -1,0 +1,10 @@
+Markets and maps of firms are clouds of points. The case for topology is stronger where the data are relational: payments, where a cycle can mean something.
+We test it on the standard benchmark of Weber and colleagues: over two hundred thousand Bitcoin transactions in forty-nine time steps, four and a half thousand of them labelled illicit. We train on the first thirty-four steps and test on the last fifteen.
+A Bitcoin transaction can only spend what earlier transactions produced, so money never flows back to where it came from. Here, a cycle is a place where funds split, and later merge again.
+For each transaction, we take its neighbourhood, two payments deep, and compute its persistent homology, with each edge as long as the two transactions it joins are different. Then we measure what that adds.
+To the transaction's own features, it adds nothing. Average precision moves by a few thousandths at most, and the intervals rule out any gain above a hundredth.
+On its own, the topology block does carry signal. But it is geometry, not homology. Most neighbourhoods are trees, and for a tree, persistence simply records the edge lengths. Summarise those lengths directly, with no homology at all, and the models do better.
+A graph neural network does no better either: it falls well below a random forest on the same features.
+And when a large dark market closed, at step forty-three, every model failed. Topology did not help there either.
+Even the cycles point the other way. Illicit transactions sit near fewer cycles than licit ones like them, though not on fewer.
+So being relational is not, by itself, a reason for topology to help. But a Bitcoin graph cannot hold a payment that returns to its origin. Next, payment graphs that can: laundering rings.

@@ -1,0 +1,195 @@
+{
+  "about": "Score for clip 5, sections fitted to src/clips/network/timeline.ts: chapter card and clouds versus graphs, the Elliptic benchmark, the neighbourhood and its persistence, what topology adds, geometry not homology, graph neural networks, the dark market, cycles, verdict, next.",
+  "chunks": [
+    {
+      "text": "[Opening]",
+      "duration_ms": 16030,
+      "positive_styles": [
+        "cinematic documentary underscore",
+        "warm felt piano",
+        "soft sustained string pad",
+        "a gentle pulse of repeated piano notes, like flowing payments",
+        "76 BPM",
+        "A minor",
+        "begins immediately on a soft held chord",
+        "polished modern production",
+        "instrumental"
+      ],
+      "negative_styles": [
+        "drums",
+        "percussion",
+        "vocals",
+        "choir",
+        "loud",
+        "busy melody",
+        "silence",
+        "fade in from nothing"
+      ]
+    },
+    {
+      "text": "[The benchmark]",
+      "duration_ms": 18800,
+      "positive_styles": [
+        "steady and attentive",
+        "light repeated piano figure",
+        "soft strings underneath",
+        "plenty of space for a narrator"
+      ],
+      "negative_styles": [
+        "drums",
+        "percussion",
+        "vocals",
+        "choir",
+        "loud",
+        "busy melody",
+        "silence"
+      ]
+    },
+    {
+      "text": "[The neighbourhood]",
+      "duration_ms": 32950,
+      "positive_styles": [
+        "curious and flowing",
+        "piano arpeggios that split into two lines and rejoin",
+        "warm strings",
+        "quietly intricate"
+      ],
+      "negative_styles": [
+        "drums",
+        "percussion",
+        "vocals",
+        "choir",
+        "loud",
+        "busy melody",
+        "silence"
+      ]
+    },
+    {
+      "text": "[Adds nothing]",
+      "duration_ms": 14260,
+      "positive_styles": [
+        "sober and plain",
+        "slow piano chords",
+        "a held string note"
+      ],
+      "negative_styles": [
+        "drums",
+        "percussion",
+        "vocals",
+        "choir",
+        "loud",
+        "busy melody",
+        "silence"
+      ]
+    },
+    {
+      "text": "[Geometry]",
+      "duration_ms": 21780,
+      "positive_styles": [
+        "thoughtful and analytical",
+        "simple repeating piano pattern",
+        "quiet cello line"
+      ],
+      "negative_styles": [
+        "drums",
+        "percussion",
+        "vocals",
+        "choir",
+        "loud",
+        "busy melody",
+        "silence"
+      ]
+    },
+    {
+      "text": "[Graph networks]",
+      "duration_ms": 8930,
+      "positive_styles": [
+        "calm and level",
+        "sparse piano",
+        "soft strings"
+      ],
+      "negative_styles": [
+        "drums",
+        "percussion",
+        "vocals",
+        "choir",
+        "loud",
+        "busy melody",
+        "silence"
+      ]
+    },
+    {
+      "text": "[Dark market]",
+      "duration_ms": 9800,
+      "positive_styles": [
+        "a shadow passes",
+        "low cello and soft dissonant strings",
+        "quiet tension"
+      ],
+      "negative_styles": [
+        "drums",
+        "percussion",
+        "vocals",
+        "choir",
+        "loud",
+        "busy melody",
+        "silence"
+      ]
+    },
+    {
+      "text": "[Cycles]",
+      "duration_ms": 11650,
+      "positive_styles": [
+        "reflective",
+        "single piano notes",
+        "a gentle turn of harmony"
+      ],
+      "negative_styles": [
+        "drums",
+        "percussion",
+        "vocals",
+        "choir",
+        "loud",
+        "busy melody",
+        "silence"
+      ]
+    },
+    {
+      "text": "[Verdict]",
+      "duration_ms": 11030,
+      "positive_styles": [
+        "a gentle lift",
+        "strings swell softly and settle",
+        "warm C major",
+        "clarity"
+      ],
+      "negative_styles": [
+        "drums",
+        "percussion",
+        "vocals",
+        "choir",
+        "loud",
+        "busy melody",
+        "silence"
+      ]
+    },
+    {
+      "text": "[Next]",
+      "duration_ms": 8010,
+      "positive_styles": [
+        "warm and forward-looking",
+        "calm resolution",
+        "final C major chord on piano and strings held and ringing out to the very end"
+      ],
+      "negative_styles": [
+        "drums",
+        "percussion",
+        "vocals",
+        "choir",
+        "loud",
+        "busy melody",
+        "silence"
+      ]
+    }
+  ]
+}

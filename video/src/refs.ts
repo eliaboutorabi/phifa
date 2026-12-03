@@ -16,6 +16,9 @@ export const REF = {
 	altman1968: 'Altman (1968)',
 	moran1950: 'Moran (1950)',
 	dechow2011: 'Dechow et al. (2011)',
+	breiman2001: 'Breiman (2001)',
+	kipf2017: 'Kipf & Welling (2017)',
+	wu2019sgc: 'Wu et al. (2019)',
 	weber2019: 'Weber et al. (2019)',
 	altman2023: 'Altman et al. (2023)',
 	chen2026: 'Chen et al. (2026)'

@@ -13,6 +13,7 @@ and results, and other people's work cited on screen from the paper's verified b
 | 2. The tools | `Tools` (60 fps), `ToolsDraft` (30 fps) | `narration/02-tools.txt` | about 2 min 25 s |
 | 3. Markets (Study 1) | `Markets` (60 fps), `MarketsDraft` (30 fps) | `narration/03-markets.txt` | about 2 min 52 s |
 | 4. Fraud and failure (Studies 2 and 3) | `Fraud` (60 fps), `FraudDraft` (30 fps) | `narration/04-fraud.txt` | about 3 min 19 s |
+| 5. Payment networks (Study 4) | `Network` (60 fps), `NetworkDraft` (30 fps) | `narration/05-network.txt` | about 2 min 33 s |
 
 Every clip sits in `ClipShell` (`src/components/ClipShell.tsx`): backdrop, plate and footer, the
 narration as one segment per sentence with short fades, and the score ducked under the voice.
@@ -34,6 +35,7 @@ npx tsx scripts/prepare.ts                                                # data
 npx tsx scripts/prepare-tools.ts                                          # clip 2's figures (engine + results/)
 python3 scripts/prepare-markets.py                                        # clip 3's figures (results/, checked)
 python3 scripts/prepare-fraud.py                                          # clip 4's (data/raw/ and results/, checked)
+python3 scripts/prepare-network.py                                        # clip 5's (results/ and static/data/, checked)
 node scripts/stills.mjs Intro 2.0 19.6 34.6                               # check chosen moments
 npx remotion studio src/index.ts                                          # preview in the browser
 npx remotion render src/index.ts Intro out/intro-4k.mp4 --scale=2         # 3840×2160, 60 fps
