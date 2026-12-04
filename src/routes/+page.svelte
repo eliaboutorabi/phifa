@@ -1,7 +1,9 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { resolve } from '$app/paths';
+	import { resolve, asset } from '$app/paths';
 	import PointCloud from '#lib/components/PointCloud.svelte';
+	import VideoEmbed from '#lib/components/VideoEmbed.svelte';
+	import { video, clock } from '#lib/video.js';
 	import { twoLoops } from '#lib/clouds.js';
 	import Icon from '#lib/components/Icon.svelte';
 	import { chapters } from '#lib/tutorial/chapters.js';
@@ -18,7 +20,9 @@
 		CpuIcon,
 		SourceCodeIcon,
 		CheckListIcon,
-		PlaygroundIcon
+		PlaygroundIcon,
+		PlayIcon,
+		ExternalIcon
 	} from '#lib/icons.js';
 	import V from '../../results/engine_validation.json';
 	import FR from '../../results/fraud.json';
@@ -30,6 +34,22 @@
 	let { data }: PageProps = $props();
 
 	const cloud = twoLoops(5);
+
+	// the video: a click-to-load player; chapters start it at their mark and follow playback
+	let player = $state<{ play: (t?: number) => Promise<void> }>();
+	let vtime = $state(-1);
+	const chapterAt = $derived(
+		vtime < 0 ? -1 : video.chapters.findLastIndex((c) => vtime + 0.5 >= c.t)
+	);
+	const poster = {
+		srcset: [
+			`${asset('video/poster-640.jpg')} 640w`,
+			`${asset('video/poster-960.jpg')} 960w`,
+			`${asset('video/poster-1280.jpg')} 1280w`,
+			`${asset('video/poster-1920.jpg')} 1920w`
+		].join(', '),
+		src: asset('video/poster-1280.jpg')
+	};
 	let eps = $state(0.32);
 	onMount(() => {
 		if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -145,6 +165,10 @@
 				<Icon icon={ReviewIcon} size={15} />The literature review
 			</a>
 		</div>
+		<a class="watch-link ui" href="#video" onclick={() => player?.play(0)}>
+			<span class="wl-disc"><Icon icon={PlayIcon} size={12} /></span>Or watch the {video.minutes}-minute
+			video
+		</a>
 	</div>
 	<div class="hero-art" aria-hidden="true">
 		<PointCloud
@@ -155,6 +179,51 @@
 			label="Two noisy loops with a growing Vietoris–Rips complex"
 		/>
 		<p class="ui faint art-cap">ε = {eps.toFixed(2)}: two loops are born, then filled in</p>
+	</div>
+</section>
+
+<section class="wide watch" id="video">
+	<div class="watch-card panel">
+		<VideoEmbed
+			bind:this={player}
+			bind:time={vtime}
+			id={video.id}
+			title={video.title}
+			{poster}
+			minutes={video.minutes}
+			sizes="(max-width: 900px) 100vw, 46rem"
+		/>
+		<div class="watch-side">
+			<p class="eyebrow"><Icon icon={PlayIcon} size={15} />Video · {video.minutes} min</p>
+			<h2>Five studies, one question</h2>
+			<p class="watch-lede">
+				A narrated tour of the project: the tools, each study against its null model, and what the
+				results mean. Choose a chapter to start there.
+			</p>
+			<ol class="chapters ui">
+				{#each video.chapters as c, k (c.t)}
+					<li>
+						<button
+							type="button"
+							class:on={k === chapterAt}
+							aria-current={k === chapterAt ? 'true' : undefined}
+							onclick={() => player?.play(c.t)}
+						>
+							<span class="ct">{clock(c.t)}</span>
+							<Icon icon={c.icon} size={15} />
+							<span class="cl">{c.label}</span>
+							{#if 'tag' in c}<span class="tag">{c.tag}</span>{/if}
+						</button>
+					</li>
+				{/each}
+			</ol>
+			<p class="ui faint watch-note">
+				<a href="https://www.youtube.com/watch?v=BdMKvffQpOU">
+					Watch on YouTube<Icon icon={ExternalIcon} size={13} />
+				</a>
+				<span>Nothing loads from YouTube until you press play.</span>
+			</p>
+		</div>
 	</div>
 </section>
 
@@ -291,6 +360,121 @@
 	.art-cap {
 		font-size: 0.75rem;
 		font-variant-numeric: tabular-nums;
+	}
+	.watch-link {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.6rem;
+		margin-top: 1.1rem;
+		color: var(--ink-dim);
+		background: none;
+		font-size: 0.85rem;
+	}
+	.watch-link:hover {
+		color: var(--gold-bright);
+		background: none;
+	}
+	.wl-disc {
+		display: grid;
+		place-items: center;
+		width: 1.75rem;
+		height: 1.75rem;
+		border-radius: 50%;
+		border: 1px solid var(--line-strong);
+		color: var(--gold);
+		transition:
+			background 0.25s var(--ease),
+			border-color 0.25s var(--ease);
+	}
+	.wl-disc :global(.ico) {
+		transform: translateX(7%);
+	}
+	.watch-link:hover .wl-disc {
+		background: var(--gold-soft);
+		border-color: var(--gold);
+	}
+	.watch {
+		margin: 0.5rem auto 2.2rem;
+	}
+	.watch-card {
+		display: grid;
+		grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+		gap: 2.2rem;
+		align-items: center;
+		padding: 1.1rem 1.8rem 1.1rem 1.1rem;
+	}
+	.watch-side h2 {
+		margin: 0.35rem 0 0.5rem;
+	}
+	.watch-lede {
+		font-size: 0.95rem;
+		color: var(--ink-dim);
+		margin-bottom: 0.9rem;
+	}
+	.chapters {
+		list-style: none;
+		margin: 0 0 0.9rem;
+		padding: 0;
+		display: grid;
+		gap: 0.05rem;
+		border-top: 1px solid var(--line-faint);
+		padding-top: 0.5rem;
+	}
+	.chapters button {
+		all: unset;
+		box-sizing: border-box;
+		width: 100%;
+		display: grid;
+		grid-template-columns: 2.6rem auto minmax(0, 1fr) auto;
+		align-items: center;
+		column-gap: 0.55rem;
+		padding: 0.32rem 0.5rem;
+		border-radius: 0.5rem;
+		cursor: pointer;
+		color: var(--ink-dim);
+		font-size: 0.84rem;
+		line-height: 1.35;
+		transition:
+			background 0.2s var(--ease),
+			color 0.2s var(--ease);
+	}
+	.chapters button:hover {
+		background: var(--hover);
+		color: var(--ink-bright);
+	}
+	.chapters button:focus-visible {
+		outline: 2px solid var(--gold);
+		outline-offset: 0;
+	}
+	.chapters button.on {
+		background: var(--gold-soft);
+		color: var(--ink-bright);
+	}
+	.chapters .ct {
+		font-variant-numeric: tabular-nums;
+		color: var(--gold);
+		text-align: right;
+	}
+	.chapters :global(.ico) {
+		color: var(--gold);
+	}
+	.chapters .tag {
+		font-size: 0.72rem;
+		color: var(--ink-faint);
+		white-space: nowrap;
+	}
+	.watch-note {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: 0.25rem 0.9rem;
+		font-size: 0.76rem;
+		margin: 0;
+	}
+	.watch-note a {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.25rem;
 	}
 	.studies {
 		display: grid;
@@ -485,8 +669,16 @@
 		.hero,
 		.summary,
 		.studies,
-		.learn-card {
+		.learn-card,
+		.watch-card {
 			grid-template-columns: minmax(0, 1fr);
+		}
+		.watch-card {
+			gap: 1.2rem;
+			padding: 0.8rem 0.8rem 1.2rem;
+		}
+		.watch-side {
+			padding-inline: 0.5rem;
 		}
 		.hero {
 			padding-top: 2.5rem;

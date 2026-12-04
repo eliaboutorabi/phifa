@@ -11,8 +11,10 @@
 		CopyIcon,
 		CheckIcon,
 		TutorialIcon,
-		ArrowRightIcon
+		ArrowRightIcon,
+		PlayIcon
 	} from '#lib/icons.js';
+	import { video } from '#lib/video.js';
 
 	const bib = `@misc{aboutorabi2026topology,
   title  = {What Does Topology Add? A Critical Review of Topological Data
@@ -163,6 +165,9 @@
 		<a class="btn" href={resolve('/tutorial')}>
 			<Icon icon={TutorialIcon} size={15} />Background: the tutorial
 		</a>
+		<a class="btn" href="{resolve('/')}#video">
+			<Icon icon={PlayIcon} size={15} />Watch the {video.minutes}-minute video
+		</a>
 		<div class="meta ui">
 			<div><span>Author</span><b>Elham Aboutorabi</b></div>
 			<div><span>Status</span><b>Working paper, not yet submitted</b></div>
@@ -235,8 +240,12 @@
 		display: grid;
 		gap: 0.6rem;
 	}
+	/* the long labels wrap inside the 260 px column instead of running past it */
 	.side .btn {
 		text-align: center;
+		white-space: normal;
+		text-wrap: balance;
+		padding-block: 0.4rem;
 	}
 	.meta {
 		margin-top: 0.8rem;
