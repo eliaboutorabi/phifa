@@ -33,6 +33,7 @@ from pathlib import Path
 
 import matplotlib.pyplot as plt
 import numpy as np
+from matplotlib.transforms import blended_transform_factory
 import pandas as pd
 from scipy import stats
 from sklearn.metrics import roc_auc_score
@@ -225,7 +226,16 @@ def figure(res: dict | None = None) -> None:
     y = np.arange(len(keys))[::-1].astype(float)
     nom = 5 / (B + 1) * 100
     fig, ax = plt.subplots(1, 4, figsize=(style.TEXT_W, 2.75), sharey=True,
-                           gridspec_kw={"width_ratios": [1.25, 0.8, 0.9, 0.9]})
+                           gridspec_kw={"width_ratios": [1.55, 0.8, 0.85, 0.85]})
+    # The legends sit in a band kept free above the panels and stay out of the layout: inside
+    # it, the two-column legend of (a, b) is wider than (a) and pushed (b) away from it.
+    fig.get_layout_engine().set(rect=(0, 0, 1, 0.875), wspace=0.1)
+
+    def top_legend(a, *args, **kw):
+        leg = a.legend(*args, loc="upper left", bbox_to_anchor=(0.0, 1.0), borderaxespad=0,
+                       bbox_transform=blended_transform_factory(a.transAxes, fig.transFigure),
+                       handletextpad=0.2, **kw)
+        leg.set_in_layout(False)
     kinds = (("gauss", style.GREY, "D", 0.2, "Gaussian twins"),
              ("exact", style.VIOLET, "^", 0.0, "exact-covariance twins"),
              ("ellip", style.GOLD, "o", -0.2, "elliptical twins (95% interval)"))
@@ -272,7 +282,7 @@ def figure(res: dict | None = None) -> None:
     style.label(a, "c", "volatility forecast")
     a.grid(axis="x", alpha=0.6)
     a.set_axisbelow(True)
-    a.legend(loc="lower left", bbox_to_anchor=(0.0, 1.07), ncol=1, handletextpad=0.2, borderaxespad=0)
+    top_legend(a, ncol=1)
     dd = [res[k]["forecasts"]["drawdown"] for k in keys]
     da = np.array([d["delta_auc"] for d in dd])
     lo = np.array([d["ci95"][0] for d in dd])
@@ -286,8 +296,7 @@ def figure(res: dict | None = None) -> None:
     a.grid(axis="x", alpha=0.6)
     a.set_axisbelow(True)
     h, l = ax[0].get_legend_handles_labels()
-    ax[0].legend(h, l, loc="lower left", bbox_to_anchor=(0.0, 1.07), ncol=2, borderaxespad=0,
-                 handletextpad=0.2, columnspacing=1.0)
+    top_legend(ax[0], h, l, ncol=2, columnspacing=1.0)
     fig.savefig(FIG / "markets_panel.pdf")
     plt.close(fig)
 

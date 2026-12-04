@@ -71,6 +71,12 @@
 \setlength\@fptop{0pt}\setlength\@fpsep{12pt plus 1fil}\setlength\@fpbot{0pt plus 1fil}
 \setlength\@dblfptop{0pt}\setlength\@dblfpsep{12pt plus 1fil}\setlength\@dblfpbot{0pt plus 1fil}
 \makeatother
+% REVTeX 4.2f builds tabular preambles with its own copy of an older array package. The current
+% array package (TeX Live 2025 and later, arXiv's default) puts two more macros into the preamble
+% that must stay unexpanded while it is built, or every >{...} column fails with "Extra \or".
+\makeatletter
+\appdef\@mkpream@relax{\let\ar@align@mcell\relax\let\do@row@strut\relax\let\@endpbox\relax}
+\makeatother
 \newcolumntype{L}{>{\raggedright\arraybackslash}X}
 \newcommand{\tabsetup}{\footnotesize\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.08}}
 
