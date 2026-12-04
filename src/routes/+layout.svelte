@@ -219,6 +219,7 @@
 			<a href={resolve('/primer')}>Playground</a>
 			<a href={resolve('/review')}>Literature review</a>
 			<a href={resolve('/paper')}>Paper and methods note</a>
+			<a href="{resolve('/')}#video">Video</a>
 		</div>
 		<div class="f-col ui">
 			<p class="f-head">Studies</p>
