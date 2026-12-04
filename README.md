@@ -272,8 +272,12 @@ cd methods-note && latexmk -pdf main.tex       # the methods note, 6 pages
 cp main.pdf ../../static/paper/phifa-methods-note.pdf
 ```
 
-On Debian or Ubuntu, the TeX packages are `latexmk texlive-latex-extra texlive-publishers
-texlive-fonts-extra texlive-fonts-recommended texlive-science texlive-plain-generic tex-gyre`.
+On Debian or Ubuntu, these packages are enough to build both:
+
+```sh
+sudo apt-get install latexmk texlive-latex-extra texlive-publishers texlive-fonts-extra \
+  texlive-fonts-recommended texlive-science texlive-plain-generic tex-gyre
+```
 
 ## Data
 
@@ -322,8 +326,8 @@ If you use this work, please cite the paper. GitHub’s “Cite this repository�
 
 The literature search was assisted by three AI deep-research tools, whose scans are in
 [`ref/`](ref/), and the analysis and drafting by an AI coding assistant. Every reference was then
-checked against its Crossref or arXiv record, every number is produced by the scripts here, and the
-code was audited before the conclusions were written.
+checked against its Crossref or arXiv record or landing page, every number is produced by the
+scripts here, and the code and methods were audited ([`docs/audit.md`](docs/audit.md)).
 
 ## Licence
 
