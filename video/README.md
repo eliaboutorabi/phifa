@@ -44,6 +44,7 @@ npx remotion studio src/index.ts                                          # prev
 npx remotion render src/index.ts Intro out/intro-4k.mp4 --scale=2         # 3840×2160, 60 fps
 python3 scripts/master.py mix out/intro-4k.mp4 out/intro-4k-master.mp4    # -14 LUFS, -1 dBTP, video copied
 scripts/render-final.sh Laundering 06-laundering                         # both steps for one clip, from a fresh checkout (media from the project files)
+python3 scripts/assemble.py                                               # join the 4K clips into the full video, with chapters (--rough: the 1080p cuts)
 ```
 
 When a clip's timing changes after its score was made and no new score can be generated,
