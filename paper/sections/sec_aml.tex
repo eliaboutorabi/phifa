@@ -55,6 +55,12 @@ On AMLworld the split tells the same story from the other side. There the Hodge 
 \paragraph{Single models are not enough.} With one hyper-parameter set and three seeds, exact cycles change the average precision on AMLworld by \amlAmlSingleAdCyc{} (\amlAmlSingleAdCycLo{} to \amlAmlSingleAdCycHi) under the first set and by \amlAmlSingleBdCyc{} (\amlAmlSingleBdCycLo{} to \amlAmlSingleBdCycHi) under the second (\cref{tab:aml-delta}, bottom). Both intervals exclude zero, with opposite signs. A paired bootstrap of the test period holds the fitted models fixed and cannot see this variation. By validation average precision, the ensembles choose the second set on AMLworld and the first on TransXion. In the transductive protocol (centred windows, lifetime degrees) the single-model gains from exact cycles are \amlTxSingleCentdCyc{} (\amlTxSingleCentdCycLo{} to \amlTxSingleCentdCycHi) on TransXion and \amlAmlSingleCentdCyc{} (\amlAmlSingleCentdCycLo{} to \amlAmlSingleCentdCycHi) on AMLworld.
 
 \begin{table*}[t]
+\caption{Study 5: single models (hyper-parameter set A, three seeds) along the full feature ladder; $k$ is the number of features. ``Raw + topology'' and ``raw + exact cycles'' leave out degrees and flow.}\label{tab:aml-ladder}
+\tabsetup
+\input{tables/aml_ladder}
+\end{table*}
+
+\begin{table*}[t]
 \caption{Study 5: test average precision (AP, with 95\% cluster-bootstrap interval) and F1 of bagged ensembles (four negative samples times three seeds, hyper-parameters chosen on validation). AP$_{\text{null}}$: cycle and topology blocks computed on a degree-preserving rewiring of the graph. AP$_{\text{mule}}$: the same models on a test period in which every laundering transfer passes through a fresh pass-through (mule) account, both legs scored.}\label{tab:aml}
 \tabsetup
 \input{tables/aml}
@@ -64,12 +70,6 @@ On AMLworld the split tells the same story from the other side. There the Hodge 
 \caption{Study 5: differences between feature sets, with 95\% intervals from a stratified cluster bootstrap of the test period (1,000 draws) that resamples laundering schemes and time buckets of normal transfers. The strata score the laundering transfers that lie on a directed cycle of the window graph, or do not, against all normal transfers. H: the eleven Hodge features of T; S: the same-component flag. Bottom: single models (three seeds) under two fixed hyper-parameter sets and under the transductive protocol.}\label{tab:aml-delta}
 \tabsetup
 \input{tables/aml_delta}
-\end{table*}
-
-\begin{table*}[t]
-\caption{Study 5: single models (hyper-parameter set A, three seeds) along the full feature ladder; $k$ is the number of features. ``Raw + topology'' and ``raw + exact cycles'' leave out degrees and flow.}\label{tab:aml-ladder}
-\tabsetup
-\input{tables/aml_ladder}
 \end{table*}
 
 \begin{table}[t]
