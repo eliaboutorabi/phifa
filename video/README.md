@@ -15,6 +15,7 @@ and results, and other people's work cited on screen from the paper's verified b
 | 4. Fraud and failure (Studies 2 and 3) | `Fraud` (60 fps), `FraudDraft` (30 fps) | `narration/04-fraud.txt` | about 3 min 25 s |
 | 5. Payment networks (Study 4) | `Network` (60 fps), `NetworkDraft` (30 fps) | `narration/05-network.txt` | about 2 min 34 s |
 | 6. Laundering rings (Study 5) | `Laundering` (60 fps), `LaunderingDraft` (30 fps) | `narration/06-laundering.txt` | about 4 min 7 s |
+| 7. What it means (discussion) | `Meaning` (60 fps), `MeaningDraft` (30 fps) | `narration/07-meaning.txt` | about 2 min 18 s |
 
 Every clip sits in `ClipShell` (`src/components/ClipShell.tsx`): backdrop, plate and footer, the
 narration as one segment per sentence with short fades, and the score ducked under the voice.

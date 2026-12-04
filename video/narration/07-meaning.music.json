@@ -1,0 +1,159 @@
+{
+ "about": "Score for clip 7, sections fitted to src/clips/meaning/timeline.ts: chapter card and the question, markets and firms, payment networks, where money goes round, the burden of proof, seven standards, the next test, thank you.",
+ "chunks": [
+  {
+   "text": "[Opening]",
+   "duration_ms": 7137,
+   "positive_styles": [
+    "cinematic documentary underscore",
+    "warm felt piano",
+    "soft sustained string pad",
+    "a reflective theme, like looking back over a long road",
+    "72 BPM",
+    "F major",
+    "begins immediately on a soft held chord",
+    "polished modern production",
+    "instrumental"
+   ],
+   "negative_styles": [
+    "drums",
+    "percussion",
+    "vocals",
+    "choir",
+    "loud",
+    "busy melody",
+    "silence",
+    "fade in from nothing"
+   ]
+  },
+  {
+   "text": "[Markets and firms]",
+   "duration_ms": 43513,
+   "positive_styles": [
+    "steady and thoughtful",
+    "a gentle piano figure walking through related chords",
+    "soft strings underneath",
+    "plenty of space for a narrator"
+   ],
+   "negative_styles": [
+    "drums",
+    "percussion",
+    "vocals",
+    "choir",
+    "loud",
+    "busy melody",
+    "silence"
+   ]
+  },
+  {
+   "text": "[Payment networks]",
+   "duration_ms": 14103,
+   "positive_styles": [
+    "quiet and sober",
+    "sparse piano",
+    "a held low string note"
+   ],
+   "negative_styles": [
+    "drums",
+    "percussion",
+    "vocals",
+    "choir",
+    "loud",
+    "busy melody",
+    "silence"
+   ]
+  },
+  {
+   "text": "[Where money goes round]",
+   "duration_ms": 12282,
+   "positive_styles": [
+    "a brief warmth",
+    "the harmony opens",
+    "strings rise a little, then settle",
+    "restrained"
+   ],
+   "negative_styles": [
+    "drums",
+    "percussion",
+    "vocals",
+    "choir",
+    "loud",
+    "busy melody",
+    "silence"
+   ]
+  },
+  {
+   "text": "[The burden of proof]",
+   "duration_ms": 25704,
+   "positive_styles": [
+    "firm and clear",
+    "low strings with a patient pulse",
+    "quiet resolve",
+    "piano chords on each idea"
+   ],
+   "negative_styles": [
+    "drums",
+    "percussion",
+    "vocals",
+    "choir",
+    "loud",
+    "busy melody",
+    "silence"
+   ]
+  },
+  {
+   "text": "[Seven standards]",
+   "duration_ms": 9685,
+   "positive_styles": [
+    "methodical",
+    "light repeated piano figure",
+    "gentle forward motion"
+   ],
+   "negative_styles": [
+    "drums",
+    "percussion",
+    "vocals",
+    "choir",
+    "loud",
+    "busy melody",
+    "silence"
+   ]
+  },
+  {
+   "text": "[The next test]",
+   "duration_ms": 14423,
+   "positive_styles": [
+    "hopeful and forward-looking",
+    "strings rise gently and open outward",
+    "piano theme returns, brighter"
+   ],
+   "negative_styles": [
+    "drums",
+    "percussion",
+    "vocals",
+    "choir",
+    "loud",
+    "busy melody",
+    "silence"
+   ]
+  },
+  {
+   "text": "[Thank you]",
+   "duration_ms": 10993,
+   "positive_styles": [
+    "warm and grateful",
+    "calm resolution",
+    "final F major chord on piano and strings held and ringing out to the very end"
+   ],
+   "negative_styles": [
+    "drums",
+    "percussion",
+    "vocals",
+    "choir",
+    "loud",
+    "busy melody",
+    "silence"
+   ]
+  }
+ ]
+}

@@ -9,5 +9,6 @@ export {
 	QuillWrite01Icon as PaperIcon,
 	DiscoverCircleIcon as NullIcon,
 	Idea01Icon as IdeaIcon,
-	Atom01Icon as PlaygroundIcon
+	Atom01Icon as PlaygroundIcon,
+	SourceCodeIcon as CodeIcon
 } from '@hugeicons/core-free-icons';
