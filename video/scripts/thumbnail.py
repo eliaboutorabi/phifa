@@ -5,7 +5,7 @@
     python3 scripts/thumbnail.py --relogo out/thumbs/ring-1.png ...
 
 The model draws the logo from the reference images closely but not exactly, so --relogo finds its
-mark (by the teal hexagon, in a left-hand corner), paints it out and lays the exact mark
+mark (by its teal hexagon, near the top or bottom edge), paints it out and lays the exact mark
 (logo-mark-clear.png) over it at the same size, writing <name>-<k>-final.png and the 1280 JPEG.
 
 Prompts live in video/images/thumbnails.json: each concept's visual, plus the shared text block
@@ -63,13 +63,23 @@ def relogo(src: Path, mark: Path) -> Image.Image:
     im = Image.open(src).convert("RGB")
     a = np.asarray(im).astype(np.int16)
     H, W, _ = a.shape
+    from scipy import ndimage
+
+    # the mark's teal hexagon: a roughly square, mostly hollow teal outline near the top or bottom
     best = None
-    for y0, y1 in [(0, int(H * 0.3)), (int(H * 0.7), H)]:
-        sub = a[y0:y1, : int(W * 0.3)]
+    for y0, y1 in [(0, int(H * 0.32)), (int(H * 0.68), H)]:
+        sub = a[y0:y1]
         r, g, b = sub[..., 0], sub[..., 1], sub[..., 2]
         teal = (g > 150) & (b > 140) & (r < 150) & (g - r > 60)
-        if best is None or teal.sum() > best[0]:
-            best = (teal.sum(), y0, teal)
+        lab, _ = ndimage.label(ndimage.binary_dilation(teal, iterations=6))
+        for k, sl in enumerate(ndimage.find_objects(lab), 1):
+            h, w = sl[0].stop - sl[0].start, sl[1].stop - sl[1].start
+            own = teal & (lab == k)
+            fill = own.sum() / (w * h)
+            if 60 < w < 520 and 0.75 < h / w < 1.35 and 0.03 < fill < 0.4 and (best is None or own.sum() > best[0]):
+                best = (own.sum(), y0, own)
+    if best is None:
+        raise SystemExit(f"{src.name}: no logo found")
     _, y0, teal = best
     ys, xs = np.nonzero(teal)
     x0, x1 = np.percentile(xs, [0.5, 99.5])
