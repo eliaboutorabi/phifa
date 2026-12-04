@@ -34,13 +34,52 @@ adds to the predictors a practitioner would already use is synthetic payment dat
 goes round a directed cycle, and a single pass-through account inserted into every laundering
 transfer removes even that gain.
 
-| Study | Data | Question | What we found |
-|---|---|---|---|
-| **1. Markets** | US index returns and VIX, 1992–2026, and nine more universes: regional indices, sector funds, large caps, a cross-asset block, cryptocurrencies, two delay embeddings | Do persistence landscapes of return windows (Gidea and Katz, 2018) carry information beyond volatility, correlation and tails? | **No.** Against *elliptical twins*, clouds with the window’s covariance and radial law and nothing else, the calibrated landscape norm stays within range in six of ten markets and falls short in four (fewer loops, never significantly more). Gaussian twins mistake heavy tails for missing topology in 8–43% of windows. The pre-crash trends of Gidea and Katz replicate, but trends as strong are common at ordinary dates; before 46 drawdowns the trend test fires about as often as chance, and out of sample the norm adds nothing to VIX. |
-| **2. Accounting fraud** | AAER misstatement benchmark of Bao et al. (2020), 146,045 firm-years | Do misstatements gather in pockets of ratio space, and does local topology predict them out of time? | **The map is a picture of a linear score.** Ball Mapper shows misstatement concentrated far beyond what label permutations produce, but shuffling labels within bins of a linear score reproduces all of it. Local topology adds nothing to raw accounting items. On these rarer events the power of the score test is likely lower than in Study 3, and unmeasured. |
-| **3. Corporate failure** | UCI Taiwanese bankruptcy data, 6,819 firms | Can Ball Mapper’s picture of failure be tested, and does local topology predict failure? | **Same answer.** Failure is strongly localised, and a linear score explains the localisation. At this sample size the test would usually find a strong pocket of risk, though rarely a moderate one. Local topology adds nothing under repeated cross-validation. |
-| **4. A payment network** | Elliptic Bitcoin transaction graph (Weber et al., 2019), 203,769 transactions | Do the cycles and persistent homology of a transaction’s neighbourhood help to detect illicit payments in later periods? | **Informative alone, redundant in context.** The topology block predicts on its own, mostly through feature distances along its edges rather than homology, and adds nothing to the transaction’s own features. Static graph convolutional networks do no better than trees, and every model that uses the transaction features fails after a dark market shuts down. Illicit transactions sit *near* fewer cycles, not *on* fewer. |
-| **5. Laundering rings** | Two synthetic payment benchmarks with labelled laundering: TransXion (3.0 million transfers) and IBM AMLworld HI-Small (5.1 million) | Do exact cycles, Hodge circulation and strongly connected components help to find laundering? | **Yes, where money goes round, and fragile.** On laundering that lies on a directed cycle, topology adds +0.106 average precision on TransXion and +0.214 on AMLworld (95% intervals 0.052–0.184 and 0.042–0.363), and nothing on a degree-preserving rewired graph. Over all laundering the gain is a few points (+0.014 on TransXion, an interval that includes zero; +0.027 on AMLworld, 0.012–0.047), much of it from round trips between two accounts. A pass-through account inserted into every laundering transfer removes the gain on cyclic laundering on both benchmarks; what AMLworld keeps (+0.022) is earned on laundering that is not on a cycle. |
+| Study | Data | Does topology add to the usual predictors? |
+|---|---|---|
+| [**1. Markets**](https://eliaboutorabi.github.io/phifa/markets/) | Index returns, 1992–2026, in ten universes | **No.** The landscape norm is a picture of covariance and tails. |
+| [**2. Accounting fraud**](https://eliaboutorabi.github.io/phifa/fraud/) | AAER benchmark, 146,045 firm-years | **No.** The Ball Mapper map is a picture of a linear score. |
+| [**3. Corporate failure**](https://eliaboutorabi.github.io/phifa/bankruptcy/) | Taiwanese bankruptcies, 6,819 firms | **No.** A linear score explains where failure gathers. |
+| [**4. A payment network**](https://eliaboutorabi.github.io/phifa/network/) | Elliptic Bitcoin graph, 203,769 transactions | **No.** Informative alone, redundant given the transaction’s features. |
+| [**5. Laundering rings**](https://eliaboutorabi.github.io/phifa/laundering/) | TransXion and AMLworld, synthetic | **Yes, where money goes round,** until a pass-through account is inserted. |
+
+<details open>
+<summary><b>Study by study</b></summary>
+
+- **Markets.** Do persistence landscapes of return windows (Gidea and Katz, 2018) carry information
+  beyond volatility, correlation and tails? The data are US index returns and VIX, 1992–2026, and
+  nine more universes: regional indices, sector funds, large caps, a cross-asset block,
+  cryptocurrencies and two delay embeddings. Against *elliptical twins*, clouds with the window’s
+  covariance and radial law and nothing else, the calibrated landscape norm stays within range in
+  six of ten markets and falls short in four (fewer loops, never significantly more). Gaussian twins
+  mistake heavy tails for missing topology in 8–43% of windows. The pre-crash trends of Gidea and
+  Katz replicate, but trends as strong are common at ordinary dates; before 46 drawdowns the trend
+  test fires about as often as chance, and out of sample the norm adds nothing to VIX.
+- **Accounting fraud.** On the AAER misstatement benchmark of Bao et al. (2020), Ball Mapper shows
+  misstatement concentrated far beyond what label permutations produce, but shuffling labels within
+  bins of a linear score reproduces all of it. Local topology adds nothing to raw accounting items
+  out of time. On these rarer events the power of the score test is likely lower than in Study 3,
+  and unmeasured.
+- **Corporate failure.** On 6,819 Taiwanese firms, failure is strongly localised in ratio space, and
+  a linear score explains the localisation. At this sample size the test would usually find a strong
+  pocket of risk, though rarely a moderate one. Local topology adds nothing under repeated
+  cross-validation.
+- **A payment network.** On the Elliptic Bitcoin graph (Weber et al., 2019), the topology of a
+  transaction’s neighbourhood predicts illicit activity on its own, mostly through feature distances
+  along its edges rather than homology, and adds nothing to the transaction’s own features. Static
+  graph convolutional networks do no better than trees, and every model that uses the transaction
+  features fails after a dark market shuts down. Illicit transactions sit *near* fewer cycles, not
+  *on* fewer.
+- **Laundering rings.** On two synthetic payment benchmarks with labelled laundering, TransXion
+  (3.0 million transfers) and IBM AMLworld HI-Small (5.1 million), exact cycles, Hodge circulation
+  and strongly connected components add +0.106 average precision on TransXion’s laundering that
+  lies on a directed cycle and +0.214 on AMLworld’s (95% intervals 0.052–0.184 and 0.042–0.363),
+  and nothing on a degree-preserving rewired graph. Over all laundering the gain is a few points
+  (+0.014 on TransXion, an interval that includes zero; +0.027 on AMLworld, 0.012–0.047), much of it
+  from round trips between two accounts. A pass-through account inserted into every laundering
+  transfer removes the gain on cyclic laundering on both benchmarks; what AMLworld keeps (+0.022) is
+  earned on laundering that is not on a cycle.
+
+</details>
 
 ### What changed along the way
 
@@ -62,14 +101,32 @@ Negative results invite the suspicion that the code is wrong, so the project aud
 
 ## What is here
 
-| | |
-|---|---|
-| **Paper** | *What Does Topology Add? A Critical Review of Topological Data Analysis in Finance and Accounting, with Five Null-Calibrated Case Studies*: review, three elementary results on landscape norms, five studies, seven validation standards and a research agenda. [PDF](https://eliaboutorabi.github.io/phifa/paper/phifa-paper.pdf) · source in [`paper/`](paper/) |
-| **Methods note** | *Is It the Shape or the Score? A Linear-Score Null for Outcome Maps Built with Mapper and Ball Mapper*: why label permutations are the wrong null for outcome maps, a null that permutes labels within bins of a cross-fitted linear score, and its size and power by simulation. [PDF](https://eliaboutorabi.github.io/phifa/paper/phifa-methods-note.pdf) · source in [`paper/methods-note/`](paper/methods-note/) |
-| **Literature review** | TDA in markets, corporate finance, credit, accounting, surveillance and blockchains; the paper cites 97 references, each checked against its Crossref or arXiv record or landing page ([`paper/refs/`](paper/refs/)). [`docs/review.md`](docs/review.md) · [on the site](https://eliaboutorabi.github.io/phifa/review/) |
-| **Website** | A page per study with live figures, a [ten-chapter tutorial](https://eliaboutorabi.github.io/phifa/tutorial/) on everything the paper assumes (point clouds to graph cycles), a [playground](https://eliaboutorabi.github.io/phifa/primer/), and a [laundering-ring playground](https://eliaboutorabi.github.io/phifa/laundering/) that recomputes Study 5’s features as you plant rings. Day and night themes. |
-| **Persistence engine** | Vietoris–Rips H0/H1 persistence, landscapes and Ball Mapper in dependency-free TypeScript ([`src/lib/tda/`](src/lib/tda/)). It agrees with Ripser to within single-precision rounding on 200 random clouds, and its tests compare it with ripser.py fixtures. |
-| **Video** | An 18-minute narrated tour: [the tools](https://youtu.be/BdMKvffQpOU?t=47), [markets](https://youtu.be/BdMKvffQpOU?t=192), [fraud and failure](https://youtu.be/BdMKvffQpOU?t=366), [payment networks](https://youtu.be/BdMKvffQpOU?t=571), [laundering rings](https://youtu.be/BdMKvffQpOU?t=725) and [what it means](https://youtu.be/BdMKvffQpOU?t=973). |
+- **Paper.** *What Does Topology Add? A Critical Review of Topological Data Analysis in Finance and
+  Accounting, with Five Null-Calibrated Case Studies.* The review, three elementary results on
+  landscape norms, the five studies, seven validation standards and a research agenda.
+  [PDF](https://eliaboutorabi.github.io/phifa/paper/phifa-paper.pdf) · source in [`paper/`](paper/)
+- **Methods note.** *Is It the Shape or the Score? A Linear-Score Null for Outcome Maps Built with
+  Mapper and Ball Mapper.* Why label permutations are the wrong null for outcome maps, a null that
+  permutes labels within bins of a cross-fitted linear score, and its size and power by simulation.
+  [PDF](https://eliaboutorabi.github.io/phifa/paper/phifa-methods-note.pdf) · source in
+  [`paper/methods-note/`](paper/methods-note/)
+- **Literature review.** TDA in markets, corporate finance, credit, accounting, surveillance and
+  blockchains. The paper cites 97 references, each checked against its Crossref or arXiv record or
+  landing page ([`paper/refs/`](paper/refs/)). [`docs/review.md`](docs/review.md) ·
+  [on the site](https://eliaboutorabi.github.io/phifa/review/)
+- **Website.** A page per study with live figures, a
+  [ten-chapter tutorial](https://eliaboutorabi.github.io/phifa/tutorial/) on everything the paper
+  assumes, from point clouds to graph cycles, a [playground](https://eliaboutorabi.github.io/phifa/primer/),
+  and a [laundering-ring playground](https://eliaboutorabi.github.io/phifa/laundering/) that recomputes
+  Study 5’s features as you plant rings. Day and night themes.
+- **Persistence engine.** Vietoris–Rips H0/H1 persistence, landscapes and Ball Mapper in
+  dependency-free TypeScript ([`src/lib/tda/`](src/lib/tda/)). It agrees with Ripser to within
+  single-precision rounding on 200 random clouds, and its tests compare it with ripser.py fixtures.
+- **Video.** An 18-minute narrated tour: [the tools](https://youtu.be/BdMKvffQpOU?t=47),
+  [markets](https://youtu.be/BdMKvffQpOU?t=192), [fraud and failure](https://youtu.be/BdMKvffQpOU?t=366),
+  [payment networks](https://youtu.be/BdMKvffQpOU?t=571),
+  [laundering rings](https://youtu.be/BdMKvffQpOU?t=725) and
+  [what it means](https://youtu.be/BdMKvffQpOU?t=973).
 
 <p align="center">
   <a href="https://eliaboutorabi.github.io/phifa/"><img src=".github/readme/site-home.jpg" width="49%" alt="The landing page of the companion website: two loops are born and filled in as the radius grows."></a>
@@ -88,17 +145,17 @@ in thresholds, standardisation and fitted models; (4) placebo calibration of tre
 ## Repository layout
 
 ```
-analysis/        Python pipeline: one script per step, each writes results/ and paper figures
-results/         machine-readable results (JSON, CSV), read by the paper's tables and the site
-paper/           the paper (main.tex, sections/, generated tables/, figures/), methods-note/,
-                 refs/ (citation verification), ARXIV.md and SUBMISSION.md (venue notes)
-docs/            review.md (literature review), audit.md, review_round3.md
-src/lib/tda/     the TypeScript persistence engine and its tests
-src/lib/aml/     Study 5 in the browser (flow features, toy economy), tested against Python fixtures
-src/routes/      the website: landing page, five study pages, tutorial, playground, review, paper
-static/          the paper PDFs, compact data extracts for the site's demos, video posters
-scripts/         review_to_svx.py (docs/review.md -> /review page), engine validation
-ref/             the three AI-assisted literature scans the review started from
+analysis/      Python pipeline: one script per step, writing results/ and paper figures
+results/       machine-readable results (JSON, CSV), read by the paper and the site
+paper/         the paper (main.tex, sections/, generated tables/, figures/),
+               methods-note/, refs/ (citation checks), ARXIV.md, SUBMISSION.md
+docs/          review.md (literature review), audit.md, review_round3.md
+src/lib/tda/   the TypeScript persistence engine and its tests
+src/lib/aml/   Study 5 in the browser, tested against fixtures from the Python code
+src/routes/    the website: landing page, five studies, tutorial, playground, paper
+static/        the paper PDFs, compact data extracts for the demos, video posters
+scripts/       review_to_svx.py (docs/review.md to the /review page), engine checks
+ref/           the three AI-assisted literature scans the review started from
 ```
 
 [`AGENTS.md`](AGENTS.md) describes the code, the conventions and the design system in detail.
@@ -112,10 +169,10 @@ with REVTeX 4.2 for the paper. All data are downloaded by scripts into `data/`, 
 
 ```sh
 npm ci
-npm run dev                         # http://localhost:5173
-npx vitest run --project server     # unit tests: the engine against ripser.py, Study 5 features, tutorial maths
-npm run check                       # svelte-check
-BASE_PATH=/phifa npm run build      # the static site, as deployed to GitHub Pages
+npm run dev                        # http://localhost:5173
+npx vitest run --project server    # unit tests: engine vs ripser.py, Study 5, tutorial
+npm run check                      # svelte-check
+BASE_PATH=/phifa npm run build     # the static site, as deployed to GitHub Pages
 ```
 
 Every push to `main` builds the site and deploys it to GitHub Pages
@@ -130,18 +187,20 @@ paper’s tables.
 ```sh
 cd analysis
 pip install -r requirements.txt
-python3 download_data.py            # index prices, AAER panel, Taiwanese data, Elliptic graph
+python3 download_data.py     # index prices, AAER panel, Taiwanese data, Elliptic graph
 ```
 
 <details>
 <summary><b>Study 1: markets</b></summary>
 
 ```sh
-python3 markets_compute.py 50 40    # also 30 and 100, for robustness
-python3 markets_panel.py download && python3 markets_panel.py   # ten universes, three kinds of twins
-python3 markets_analysis.py         # after the panel: its figures read the panel files
+python3 markets_compute.py 50 40          # also 30 and 100, for robustness
+python3 markets_panel.py download         # prices for the ten universes
+python3 markets_panel.py                  # Gaussian, exact and elliptical twins
+python3 markets_analysis.py               # after the panel: its figures read the panel
 python3 markets_panel_analysis.py
-python3 markets_twin_calibration.py 400 && python3 markets_twin_calibration.py --compare
+python3 markets_twin_calibration.py 400   # calibrates the elliptical-twin test
+python3 markets_twin_calibration.py --compare
 python3 gaussian_phi.py
 ```
 </details>
@@ -151,15 +210,19 @@ python3 gaussian_phi.py
 
 ```sh
 python3 fraud_features.py && python3 fraud_analysis.py
-python3 fraud_cluster_ci.py && python3 fraud_cluster_ci.py --firm   # firm-clustered intervals
-python3 fraud_protocol_check.py     # learner sizes and serial-fraud recode counts
-python3 fraud_topballs_null.py && python3 fraud_topballs_null.py --firm
-python3 bankruptcy.py && python3 bankruptcy.py --inductive          # --inductive: features from training folds only
-python3 taiwan_power.py 200 200     # power of the score null at the Taiwanese configuration
-python3 linear_null.py              # Ball Mapper maps against a linear-score null
-python3 linear_null.py --connected taiwan && python3 linear_null.py --connected aaer   # Moran's I without isolated balls
+python3 fraud_cluster_ci.py               # firm-clustered intervals
+python3 fraud_cluster_ci.py --firm        # the same for the firm-level recode
+python3 fraud_protocol_check.py           # learner sizes, serial-fraud recode counts
+python3 fraud_topballs_null.py
+python3 fraud_topballs_null.py --firm     # nulls that move whole firms
+python3 bankruptcy.py
+python3 bankruptcy.py --inductive         # features from training folds only
+python3 taiwan_power.py 200 200           # power of the score null at Taiwan's size
+python3 linear_null.py                    # Ball Mapper maps against a linear-score null
+python3 linear_null.py --connected taiwan # Moran's I without isolated balls
+python3 linear_null.py --connected aaer
 python3 ballmapper_figures.py
-python3 -c "import score_null_sim as s; s.main(200)"                # methods-note simulation
+python3 -c "import score_null_sim as s; s.main(200)"   # methods-note simulation
 ```
 </details>
 
@@ -167,9 +230,10 @@ python3 -c "import score_null_sim as s; s.main(200)"                # methods-no
 <summary><b>Study 4: a payment network</b></summary>
 
 ```sh
-python3 elliptic_features.py && python3 elliptic_analysis.py
-python3 elliptic_analysis.py --matched   # H0 summaries against the same summaries of all edge lengths
-python3 elliptic_web.py                  # data for the site
+python3 elliptic_features.py
+python3 elliptic_analysis.py
+python3 elliptic_analysis.py --matched    # H0 summaries vs the same edge-length summaries
+python3 elliptic_web.py                   # data for the site
 ```
 </details>
 
@@ -177,20 +241,21 @@ python3 elliptic_web.py                  # data for the site
 <summary><b>Study 5: laundering rings</b></summary>
 
 ```sh
-python3 aml_download.py             # TransXion and AMLworld HI-Small, checked against SHA-256 digests
+python3 aml_download.py      # TransXion and AMLworld HI-Small, checked by SHA-256
 for d in transxion amlworld; do
   python3 aml_features.py $d
-  python3 aml_features.py $d --variant rewire     # degree-preserving null
-  python3 aml_features.py $d --variant split      # a pass-through account in every laundering transfer
-  python3 aml_features.py $d --mode centered      # transductive protocol
+  python3 aml_features.py $d --variant rewire   # degree-preserving null
+  python3 aml_features.py $d --variant split    # pass-through account in every hop
+  python3 aml_features.py $d --mode centered    # transductive protocol
 done
-python3 aml_verify.py               # unit tests, brute-force recount, planted rings
+python3 aml_verify.py        # unit tests, brute-force recount, planted rings
 for d in transxion amlworld; do
-  AML_SEEDS=3 python3 aml_models.py $d --only ladder,strata,hp,null,stress,centered,ens,pair,lenfree
-  python3 aml_models.py $d --only overlap         # shared account pairs, for the stress-test analysis
+  AML_SEEDS=3 python3 aml_models.py $d \
+    --only ladder,strata,hp,null,stress,centered,ens,pair,lenfree
+  python3 aml_models.py $d --only overlap       # shared account pairs
 done
-python3 aml_report.py               # assembles results/aml.json and the figure
-python3 aml_web.py                  # fixtures that tie the browser's feature code to the paper's
+python3 aml_report.py        # assembles results/aml.json and the figure
+python3 aml_web.py           # fixtures for the browser's feature code
 ```
 </details>
 
@@ -200,10 +265,10 @@ input) without recomputing.
 ### The paper
 
 ```sh
-python3 analysis/make_tables.py                  # tables from results/
-cd paper && latexmk -pdf main.tex                # -> paper/main.pdf (39 pages)
-cp main.pdf ../static/paper/phifa-paper.pdf      # the PDF the site serves
-cd methods-note && latexmk -pdf main.tex         # -> the methods note (6 pages)
+python3 analysis/make_tables.py                # tables from results/
+cd paper && latexmk -pdf main.tex              # paper/main.pdf, 39 pages
+cp main.pdf ../static/paper/phifa-paper.pdf    # the PDF the site serves
+cd methods-note && latexmk -pdf main.tex       # the methods note, 6 pages
 cp main.pdf ../../static/paper/phifa-methods-note.pdf
 ```
 
