@@ -43,6 +43,7 @@ node scripts/stills.mjs Intro 2.0 19.6 34.6                               # chec
 npx remotion studio src/index.ts                                          # preview in the browser
 npx remotion render src/index.ts Intro out/intro-4k.mp4 --scale=2         # 3840×2160, 60 fps
 python3 scripts/master.py mix out/intro-4k.mp4 out/intro-4k-master.mp4    # -14 LUFS, -1 dBTP, video copied
+scripts/render-final.sh Laundering 06-laundering                         # both steps for one clip, from a fresh checkout (media from the project files)
 ```
 
 When a clip's timing changes after its score was made and no new score can be generated,
