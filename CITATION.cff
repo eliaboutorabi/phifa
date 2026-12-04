@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the paper as below."
+title: "phifa: What does topology add? Topological data analysis in finance and accounting"
+type: software
+authors:
+  - family-names: Aboutorabi
+    given-names: Elham
+repository-code: "https://github.com/eliaboutorabi/phifa"
+url: "https://eliaboutorabi.github.io/phifa/"
+license:
+  - Apache-2.0
+  - CC-BY-4.0
+keywords:
+  - topological data analysis
+  - persistent homology
+  - persistence landscapes
+  - Ball Mapper
+  - finance
+  - accounting fraud
+  - bankruptcy prediction
+  - anti-money laundering
+  - null models
+preferred-citation:
+  type: unpublished
+  title: "What Does Topology Add? A Critical Review of Topological Data Analysis in Finance and Accounting, with Five Null-Calibrated Case Studies"
+  authors:
+    - family-names: Aboutorabi
+      given-names: Elham
+  year: 2026
+  month: 12
+  notes: "Working paper"
+  url: "https://eliaboutorabi.github.io/phifa/paper/phifa-paper.pdf"

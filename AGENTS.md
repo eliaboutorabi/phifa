@@ -25,6 +25,8 @@ Mapper-type outcome maps, an in-browser persistence engine, and a LaTeX paper. R
 | `paper/refs/` | `candidates.tsv` → `verify.py` → `verified.json`/`verified.bib`/`refs.csl.json` → `make_bib.py` → `paper.bib` (both fall back to the arXiv abstract pages, `arxiv_fallback.py`, when the arXiv API answers 429); hand-checked items in `manual.*` and `MANUAL_VERIFICATION.md`. Every reference must be verified here before it is cited. |
 | `docs/review.md` | The literature review (pandoc citation syntax `[@key]`). |
 | `data/` | Raw downloads and intermediate CSVs (git-ignored; re-created by the scripts). |
+| `README.md`, `CITATION.cff`, `.github/readme/` | The front page on GitHub (images in `.github/readme/`) and the citation GitHub offers. Keep its findings in step with the paper's abstract, and every command in it runnable. |
+| `LICENSE`, `LICENSE-CC-BY-4.0`, `NOTICE` | Code under Apache-2.0; paper, methods note, review, `docs/`, figures and the site's written content under CC BY 4.0; data keep their sources' terms. |
 
 ## Commands
 
