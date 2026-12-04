@@ -9,3 +9,7 @@ ripser>=0.6.10
 persim>=0.3
 joblib>=1.4
 networkx>=3.2
+lightgbm>=4.5
+pyamg>=5.2
+numba>=0.60
+pyarrow>=16
